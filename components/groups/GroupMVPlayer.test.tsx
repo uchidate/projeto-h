@@ -97,6 +97,13 @@ describe('GroupMVPlayer', () => {
         expect(activeIframe(container)).toBeNull()
     })
 
+    it('só o destaque pede maxresdefault (404 em vídeo sem HD); miniaturas usam mqdefault', () => {
+        const { container } = render(<GroupMVPlayer videos={[video('Primeiro'), video('Segundo', 'abcdefghijk')]} accent="#000" />)
+        const fontes = [...container.querySelectorAll('img')].map((img) => decodeURIComponent(img.getAttribute('src') ?? ''))
+        expect(fontes.filter((src) => src.includes('maxresdefault'))).toHaveLength(1)
+        expect(fontes.filter((src) => src.includes('mqdefault'))).toHaveLength(2)
+    })
+
     it('ignora mensagens postMessage de origem diferente do YouTube', async () => {
         const { container } = render(<GroupMVPlayer videos={[video('Primeiro'), video('Segundo', 'abcdefghijk')]} accent="#000" />)
         await pressPlay()
