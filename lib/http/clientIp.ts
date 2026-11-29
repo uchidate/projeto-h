@@ -24,8 +24,18 @@ function readHeader(source: HeaderSource, name: string): string | undefined {
     return Array.isArray(value) ? value[0] : value
 }
 
-/** Primeiro salto do x-forwarded-for, ou null quando não há origem confiável. */
+/**
+ * IP do visitante, ou null quando não há origem confiável.
+ *
+ * `cf-connecting-ip` vem primeiro: o Cloudflare o sobrescreve, então o cliente
+ * não consegue forjá-lo. O `x-forwarded-for` o Cloudflare só ACRESCENTA, e o
+ * primeiro salto é o que o cliente mandou, o que deixava qualquer limite por IP
+ * contornável com um cabeçalho inventado a cada pedido. Fica como reserva para
+ * ambiente sem Cloudflare (dev, staging).
+ */
 export function clientIp(source: HeaderSource): string | null {
+    const cloudflare = readHeader(source, 'cf-connecting-ip')?.trim()
+    if (cloudflare) return cloudflare
     const forwarded = readHeader(source, 'x-forwarded-for')?.split(',')[0]?.trim()
     if (forwarded) return forwarded
     return readHeader(source, 'x-real-ip')?.trim() || null
