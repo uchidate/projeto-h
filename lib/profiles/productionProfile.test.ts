@@ -88,8 +88,22 @@ describe('sinopseResumo', () => {
         expect(sinopseResumo('')).toBe('')
     })
 
-    it('limita o tamanho para caber no resumo', () => {
-        const longa = `<p>${'palavra '.repeat(200)}</p>`
-        expect(sinopseResumo(longa).length).toBeLessThanOrEqual(420)
+    it('limita o tamanho para caber no resumo, sem cortar palavra', () => {
+        const resumo = sinopseResumo(`<p>${'palavra '.repeat(200)}</p>`)
+        expect(resumo.length).toBeLessThanOrEqual(420)
+        expect(resumo).toMatch(/ palavra…$/)
+    })
+
+    it('pula a linha de ficha também em inglês e espanhol', () => {
+        const en = '<p>It’s Okay to Not Be Okay (2020) is a South Korean series of 16 episodes, each about 77 minutes long.</p>'
+        const es = '<p>Está bien no estar bien (2020) es una serie surcoreana de 16 episodios, de unos 77 minutos cada uno.</p>'
+        expect(sinopseResumo(en + sinopse)).toMatch(/^O encontro/)
+        expect(sinopseResumo(es + sinopse)).toMatch(/^O encontro/)
+    })
+
+    it('alimenta o FAQ e o JSON-LD, com o excerpt só de reserva', () => {
+        const comSinopse = buildProductionProfileModel(production({ content: { rendered: ficha + sinopse } }))
+        expect(comSinopse.synopsis).toMatch(/^O encontro entre uma escritora/)
+        expect(buildProductionProfileModel(production()).synopsis).toBe('Resumo editorial.')
     })
 })

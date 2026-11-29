@@ -7,16 +7,17 @@ import { intlLocale } from '@/lib/i18n/format'
 import { papelNoIdioma } from '@/lib/productions/papelElenco'
 import { SOURCE_LOCALE, type Locale } from '@/lib/i18n/config'
 import { generosNoIdioma } from '@/lib/productions/generos'
+import { metaDescription } from '@/lib/seo/metaDescription'
 
 /**
- * Sinopse de verdade para o resumo da página.
+ * Sinopse de verdade para o resumo da página, o FAQ e os dados estruturados.
  *
- * O `excerpt` das produções é uma frase padrão ("Conheça tudo sobre X. Sinopse,
- * elenco…") em todas elas: serve de meta description, não de apresentação. A
- * sinopse real está nos primeiros parágrafos do conteúdo, depois de uma linha de
- * ficha ("X (2020) é uma série sul-coreana de 16 episódios…") e antes da lista de
- * elenco. Pega o primeiro parágrafo que não seja nenhum dos dois; sem ele, devolve
- * vazio, e o resumo omite o trecho em vez de mostrar texto genérico.
+ * O `excerpt` das produções costuma ser uma frase padrão ("Conheça tudo sobre X.
+ * Sinopse, elenco…") ou um texto cortado com reticências. A sinopse real está nos
+ * primeiros parágrafos do conteúdo, depois de uma linha de ficha ("X (2020) é uma
+ * série sul-coreana de 16 episódios…") e antes da lista de elenco. Pega o primeiro
+ * parágrafo que não seja nenhum dos dois, cortado em fim de frase ou de palavra;
+ * sem ele, devolve vazio, e o resumo omite o trecho em vez de mostrar texto genérico.
  */
 export function sinopseResumo(contentHtml: string): string {
     const paragrafos = [...contentHtml.matchAll(/<p[^>]*>([\s\S]*?)<\/p>/gi)]
@@ -25,9 +26,9 @@ export function sinopseResumo(contentHtml: string): string {
         .slice(0, 4)
     const real = paragrafos.find(p =>
         p.length >= 80
-        && !/^(no elenco|elenco|cast|com )/i.test(p)
-        && !/^.{0,90}\(\d{4}\)\s+é\s+(uma?|o|a)\s/i.test(p))
-    return real ? real.slice(0, 420) : ''
+        && !/^(no elenco|en el reparto|in the cast|elenco|reparto|cast|starring|com )/i.test(p)
+        && !/^.{0,90}\(\d{4}\)\s+(é|is|es)\s+(uma?|una?|an?|o|el|la|the)\s/i.test(p))
+    return real ? metaDescription(real, 420) : ''
 }
 
 export function buildProductionProfileModel(production: WPProduction, locale: Locale = SOURCE_LOCALE) {
@@ -39,6 +40,7 @@ export function buildProductionProfileModel(production: WPProduction, locale: Lo
     const [contentBefore, contentAfter] = splitContentForAd(production.content.rendered, 2)
     const galleryUrls = acf.gallery_urls ?? []
     const facts = acf.curiosidades ?? []
+    const resumo = sinopseResumo(production.content.rendered)
 
     return {
         title,
@@ -47,8 +49,9 @@ export function buildProductionProfileModel(production: WPProduction, locale: Lo
         platforms,
         contentBefore,
         contentAfter,
-        synopsis: stripHtml(production.excerpt.rendered),
-        sinopseResumo: sinopseResumo(production.content.rendered),
+        // FAQ e JSON-LD: a sinopse do conteúdo; o excerpt é só a reserva.
+        synopsis: resumo || stripHtml(production.excerpt.rendered),
+        sinopseResumo: resumo,
         displayType: acf.type === 'drama' ? labels.productionType('dramaDisplay') : acf.type ? labels.productionType(acf.type) : '',
         schemaType: acf.type === 'movie' ? 'Movie' as const : 'TVSeries' as const,
         galleryUrls,
