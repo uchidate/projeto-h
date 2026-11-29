@@ -13,8 +13,11 @@ import { trackVideoPlay } from '@/lib/analytics'
 
 interface VideoItem { title: string; url: string; context?: string; badge?: string }
 
-function YTThumb({ id, title, sizes, className }: { id: string; title: string; sizes: string; className?: string }) {
-    const [src, setSrc] = useState(`https://img.youtube.com/vi/${id}/maxresdefault.jpg`)
+// `maxresdefault` só existe em vídeo com versão HD; cada 404 vira erro no
+// otimizador de imagens (608 em 24 h, 2026-11-29). Fica só no destaque, com
+// reserva. Miniatura usa `mqdefault`, 16:9 e presente em todo vídeo.
+function YTThumb({ id, title, sizes, className, large }: { id: string; title: string; sizes: string; className?: string; large?: boolean }) {
+    const [src, setSrc] = useState(`https://img.youtube.com/vi/${id}/${large ? 'maxresdefault' : 'mqdefault'}.jpg`)
     return (
         <Image src={src} alt={title} fill sizes={sizes} className={className}
             onError={() => setSrc(`https://img.youtube.com/vi/${id}/hqdefault.jpg`)} />
@@ -156,7 +159,7 @@ export function GroupMVPlayer({ videos, accent, title: titleProp, eyebrow: eyebr
                     </div>
                 ) : (
                     <button onClick={() => { setIsPlaying(true); trackVideoPlay({ plataforma: 'youtube', contexto: title ?? 'mv', posicao: activeIndex + 1 }) }} className="group relative block w-full aspect-video text-left">
-                        <YTThumb id={featured.id} title={featured.title} sizes="100vw"
+                        <YTThumb large id={featured.id} title={featured.title} sizes="100vw"
                             className="object-cover brightness-75 group-hover:brightness-90 transition-all duration-300" />
                         <div className="absolute inset-0 bg-linear-to-t from-black/80 via-black/10 to-transparent" />
                         <div className="absolute inset-0 flex items-center justify-center">
