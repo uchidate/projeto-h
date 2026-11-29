@@ -53,9 +53,11 @@ export async function authorizeCredentials(
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                // O throttle de brute force do WP conta por IP. Sem repassar o do
-                // visitante, todo login sai do IP deste container e um único
-                // atacante bloquearia o login do site inteiro.
+                // Repasse informativo: o WP ignora o X-Forwarded-For de propósito (o
+                // cliente pode forjá-lo) e hoje conta o limite por IP pelo IP deste
+                // servidor, ou seja, o contador por IP é compartilhado por todo o
+                // site. O limite por conta (login_user) é o que protege de verdade.
+                // Corrigir de vez exige repasse assinado com segredo compartilhado.
                 ...(ip ? { 'X-Forwarded-For': ip } : {}),
             },
             signal: AbortSignal.timeout(8000),
