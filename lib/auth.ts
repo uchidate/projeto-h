@@ -3,6 +3,7 @@ import CredentialsProvider from 'next-auth/providers/credentials'
 import GoogleProvider from 'next-auth/providers/google'
 import { WP_API_URL } from '@/lib/wordpress/config'
 import { clientIp } from '@/lib/http/clientIp'
+import { signedClientIpHeaders } from '@/lib/http/signedClientIp'
 
 const WP_BASE = WP_API_URL
 
@@ -53,12 +54,12 @@ export async function authorizeCredentials(
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
-                // Repasse informativo: o WP ignora o X-Forwarded-For de propósito (o
-                // cliente pode forjá-lo) e hoje conta o limite por IP pelo IP deste
-                // servidor, ou seja, o contador por IP é compartilhado por todo o
-                // site. O limite por conta (login_user) é o que protege de verdade.
-                // Corrigir de vez exige repasse assinado com segredo compartilhado.
+                // O WP ignora X-Forwarded-For de propósito (o cliente pode forjá-lo),
+                // então o IP segue também assinado (HMAC com o segredo que os dois
+                // lados já têm). Sem a assinatura, o WP vê só o IP deste servidor e
+                // o contador por IP vira um só para o site inteiro.
                 ...(ip ? { 'X-Forwarded-For': ip } : {}),
+                ...signedClientIpHeaders(ip),
             },
             signal: AbortSignal.timeout(8000),
             body: JSON.stringify({
