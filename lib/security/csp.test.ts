@@ -48,6 +48,18 @@ describe('CSP', () => {
         ]))
     })
 
+    it('libera a medição que o site já usa (Clarity e GA4 regional), host a host', () => {
+        expect(diretivas.get('script-src')).toEqual(expect.arrayContaining([
+            'https://www.clarity.ms',
+            'https://scripts.clarity.ms',
+        ]))
+        expect(diretivas.get('connect-src')).toEqual(expect.arrayContaining([
+            'https://region1.analytics.google.com',
+            'https://b.clarity.ms',
+        ]))
+        expect(diretivas.get('img-src')).toContain('https://c.clarity.ms')
+    })
+
     it('manda o relatório para uma rota que existe, pelos dois mecanismos', () => {
         expect(diretivas.get('report-uri')).toEqual(['/api/csp-report'])
         expect(diretivas.get('report-to')).toEqual(['csp'])
