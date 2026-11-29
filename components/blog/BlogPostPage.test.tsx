@@ -80,6 +80,13 @@ describe('BlogPostPage — JSON-LD', () => {
         expect(jsonld(pagina(comAutor('Ana Silva')))[0]).toContain('"Person"')
     })
 
+    it('erro da REST no lugar do autor não derruba a página: sai sem assinatura, com a organização no JSON-LD', () => {
+        const erro = { code: 'rest_no_route', message: 'Nenhuma rota foi encontrada', data: { status: 404 } }
+        const c = pagina(post(`<p>${LONGO}</p>`, { _embedded: { author: [erro] } }))
+        expect(jsonld(c)[0]).toContain('"author":{"@type":"Organization"')
+        expect(c.textContent).not.toContain('rest_no_route')
+    })
+
     it('vídeos do YouTube no texto viram no máximo 3 esquemas de vídeo', () => {
         const ids = ['aaaaaaaaaaa', 'bbbbbbbbbbb', 'ccccccccccc', 'ddddddddddd']
         const html = ids.map(id => `<iframe src="https://www.youtube-nocookie.com/embed/${id}"></iframe>`).join('')

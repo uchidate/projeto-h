@@ -8,7 +8,7 @@ import { QuizEmbedLoader } from '@/components/blog/QuizEmbedLoader'
 import type { QuizCategory } from '@/lib/wordpress/quiz'
 import { quizCategoryFromBlog } from '@/lib/quiz/categoryMeta'
 import type { WPPost } from '@/lib/wordpress/types'
-import { formatDateTime, getWPImage, getWPTerms, stripHtml, readingTime } from '@/lib/utils'
+import { formatDateTime, getWPAuthor, getWPImage, getWPTerms, stripHtml, readingTime } from '@/lib/utils'
 import { dataComFuso } from '@/lib/blog/tempoRelativo'
 import { catStyleTema as catStyle } from '@/lib/blog/catStyle'
 import { SITE_URL, SITE_NAME, buildOgImageUrl } from '@/lib/constants/site'
@@ -66,7 +66,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
     const image = getWPImage(post._embedded, post.featured_image_url)
     const categories = getWPTerms(post._embedded, 'category')
     const tags = getWPTerms(post._embedded, 'post_tag')
-    const author = post._embedded?.author?.[0]
+    const author = getWPAuthor(post._embedded)
     const mins = post.acf?.reading_time
         ?? readingTime(post.content?.rendered ?? '')
     const postUrl = `${SITE_URL}/blog/${post.slug}`
