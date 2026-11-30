@@ -102,6 +102,18 @@ describe('authorize — repasse do IP para o throttle do WP', () => {
         expect(headers['X-Forwarded-For']).toBe('203.0.113.7')
     })
 
+    it('assina o IP com o REVALIDATE_SECRET para o WP confiar nele', async () => {
+        vi.stubEnv('REVALIDATE_SECRET', 'segredo-de-teste')
+        await authorizeCredentials(
+            { username: 'u@u.com', password: 'senha123' },
+            { headers: { 'cf-connecting-ip': '203.0.113.7' } },
+        )
+        const headers = fetchMock.mock.calls[0][1].headers as Record<string, string>
+        expect(headers['X-OC-Client-IP']).toBe('203.0.113.7')
+        expect(headers['X-OC-Client-IP-Sig']).toMatch(/^[0-9a-f]{64}$/)
+        vi.unstubAllEnvs()
+    })
+
     it('omite o header quando não há IP — não inventa origem', async () => {
         await authorizeCredentials({ username: 'u@u.com', password: 'senha123' })
         const headers = fetchMock.mock.calls[0][1].headers as Record<string, string>
