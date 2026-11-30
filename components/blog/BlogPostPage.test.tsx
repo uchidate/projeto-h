@@ -74,6 +74,20 @@ describe('BlogPostPage — JSON-LD', () => {
         expect(tempos[0].textContent).toMatch(/26 de novembro de 2026.*23:17/)
     })
 
+    it('coluna ganha selo, aviso de opinião, tipo próprio no JSON-LD e a assinatura da tag', () => {
+        const termos = [
+            [{ id: 1, name: 'K-pop', slug: 'k-pop', taxonomy: 'category' }],
+            [
+                { id: 2, name: 'Coluna', slug: 'coluna', taxonomy: 'post_tag' },
+                { id: 3, name: 'Lia Andrade', slug: 'lia-andrade', taxonomy: 'post_tag' },
+            ],
+        ]
+        const c = pagina(post(`<p>${LONGO}</p>`, { _embedded: { 'wp:term': termos } as never }))
+        expect(jsonld(c)[0]).toContain('"@type":"OpinionNewsArticle"')
+        expect(c.querySelector('#blog-suggested-stop')?.textContent).toContain('Lia AndradeColuna: texto de opinião.')
+        expect(pagina(post(`<p>${LONGO}</p>`)).textContent).not.toContain('texto de opinião')
+    })
+
     it('assina pela editoria e declara o site como autor, mesmo com erro da REST no lugar do autor', () => {
         const erro = { code: 'rest_no_route', message: 'Nenhuma rota foi encontrada', data: { status: 404 } }
         const categoria = [{ id: 1, name: 'K-beauty', slug: 'k-beauty', taxonomy: 'category' }]

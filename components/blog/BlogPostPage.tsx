@@ -9,7 +9,7 @@ import type { QuizCategory } from '@/lib/wordpress/quiz'
 import { quizCategoryFromBlog } from '@/lib/quiz/categoryMeta'
 import type { WPPost } from '@/lib/wordpress/types'
 import { formatDateTime, getWPImage, getWPTerms, stripHtml, readingTime } from '@/lib/utils'
-import { assinaturaDoPost } from '@/lib/blog/assinaturas'
+import { assinaturaDoPost, ehColuna } from '@/lib/blog/assinaturas'
 import { dataComFuso } from '@/lib/blog/tempoRelativo'
 import { catStyleTema as catStyle } from '@/lib/blog/catStyle'
 import { SITE_URL, SITE_NAME, buildOgImageUrl } from '@/lib/constants/site'
@@ -56,6 +56,14 @@ interface Props {
     produtosNoTexto?: StoreProduct[]
 }
 
+function SeloColuna() {
+    return (
+        <span className="rounded-sm bg-foreground px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-background">
+            Coluna
+        </span>
+    )
+}
+
 export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProductsDaPagina = [], origemLoja = null, produtosNoTexto = [] }: Props) {
     /* Hallmark · macrostructure: Long Document · genre: editorial · theme: editorial tokens
      * audience: leitores de cultura coreana · use: leitura e descoberta · tone: editorial
@@ -67,7 +75,8 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
     const image = getWPImage(post._embedded, post.featured_image_url)
     const categories = getWPTerms(post._embedded, 'category')
     const tags = getWPTerms(post._embedded, 'post_tag')
-    const assinatura = assinaturaDoPost(categories)
+    const assinatura = assinaturaDoPost(categories, tags)
+    const coluna = ehColuna(tags)
     const mins = post.acf?.reading_time
         ?? readingTime(post.content?.rendered ?? '')
     const postUrl = `${SITE_URL}/blog/${post.slug}`
@@ -183,7 +192,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
             <RegistrarVisita item={{ slug: post.slug, nome: title, foto: image?.src ?? null, papel: categories[0]?.name ?? null, tipo: 'artigo', ...(categories[0] ? { categoria: categories[0].slug } : {}) }} />
             <JsonLd
                 data={buildArticleSchema({
-                    type: isNewsPost ? 'NewsArticle' : 'BlogPosting',
+                    type: coluna ? 'OpinionNewsArticle' : isNewsPost ? 'NewsArticle' : 'BlogPosting',
                     headline: title,
                     description: metaDescription(summary),
                     url: postUrl,
@@ -249,6 +258,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                     <p className="text-[14px] leading-relaxed text-muted mb-3">{summary}</p>
                 )}
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted border-t border-border pt-2">
+                    {coluna && <SeloColuna />}
                     <span className="font-semibold text-foreground">{assinatura}</span>
                     <time dateTime={dataComFuso(post.date)} className="flex items-center gap-1">
                         <Calendar size={10} /> {formatDateTime(post.date)}
@@ -306,6 +316,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                         {/* Byline — logo abaixo do subtítulo, antes da imagem */}
                         <div className="hidden lg:flex flex-wrap items-center justify-between gap-3 border-b border-border py-3 mb-6">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-muted">
+                                {coluna && <SeloColuna />}
                                 <span className="flex items-center gap-2 font-semibold text-foreground">
                                     <span className="font-mono text-[10px] font-black text-accent">{assinatura.charAt(0)}</span>
                                     {assinatura}
@@ -632,6 +643,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                             <div className="min-w-0">
                                 <p className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted mb-0.5">Escrito por</p>
                                 <p className="font-bold text-foreground text-[14px]">{assinatura}</p>
+                                {coluna && <p className="text-[12px] text-muted mt-0.5">Coluna: texto de opinião.</p>}
                                 <p className="text-[12px] text-muted mt-0.5">Publicado em {formatDateTime(post.date)}{wasUpdated ? ` · Atualizado em ${formatDateTime(post.modified)}` : ''}</p>
                             </div>
                         </div>

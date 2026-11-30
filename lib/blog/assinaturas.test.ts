@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { assinaturaDoPost } from './assinaturas'
+import { assinaturaDoPost, ehColuna } from './assinaturas'
 
 const de = (...slugs: string[]) => assinaturaDoPost(slugs.map((slug) => ({ slug })))
 
@@ -19,6 +19,18 @@ describe('assinaturaDoPost', () => {
         expect(de('k-pop', 'merch')).toBe('Davi Lemos')
         expect(de('k-pop', 'cultura')).toBe('Davi Lemos')
         expect(de('k-pop')).toBe('Caio Ventura')
+    })
+
+    it('a tag com o nome de quem assina vence a categoria', () => {
+        const noticia = [{ slug: 'noticias-k-pop' }]
+        expect(assinaturaDoPost(noticia, [{ slug: 'coluna' }, { slug: 'caio-ventura' }])).toBe('Caio Ventura')
+        expect(assinaturaDoPost(noticia, [{ slug: 'teo-nakamura' }])).toBe('Téo Nakamura')
+        expect(assinaturaDoPost(noticia, [{ slug: 'cortis' }])).toBe('Lia Andrade')
+    })
+
+    it('coluna é marcada pela tag', () => {
+        expect(ehColuna([{ slug: 'coluna' }])).toBe(true)
+        expect(ehColuna([{ slug: 'cortis' }])).toBe(false)
     })
 
     it('sem categoria conhecida cai na assinatura geral', () => {
