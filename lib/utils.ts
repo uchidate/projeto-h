@@ -2,7 +2,6 @@ import { intlLocale } from '@/lib/i18n/format'
 import { clsx, type ClassValue } from 'clsx'
 import { twMerge } from 'tailwind-merge'
 import { SITE_DOMAIN } from '@/lib/constants/identidade.mjs'
-import type { WPAuthor, WPPost } from '@/lib/wordpress/types'
 
 export function cn(...inputs: ClassValue[]) {
     return twMerge(clsx(inputs))
@@ -129,16 +128,6 @@ export function getWPImage(
     const media = embedded?.['wp:featuredmedia']?.[0]
     if (!media?.source_url) return null
     return { src: media.source_url, alt: media.alt_text ?? '' }
-}
-
-/**
- * Extrai o autor do _embedded. Sem nome, não há autor: quando a rota de usuários
- * não responde, o WordPress embute `{ code: 'rest_no_route' }` nessa posição, e a
- * página do post respondia 500 ao ler `name.charAt` (2026-11-29).
- */
-export function getWPAuthor(embedded: WPPost['_embedded']): WPAuthor | undefined {
-    const author = embedded?.author?.[0]
-    return author && 'name' in author && author.name ? author : undefined
 }
 
 /** Extrai termos (categorias/tags) do _embedded */

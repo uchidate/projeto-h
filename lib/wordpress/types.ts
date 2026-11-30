@@ -33,8 +33,6 @@ export type WPPost = {
     _embedded?: {
         'wp:featuredmedia'?: WPImage[]
         'wp:term'?: Array<WPTerm[]>
-        /** O WordPress embute o erro no lugar do objeto quando a rota não responde: ler com `getWPAuthor`. */
-        author?: Array<WPAuthor | WPEmbedError>
     }
     featured_image_url?: string | null
     acf?: {
@@ -63,20 +61,6 @@ export type WPTerm = {
     slug: string
     taxonomy: 'category' | 'post_tag' | 'production_genre' | 'production_platform' | string
     count: number
-}
-
-export type WPAuthor = {
-    id: number
-    name: string
-    slug: string
-    avatar_urls?: Record<string, string>
-}
-
-/** Resposta de erro da REST embutida em `_embedded` (ex.: `rest_no_route`). */
-export type WPEmbedError = {
-    code: string
-    message: string
-    data?: { status?: number }
 }
 
 // ─── Produção (drama / filme) ─────────────────────────────────────────────────
