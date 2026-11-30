@@ -13,6 +13,7 @@ export async function AboutPage({ locale }: { locale: Locale }) {
             <Lista itens={[t('find1'), t('find2'), t('find3'), t('find4')]} />
             <Titulo2>{t('transparencyTitle')}</Titulo2>
             <p>{t.rich('transparency', links)}</p>
+            <p>{t('bylines')}</p>
             <Titulo2>{t('contactTitle')}</Titulo2>
             <p>{t.rich('contact', links)}</p>
         </PaginaDeTexto>

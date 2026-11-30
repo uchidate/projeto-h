@@ -74,17 +74,16 @@ describe('BlogPostPage — JSON-LD', () => {
         expect(tempos[0].textContent).toMatch(/26 de novembro de 2026.*23:17/)
     })
 
-    it('autor "Redação" vira organização; autor com nome vira pessoa', () => {
-        const comAutor = (name: string) => post(`<p>${LONGO}</p>`, { _embedded: { author: [{ name }] } })
-        expect(jsonld(pagina(comAutor('Redação HallyuHub')))[0]).toContain('Organization')
-        expect(jsonld(pagina(comAutor('Ana Silva')))[0]).toContain('"Person"')
-    })
-
-    it('erro da REST no lugar do autor não derruba a página: sai sem assinatura, com a organização no JSON-LD', () => {
+    it('assina pela editoria e declara o site como autor, mesmo com erro da REST no lugar do autor', () => {
         const erro = { code: 'rest_no_route', message: 'Nenhuma rota foi encontrada', data: { status: 404 } }
-        const c = pagina(post(`<p>${LONGO}</p>`, { _embedded: { author: [erro] } }))
-        expect(jsonld(c)[0]).toContain('"author":{"@type":"Organization"')
-        expect(c.textContent).not.toContain('rest_no_route')
+        const categoria = [{ id: 1, name: 'K-beauty', slug: 'k-beauty', taxonomy: 'category' }]
+        for (const author of [undefined, [erro], [{ name: 'outra-conta' }]]) {
+            const c = pagina(post(`<p>${LONGO}</p>`, { _embedded: { author, 'wp:term': [categoria] } as never }))
+            expect(jsonld(c)[0]).toContain('"author":{"@type":"Organization"')
+            expect(c.querySelector('#blog-suggested-stop')?.textContent).toContain('Escrito porBia Moreira')
+            expect(c.textContent).not.toContain('rest_no_route')
+            expect(c.textContent).not.toContain('outra-conta')
+        }
     })
 
     it('vídeos do YouTube no texto viram no máximo 3 esquemas de vídeo', () => {
