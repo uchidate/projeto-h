@@ -374,11 +374,12 @@
     --ticker-h: 40px;
     --nav-h: 52px;
     --bottom-nav-h: 62px;
-    /* Mobile: barra principal de 52px + faixa de navegação de 40px e borda.
+    /* Mobile: barra principal de 56px (h-14) + faixa de navegação de 44px (h-11, borda inclusa).
        Deve coincidir com a altura renderizada antes da hidratação; usar só
        --nav-h aqui deslocava todo o <main> em ~41px quando o ResizeObserver
-       corrigia a variável (CLS 0,105 no baseline Lighthouse de 2026-07-15). */
-    --site-header-h: 93px;
+       corrigia a variável (CLS 0,105 no baseline Lighthouse de 2026-07-15), e
+       os 93px antigos desciam a página 7px (medido em 2026-11-30). */
+    --site-header-h: 100px;
     --reading-bar-h: 42px;
     --site-sticky-top: calc(var(--adsense-anchor-top-offset, 0px) + var(--site-header-h));
     --section-bar-h: 52px;
