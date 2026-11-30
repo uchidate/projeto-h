@@ -225,10 +225,13 @@ const NavBar = ({
 
     return (
         <>
+            {/* Centralizado por margem, nunca por translate: `translate` é uma propriedade só, e enquanto o
+                --site-header-offset não existia (antes do JS) ela ficava inválida, a barra nascia meia tela à
+                direita e deslizava para o lugar a cada abertura de página. */}
             <nav
                 data-bloco="menu"
                 ref={navRef}
-                className={`fixed left-1/2 z-320 w-full max-w-[1440px] -translate-x-1/2 bg-background transition-[transform,translate,box-shadow] duration-200 motion-reduce:transition-none lg:translate-y-(--site-header-offset) ${isScrolled ? 'shadow-[0_1px_0_var(--color-border)]' : ''} ${isHidden ? 'max-lg:-translate-y-full' : ''}`}
+                className={`fixed inset-x-0 z-320 mx-auto w-full max-w-[1440px] bg-background transition-[transform,translate,box-shadow] duration-200 motion-reduce:transition-none lg:translate-y-(--site-header-offset,0px) ${isScrolled ? 'shadow-[0_1px_0_var(--color-border)]' : ''} ${isHidden ? 'max-lg:-translate-y-full' : ''}`}
             >
                 {/* ── Mobile: logo, busca como campo e conta; abaixo, abas em pílulas e "Mais" ── */}
                 <div className="lg:hidden">
@@ -304,8 +307,12 @@ const NavBar = ({
                                 </Link>
                             )}
                             <ThemeToggle />
-                            <NotificationBell />
-                            <UserMenu />
+                            {/* Largura reservada: carregando, "Entrar" e sino + avatar ocupam o mesmo espaço,
+                                para a busca e a Loja não pularem quando a sessão chega. */}
+                            <div data-bloco-usuario className="flex min-w-24 items-center justify-end gap-2">
+                                <NotificationBell />
+                                <UserMenu />
+                            </div>
                         </div>
                     </div>
 
