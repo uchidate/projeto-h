@@ -9,6 +9,7 @@ import type { QuizCategory } from '@/lib/wordpress/quiz'
 import { quizCategoryFromBlog } from '@/lib/quiz/categoryMeta'
 import type { WPPost } from '@/lib/wordpress/types'
 import { formatDateTime, getWPImage, getWPTerms, stripHtml, readingTime } from '@/lib/utils'
+import { assinaturaDoPost, ehColuna } from '@/lib/blog/assinaturas'
 import { dataComFuso } from '@/lib/blog/tempoRelativo'
 import { catStyleTema as catStyle } from '@/lib/blog/catStyle'
 import { SITE_URL, SITE_NAME, buildOgImageUrl } from '@/lib/constants/site'
@@ -55,6 +56,14 @@ interface Props {
     produtosNoTexto?: StoreProduct[]
 }
 
+function SeloColuna() {
+    return (
+        <span className="rounded-sm bg-foreground px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-background">
+            Coluna
+        </span>
+    )
+}
+
 export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProductsDaPagina = [], origemLoja = null, produtosNoTexto = [] }: Props) {
     /* Hallmark · macrostructure: Long Document · genre: editorial · theme: editorial tokens
      * audience: leitores de cultura coreana · use: leitura e descoberta · tone: editorial
@@ -66,7 +75,8 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
     const image = getWPImage(post._embedded, post.featured_image_url)
     const categories = getWPTerms(post._embedded, 'category')
     const tags = getWPTerms(post._embedded, 'post_tag')
-    const author = post._embedded?.author?.[0]
+    const assinatura = assinaturaDoPost(categories, tags)
+    const coluna = ehColuna(tags)
     const mins = post.acf?.reading_time
         ?? readingTime(post.content?.rendered ?? '')
     const postUrl = `${SITE_URL}/blog/${post.slug}`
@@ -182,7 +192,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
             <RegistrarVisita item={{ slug: post.slug, nome: title, foto: image?.src ?? null, papel: categories[0]?.name ?? null, tipo: 'artigo', ...(categories[0] ? { categoria: categories[0].slug } : {}) }} />
             <JsonLd
                 data={buildArticleSchema({
-                    type: isNewsPost ? 'NewsArticle' : 'BlogPosting',
+                    type: coluna ? 'OpinionNewsArticle' : isNewsPost ? 'NewsArticle' : 'BlogPosting',
                     headline: title,
                     description: metaDescription(summary),
                     url: postUrl,
@@ -191,9 +201,8 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                     image: image?.src
                         ? [image.src, buildOgImageUrl({ title, subtitle: metaDescription(summary), image: image.src, type: 'post' })]
                         : undefined,
-                    author: author && !/^reda[cç][aã]o/i.test(author.name)
-                        ? { type: 'Person', name: author.name }
-                        : { type: 'Organization', name: author?.name ?? SITE_NAME, url: `${SITE_URL}/about` },
+                    // A assinatura é nome editorial: para o buscador, o autor é o site.
+                    author: { type: 'Organization', name: SITE_NAME, url: `${SITE_URL}/about` },
                     publisher: { name: SITE_NAME, url: SITE_URL },
                     articleSection,
                     keywords: tags.map(t => t.name),
@@ -249,7 +258,8 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                     <p className="text-[14px] leading-relaxed text-muted mb-3">{summary}</p>
                 )}
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted border-t border-border pt-2">
-                    {author && <span className="font-semibold text-foreground">{author.name}</span>}
+                    {coluna && <SeloColuna />}
+                    <span className="font-semibold text-foreground">{assinatura}</span>
                     <time dateTime={dataComFuso(post.date)} className="flex items-center gap-1">
                         <Calendar size={10} /> {formatDateTime(post.date)}
                     </time>
@@ -306,12 +316,11 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                         {/* Byline — logo abaixo do subtítulo, antes da imagem */}
                         <div className="hidden lg:flex flex-wrap items-center justify-between gap-3 border-b border-border py-3 mb-6">
                             <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-muted">
-                                {author && (
-                                    <span className="flex items-center gap-2 font-semibold text-foreground">
-                                        <span className="font-mono text-[10px] font-black text-accent">{author.name.charAt(0).toUpperCase()}</span>
-                                        {author.name}
-                                    </span>
-                                )}
+                                {coluna && <SeloColuna />}
+                                <span className="flex items-center gap-2 font-semibold text-foreground">
+                                    <span className="font-mono text-[10px] font-black text-accent">{assinatura.charAt(0)}</span>
+                                    {assinatura}
+                                </span>
                                 <time dateTime={dataComFuso(post.date)} className="flex items-center gap-1.5">
                                     <Calendar size={12} /> {formatDateTime(post.date)}
                                 </time>
@@ -627,18 +636,17 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                         )}
 
                         {/* Author box */}
-                        {author && (
-                            <div id="blog-suggested-stop" className="mt-10 flex items-start gap-4 rounded-md border border-border bg-surface p-5">
-                                <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-foreground text-[15px] font-black text-background">
-                                    {author.name.charAt(0).toUpperCase()}
-                                </div>
-                                <div className="min-w-0">
-                                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted mb-0.5">Escrito por</p>
-                                    <p className="font-bold text-foreground text-[14px]">{author.name}</p>
-                                    <p className="text-[12px] text-muted mt-0.5">Publicado em {formatDateTime(post.date)}{wasUpdated ? ` · Atualizado em ${formatDateTime(post.modified)}` : ''}</p>
-                                </div>
+                        <div id="blog-suggested-stop" className="mt-10 flex items-start gap-4 rounded-md border border-border bg-surface p-5">
+                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-foreground text-[15px] font-black text-background">
+                                {assinatura.charAt(0)}
                             </div>
-                        )}
+                            <div className="min-w-0">
+                                <p className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted mb-0.5">Escrito por</p>
+                                <p className="font-bold text-foreground text-[14px]">{assinatura}</p>
+                                {coluna && <p className="text-[12px] text-muted mt-0.5">Coluna: texto de opinião.</p>}
+                                <p className="text-[12px] text-muted mt-0.5">Publicado em {formatDateTime(post.date)}{wasUpdated ? ` · Atualizado em ${formatDateTime(post.modified)}` : ''}</p>
+                            </div>
+                        </div>
 
                     </div>
 
@@ -675,7 +683,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                     </div>
 
                 {/* Quiz CTA — categoria do artigo */}
-                <div id={author ? undefined : 'blog-suggested-stop'} className="mt-8">
+                <div className="mt-8">
                     <QuizWidget category={quizCategory} />
                 </div>
 

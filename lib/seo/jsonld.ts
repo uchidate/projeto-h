@@ -40,7 +40,7 @@ export function buildOrganizationSchema({ name, url, logo, description, founding
 }
 
 type ArticleSchemaInput = {
-    type: 'NewsArticle' | 'BlogPosting'
+    type: 'NewsArticle' | 'BlogPosting' | 'OpinionNewsArticle'
     headline: string
     description: string
     url: string

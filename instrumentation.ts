@@ -12,4 +12,12 @@ export async function register() {
     }
 }
 
-export const onRequestError = Sentry.captureRequestError
+// Sentry guarda o detalhe; o contador (so no runtime Node, onde vive o registro
+// do /api/metrics) da a taxa para o alerta do Prometheus.
+export const onRequestError: typeof Sentry.captureRequestError = async (err, request, context) => {
+    if (process.env.NEXT_RUNTIME === 'nodejs') {
+        const { registrarErroDeRequisicao } = await import('./lib/metrics/erros')
+        registrarErroDeRequisicao(context?.routeType)
+    }
+    return Sentry.captureRequestError(err, request, context)
+}

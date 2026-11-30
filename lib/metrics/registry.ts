@@ -3,7 +3,8 @@ import { METRICS_PREFIX } from '@/lib/constants/identidade.mjs'
  * Registro Prometheus da aplicação.
  *
  * Escopo deliberado: este endpoint expõe **apenas o que não tem outro dono**.
- * Disponibilidade externa é do blackbox, erros são do Sentry, recursos de host
+ * Disponibilidade externa é do blackbox, o detalhe de cada erro é do Sentry (aqui
+ * só a taxa, para alertar: `request_errors_total`), recursos de host
  * são do node-exporter e cAdvisor, e o interno do Postgres é do
  * postgres-exporter. Duplicar qualquer um deles cria duas fontes de verdade
  * que divergem — e, quando divergem, ninguém sabe em qual acreditar.
@@ -16,6 +17,7 @@ import { METRICS_PREFIX } from '@/lib/constants/identidade.mjs'
  */
 import {
     Registry,
+    Counter,
     Gauge,
     Histogram,
     collectDefaultMetrics,
@@ -43,7 +45,11 @@ export type MetricasApp = {
     conteudoIdadeSnapshot: Gauge<string>
     coletorSucesso: Gauge<'coletor'>
     coletorDuracao: Histogram<'coletor'>
+    errosDeRequisicao: Counter<'tipo'>
 }
+
+/** Valores de `routeType` do `onRequestError` do Next; pré-inicializados em 0. */
+export const TIPOS_DE_ERRO = ['render', 'route', 'action', 'proxy'] as const
 
 function criar(): MetricasApp {
     const registro = new Registry()
@@ -105,8 +111,23 @@ function criar(): MetricasApp {
         registers: [registro],
     })
 
+    // Erros que o servidor do Next capturou ao atender (render, rota, action,
+    // proxy): o que vira 5xx para o leitor. Sentry guarda o detalhe; aqui só a
+    // taxa, que é o que o Prometheus precisa para alertar. Label `tipo` tem 4
+    // valores fixos; nunca a URL (cardinalidade).
+    const errosDeRequisicao = new Counter({
+        name: `${PREFIXO}request_errors_total`,
+        help: 'Erros de servidor capturados pelo Next ao atender requisições, por tipo.',
+        labelNames: ['tipo'] as const,
+        registers: [registro],
+    })
+    // Sem isto a série só nasce no primeiro erro e `increase()` perde o salto de
+    // "inexistente" para 1, além de a regra de alerta acusar métrica ausente.
+    for (const t of TIPOS_DE_ERRO) errosDeRequisicao.inc({ tipo: t }, 0)
+
     return {
         registro,
+        errosDeRequisicao,
         buildInfo,
         cmsUp,
         cmsDuracao,

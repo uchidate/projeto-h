@@ -33,7 +33,6 @@ export type WPPost = {
     _embedded?: {
         'wp:featuredmedia'?: WPImage[]
         'wp:term'?: Array<WPTerm[]>
-        author?: WPAuthor[]
     }
     featured_image_url?: string | null
     acf?: {
@@ -62,13 +61,6 @@ export type WPTerm = {
     slug: string
     taxonomy: 'category' | 'post_tag' | 'production_genre' | 'production_platform' | string
     count: number
-}
-
-type WPAuthor = {
-    id: number
-    name: string
-    slug: string
-    avatar_urls?: Record<string, string>
 }
 
 // ─── Produção (drama / filme) ─────────────────────────────────────────────────
