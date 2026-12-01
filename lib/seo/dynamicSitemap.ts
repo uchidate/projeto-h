@@ -24,7 +24,7 @@ const SITEMAP_SHARDS = [
 
 export type SitemapShard = (typeof SITEMAP_SHARDS)[number]
 type SitemapEntry = { loc: string; lastmod?: string; alternates?: Record<string, string> }
-type WPEntry = { slug: string; date?: string; modified?: string; translations?: Record<string, { stale?: boolean } | null> | null }
+type WPEntry = { slug: string; date?: string; modified?: string; translations?: Record<string, { stale?: boolean; translated_at?: string } | null> | null }
 
 /**
  * Shards com versão em outros idiomas — docs/I18N-ARQUITETURA.md (D7). O
@@ -99,6 +99,18 @@ function normalizedLastmod(entry: { date?: string; modified?: string }) {
 }
 
 /**
+ * `lastmod` da versão traduzida de uma ficha. Gravar tradução não muda o `modified` do post, que é a data do
+ * português: sem a data da tradução o Google não sabe que a página no idioma mudou e demora a revisitá-la.
+ * Vale a mais recente das duas.
+ */
+export function lastmodNoIdioma(entry: Omit<WPEntry, 'slug'>, locale: Locale): string | undefined {
+    const doPost = normalizedLastmod(entry)
+    const daTraducao = entry.translations?.[locale]?.translated_at?.slice(0, 10)
+    if (!daTraducao || !/^\d{4}-\d{2}-\d{2}$/.test(daTraducao)) return doPost
+    return !doPost || daTraducao > doPost ? daTraducao : doPost
+}
+
+/**
  * Conjunto completo de hreflang da ficha: português + todo idioma com tradução publicada e em dia,
  * igual ao da página (lib/i18n/alternates.ts). Cada URL do grupo repete o mesmo conjunto, como o Google exige.
  * Sem nenhuma tradução, devolve undefined (a URL sai sem alternates).
@@ -165,7 +177,7 @@ async function fetchCollection(shard: SitemapShard, locale?: Locale): Promise<Si
         .filter((entry) => indexableLocales(entry, tipo).includes(locale))
         .map((entry) => {
             const localized = `${SITE_URL}${caminhoDaFicha(tipo, entry.slug, locale)}`
-            return { loc: localized, lastmod: normalizedLastmod(entry), alternates: alternatesDaFicha(tipo, entry) }
+            return { loc: localized, lastmod: lastmodNoIdioma(entry, locale), alternates: alternatesDaFicha(tipo, entry) }
         })
 }
 
