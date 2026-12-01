@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest'
 import { availableLocales, indexableLocales } from '@/lib/i18n/entity-translation'
 import { LOCALE_META } from '@/lib/i18n/config'
-import { alternatesDaFicha, alternatesDaPaginaFixa, buildSitemapIndex, buildUrlSet, isSitemapShard, resolveLocalizedShard, resolveSitemapShard, sitemapResponse } from './dynamicSitemap'
+import { alternatesDaFicha, alternatesDaPaginaFixa, buildSitemapIndex, buildUrlSet, isSitemapShard, lastmodNoIdioma, resolveLocalizedShard, resolveSitemapShard, sitemapResponse } from './dynamicSitemap'
 
 describe('sitemap dinâmico', () => {
     it('publica todos os shards canônicos no índice', () => {
@@ -91,6 +91,19 @@ describe('sitemapResponse', () => {
         expect(indexableLocales({ translations }, 'company')).toEqual(['pt', 'en', 'es'])
         // texto traduzido vazio cai no português na página: não é ficha fina
         expect(indexableLocales({ translations: { en: { stale: false, content: '' } } }, 'artist')).toEqual(['pt', 'en'])
+    })
+
+    it('lastmod da ficha traduzida é a data mais recente entre o post e a tradução', () => {
+        const entry = {
+            modified: '2026-06-22T10:00:00',
+            translations: { en: { translated_at: '2026-11-30T22:40:00+00:00' }, es: { translated_at: '2026-01-02T00:00:00+00:00' }, ja: {} },
+        }
+        expect(lastmodNoIdioma(entry, 'en')).toBe('2026-11-30')
+        // português mudou depois da tradução: vale a data do post
+        expect(lastmodNoIdioma(entry, 'es')).toBe('2026-06-22')
+        // sem data (WordPress antigo ou tradução sem registro) ou com data inválida, fica como antes
+        expect(lastmodNoIdioma(entry, 'ja')).toBe('2026-06-22')
+        expect(lastmodNoIdioma({ ...entry, translations: { en: { translated_at: 'ontem' } } }, 'en')).toBe('2026-06-22')
     })
 
     it('índice leva o lastmod de cada arquivo quando conhecido e omite quando não', () => {
