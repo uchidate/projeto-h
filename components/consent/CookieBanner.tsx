@@ -1,6 +1,7 @@
 'use client'
 
-import { useCallback, useEffect, useRef, useSyncExternalStore } from 'react'
+import { useCallback, useEffect, useRef, useState, useSyncExternalStore, type CSSProperties } from 'react'
+import { alturaDaAncora } from '@/lib/ancora-google'
 import { useLocale, useTranslations } from 'next-intl'
 import type { Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
@@ -39,10 +40,19 @@ export function CookieBanner() {
         trackConsentBannerExibido()
     }, [visible])
 
-    // Marca o <html> enquanto o banner está aberto. O anúncio de âncora do
-    // Google tem o mesmo z-index máximo do wrapper abaixo e, no empate, vence
-    // quem entra por último no DOM: ele. O CSS em styles/globals.css esconde
-    // âncora e vinheta até a decisão — ver [data-consent-pendente].
+    // O banner fica acima da âncora do Google (pedido do dono, 2026-12-03): ela chega a qualquer momento,
+    // muda de altura e pode ser fechada, então a altura é conferida enquanto o banner está aberto.
+    const [ancora, setAncora] = useState(0)
+    useEffect(() => {
+        if (!visible) return
+        const medir = () => setAncora(alturaDaAncora(document, window.innerHeight))
+        medir()
+        const relogio = window.setInterval(medir, 300)
+        return () => window.clearInterval(relogio)
+    }, [visible])
+
+    // Marca o <html> enquanto o banner está aberto: o CSS em styles/globals.css
+    // esconde a vinheta (tela cheia) até a decisão — ver [data-consent-pendente].
     useEffect(() => {
         if (!visible) return
         document.documentElement.setAttribute('data-consent-pendente', '')
@@ -92,7 +102,8 @@ export function CookieBanner() {
                 aria-modal="true"
                 aria-labelledby="consentimento-titulo"
                 aria-describedby="consentimento-texto"
-                className="fixed inset-x-0 bottom-0 z-450 p-2 sm:bottom-6 sm:p-0"
+                style={{ '--ancora-h': `${ancora}px` } as CSSProperties}
+                className="fixed inset-x-0 bottom-(--ancora-h) z-450 p-2 sm:bottom-[calc(1.5rem+var(--ancora-h))] sm:p-0"
             >
                 <div className="mx-auto max-w-xl rounded-2xl border border-border bg-surface p-3.5 shadow-2xl sm:p-7">
                     <p id="consentimento-titulo" className="text-[17px] sm:text-[20px] font-black leading-tight tracking-[-0.01em] text-foreground">
