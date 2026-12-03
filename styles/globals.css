@@ -2623,15 +2623,10 @@ ins.adsbygoogle[data-ad-status^="unfill"] { display: none !important; }
     .mapa-linha, .mapa-no { animation: none; }
 }
 
-/* Banner de consentimento aberto: o anúncio de âncora e a vinheta dos Anúncios
-   automáticos do Google sobem com z-index 2147483647, igual ao do banner, e
-   vencem o empate por entrar depois no DOM — cobrindo os botões. Escondidos só
-   até a decisão (visibility, sem mexer no layout nem no código do anúncio). */
-html[data-consent-pendente] ins.adsbygoogle[data-anchor-status],
-html[data-consent-pendente] ins.adsbygoogle[data-vignette-loaded],
-html[data-consent-pendente] body > ins.adsbygoogle,
-html[data-consent-pendente] .google-anchor,
-html[data-consent-pendente] iframe[id^="aswift"][style*="fixed"] {
+/* Banner de consentimento aberto: a vinheta dos Anúncios automáticos cobre a tela
+   inteira no mesmo z-index do banner, então fica escondida até a decisão. A âncora
+   continua visível: o banner se posiciona acima dela (lib/ancora-google.ts). */
+html[data-consent-pendente] ins.adsbygoogle[data-vignette-loaded] {
     visibility: hidden !important;
 }
 
