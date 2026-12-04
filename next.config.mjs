@@ -403,6 +403,9 @@ const nextConfig = {
             // Duas fichas da Yoon (STAYC), fundidas em 2026-12-03.
             { source: '/artists/sim-ja-yoon-stayc', destination: '/artists/yoon', permanent: true },
             { source: '/:locale(en|es|ja)/artists/sim-ja-yoon-stayc', destination: '/:locale/artists/yoon', permanent: true },
+            // Hajoon, do The Rose, é Lee Ha-joon (2026-12-04).
+            { source: '/artists/park-ha-jun', destination: '/artists/lee-ha-joon', permanent: true },
+            { source: '/:locale(en|es|ja)/artists/park-ha-jun', destination: '/:locale/artists/lee-ha-joon', permanent: true },
             { source: '/calendar', destination: '/calendario', permanent: true },
             // Os mesmos apelidos de artista em inglês e espanhol: /en/artists/iu dava 404 (busca
             // 2026-11-18) com /en/artists/lee-ji-eun no ar. O segmento /artists é igual nos três idiomas.
