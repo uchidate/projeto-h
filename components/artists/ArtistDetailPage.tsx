@@ -294,7 +294,7 @@ export function ArtistDetailPage({
                     <MencionadoAcervo mentions={companyMentions} title="Marcas associadas no acervo" />
                 </div>
             )}
-            <LojaDeslizante product={(shopProducts.length > 0 ? shopProducts : groupShopProducts)[2]} bloco="ficha-artista-loja-deslizante" mensagem={`Curtiu ${name}? Leva um pedacinho pra casa 💗`} contexto={`artista:${artist.slug}:deslizante`} />
+            <LojaDeslizante product={(shopProducts.length > 0 ? shopProducts : groupShopProducts)[2]} bloco="ficha-artista-loja-deslizante" contexto={`artista:${artist.slug}:deslizante`} />
             <ListaProxima slug={artist.slug} />
 
             {/* Guias só existem em português. */}
