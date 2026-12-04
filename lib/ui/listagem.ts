@@ -1,0 +1,6 @@
+/** Botão de filtro das listagens: o mesmo desenho em grupos, artistas, produções e artigos. */
+export const chipListagem = (ativo: boolean) =>
+    `touch-target flex h-9 shrink-0 items-center rounded-full border px-4 text-[13px] font-bold transition-colors ${ativo ? 'border-accent bg-accent text-white' : 'border-border-strong bg-surface text-foreground hover:border-accent/60'}`
+
+/** Marcador de seção, como nos portais: o traço rosa antes do título, igual em todas as listagens. */
+export const marcaSecao = "flex items-center gap-2.5 before:h-[0.85em] before:w-1 before:shrink-0 before:rounded-full before:bg-accent before:content-['']"

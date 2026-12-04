@@ -1,5 +1,6 @@
 'use client'
 
+import { marcaSecao } from '@/lib/ui/listagem'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { useEffect, useMemo, useSyncExternalStore } from 'react'
@@ -20,7 +21,7 @@ export function ContinueDeOndeParou({ apenas, textos = { titulo: 'Continue de on
     return (
         <section aria-labelledby="continue-titulo" data-bloco="lista-continue" className="page-wrap pt-5">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 id="continue-titulo" className={`${SERIF} text-[22px] font-semibold leading-tight sm:text-[26px]`}>{textos.titulo}</h2>
+                <h2 id="continue-titulo" className={`${SERIF} ${marcaSecao} text-[22px] font-semibold leading-tight sm:text-[26px]`}>{textos.titulo}</h2>
                 <button type="button" onClick={limparRecentes} className="touch-target text-[13px] font-semibold text-muted hover:text-foreground">{textos.limpar}</button>
             </div>
             <ul className="-mx-4 mt-3.5 flex gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-3 sm:overflow-visible sm:px-0">

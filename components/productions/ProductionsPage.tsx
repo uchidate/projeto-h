@@ -1,4 +1,7 @@
 import Link from '@/components/i18n/LocalizedLink'
+import { stripHtml } from '@/lib/utils'
+import { DestaqueListagem } from '@/components/ui/DestaqueListagem'
+import { chipListagem, marcaSecao } from '@/lib/ui/listagem'
 import { Fragment } from 'react'
 import Image from 'next/image'
 import { Film } from 'lucide-react'
@@ -42,11 +45,9 @@ interface Props {
 }
 
 const SERIF = 'font-[family-name:var(--font-playfair)]'
-const H2 = `${SERIF} text-[22px] font-semibold leading-tight sm:text-[32px]`
+const H2 = `${SERIF} ${marcaSecao} text-[22px] font-semibold leading-tight sm:text-[32px]`
 const TIPOS = ['drama', 'movie', 'special', 'variety'] as const
 
-const chip = (ativo: boolean) =>
-    `touch-target flex h-9 shrink-0 items-center border px-3.5 text-[13px] font-bold transition-colors ${ativo ? 'border-foreground bg-foreground text-background' : 'border-border-strong text-foreground hover:border-accent/60'}`
 const aba = (ativo: boolean) =>
     `flex h-11 shrink-0 items-center border-b-2 text-[14px] font-semibold transition-colors ${ativo ? 'border-accent text-accent' : 'border-transparent text-foreground-subtle hover:text-foreground'}`
 
@@ -96,9 +97,9 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
                         <SearchInput placeholder={t('searchPlaceholder')} current={search} className="!h-11 sm:!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[560px] lg:flex-1" />
                     </div>
                     <div className="-mx-4 flex gap-2 overflow-x-auto px-4 max-lg:basis-[calc(100%+2rem)] max-sm:[&>*]:h-9 max-sm:[&>*]:text-[13px] lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0" role="group" aria-label={t('typeAria')}>
-                        <Link href={buildHref({ type: undefined, genre: undefined, platform: undefined, page: '1' })} className={chip(!currentType)}>{t('all')}</Link>
+                        <Link href={buildHref({ type: undefined, genre: undefined, platform: undefined, page: '1' })} className={chipListagem(!currentType)}>{t('all')}</Link>
                         {TIPOS.map(tipo => (
-                            <Link key={tipo} href={buildHref({ type: tipo, page: '1' })} className={chip(currentType === tipo)}>{t(`types.${tipo}`)}</Link>
+                            <Link key={tipo} href={buildHref({ type: tipo, page: '1' })} className={chipListagem(currentType === tipo)}>{t(`types.${tipo}`)}</Link>
                         ))}
                     </div>
                 </div>
@@ -109,13 +110,20 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
 
             {inicio && <ContinueDeOndeParou apenas="producao" textos={{ titulo: t('continueTitle'), limpar: t('clear') }} />}
 
+            {inicio && emAlta[0] && (
+                <DestaqueListagem formato="capa" href={`/productions/${emAlta[0].slug}`}
+                    imagem={emAlta[0].acf?.backdrop_url ? { src: emAlta[0].acf.backdrop_url, alt: '' } : getWPImage(emAlta[0]._embedded, emAlta[0].featured_image_url) ?? undefined}
+                    titulo={stripHtml(emAlta[0].title?.rendered ?? String())}
+                    meta={[emAlta[0].acf?.year, Number(emAlta[0].acf?.rating) > 0 ? `★ ${Number(emAlta[0].acf?.rating).toFixed(1)}` : null].filter(Boolean).join(' · ')} />
+            )}
+
             {/* ── Em alta ── */}
             {inicio && emAlta.length > 0 && (
                 <section className="page-wrap pt-4 sm:pt-8" data-bloco="lista-em-alta">
                     <h2 className={H2}>{t('trending')}</h2>
                     <ul className="-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:grid-cols-8 lg:gap-4">
                         {emAlta.slice(0, 16).map((p, i) => (
-                            <li key={p.id} className="relative w-[110px] shrink-0 sm:w-auto" data-posicao={i + 1}>
+                            <li key={p.id} className={`relative w-[110px] shrink-0 sm:w-auto ${i === 0 ? 'max-sm:hidden' : ''}`} data-posicao={i + 1}>
                                 <ProductionCard production={p} priority={i < 3} genreMap={genreMap} sizes="(max-width: 640px) 110px, (max-width: 1024px) 25vw, 12vw" />
                                 <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 aspect-2/3 bg-linear-to-b from-black/45 via-transparent via-25% to-transparent" />
                                 <span aria-hidden className={`pointer-events-none absolute left-2 top-1 ${SERIF} text-[34px] font-bold leading-none text-transparent sm:left-2.5 sm:text-[40px]`} style={{ WebkitTextStroke: '1.2px rgba(255,255,255,.95)', filter: 'drop-shadow(0 1px 4px rgba(0,0,0,.7))' }}>{String(i + 1).padStart(2, '0')}</span>

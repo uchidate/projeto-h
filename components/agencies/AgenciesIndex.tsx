@@ -197,8 +197,8 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                 <div className="page-wrap flex items-center gap-3 py-3 sm:block sm:py-10">
                     <div className="shrink-0 sm:mt-4">
                         <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1 max-sm:hidden">Entretenimento</p>
-                        <h1 className="text-[22px] sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
-                            Agências<span className="max-sm:sr-only"> K-Pop</span>
+                        <h1 className="font-serif text-[26px] sm:text-[44px] font-bold leading-none">
+                            Agências<span className="max-sm:sr-only"> K-Pop</span><span className="text-accent">.</span>
                         </h1>
                         <p className="text-[14px] text-muted mt-2 max-w-lg max-sm:hidden">
                             As empresas por trás dos maiores artistas e grupos da Coreia do Sul — das Big 4 às independentes.
@@ -253,7 +253,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                         {big4.length > 0 && type !== 'mid' && (
                             <section>
                                 <CabecalhoSecao forte kicker="As maiores" titulo={<>Big 4 <Star size={14} className="text-accent" fill="currentColor" /></>} />
-                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                                <div className="grid grid-cols-2 gap-2 max-sm:[&_p]:hidden sm:gap-4 lg:grid-cols-4">
                                     {big4.map(agency => (
                                         <AgencyCard
                                             key={agency.id}
@@ -375,7 +375,7 @@ function AgencyCard({ agency, agencyGroups, agencyArtists, featured }: AgencyCar
             style={cardStyle}
             className="group flex flex-col overflow-hidden border border-border bg-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:border-foreground/20 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--card-ac,var(--color-foreground)) focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-            <div className={`relative overflow-hidden bg-surface ${featured ? 'h-44' : 'h-36'}`}>
+            <div className={`relative overflow-hidden bg-surface ${featured ? 'h-44 max-sm:h-36' : 'h-36'}`}>
                 {roster.length > 0 ? (
                     <div className="absolute inset-0 flex">
                         {roster.map(item => (
@@ -413,22 +413,22 @@ function AgencyCard({ agency, agencyGroups, agencyArtists, featured }: AgencyCar
                         {classification}
                     </span>
                 )}
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 max-sm:p-2.5">
                     <div className="min-w-0">
-                        <h3 className="truncate text-[16px] sm:text-[17px] font-black leading-tight text-white">{name}</h3>
+                        <h3 className="text-[14px] sm:truncate sm:text-[17px] font-black leading-tight text-white">{name}</h3>
                         {acf.name_hangul && (
                             <p className="mt-0.5 font-mono text-[10px] text-white/50">{acf.name_hangul}</p>
                         )}
                     </div>
                     {image && roster.length > 0 && (
-                        <div className="relative h-10 w-10 shrink-0 border border-white/20 bg-white/90 overflow-hidden">
+                        <div className={`relative h-10 w-10 shrink-0 border border-white/20 bg-white/90 overflow-hidden ${featured ? 'max-sm:hidden' : ''}`}>
                             <Image src={image.src} alt="" fill className="object-contain p-1.5" sizes="40px" />
                         </div>
                     )}
                 </div>
             </div>
 
-            <div className="flex flex-1 flex-col p-4">
+            <div className={`flex flex-1 flex-col p-4 ${featured ? 'max-sm:hidden' : ''}`}>
                 {description && (
                     <p className="mb-3 line-clamp-2 text-[12px] leading-relaxed text-muted">{description}</p>
                 )}

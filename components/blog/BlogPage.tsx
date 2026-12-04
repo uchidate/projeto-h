@@ -1,4 +1,5 @@
 import Link from '@/components/i18n/LocalizedLink'
+import { chipListagem } from '@/lib/ui/listagem'
 import { BookOpen, Sparkles, ArrowRight } from 'lucide-react'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
 import type { ArchiveHub } from '@/lib/guias'
@@ -70,8 +71,6 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
 
     const isFiltered = !!(currentCategory || currentTag || currentSearch)
     // Cinco categorias com mais artigos (mais a atual, se estiver fora delas); as demais ficam na lateral.
-    const chipCategoria = (ativo: boolean) =>
-        `touch-target flex h-9 shrink-0 items-center border px-3.5 text-[13px] font-bold transition-colors ${ativo ? 'border-foreground bg-foreground text-background' : 'border-border-strong text-foreground hover:border-accent/60'}`
     const maisUsadas = [...categories].filter(c => c.slug !== 'uncategorized').sort((a, b) => b.count - a.count).slice(0, 5)
     const categoriasChip = currentCategory && !maisUsadas.some(c => c.slug === currentCategory)
         ? [...maisUsadas.slice(0, 4), ...categories.filter(c => c.slug === currentCategory)]
@@ -203,9 +202,9 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                         <SearchInput placeholder={t('searchPlaceholder')} param="search" current={currentSearch} className="!h-11 sm:!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[520px] lg:flex-1" />
                     </div>
                     <div className="-mx-4 flex gap-2 overflow-x-auto px-4 max-lg:basis-[calc(100%+2rem)] max-sm:[&>*]:h-9 max-sm:[&>*]:text-[13px] lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0" role="group" aria-label={t('categoriesAria')}>
-                        <Link href={tipo === 'guias' ? '/blog?tipo=guias' : '/blog'} className={chipCategoria(!currentCategory)}>{t('all')}</Link>
+                        <Link href={tipo === 'guias' ? '/blog?tipo=guias' : '/blog'} className={chipListagem(!currentCategory)}>{t('all')}</Link>
                         {categoriasChip.map(c => (
-                            <Link key={c.id} href={`/blog?category=${c.slug}`} className={chipCategoria(currentCategory === c.slug)}>{c.name}</Link>
+                            <Link key={c.id} href={`/blog?category=${c.slug}`} className={chipListagem(currentCategory === c.slug)}>{c.name}</Link>
                         ))}
                     </div>
                 </div>

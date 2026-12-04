@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { marcaSecao } from '@/lib/ui/listagem'
 import Link from '@/components/i18n/LocalizedLink'
 import { useLocale, useTranslations } from 'next-intl'
 import type { WPArtist } from '@/lib/wordpress/types'
@@ -17,10 +18,10 @@ export function EmAlta({ artistas, verTodos, grupos = {} }: { artistas: WPArtist
     return (
         <section aria-labelledby="em-alta-titulo" data-bloco="lista-em-alta" className="page-wrap pb-6 pt-3 sm:pb-10 sm:pt-6">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 id="em-alta-titulo" className={`${SERIF} text-[22px] font-semibold leading-tight sm:text-[38px]`}>{t('trendingNow')}</h2>
+                <h2 id="em-alta-titulo" className={`${SERIF} ${marcaSecao} text-[22px] font-semibold leading-tight sm:text-[38px]`}>{t('trendingNow')}</h2>
                 <a href={verTodos} className="text-[13px] font-semibold text-accent sm:text-[14px]">{t('seeAll')}</a>
             </div>
-            <ul className="-mx-4 mt-5 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-7 sm:grid sm:grid-cols-4 sm:gap-4 lg:grid-cols-8 sm:overflow-visible sm:px-0">
+            <ul className="mt-3 grid grid-cols-3 gap-2 sm:mt-7 sm:grid-cols-4 sm:gap-4 lg:grid-cols-8">
                 {artistas.map((a, i) => {
                     const foto = getWPImage(a._embedded, a.featured_image_url)
                     const nome = stripHtml(a.title.rendered)
@@ -28,10 +29,10 @@ export function EmAlta({ artistas, verTodos, grupos = {} }: { artistas: WPArtist
                     const grupo = grupoDe(a, grupos)
                     const destaque = destaqueDe(a, locale)
                     return (
-                        <li key={a.id} className="w-[120px] shrink-0 sm:w-auto">
+                        <li key={a.id} className={`min-w-0 ${i === 0 ? 'max-sm:col-span-2 max-sm:row-span-2' : ''} ${i > 5 ? 'max-sm:hidden' : ''}`}>
                             <Link href={`/artists/${a.slug}`} data-posicao={i + 1} className="group block">
                                 <span className="relative block aspect-3/4 overflow-hidden bg-surface shadow-[0_18px_44px_rgba(0,0,0,.55)]">
-                                    {foto && <Image src={foto.src} alt={foto.alt || nome} fill priority={i < 4} sizes="(max-width: 640px) 120px, (max-width: 1024px) 25vw, 12vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />}
+                                    {foto && <Image src={foto.src} alt={foto.alt || nome} fill priority={i < 4} sizes={i === 0 ? '(max-width: 640px) 66vw, (max-width: 1024px) 25vw, 12vw' : '(max-width: 640px) 33vw, (max-width: 1024px) 25vw, 12vw'} className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />}
                                     <span aria-hidden className="absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-black/45 to-transparent" />
                                     <span aria-hidden className={`absolute left-2 top-1 ${SERIF} text-[34px] font-bold leading-none text-transparent sm:left-2.5 sm:text-[40px]`} style={{ WebkitTextStroke: '1.2px rgba(255,255,255,.95)', filter: 'drop-shadow(0 1px 4px rgba(0,0,0,.7))' }}>{String(i + 1).padStart(2, '0')}</span>
                                     {/* Mesmo desenho do card do diretório: o nome é o texto principal; a obra desce para a linha de baixo. */}
