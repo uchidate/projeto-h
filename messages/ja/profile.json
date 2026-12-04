@@ -247,7 +247,8 @@
       "revision": "最終確認日",
       "sources": "引用した情報源",
       "references": "{count, plural, other {参考資料#件}}",
-      "outlets": "{count, plural, other {媒体#社}}"
+      "outlets": "{count, plural, other {媒体#社}}",
+      "listTitle": "参考資料"
     },
     "bio": {
       "ageAtDeath": "享年{age}歳",

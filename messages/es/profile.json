@@ -247,7 +247,8 @@
       "revision": "Revisión",
       "sources": "Fuentes citadas",
       "references": "{count, plural, one {# referencia} other {# referencias}}",
-      "outlets": "{count, plural, one {# medio} other {# medios}}"
+      "outlets": "{count, plural, one {# medio} other {# medios}}",
+      "listTitle": "Referencias"
     },
     "bio": {
       "ageAtDeath": "{age} años al morir",

@@ -247,7 +247,8 @@
       "revision": "Revisão",
       "sources": "Fontes citadas",
       "references": "{count, plural, one {# referência} other {# referências}}",
-      "outlets": "{count, plural, one {# veículo} other {# veículos}}"
+      "outlets": "{count, plural, one {# veículo} other {# veículos}}",
+      "listTitle": "Referências"
     },
     "bio": {
       "ageAtDeath": "{age} anos ao morrer",

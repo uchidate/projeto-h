@@ -40,6 +40,18 @@ describe('ArtistColophon', () => {
         expect(screen.getByText(/23 de jul\. de 2026/)).toBeInTheDocument()
     })
 
+    it('lista as referências com link e ignora endereço que não é http', () => {
+        render(<ArtistColophon name="X" accent="#000" artist={artist({
+            references: [
+                { title: 'Agência: perfil oficial', url: 'https://www.agencia.com/x' },
+                { title: 'Ruim', url: 'javascript:alert(1)' },
+            ],
+        })} />)
+        expect(screen.getByRole('link', { name: 'Agência: perfil oficial' })).toHaveAttribute('href', 'https://www.agencia.com/x')
+        expect(screen.queryByText('Ruim')).not.toBeInTheDocument()
+        expect(screen.getByText(/1 referência · 1 veículo/)).toBeInTheDocument()
+    })
+
     it('não renderiza nada sem data de revisão nem fontes', () => {
         const { container } = render(<ArtistColophon name="X" accent="#000" artist={artist({}, '')} />)
         expect(container).toBeEmptyDOMElement()
