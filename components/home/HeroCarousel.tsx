@@ -109,12 +109,12 @@ export function HeroCarousel({ children }: { children: ReactNode }) {
                     </div>
                 ))}
             </div>
-            <div className="flex items-center justify-between gap-3 border-b border-border bg-background px-4 py-2 sm:px-6 lg:px-8">
+            <div className="flex items-center justify-between gap-3 border-b border-border bg-background px-4 py-2 max-lg:px-3 max-lg:py-0 sm:px-6 lg:px-8">
                 <div className="flex items-center gap-2">
-                    <button type="button" onClick={() => manual(atual - 1)} aria-label={t('anterior')} className="flex h-9 w-9 items-center justify-center border border-border text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                    <button type="button" onClick={() => manual(atual - 1)} aria-label={t('anterior')} className="max-lg:hidden flex h-9 w-9 items-center justify-center border border-border text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
                         <ChevronLeft className="h-4 w-4" aria-hidden="true" />
                     </button>
-                    <button type="button" onClick={() => manual(atual + 1)} aria-label={t('proximo')} className="flex h-9 w-9 items-center justify-center border border-border text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
+                    <button type="button" onClick={() => manual(atual + 1)} aria-label={t('proximo')} className="max-lg:hidden flex h-9 w-9 items-center justify-center border border-border text-foreground transition-colors hover:border-accent hover:text-accent focus-visible:outline focus-visible:outline-2 focus-visible:outline-accent">
                         <ChevronRight className="h-4 w-4" aria-hidden="true" />
                     </button>
                     {!reduzido && (

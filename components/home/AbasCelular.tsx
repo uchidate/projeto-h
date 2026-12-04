@@ -21,7 +21,7 @@ export function AbasCelular({ abas, rotulo, className = '', children }: { abas: 
                     const cor = aba.cor ?? 'var(--color-accent)'
                     return (
                         <button key={aba.chave} type="button" aria-pressed={i === ativa} onClick={() => setAtiva(i)}
-                            className="min-h-11 min-w-0 flex-1 border px-2 py-1.5 text-center font-mono text-[10px] font-black uppercase leading-tight tracking-[0.08em] transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
+                            className="min-h-11 min-w-0 flex-1 rounded-full border px-2 py-1.5 text-center font-mono text-[10px] font-black uppercase leading-tight tracking-[0.08em] transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
                             style={i === ativa ? { backgroundColor: cor, borderColor: cor, color: '#fff' } : { borderColor: cor, color: 'var(--color-foreground)', backgroundColor: 'var(--color-home-card)' }}>
                             {aba.rotulo}
                         </button>
