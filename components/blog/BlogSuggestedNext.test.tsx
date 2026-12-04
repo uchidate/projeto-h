@@ -67,13 +67,6 @@ describe('BlogSuggestedNext', () => {
         expect(screen.getAllByRole('link')[0]).toHaveAttribute('href', '/blog/meu-post')
     })
 
-    it('clicar em fechar remove o card da tela', async () => {
-        const user = userEvent.setup()
-        const { container } = render(<BlogSuggestedNext candidatos={[post()]} />)
-        await user.click(screen.getByRole('button', { name: /fechar sugestão/i }))
-        expect(container).toBeEmptyDOMElement()
-    })
-
     it('usa reading_time do ACF quando presente, ignorando o cálculo automático', () => {
         render(<BlogSuggestedNext candidatos={[post({ acf: { reading_time: 7 } })]} />)
         expect(screen.getAllByText(/7 min/).length).toBeGreaterThan(0)
@@ -84,28 +77,40 @@ describe('BlogSuggestedNext', () => {
         expect(screen.getAllByText(/\d+ min/).length).toBeGreaterThan(0)
     })
 
-    it('fixa o card no topo quando o scroll passa do placeholder original', () => {
-        const { container } = render(<BlogSuggestedNext candidatos={[post()]} />)
-        vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ top: 10, left: 0, width: 600 } as DOMRect)
+    const rolar = (inicio: number, cartao: number) => {
+        vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockImplementation(function (this: HTMLElement) {
+            return { top: this.tagName === 'ARTICLE' ? inicio : cartao } as DOMRect
+        })
         fireEvent.scroll(window)
-        const fixedEl = container.querySelector('.fixed') as HTMLElement | null
-        expect(fixedEl).toBeInTheDocument()
-        // O topo deriva das alturas que o cabeçalho e a barra de leitura
-        // publicam, em vez do 92px que estava fixo no código. Aquele número
-        // ficou errado quando `--site-header-h` virou constante: a barra de
-        // leitura foi para 93 e o card ficou em 92, sobrepondo em vez de
-        // empilhar. Asserção sobre o literal reproduziria o mesmo defeito.
-        expect(fixedEl?.style.top).toContain('--site-header-h')
-        expect(fixedEl?.style.top).toContain('--reading-bar-h')
-        // E acompanha o cabeçalho por `translate`, não por `top`: animar `top`
-        // recalcula layout a cada quadro e cada quadro entra no CLS.
-        expect(fixedEl?.className).toContain('segue-header')
+    }
+    const montar = () => render(<article><BlogSuggestedNext candidatos={[post()]} /></article>)
+    const flutuante = () => screen.queryByRole('complementary')
+
+    it('não flutua no começo da leitura', () => {
+        window.sessionStorage.clear()
+        montar()
+        rolar(-200, 5000)
+        expect(flutuante()).not.toBeInTheDocument()
     })
 
-    it('não fixa o card quando o placeholder ainda está abaixo do limite sticky', () => {
-        const { container } = render(<BlogSuggestedNext candidatos={[post()]} />)
-        vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue({ top: 500, left: 0, width: 600 } as DOMRect)
-        fireEvent.scroll(window)
-        expect(container.querySelector('.fixed')).not.toBeInTheDocument()
+    it('flutua com a maior parte lida e some quando o cartão do fim aparece', () => {
+        window.sessionStorage.clear()
+        montar()
+        rolar(-3000, 1500)
+        expect(flutuante()).toBeInTheDocument()
+        rolar(-4500, 300)
+        expect(flutuante()).not.toBeInTheDocument()
+    })
+
+    it('quem fecha não vê o flutuante de novo na visita; o cartão do texto fica', async () => {
+        window.sessionStorage.clear()
+        const user = userEvent.setup()
+        montar()
+        rolar(-3000, 1500)
+        await user.click(screen.getByRole('button', { name: /fechar sugestão/i }))
+        rolar(-3000, 1500)
+        expect(flutuante()).not.toBeInTheDocument()
+        expect(screen.getByRole('link')).toBeInTheDocument()
+        window.sessionStorage.clear()
     })
 })
