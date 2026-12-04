@@ -6,6 +6,8 @@ export type StoreProduct = {
     id: number
     /** Marcado só pela vitrine (vitrine.ts): candidato do slot de descoberta, fora do pool ordenado. Nunca vem do WordPress. */
     descoberta?: boolean
+    /** "dd/mm" quando o preço não é relido há dias (marcarPrecoAntigo). Nunca vem do WordPress. */
+    precoVistoEm?: string
     title: { rendered: string }
     date_gmt: string
     acf: {
@@ -114,6 +116,23 @@ export function formatCategory(category: string): string {
     return CATEGORY_LABELS[category] ?? category.replace(/_/g, ' ')
 }
 
+/** Lojas com leitura diária de preço: sem leitura há dias, o número guardado já não vale. */
+const LOJAS_COM_LEITURA = new Set(['mercadolivre', 'shopee'])
+export const DIAS_DE_VALIDADE_DO_PRECO = 5
+
+/**
+ * Preço sem leitura recente continua aparecendo, com a data em que foi visto; desconto e queda saem,
+ * porque não dá mais para garantir. Quem não tem histórico (cadastro à mão) fica como está.
+ * Em 2026-11 a API do Mercado Livre parou de entregar preço e o site mostrou o antigo por dez dias.
+ */
+export function marcarPrecoAntigo(p: StoreProduct, agora = Date.now()): StoreProduct {
+    const ultima = p.acf.price_history?.at(-1)?.date
+    if (!p.acf.price || !ultima || !LOJAS_COM_LEITURA.has(p.acf.store ?? '')) return p
+    if (agora - new Date(ultima).getTime() <= DIAS_DE_VALIDADE_DO_PRECO * 24 * 60 * 60 * 1000) return p
+    const [, mes, dia] = ultima.split('-')
+    return { ...p, precoVistoEm: `${dia}/${mes}`, acf: { ...p.acf, original_price: null, price_history: null } }
+}
+
 export async function getStoreProducts(): Promise<StoreProduct[]> {
     // Toda rota que ordena prateleira lê os produtos antes; aqui o ranking remoto já fica em memória
     // para o ordenarPrateleira (síncrono) usar. Não lança: falha mantém o ranking anterior ou o arquivo.
@@ -132,7 +151,7 @@ export async function getStoreProducts(): Promise<StoreProduct[]> {
         )
         items.push(...next.items)
     }
-    return items
+    return items.map(p => marcarPrecoAntigo(p))
 }
 
 export async function getStoreProductsByGroupId(groupId: number): Promise<StoreProduct[]> {
