@@ -1,4 +1,6 @@
 import Link from '@/components/i18n/LocalizedLink'
+import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
+import { chipListagem } from '@/lib/ui/listagem'
 import { BookOpen, Sparkles, ArrowRight } from 'lucide-react'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
 import type { ArchiveHub } from '@/lib/guias'
@@ -70,8 +72,6 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
 
     const isFiltered = !!(currentCategory || currentTag || currentSearch)
     // Cinco categorias com mais artigos (mais a atual, se estiver fora delas); as demais ficam na lateral.
-    const chipCategoria = (ativo: boolean) =>
-        `touch-target flex h-9 shrink-0 items-center border px-3.5 text-[13px] font-bold transition-colors ${ativo ? 'border-foreground bg-foreground text-background' : 'border-border-strong text-foreground hover:border-accent/60'}`
     const maisUsadas = [...categories].filter(c => c.slug !== 'uncategorized').sort((a, b) => b.count - a.count).slice(0, 5)
     const categoriasChip = currentCategory && !maisUsadas.some(c => c.slug === currentCategory)
         ? [...maisUsadas.slice(0, 4), ...categories.filter(c => c.slug === currentCategory)]
@@ -191,19 +191,21 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
             <RastreioDeFiltros listagem="blog" filtros={['category', 'tag', 'page', 'search', 'order', 'tipo']} />
             {/* H1 só para leitor de tela e robô: o cabeçalho visual da página é o
                 breadcrumb, e um título grande aqui mexeria no layout. */}
-            <section className="page-wrap pb-2 pt-6 sm:pt-7" data-bloco="lista-topo">
-                <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:gap-7">
-                    <h1 className="whitespace-nowrap font-[family-name:var(--font-playfair)] text-[34px] font-bold leading-none sm:text-[44px]">
+            <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
+                    <h1 className="whitespace-nowrap max-sm:sr-only font-[family-name:var(--font-playfair)] text-[26px] font-bold leading-none sm:text-[44px]">
                         {currentCategoryLabel ?? t('articles')}
                         <span className="sr-only"> {tituloDoBlog({ categoria: currentCategoryLabel, tag: currentTag, busca: currentSearch }, t)}</span>
                         <span className="text-accent">.</span>
-                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted sm:text-[14px]">{formatNumber(total, undefined, locale)}</span>
+                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{formatNumber(total, undefined, locale)}</span>
                     </h1>
-                    <SearchInput placeholder={t('searchPlaceholder')} param="search" current={currentSearch} className="!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[520px] lg:flex-1" />
-                    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0" role="group" aria-label={t('categoriesAria')}>
-                        <Link href={tipo === 'guias' ? '/blog?tipo=guias' : '/blog'} className={chipCategoria(!currentCategory)}>{t('all')}</Link>
+                    <BuscaRecolhivel rotulo={t('searchPlaceholder')} aberta={Boolean(currentSearch)} className="min-w-[150px] flex-1 lg:contents">
+                        <SearchInput placeholder={t('searchPlaceholder')} param="search" current={currentSearch} className="!h-11 sm:!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[520px] lg:flex-1" />
+                    </BuscaRecolhivel>
+                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-[13px] lg:ml-auto lg:overflow-visible" role="group" aria-label={t('categoriesAria')}>
+                        <Link href={tipo === 'guias' ? '/blog?tipo=guias' : '/blog'} className={chipListagem(!currentCategory)}>{t('all')}</Link>
                         {categoriasChip.map(c => (
-                            <Link key={c.id} href={`/blog?category=${c.slug}`} className={chipCategoria(currentCategory === c.slug)}>{c.name}</Link>
+                            <Link key={c.id} href={`/blog?category=${c.slug}`} className={chipListagem(currentCategory === c.slug)}>{c.name}</Link>
                         ))}
                     </div>
                 </div>
@@ -212,7 +214,7 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                 )}
             </section>
 
-            <div className="page-wrap pt-6 pb-16">
+            <div className="page-wrap pt-3 pb-16 sm:pt-6">
 
                 {showHero && (
                     <div className={`grid items-start gap-6 lg:gap-8 ${emAlta.length + ultimas.length > 0 ? 'md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]' : ''}`}>

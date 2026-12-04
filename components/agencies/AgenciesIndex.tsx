@@ -1,4 +1,5 @@
 import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
+import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -193,18 +194,19 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
             </ResponsiveFilterBar>
 
             {/* ── Header ──────────────────────────────────────── */}
-            <div className="border-b border-border/40">
-                <div className="page-wrap py-6 sm:py-10">
-                    <div className="mt-4">
-                        <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1">Entretenimento</p>
-                        <h1 className="text-[28px] sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
-                            Agências K-Pop
+            <div className="relative z-10 border-b border-border/40 max-sm:has-[button[aria-expanded=false]]:-mb-12 max-sm:has-[button[aria-expanded=false]]:border-0 max-sm:has-[button[aria-expanded=false]]:pointer-events-none max-sm:[&_button]:pointer-events-auto">
+                <div className="page-wrap flex flex-wrap items-center justify-end gap-2 py-2 sm:block sm:py-10">
+                    <div className="max-sm:sr-only sm:mt-4">
+                        <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1 max-sm:hidden">Entretenimento</p>
+                        <h1 className="font-serif text-[26px] sm:text-[44px] font-bold leading-none">
+                            Agências<span className="max-sm:sr-only"> K-Pop</span><span className="text-accent">.</span>
                         </h1>
-                        <p className="text-[14px] text-muted mt-2 max-w-lg">
+                        <p className="text-[14px] text-muted mt-2 max-w-lg max-sm:hidden">
                             As empresas por trás dos maiores artistas e grupos da Coreia do Sul — das Big 4 às independentes.
                         </p>
                     </div>
-                    <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <BuscaRecolhivel rotulo="Buscar agência" aberta={Boolean(search)} className="min-w-0 sm:block">
+                    <div className="flex min-w-0 flex-col gap-3 sm:mt-5 sm:flex-row sm:items-center">
                         <form method="get" action="/agencies" className="flex gap-2">
                             {type && type !== 'all' && <input type="hidden" name="type" value={type} />}
                             {sortBy && sortBy !== 'roster' && <input type="hidden" name="sortBy" value={sortBy} />}
@@ -215,27 +217,29 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                                 name="search"
                                 defaultValue={search}
                                 placeholder="Buscar agência..."
-                                className="h-9 w-full max-w-xs rounded-md border border-border bg-surface px-3 text-[13px] placeholder:text-muted/60 focus:border-foreground focus:outline-hidden"
+                                className="h-10 w-full min-w-0 max-w-xs max-sm:max-w-none sm:h-9 rounded-md border border-border bg-surface px-3 text-[13px] placeholder:text-muted/60 focus:border-foreground focus:outline-hidden"
                             />
-                            <button type="submit" className="h-9 shrink-0 rounded-md bg-foreground px-3 text-[12px] font-bold text-background">Buscar</button>
+                            <button type="submit" className="h-9 shrink-0 rounded-md bg-foreground px-3 text-[12px] font-bold text-background max-sm:sr-only">Buscar</button>
                         </form>
                         {sorted.length > 0 && (
-                            <p className="shrink-0 font-mono text-[11px] text-muted" aria-live="polite">
+                            <p className="shrink-0 font-mono text-[11px] text-muted max-sm:sr-only" aria-live="polite">
                                 {sorted.length} {sorted.length === 1 ? 'agência encontrada' : 'agências encontradas'}
                             </p>
                         )}
                     </div>
+                    </BuscaRecolhivel>
                 </div>
             </div>
 
+            <div className="flex flex-col">
             {!search && type === 'all' && sortBy === 'roster' && (
-                <div className="page-wrap pt-6">
+                <div className="page-wrap pt-6 max-sm:order-last max-sm:pb-8 max-sm:pt-0">
                     <QuizWidget category="k-pop" title="Sabe de qual agência é cada grupo?" description="Teste seu conhecimento sobre as empresas do K-Pop" />
                 </div>
             )}
 
             {/* ── Content ─────────────────────────────────────── */}
-            <div className="page-wrap py-8 space-y-10">
+            <div className="page-wrap space-y-10 py-4 sm:py-8">
                 {sorted.length === 0 ? (
                     <div className="flex flex-col items-center py-20 text-center">
                         <Building2 size={48} className="text-muted/20 mb-4" />
@@ -252,7 +256,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                         {big4.length > 0 && type !== 'mid' && (
                             <section>
                                 <CabecalhoSecao forte kicker="As maiores" titulo={<>Big 4 <Star size={14} className="text-accent" fill="currentColor" /></>} />
-                                <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                                <div className="grid grid-cols-2 gap-2 max-sm:[&_p]:hidden sm:gap-4 lg:grid-cols-4">
                                     {big4.map(agency => (
                                         <AgencyCard
                                             key={agency.id}
@@ -311,6 +315,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                         )}
                     </>
                 )}
+            </div>
             </div>
         </>
     )
@@ -373,7 +378,7 @@ function AgencyCard({ agency, agencyGroups, agencyArtists, featured }: AgencyCar
             style={cardStyle}
             className="group flex flex-col overflow-hidden border border-border bg-background transition-all duration-300 hover:-translate-y-0.5 hover:shadow-lg hover:border-foreground/20 focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-(--card-ac,var(--color-foreground)) focus-visible:ring-offset-2 focus-visible:ring-offset-background"
         >
-            <div className={`relative overflow-hidden bg-surface ${featured ? 'h-44' : 'h-36'}`}>
+            <div className={`relative overflow-hidden bg-surface ${featured ? 'h-44 max-sm:h-36' : 'h-36'}`}>
                 {roster.length > 0 ? (
                     <div className="absolute inset-0 flex">
                         {roster.map(item => (
@@ -411,22 +416,22 @@ function AgencyCard({ agency, agencyGroups, agencyArtists, featured }: AgencyCar
                         {classification}
                     </span>
                 )}
-                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4">
+                <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 max-sm:p-2.5">
                     <div className="min-w-0">
-                        <h3 className="truncate text-[16px] sm:text-[17px] font-black leading-tight text-white">{name}</h3>
+                        <h3 className="text-[14px] sm:truncate sm:text-[17px] font-black leading-tight text-white">{name}</h3>
                         {acf.name_hangul && (
                             <p className="mt-0.5 font-mono text-[10px] text-white/50">{acf.name_hangul}</p>
                         )}
                     </div>
                     {image && roster.length > 0 && (
-                        <div className="relative h-10 w-10 shrink-0 border border-white/20 bg-white/90 overflow-hidden">
+                        <div className={`relative h-10 w-10 shrink-0 border border-white/20 bg-white/90 overflow-hidden ${featured ? 'max-sm:hidden' : ''}`}>
                             <Image src={image.src} alt="" fill className="object-contain p-1.5" sizes="40px" />
                         </div>
                     )}
                 </div>
             </div>
 
-            <div className="flex flex-1 flex-col p-4">
+            <div className={`flex flex-1 flex-col p-4 ${featured ? 'max-sm:hidden' : ''}`}>
                 {description && (
                     <p className="mb-3 line-clamp-2 text-[12px] leading-relaxed text-muted">{description}</p>
                 )}

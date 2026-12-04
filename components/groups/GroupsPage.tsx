@@ -1,4 +1,7 @@
 import { formatNumber } from '@/lib/i18n/format'
+import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
+import { DestaqueListagem } from '@/components/ui/DestaqueListagem'
+import { chipListagem, marcaSecao } from '@/lib/ui/listagem'
 import { getTranslations } from 'next-intl/server'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import Image from 'next/image'
@@ -157,11 +160,9 @@ interface Props {
 }
 
 const SERIF = 'font-[family-name:var(--font-playfair)]'
-const H2 = `${SERIF} text-[26px] font-semibold leading-tight sm:text-[32px]`
+const H2 = `${SERIF} ${marcaSecao} text-[22px] font-semibold leading-tight sm:text-[32px]`
 const KICKER = 'font-mono text-[10px] font-bold uppercase tracking-[0.14em]'
 
-const chip = (ativo: boolean) =>
-    `touch-target flex h-9 shrink-0 items-center border px-3.5 text-[13px] font-bold transition-colors ${ativo ? 'border-foreground bg-foreground text-background' : 'border-border-strong text-foreground hover:border-accent/60'}`
 const aba = (ativo: boolean) =>
     `flex h-11 shrink-0 items-center border-b-2 text-[14px] font-semibold transition-colors ${ativo ? 'border-accent text-accent' : 'border-transparent text-foreground-subtle hover:text-foreground'}`
 
@@ -269,36 +270,43 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
             }} />
 
             {/* ── Topo: título, busca e tipo numa faixa só; geração logo abaixo ── */}
-            <section className="page-wrap pb-2 pt-6 sm:pt-7" data-bloco="lista-topo">
-                <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:gap-7">
-                    <h1 className={`${SERIF} whitespace-nowrap text-[34px] font-bold leading-none sm:text-[44px]`}>
+            <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
+                    <h1 className={`${SERIF} whitespace-nowrap max-sm:sr-only text-[26px] font-bold leading-none sm:text-[44px]`}>
                         {t('groups')}<span className="sr-only">{t('groupsSr')}</span><span className="text-accent">.</span>
-                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted sm:text-[14px]">{numero(total)}</span>
+                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{numero(total)}</span>
                     </h1>
-                    <SearchInput placeholder={t('searchPlaceholder')} current={search} className="!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[560px] lg:flex-1" />
-                    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0" role="group" aria-label={t('typeAria')}>
-                        <Link href={buildHref({ type: undefined, letter: undefined, page: '1' })} className={chip(!type)}>{t('all')}</Link>
+                    <BuscaRecolhivel rotulo={t('searchPlaceholder')} aberta={Boolean(search)} className="min-w-[150px] flex-1 lg:contents">
+                        <SearchInput placeholder={t('searchPlaceholder')} current={search} className="!h-11 sm:!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[560px] lg:flex-1" />
+                    </BuscaRecolhivel>
+                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-[13px] lg:ml-auto lg:overflow-visible" role="group" aria-label={t('typeAria')}>
+                        <Link href={buildHref({ type: undefined, letter: undefined, page: '1' })} className={chipListagem(!type)}>{t('all')}</Link>
                         {TYPE_FILTERS.map(f => (
-                            <Link key={f} href={buildHref({ type: f, letter: undefined, page: '1' })} className={chip(type === f)}>{tipos[f]}</Link>
+                            <Link key={f} href={buildHref({ type: f, letter: undefined, page: '1' })} className={chipListagem(type === f)}>{tipos[f]}</Link>
                         ))}
                     </div>
                 </div>
-                <div className="-mx-4 mt-3.5 flex items-center gap-2 overflow-x-auto px-4 lg:mx-0 lg:overflow-visible lg:px-0" role="group" aria-label={t('genStatusAria')}>
+                <div className="-mx-4 mt-2 flex items-center gap-2 overflow-x-auto px-4 sm:mt-3.5 lg:mx-0 lg:overflow-visible lg:px-0" role="group" aria-label={t('genStatusAria')}>
                     <span className={`${KICKER} mr-1.5 shrink-0 text-muted`}>{t('generation')}</span>
                     {GENERATIONS.map(g => (
                         <Link key={g.slug} href={buildHref({ generation: generation === g.slug ? undefined : g.slug, page: '1' })}
-                            className={`flex h-8 shrink-0 items-center border px-3 text-[12px] font-bold ${generation === g.slug ? 'border-foreground bg-foreground text-background' : 'border-border-strong text-foreground hover:border-accent/60'}`}>{siglaGeracao(g)}</Link>
+                            className={`flex h-8 shrink-0 items-center rounded-full border px-3 text-[12px] font-bold ${generation === g.slug ? 'border-foreground bg-foreground text-background' : 'border-border-strong text-foreground hover:border-accent/60'}`}>{siglaGeracao(g)}</Link>
                     ))}
                     <Link href={buildHref({ active: active === 'true' ? undefined : 'true', page: '1' })}
-                        className={`ml-auto flex h-8 shrink-0 items-center border px-3 text-[12px] font-bold ${active === 'true' ? 'border-foreground bg-foreground text-background' : 'border-border-strong text-foreground hover:border-accent/60'}`}>{t('onlyActive')}</Link>
+                        className={`ml-auto flex h-8 shrink-0 items-center rounded-full border px-3 text-[12px] font-bold ${active === 'true' ? 'border-foreground bg-foreground text-background' : 'border-border-strong text-foreground hover:border-accent/60'}`}>{t('onlyActive')}</Link>
                 </div>
             </section>
 
             {inicio && <ContinueDeOndeParou textos={{ titulo: t('continueTitle'), limpar: t('clear') }} />}
 
+            {inicio && emAlta[0] && (
+                <DestaqueListagem href={`/groups/${emAlta[0].slug}`} imagem={getWPImage(emAlta[0]._embedded, emAlta[0].featured_image_url) ?? undefined}
+                    titulo={stripHtml(emAlta[0].title.rendered)} meta={metaTipoAno(emAlta[0].acf ?? {}, tipos)} />
+            )}
+
             {/* ── Em alta ── */}
             {inicio && emAlta.length > 0 && (
-                <section className="page-wrap pt-8" data-bloco="lista-em-alta">
+                <section className="page-wrap pt-4 sm:pt-8" data-bloco="lista-em-alta">
                     <h2 className={H2}>{t('trending')}</h2>
                     <ul className="-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:grid-cols-8 lg:gap-4">
                         {emAlta.slice(0, 16).map((g, i) => {
@@ -307,7 +315,7 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                             const acf = g.acf ?? {}
                             const meta = metaTipoAno(acf, tipos)
                             return (
-                                <li key={g.id} className="w-[110px] shrink-0 sm:w-auto">
+                                <li key={g.id} className={`w-[110px] shrink-0 sm:w-auto ${i === 0 ? 'max-sm:hidden' : ''}`}>
                                     <Link href={`/groups/${g.slug}`} data-posicao={i + 1} className="group block">
                                         <span className="relative block aspect-3/4 overflow-hidden bg-surface">
                                             {foto && <Image src={foto.src} alt={foto.alt || nome} fill priority={i < 3} sizes="(max-width: 640px) 110px, (max-width: 1024px) 25vw, 12vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />}
