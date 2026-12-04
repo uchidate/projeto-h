@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { trackProductClick } from '@/lib/analytics'
 import { formatCategory, type StoreProduct } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
+import { Preco } from '@/components/ui/Preco'
 
 interface Props {
     product: StoreProduct
@@ -30,7 +31,7 @@ export function HomeLojaCard({ product, vendidos, comprar, selo }: Props) {
             </span>
             <span className="flex flex-1 flex-col px-3 pb-3 pt-2.5">
                 <span className="line-clamp-2 text-[13px] font-semibold leading-snug">{nome}</span>
-                <span className="mt-2 text-[20px] font-black leading-none">{acf.price}</span>
+                <span className="mt-2 text-[20px] font-black leading-none"><Preco valor={acf.price} /></span>
                 <span className="mt-auto block pt-3">
                     <span className="block bg-[#ff246e] px-3 py-2.5 text-center font-mono text-[10px] font-black uppercase tracking-[0.1em] text-white">{comprar}</span>
                 </span>

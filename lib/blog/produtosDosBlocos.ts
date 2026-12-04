@@ -1,5 +1,5 @@
 import type { WPPost } from '@/lib/wordpress/types'
-import { getStoreProducts, type StoreProduct } from '@/lib/wordpress/store'
+import { getStoreProductsDaLoja, type StoreProduct } from '@/lib/wordpress/store'
 
 /** Produtos citados por blocos `product` do artigo, só os que ainda podem ser exibidos (visíveis e com link). */
 export async function getProdutosDosBlocos(post: WPPost | null | undefined): Promise<StoreProduct[]> {
@@ -13,6 +13,6 @@ export async function getProdutosDosBlocos(post: WPPost | null | undefined): Pro
     }
     varrer(post.article_blocks)
     if (ids.size === 0) return []
-    const todos = await getStoreProducts()
+    const todos = await getStoreProductsDaLoja()
     return todos.filter(p => ids.has(p.id) && !p.acf.is_hidden && p.acf.affiliate_url)
 }

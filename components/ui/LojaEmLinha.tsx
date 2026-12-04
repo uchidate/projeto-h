@@ -8,6 +8,7 @@ import { LojaClique } from '@/components/ui/LojaClique'
 import { VitrineVista } from '@/components/ui/VitrineVista'
 import { garantirLoja } from '@/lib/wordpress/garantir-loja'
 import { ROTULO_MOTIVO, type MotivoPrateleira } from '@/lib/wordpress/prateleira-obra'
+import { Preco } from '@/components/ui/Preco'
 
 interface Props {
     products: StoreProduct[]
@@ -66,7 +67,7 @@ export function LojaEmLinha({ products, bloco, contexto, title = 'Achados da loj
                                 <span className="mt-auto block pt-1">
                                     {acf.price && (
                                         <span className="block">
-                                            <span className="text-[15px] font-black leading-none sm:text-lg">{acf.price}</span>
+                                            <span className="text-[15px] font-black leading-none sm:text-lg"><Preco valor={acf.price} /></span>
                                             {desconto !== null && acf.original_price && <span className="ml-1.5 hidden text-[12px] text-muted line-through sm:inline">{acf.original_price}</span>}
                                         </span>
                                     )}

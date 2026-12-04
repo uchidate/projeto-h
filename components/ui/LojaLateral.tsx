@@ -3,6 +3,7 @@ import type { StoreProduct } from '@/lib/wordpress/store'
 import { calcularDesconto } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
 import { LojaClique } from '@/components/ui/LojaClique'
+import { Preco } from '@/components/ui/Preco'
 
 const LOJAS: Record<string, string> = { shopee: 'Shopee', amazon: 'Amazon', mercadolivre: 'Mercado Livre', magalu: 'Magalu', shein: 'Shein' }
 
@@ -49,7 +50,7 @@ export function LojaLateral({ itens, bloco, title }: Props) {
                                 <span className="min-w-0 flex-1">
                                     <span className="line-clamp-2 block text-[13px] font-semibold leading-snug">{nome}</span>
                                     <span className="mt-1 flex items-baseline gap-2">
-                                        {acf.price && <span className="text-[15px] font-black">{acf.price}</span>}
+                                        {acf.price && <span className="text-[15px] font-black"><Preco valor={acf.price} /></span>}
                                         <span className="truncate text-[11px] text-foreground-subtle">{LOJAS[loja] ?? 'loja'} ↗</span>
                                     </span>
                                 </span>

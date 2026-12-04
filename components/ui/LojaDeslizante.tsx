@@ -6,6 +6,7 @@ import type { StoreProduct } from '@/lib/wordpress/store'
 import { calcularDesconto } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
 import { trackLojaDeslizanteFechada, trackProductClick } from '@/lib/analytics'
+import { Preco } from '@/components/ui/Preco'
 
 const LOJAS: Record<string, string> = { shopee: 'Shopee', amazon: 'Amazon', mercadolivre: 'Mercado Livre', magalu: 'Magalu', shein: 'Shein' }
 const CHAVE = 'hh_loja_deslizante_fechada'
@@ -92,7 +93,7 @@ export function LojaDeslizante({ product, bloco, contexto, mensagem = 'Gostou do
                     <span className="mt-2 block text-[17px] font-black leading-snug">{mensagem}</span>
                     <span className="mt-1.5 line-clamp-2 block text-[13px] leading-snug text-muted">{nome}</span>
                     <span className="mt-3 flex items-baseline gap-2">
-                        {acf.price && <span className="text-[26px] font-black leading-none">{acf.price}</span>}
+                        {acf.price && <span className="text-[26px] font-black leading-none"><Preco valor={acf.price} /></span>}
                         {acf.original_price && desconto !== null && <span className="text-[13px] text-muted line-through">{acf.original_price}</span>}
                     </span>
                     <span className="mt-4 flex items-center justify-center gap-2 rounded-lg bg-accent px-4 py-3 text-[14px] font-black text-white transition-[filter] group-hover:brightness-110">

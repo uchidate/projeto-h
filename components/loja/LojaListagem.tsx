@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { getGroupsByIds } from '@/lib/wordpress/groups'
 import { stripHtml } from '@/lib/utils'
 import Link from '@/components/i18n/LocalizedLink'
-import { getStoreProducts, STORE_LABELS, CATEGORY_LABELS, formatCategory, calcularDesconto } from '@/lib/wordpress/store'
+import { getStoreProductsDaLoja, STORE_LABELS, CATEGORY_LABELS, formatCategory, calcularDesconto } from '@/lib/wordpress/store'
 import { ordenarPrateleira, ordenarCategorias } from '@/lib/wordpress/store-ranking'
 import { contarOfertasEQuedas, filtrarLoja, montarHref, type ChaveFiltroLoja, type ParamsLoja } from '@/lib/wordpress/store-filtro'
 import { StoreCard } from '@/components/ui/StoreCard'
@@ -14,6 +14,7 @@ import { LojaClique } from '@/components/ui/LojaClique'
 import { VitrineVista } from '@/components/ui/VitrineVista'
 import { SITE_URL, SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
 import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { Preco } from '@/components/ui/Preco'
 
 /** Por categoria na /loja sem filtro: os mais clicados primeiro; o resto fica em "Ver todos" (a página chegava a ~31 mil px no celular). */
 const ITENS_POR_CATEGORIA = 12
@@ -38,7 +39,7 @@ export type SearchParams = Promise<ParamsLoja>
 
 export async function LojaListagem({ searchParams }: { searchParams: SearchParams }) {
     const sp = await searchParams
-    const [allProducts, productLinks] = await Promise.all([getStoreProducts(), getProductLinksMap()])
+    const [allProducts, productLinks] = await Promise.all([getStoreProductsDaLoja(), getProductLinksMap()])
 
     // Filtrar ocultos
     const products = allProducts.filter(p => !p.acf.is_hidden)
@@ -149,7 +150,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
                                     )}
                                     {p.acf.price && (
                                         <span className="absolute inset-x-0 bottom-0 translate-y-full bg-foreground/90 px-1 py-1 text-center font-mono text-[10px] font-black text-background transition-transform duration-200 group-hover:translate-y-0">
-                                            {p.acf.price}
+                                            <Preco valor={p.acf.price} />
                                         </span>
                                     )}
                                 </LojaClique>

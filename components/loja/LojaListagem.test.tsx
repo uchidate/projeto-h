@@ -11,7 +11,7 @@ const { getStoreProducts, getGroupsByIds, getProductLinksMap } = vi.hoisted(() =
 
 vi.mock('@/lib/wordpress/store', async (importOriginal) => ({
     ...(await importOriginal<typeof import('@/lib/wordpress/store')>()),
-    getStoreProducts,
+    getStoreProductsDaLoja: getStoreProducts,
 }))
 // Sem ranking de cliques: a ordem sai só dos critérios fixos (preço, destaque, desconto, posição).
 vi.mock('@/lib/wordpress/ranking-remoto', () => ({
