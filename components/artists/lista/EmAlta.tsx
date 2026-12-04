@@ -15,9 +15,9 @@ export function EmAlta({ artistas, verTodos, grupos = {} }: { artistas: WPArtist
     const t = useTranslations('client.artistsLista')
     if (artistas.length === 0) return null
     return (
-        <section aria-labelledby="em-alta-titulo" data-bloco="lista-em-alta" className="page-wrap pb-8 pt-6 sm:pb-10">
+        <section aria-labelledby="em-alta-titulo" data-bloco="lista-em-alta" className="page-wrap pb-6 pt-3 sm:pb-10 sm:pt-6">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 id="em-alta-titulo" className={`${SERIF} text-[28px] font-semibold leading-tight sm:text-[38px]`}>{t('trendingNow')}</h2>
+                <h2 id="em-alta-titulo" className={`${SERIF} text-[22px] font-semibold leading-tight sm:text-[38px]`}>{t('trendingNow')}</h2>
                 <a href={verTodos} className="text-[13px] font-semibold text-accent sm:text-[14px]">{t('seeAll')}</a>
             </div>
             <ul className="-mx-4 mt-5 flex gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:mt-7 sm:grid sm:grid-cols-4 sm:gap-4 lg:grid-cols-8 sm:overflow-visible sm:px-0">

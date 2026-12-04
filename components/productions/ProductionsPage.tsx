@@ -42,7 +42,7 @@ interface Props {
 }
 
 const SERIF = 'font-[family-name:var(--font-playfair)]'
-const H2 = `${SERIF} text-[26px] font-semibold leading-tight sm:text-[32px]`
+const H2 = `${SERIF} text-[22px] font-semibold leading-tight sm:text-[32px]`
 const TIPOS = ['drama', 'movie', 'special', 'variety'] as const
 
 const chip = (ativo: boolean) =>
@@ -86,21 +86,23 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
             <RastreioDeFiltros listagem="producoes" filtros={['genre', 'platform', 'type', 'order', 'page', 'search']} />
 
             {/* ── Topo: título, busca e tipo numa faixa só; gênero e plataforma logo abaixo ── */}
-            <section className="page-wrap pb-2 pt-6 sm:pt-7" data-bloco="lista-topo">
-                <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:gap-7">
-                    <h1 className={`${SERIF} whitespace-nowrap text-[34px] font-bold leading-none sm:text-[44px]`}>
+            <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
+                    <h1 className={`${SERIF} whitespace-nowrap text-[26px] font-bold leading-none sm:text-[44px]`}>
                         {t('heading')}<span className="sr-only">{t('headingSr')}</span><span className="text-accent">.</span>
-                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted sm:text-[14px]">{numero(total)}</span>
+                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{numero(total)}</span>
                     </h1>
-                    <SearchInput placeholder={t('searchPlaceholder')} current={search} className="!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[560px] lg:flex-1" />
-                    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0" role="group" aria-label={t('typeAria')}>
+                    <div className="min-w-[150px] flex-1 lg:contents">
+                        <SearchInput placeholder={t('searchPlaceholder')} current={search} className="!h-11 sm:!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[560px] lg:flex-1" />
+                    </div>
+                    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 max-lg:basis-[calc(100%+2rem)] max-sm:[&>*]:h-9 max-sm:[&>*]:text-[13px] lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0" role="group" aria-label={t('typeAria')}>
                         <Link href={buildHref({ type: undefined, genre: undefined, platform: undefined, page: '1' })} className={chip(!currentType)}>{t('all')}</Link>
                         {TIPOS.map(tipo => (
                             <Link key={tipo} href={buildHref({ type: tipo, page: '1' })} className={chip(currentType === tipo)}>{t(`types.${tipo}`)}</Link>
                         ))}
                     </div>
                 </div>
-                <div className="mt-3.5 flex flex-wrap items-center gap-2">
+                <div className="mt-2 flex flex-wrap items-center gap-2 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:[&_select]:h-8 max-sm:[&_select]:max-w-[120px] max-sm:[&_select]:text-[13px] sm:mt-3.5">
                     <ProductionsFilterSelects genres={genres} platforms={platforms} currentGenre={currentGenre} currentPlatform={currentPlatform} />
                 </div>
             </section>
@@ -109,7 +111,7 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
 
             {/* ── Em alta ── */}
             {inicio && emAlta.length > 0 && (
-                <section className="page-wrap pt-8" data-bloco="lista-em-alta">
+                <section className="page-wrap pt-4 sm:pt-8" data-bloco="lista-em-alta">
                     <h2 className={H2}>{t('trending')}</h2>
                     <ul className="-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:grid-cols-8 lg:gap-4">
                         {emAlta.slice(0, 16).map((p, i) => (

@@ -11,7 +11,7 @@ export function AniversariosSemana({ itens }: { itens: AniversarianteSemana[] })
     return (
         <section aria-labelledby="aniversarios-titulo" data-bloco="lista-aniversarios" className="page-wrap pb-8 pt-2 sm:pb-10">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 id="aniversarios-titulo" className={`${SERIF} text-[26px] font-semibold leading-tight sm:text-[32px]`}>
+                <h2 id="aniversarios-titulo" className={`${SERIF} text-[22px] font-semibold leading-tight sm:text-[32px]`}>
                     <span className="sm:hidden">{t('birthdaysShort')}</span><span className="hidden sm:inline">{t('birthdaysWeek')}</span>
                 </h2>
                 <Link href="/artists/birthdays" className="text-[13px] font-semibold text-accent sm:text-[14px]">{t('seeAll')}</Link>

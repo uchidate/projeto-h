@@ -194,17 +194,17 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
 
             {/* ── Header ──────────────────────────────────────── */}
             <div className="border-b border-border/40">
-                <div className="page-wrap py-6 sm:py-10">
-                    <div className="mt-4">
-                        <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1">Entretenimento</p>
-                        <h1 className="text-[28px] sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
-                            Agências K-Pop
+                <div className="page-wrap flex items-center gap-3 py-3 sm:block sm:py-10">
+                    <div className="shrink-0 sm:mt-4">
+                        <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1 max-sm:hidden">Entretenimento</p>
+                        <h1 className="text-[22px] sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
+                            Agências<span className="max-sm:sr-only"> K-Pop</span>
                         </h1>
-                        <p className="text-[14px] text-muted mt-2 max-w-lg">
+                        <p className="text-[14px] text-muted mt-2 max-w-lg max-sm:hidden">
                             As empresas por trás dos maiores artistas e grupos da Coreia do Sul — das Big 4 às independentes.
                         </p>
                     </div>
-                    <div className="mt-5 flex flex-col gap-3 sm:flex-row sm:items-center">
+                    <div className="flex min-w-0 flex-1 flex-col gap-3 sm:mt-5 sm:flex-row sm:items-center">
                         <form method="get" action="/agencies" className="flex gap-2">
                             {type && type !== 'all' && <input type="hidden" name="type" value={type} />}
                             {sortBy && sortBy !== 'roster' && <input type="hidden" name="sortBy" value={sortBy} />}
@@ -215,12 +215,12 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                                 name="search"
                                 defaultValue={search}
                                 placeholder="Buscar agência..."
-                                className="h-9 w-full max-w-xs rounded-md border border-border bg-surface px-3 text-[13px] placeholder:text-muted/60 focus:border-foreground focus:outline-hidden"
+                                className="h-10 w-full min-w-0 max-w-xs max-sm:max-w-none sm:h-9 rounded-md border border-border bg-surface px-3 text-[13px] placeholder:text-muted/60 focus:border-foreground focus:outline-hidden"
                             />
-                            <button type="submit" className="h-9 shrink-0 rounded-md bg-foreground px-3 text-[12px] font-bold text-background">Buscar</button>
+                            <button type="submit" className="h-9 shrink-0 rounded-md bg-foreground px-3 text-[12px] font-bold text-background max-sm:sr-only">Buscar</button>
                         </form>
                         {sorted.length > 0 && (
-                            <p className="shrink-0 font-mono text-[11px] text-muted" aria-live="polite">
+                            <p className="shrink-0 font-mono text-[11px] text-muted max-sm:sr-only" aria-live="polite">
                                 {sorted.length} {sorted.length === 1 ? 'agência encontrada' : 'agências encontradas'}
                             </p>
                         )}
@@ -228,14 +228,15 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                 </div>
             </div>
 
+            <div className="flex flex-col">
             {!search && type === 'all' && sortBy === 'roster' && (
-                <div className="page-wrap pt-6">
+                <div className="page-wrap pt-6 max-sm:order-last max-sm:pb-8 max-sm:pt-0">
                     <QuizWidget category="k-pop" title="Sabe de qual agência é cada grupo?" description="Teste seu conhecimento sobre as empresas do K-Pop" />
                 </div>
             )}
 
             {/* ── Content ─────────────────────────────────────── */}
-            <div className="page-wrap py-8 space-y-10">
+            <div className="page-wrap space-y-10 py-4 sm:py-8">
                 {sorted.length === 0 ? (
                     <div className="flex flex-col items-center py-20 text-center">
                         <Building2 size={48} className="text-muted/20 mb-4" />
@@ -311,6 +312,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                         )}
                     </>
                 )}
+            </div>
             </div>
         </>
     )

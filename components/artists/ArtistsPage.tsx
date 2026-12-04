@@ -194,13 +194,13 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
             }} />
 
             {/* ── Topo: título, busca e atalhos por atuação numa faixa só ── */}
-            <section className="page-wrap pb-2 pt-6 sm:pt-7" data-bloco="lista-topo">
-                <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:gap-7">
-                    <h1 className={`${SERIF} whitespace-nowrap text-[34px] font-bold leading-none sm:text-[44px]`}>
+            <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
+                    <h1 className={`${SERIF} whitespace-nowrap text-[26px] font-bold leading-none sm:text-[44px]`}>
                         {t('heading')}<span className="sr-only">{t('headingSr')}</span><span className="text-accent">.</span>
-                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted sm:text-[14px]">{numero(total)}</span>
+                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{numero(total)}</span>
                     </h1>
-                    <div className="flex h-12 w-full min-w-0 items-center gap-3 border border-border-strong bg-surface px-4 transition-colors focus-within:border-foreground lg:max-w-[560px] lg:flex-1">
+                    <div className="flex h-11 min-w-[150px] flex-1 items-center gap-2 border border-border-strong bg-surface px-3 sm:h-12 sm:gap-3 sm:px-4 transition-colors focus-within:border-foreground lg:max-w-[560px] lg:flex-1">
                         <Search className="h-[18px] w-[18px] shrink-0 text-muted" />
                         <input
                             ref={campoBusca}
@@ -217,7 +217,7 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
                             </button>
                         )}
                     </div>
-                    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0" role="group" aria-label={t('shortcutsAria')}>
+                    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 max-lg:basis-[calc(100%+2rem)] max-sm:[&>*]:h-9 max-sm:[&>*]:text-[13px] lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0" role="group" aria-label={t('shortcutsAria')}>
                         <button type="button" onClick={() => setRoleVal('')} aria-pressed={roleVal === ''} className={chip(roleVal === '')}>{t('all')}</button>
                         {ROLE_OPTIONS.map(o => (
                             <button key={o.value} type="button" onClick={() => setRoleVal(roleVal === o.value ? '' : o.value)} aria-pressed={roleVal === o.value} className={chip(roleVal === o.value)}>{o.label}</button>
