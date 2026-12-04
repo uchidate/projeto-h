@@ -247,7 +247,8 @@
       "revision": "Last reviewed",
       "sources": "Sources cited",
       "references": "{count, plural, one {# reference} other {# references}}",
-      "outlets": "{count, plural, one {# outlet} other {# outlets}}"
+      "outlets": "{count, plural, one {# outlet} other {# outlets}}",
+      "listTitle": "References"
     },
     "bio": {
       "ageAtDeath": "Died at {age}",

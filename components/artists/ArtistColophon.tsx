@@ -12,10 +12,13 @@ export function ArtistColophon({ artist, name, accent }: { artist: WPArtist; nam
     const locale = useLocale()
     const acf = artist.acf ?? {}
 
-    const sourceUrls = [
+    // Só http(s): o campo vem do CMS e vira href.
+    const references = (acf.references ?? []).filter(ref => /^https?:\/\//.test(ref.url ?? ''))
+    const cited = [
         ...(acf.story_chapters ?? []).map(chapter => chapter.source_url),
         ...(acf.key_metrics ?? []).map(metric => metric.source_url),
     ].filter((url): url is string => Boolean(url))
+    const sourceUrls = [...cited, ...references.map(ref => ref.url).filter(url => !cited.includes(url))]
 
     const outlets = new Set<string>()
     for (const url of sourceUrls) {
@@ -52,6 +55,20 @@ export function ArtistColophon({ artist, name, accent }: { artist: WPArtist; nam
                         </div>
                     )}
                 </dl>
+                {references.length > 0 && (
+                    <div className="mt-5">
+                        <h2 className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted">{t('colophon.listTitle')}</h2>
+                        <ol className="mt-2 max-w-[62ch] list-decimal pl-5 text-[13px] leading-[1.7] text-muted">
+                            {references.map(ref => (
+                                <li key={ref.url}>
+                                    <a href={ref.url} target="_blank" rel="noopener noreferrer nofollow" className="break-words underline underline-offset-2 hover:text-foreground">
+                                        {ref.title || new URL(ref.url).hostname.replace(/^www\./, '')}
+                                    </a>
+                                </li>
+                            ))}
+                        </ol>
+                    </div>
+                )}
                 {outlets.size > 0 && (
                     <p className="mt-4 max-w-[62ch] text-[12px] leading-[1.7] text-muted">
                         {t('colophonNote', { name, outlets: [...outlets].sort().join(', ') })}

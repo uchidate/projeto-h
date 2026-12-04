@@ -214,6 +214,8 @@ export type WPArtist = {
         bio_quote_text?: string
         bio_quote_author?: string
         bio_quote_context?: string
+        /** Fontes consultadas, listadas no fim da página do artista. */
+        references?: Array<{ title: string; url: string }>
         story_chapters?: Array<{
             period: string
             title: string
