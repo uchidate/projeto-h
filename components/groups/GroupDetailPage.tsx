@@ -226,6 +226,11 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
                 debutYear={year}
                 yearsActive={yearsActive}
                 totalMembers={activeCount > 0 ? activeCount : members.length}
+                temClipes={model.videoList.length > 0}
+                rostos={activeMembers.flatMap(m => {
+                    const foto = getWPImage(m._embedded, m.featured_image_url)?.src
+                    return foto ? [{ slug: m.slug, nome: stripHtml(m.title?.rendered ?? ''), foto }] : []
+                })}
             />
 
             <GroupFichaC
