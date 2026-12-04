@@ -84,6 +84,7 @@ export function StoreCard({ product, compact = false, linha = false, contexto = 
                         <div className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5">
                             {acf.price && <span className="whitespace-nowrap text-[18px] font-black tracking-tight text-foreground">{acf.price}</span>}
                             {acf.original_price && <span className="whitespace-nowrap text-[11px] text-muted line-through">{acf.original_price}</span>}
+                            {product.precoVistoEm && <span className="whitespace-nowrap text-[11px] text-muted">visto em {product.precoVistoEm}</span>}
                         </div>
                     )}
                     {vendidos ? <span className="mt-0.5 truncate text-[11px] font-medium text-muted">{vendidos} vendidos</span> : null}
@@ -112,6 +113,7 @@ export function StoreCard({ product, compact = false, linha = false, contexto = 
                 <div className="min-w-0 flex-1">
                     <p className="line-clamp-3 text-[13px] font-semibold leading-snug text-foreground">{name}</p>
                     {acf.price && <p className="mt-1 text-sm font-black text-foreground">{acf.price}</p>}
+                    {product.precoVistoEm && <p className="text-[11px] text-muted">visto em {product.precoVistoEm}</p>}
                     <span className={`mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide ${cfg.bg} ${cfg.textColor}`}>
                         {cfg.label}
                     </span>
@@ -181,6 +183,7 @@ export function StoreCard({ product, compact = false, linha = false, contexto = 
                 <div className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5">
                     {acf.price && <span className="whitespace-nowrap text-[17px] font-black tracking-tight text-foreground sm:text-[18px]">{acf.price}</span>}
                     {acf.original_price && <span className="whitespace-nowrap text-[11px] text-muted line-through">{acf.original_price}</span>}
+                    {product.precoVistoEm && <span className="whitespace-nowrap text-[11px] text-muted">visto em {product.precoVistoEm}</span>}
                 </div>
             )}
             {/* Altura reservada só a partir do sm, onde a grade alinha os cartões; no celular a faixa rola de lado e o espaço vazio só alongava o cartão. */}
