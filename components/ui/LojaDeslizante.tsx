@@ -74,33 +74,32 @@ export function LojaDeslizante({ product, bloco, contexto }: { product?: StorePr
     const loja = LOJAS[acf.store ?? ''] ?? 'Loja parceira'
     return (
         <aside ref={cartao} data-bloco={bloco} aria-label="Achado da loja" aria-hidden={sobreAnuncio || undefined} inert={sobreAnuncio || undefined}
-            className={`${sobreAnuncio ? 'pointer-events-none invisible' : ''} fixed bottom-6 left-6 z-40 w-[300px] animate-in slide-in-from-bottom-4 fade-in rounded-xl border border-border bg-surface shadow-[0_12px_40px_rgb(0_0_0/0.22)] duration-300`}>
-            <button type="button" onClick={fechar} aria-label="Fechar" className="absolute right-1.5 top-1.5 z-10 flex h-7 w-7 items-center justify-center rounded-full text-muted transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-background hover:text-foreground">
+            className={`${sobreAnuncio ? 'pointer-events-none invisible' : ''} fixed bottom-6 left-6 z-40 w-[320px] animate-in slide-in-from-bottom-4 fade-in overflow-hidden rounded-xl border-2 border-accent bg-surface shadow-[0_14px_40px_rgb(233_21_98/0.35)] duration-300`}>
+            <button type="button" onClick={fechar} aria-label="Fechar" className="absolute right-1.5 top-1 z-10 flex h-7 w-7 items-center justify-center rounded-full text-white transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-white/20">
                 <X size={14} aria-hidden />
             </button>
-            <a href={url} target="_blank" rel="noopener noreferrer sponsored" className="group block p-3"
+            <a href={url} target="_blank" rel="noopener noreferrer sponsored" className="group block"
                 onClick={() => trackProductClick({ productId: product.id, store: acf.store ?? 'outro', contexto })}>
-                <span className="block pr-7 font-mono text-[10px] font-black uppercase tracking-[0.14em]">
-                    <span className="text-accent">Achado da loja</span>
-                    <span className="text-foreground-subtle"> · {loja}</span>
+                <span className="block bg-linear-to-r from-[#e91562] to-[#ff246e] py-2.5 pl-3 pr-10 font-mono text-[11px] font-black uppercase tracking-[0.14em] text-white">
+                    Achado da loja · {loja}
                 </span>
-                <span className="mt-2 flex gap-3">
-                    <span className="relative block h-[88px] w-[88px] shrink-0 overflow-hidden rounded-lg bg-background">
-                        {acf.image_url && <Image src={acf.image_url} alt={nome} fill sizes="88px" className="object-cover transition-transform duration-300 group-hover:scale-105" />}
+                <span className="flex gap-3 px-3 pt-3">
+                    <span className="relative block h-[96px] w-[96px] shrink-0 overflow-hidden rounded-lg bg-background">
+                        {acf.image_url && <Image src={acf.image_url} alt={nome} fill sizes="96px" className="object-cover transition-transform duration-300 group-hover:scale-105" />}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col justify-between">
                         <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-foreground">{nome}</span>
                         <span className="flex flex-wrap items-baseline gap-x-1.5">
-                            {acf.price && <span className="text-[20px] font-black leading-none"><Preco valor={acf.price} /></span>}
-                            {desconto !== null && <span className="text-[11px] font-black text-accent">-{desconto}%</span>}
+                            {acf.price && <span className="text-[24px] font-black leading-none text-accent"><Preco valor={acf.price} /></span>}
+                            {desconto !== null && <span className="rounded bg-accent px-1.5 py-0.5 text-[11px] font-black text-white">-{desconto}%</span>}
                             {acf.original_price && desconto !== null && <span className="text-[11px] text-muted line-through">{acf.original_price}</span>}
-                        </span>
-                        <span className="flex items-center gap-1.5 text-[12px] font-black text-accent group-hover:underline">
-                            Ver oferta <ExternalLink size={12} aria-hidden />
                         </span>
                     </span>
                 </span>
-                <span className="mt-2 block text-[10px] text-foreground-subtle">Link de afiliado: o HallyuHub pode receber comissão.</span>
+                <span className="mx-3 mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#e91562] py-2.5 text-[14px] font-black text-white transition-[filter] group-hover:brightness-110">
+                    Ver oferta <ExternalLink size={14} aria-hidden />
+                </span>
+                <span className="block px-3 py-2 text-center text-[10px] text-foreground-subtle">Link de afiliado: o HallyuHub pode receber comissão.</span>
             </a>
         </aside>
     )
