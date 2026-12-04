@@ -8,6 +8,7 @@ import { stripHtml } from '@/lib/utils'
 import { trackProductClick } from '@/lib/analytics'
 import type { ProductLink } from '@/lib/wordpress/productLinks'
 import { zoomDaFoto } from '@/lib/wordpress/fotoDeRevendedora'
+import { Preco } from '@/components/ui/Preco'
 
 export const STORE_CONFIG: Record<string, { label: string; color: string; bg: string; textColor: string; stripe: string }> = {
     shopee:       { label: 'Shopee',        color: 'text-orange-500', bg: 'bg-orange-700',  textColor: 'text-white', stripe: 'bg-orange-600' },
@@ -82,7 +83,7 @@ export function StoreCard({ product, compact = false, linha = false, contexto = 
                     <span className="mt-1 line-clamp-3 text-[14px] font-bold leading-tight text-foreground group-hover:text-accent sm:text-[15px]">{name}</span>
                     {(acf.price || acf.original_price) && (
                         <div className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5">
-                            {acf.price && <span className="whitespace-nowrap text-[18px] font-black tracking-tight text-foreground">{acf.price}</span>}
+                            {acf.price && <span className="whitespace-nowrap text-[18px] font-black tracking-tight text-foreground"><Preco valor={acf.price} /></span>}
                             {acf.original_price && <span className="whitespace-nowrap text-[11px] text-muted line-through">{acf.original_price}</span>}
                             {product.precoVistoEm && <span className="whitespace-nowrap text-[11px] text-muted">visto em {product.precoVistoEm}</span>}
                         </div>
@@ -112,7 +113,7 @@ export function StoreCard({ product, compact = false, linha = false, contexto = 
                 </div>
                 <div className="min-w-0 flex-1">
                     <p className="line-clamp-3 text-[13px] font-semibold leading-snug text-foreground">{name}</p>
-                    {acf.price && <p className="mt-1 text-sm font-black text-foreground">{acf.price}</p>}
+                    {acf.price && <p className="mt-1 text-sm font-black text-foreground"><Preco valor={acf.price} /></p>}
                     {product.precoVistoEm && <p className="text-[11px] text-muted">visto em {product.precoVistoEm}</p>}
                     <span className={`mt-1 inline-flex items-center gap-1 px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide ${cfg.bg} ${cfg.textColor}`}>
                         {cfg.label}
@@ -181,7 +182,7 @@ export function StoreCard({ product, compact = false, linha = false, contexto = 
             </span>
             {(acf.price || acf.original_price) && (
                 <div className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5">
-                    {acf.price && <span className="whitespace-nowrap text-[17px] font-black tracking-tight text-foreground sm:text-[18px]">{acf.price}</span>}
+                    {acf.price && <span className="whitespace-nowrap text-[17px] font-black tracking-tight text-foreground sm:text-[18px]"><Preco valor={acf.price} /></span>}
                     {acf.original_price && <span className="whitespace-nowrap text-[11px] text-muted line-through">{acf.original_price}</span>}
                     {product.precoVistoEm && <span className="whitespace-nowrap text-[11px] text-muted">visto em {product.precoVistoEm}</span>}
                 </div>

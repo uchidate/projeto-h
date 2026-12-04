@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { trackProductClick } from '@/lib/analytics'
 import { stripHtml } from '@/lib/utils'
 import type { StoreProduct } from '@/lib/wordpress/store'
+import { Preco } from '@/components/ui/Preco'
 
 /** Produto pequeno da prateleira de uma editoria: foto, nome e preço; o clique vai ao marketplace e é medido. */
 export function HomeProdutoMini({ product, contexto }: { product: StoreProduct; contexto: string }) {
@@ -18,7 +19,7 @@ export function HomeProdutoMini({ product, contexto }: { product: StoreProduct; 
                 <Image src={acf.image_url} alt={nome} fill sizes="(max-width: 1024px) 45vw, 12vw" className="object-contain" />
             </span>
             <span className="mt-1.5 line-clamp-2 block text-[11px] font-semibold leading-snug text-foreground group-hover:text-accent">{nome}</span>
-            <span className="mt-0.5 block text-[12px] font-black text-accent">{acf.price}</span>
+            <span className="mt-0.5 block text-[12px] font-black text-accent"><Preco valor={acf.price} /></span>
         </a>
     )
 }

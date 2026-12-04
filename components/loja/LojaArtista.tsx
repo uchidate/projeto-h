@@ -4,7 +4,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
 import { ExternalLink, ShoppingBag } from 'lucide-react'
 import { getArtistBySlug } from '@/lib/wordpress/artists'
-import { getStoreProductsByArtistId } from '@/lib/wordpress/store'
+import { getStoreProductsByArtistId, getStoreProductsDaLoja } from '@/lib/wordpress/store'
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
 import { StoreCard } from '@/components/ui/StoreCard'
 import { SITE_URL, SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
@@ -34,7 +34,7 @@ export default async function LojaArtistaPage({ params }: { params: Params }) {
 
     const name = stripHtml(artist.title.rendered)
     const img = getWPImage(artist._embedded, artist.featured_image_url, name)
-    const produtos = ordenarPrateleira(await getStoreProductsByArtistId(artist.id), `loja_artista:${slug}`)
+    const produtos = ordenarPrateleira(await getStoreProductsByArtistId(artist.id, getStoreProductsDaLoja), `loja_artista:${slug}`)
 
     return (
         <main className="min-h-dvh bg-background pb-20">

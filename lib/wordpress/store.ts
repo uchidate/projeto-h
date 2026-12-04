@@ -133,7 +133,8 @@ export function marcarPrecoAntigo(p: StoreProduct, agora = Date.now()): StorePro
     return { ...p, precoVistoEm: `${dia}/${mes}`, acf: { ...p.acf, original_price: null, price_history: null } }
 }
 
-export async function getStoreProducts(): Promise<StoreProduct[]> {
+/** Todos os produtos, de qualquer loja. Só para as páginas da loja; o resto do site usa getStoreProducts. */
+export async function getStoreProductsDaLoja(): Promise<StoreProduct[]> {
     // Toda rota que ordena prateleira lê os produtos antes; aqui o ranking remoto já fica em memória
     // para o ordenarPrateleira (síncrono) usar. Não lança: falha mantém o ranking anterior ou o arquivo.
     await garantirRankingRemoto()
@@ -151,16 +152,29 @@ export async function getStoreProducts(): Promise<StoreProduct[]> {
         )
         items.push(...next.items)
     }
-    return items.map(p => marcarPrecoAntigo(p))
+    return items.map(p => semQuedaEmFaixa(marcarPrecoAntigo(p)))
 }
 
-export async function getStoreProductsByGroupId(groupId: number): Promise<StoreProduct[]> {
-    const products = await getStoreProducts()
+/** Preço "a partir de" é o da variação mais barata: ela sai e volta de estoque, e isso não é queda de preço. */
+function semQuedaEmFaixa(p: StoreProduct): StoreProduct {
+    return /^a partir de /i.test(p.acf.price ?? '') ? { ...p, acf: { ...p.acf, original_price: null, price_history: null } } : p
+}
+
+/**
+ * Produtos das vitrines fora da loja: só Shopee (decisão do dono, 2026-12-03: o Mercado Livre
+ * não vinha convertendo em comissão e fica só nas páginas da loja).
+ */
+export async function getStoreProducts(): Promise<StoreProduct[]> {
+    return (await getStoreProductsDaLoja()).filter(p => p.acf.store === 'shopee')
+}
+
+export async function getStoreProductsByGroupId(groupId: number, ler = getStoreProducts): Promise<StoreProduct[]> {
+    const products = await ler()
     return products.filter(p => !p.acf.is_hidden && p.acf.related_group === groupId)
 }
 
-export async function getStoreProductsByArtistId(artistId: number): Promise<StoreProduct[]> {
-    const products = await getStoreProducts()
+export async function getStoreProductsByArtistId(artistId: number, ler = getStoreProducts): Promise<StoreProduct[]> {
+    const products = await ler()
     return products.filter(p => !p.acf.is_hidden && p.acf.related_artist === artistId)
 }
 

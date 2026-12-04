@@ -4,7 +4,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
 import { ExternalLink, ShoppingBag } from 'lucide-react'
 import { getGroupBySlug } from '@/lib/wordpress/groups'
-import { getStoreProductsByGroupId } from '@/lib/wordpress/store'
+import { getStoreProductsByGroupId, getStoreProductsDaLoja } from '@/lib/wordpress/store'
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
 import { StoreCard } from '@/components/ui/StoreCard'
 import { SITE_URL, SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
@@ -34,7 +34,7 @@ export default async function LojaGrupoPage({ params }: { params: Params }) {
 
     const name = stripHtml(group.title.rendered)
     const img = getWPImage(group._embedded, group.featured_image_url, name)
-    const produtos = ordenarPrateleira(await getStoreProductsByGroupId(group.id), `loja_grupo:${slug}`)
+    const produtos = ordenarPrateleira(await getStoreProductsByGroupId(group.id, getStoreProductsDaLoja), `loja_grupo:${slug}`)
 
     return (
         <main className="min-h-dvh bg-background pb-20">

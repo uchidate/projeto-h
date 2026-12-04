@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { formatCategory, getStoreProducts } from './store'
+import { formatCategory, getStoreProducts, getStoreProductsDaLoja } from './store'
 
 describe('formatCategory', () => {
     it('retorna o label conhecido pra uma categoria mapeada', () => {
@@ -35,7 +35,7 @@ describe('getStoreProducts', () => {
             json: async () => products,
             headers: new Headers({ 'X-WP-Total': '1', 'X-WP-TotalPages': '1' }),
         })
-        expect(await getStoreProducts()).toEqual(products)
+        expect(await getStoreProductsDaLoja()).toEqual(products)
     })
 
     it('retorna array vazio quando a API não responde um array (defesa contra resposta malformada do WP)', async () => {
