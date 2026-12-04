@@ -42,7 +42,8 @@ jobs:
               // visualizações) rodam desde 2026-11-21 num workflow só, em sequência: um limite cobre todas.
               // Cada passo grava algo que o site lê: ver ops/servidor/agenda.json no repositório de operação.
               'notas.yml': 2,              // diario   (0 6 * * *); semanais às segundas no mesmo run
-              'artist-discography.yml': 2, // diario   (45 6 * * *)  music_release
+              // A discografia (music_release) roda no servidor, sem agendamento aqui:
+              // quem cobra o resultado é o vigia (alerta DiscografiaParada).
               'exporta-deploy.yml': 2,     // diario + a cada deploy (deploy.prom)
               'performance.yml': 8,        // semanal  (Lighthouse CI)
             }
