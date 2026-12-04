@@ -557,7 +557,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                             <div data-bloco="artigo-sugerido" className="mx-4 mt-6 mb-4 sm:mx-6 sm:mt-8 lg:mx-8">
                                 {/* Passa a LISTA, nao o primeiro: a escolha final pula o que este
                                   * visitante ja leu, e isso so o navegador sabe. */}
-                                <BlogSuggestedNext candidatos={relatedPosts} stopAtId="blog-suggested-stop" />
+                                <BlogSuggestedNext candidatos={relatedPosts} />
                             </div>
                         )}
 
