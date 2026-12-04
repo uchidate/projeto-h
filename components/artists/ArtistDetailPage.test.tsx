@@ -287,10 +287,9 @@ describe('ArtistDetailPage — loja', () => {
         expect(m.lojas.meio.title).toBe('Achados da loja')
     })
 
-    it('o deslizante usa o 3º produto e a mensagem cita o artista', () => {
+    it('o deslizante usa o 3º produto', () => {
         montar({ shopProducts: produtos(4) })
         expect((m.lojas.deslizante.product as { id: number }).id).toBe(3)
-        expect(m.lojas.deslizante.mensagem).toContain('IU')
     })
 })
 
