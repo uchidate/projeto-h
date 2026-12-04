@@ -400,6 +400,9 @@ const nextConfig = {
             { source: '/artists/yoonchae-katseye', destination: '/artists/yoonchae-jeung', permanent: true },
             // 404 de leitor (busca 2026-11-17): IU vive na ficha lee-ji-eun; /calendar é o /calendario.
             { source: '/artists/iu', destination: '/artists/lee-ji-eun', permanent: true },
+            // Duas fichas da Yoon (STAYC), fundidas em 2026-12-03.
+            { source: '/artists/sim-ja-yoon-stayc', destination: '/artists/yoon', permanent: true },
+            { source: '/:locale(en|es|ja)/artists/sim-ja-yoon-stayc', destination: '/:locale/artists/yoon', permanent: true },
             { source: '/calendar', destination: '/calendario', permanent: true },
             // Os mesmos apelidos de artista em inglês e espanhol: /en/artists/iu dava 404 (busca
             // 2026-11-18) com /en/artists/lee-ji-eun no ar. O segmento /artists é igual nos três idiomas.
