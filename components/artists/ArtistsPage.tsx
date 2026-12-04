@@ -1,5 +1,6 @@
 'use client'
 
+import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { chipListagem } from '@/lib/ui/listagem'
 import { formatNumber } from '@/lib/i18n/format'
 import { LOCALE_META, DEFAULT_LOCALE } from '@/lib/i18n/config'
@@ -195,11 +196,12 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
             {/* ── Topo: título, busca e atalhos por atuação numa faixa só ── */}
             <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
-                    <h1 className={`${SERIF} whitespace-nowrap text-[26px] font-bold leading-none sm:text-[44px]`}>
+                    <h1 className={`${SERIF} whitespace-nowrap max-sm:sr-only text-[26px] font-bold leading-none sm:text-[44px]`}>
                         {t('heading')}<span className="sr-only">{t('headingSr')}</span><span className="text-accent">.</span>
                         <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{numero(total)}</span>
                     </h1>
-                    <div className="flex h-11 min-w-[150px] flex-1 items-center gap-2 border border-border-strong bg-surface px-3 sm:h-12 sm:gap-3 sm:px-4 transition-colors focus-within:border-foreground lg:max-w-[560px] lg:flex-1">
+                    <BuscaRecolhivel rotulo={t('searchAria')} aberta={Boolean(searchVal)} className="min-w-0 flex-1 lg:contents">
+                        <div className="flex h-11 min-w-0 flex-1 items-center gap-2 border border-border-strong bg-surface px-3 sm:h-12 sm:gap-3 sm:px-4 transition-colors focus-within:border-foreground lg:max-w-[560px] lg:flex-1">
                         <Search className="h-[18px] w-[18px] shrink-0 text-muted" />
                         <input
                             ref={campoBusca}
@@ -216,7 +218,8 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
                             </button>
                         )}
                     </div>
-                    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 max-lg:basis-[calc(100%+2rem)] max-sm:[&>*]:h-9 max-sm:[&>*]:text-[13px] lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0" role="group" aria-label={t('shortcutsAria')}>
+                    </BuscaRecolhivel>
+                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-[13px] lg:ml-auto lg:overflow-visible" role="group" aria-label={t('shortcutsAria')}>
                         <button type="button" onClick={() => setRoleVal('')} aria-pressed={roleVal === ''} className={chipListagem(roleVal === '')}>{t('all')}</button>
                         {ROLE_OPTIONS.map(o => (
                             <button key={o.value} type="button" onClick={() => setRoleVal(roleVal === o.value ? '' : o.value)} aria-pressed={roleVal === o.value} className={chipListagem(roleVal === o.value)}>{o.label}</button>

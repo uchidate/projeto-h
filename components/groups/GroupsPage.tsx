@@ -1,4 +1,5 @@
 import { formatNumber } from '@/lib/i18n/format'
+import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { DestaqueListagem } from '@/components/ui/DestaqueListagem'
 import { chipListagem, marcaSecao } from '@/lib/ui/listagem'
 import { getTranslations } from 'next-intl/server'
@@ -271,14 +272,14 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
             {/* ── Topo: título, busca e tipo numa faixa só; geração logo abaixo ── */}
             <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
-                    <h1 className={`${SERIF} whitespace-nowrap text-[26px] font-bold leading-none sm:text-[44px]`}>
+                    <h1 className={`${SERIF} whitespace-nowrap max-sm:sr-only text-[26px] font-bold leading-none sm:text-[44px]`}>
                         {t('groups')}<span className="sr-only">{t('groupsSr')}</span><span className="text-accent">.</span>
                         <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{numero(total)}</span>
                     </h1>
-                    <div className="min-w-[150px] flex-1 lg:contents">
+                    <BuscaRecolhivel rotulo={t('searchPlaceholder')} aberta={Boolean(search)} className="min-w-[150px] flex-1 lg:contents">
                         <SearchInput placeholder={t('searchPlaceholder')} current={search} className="!h-11 sm:!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[560px] lg:flex-1" />
-                    </div>
-                    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 max-lg:basis-[calc(100%+2rem)] max-sm:[&>*]:h-9 max-sm:[&>*]:text-[13px] lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0" role="group" aria-label={t('typeAria')}>
+                    </BuscaRecolhivel>
+                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-[13px] lg:ml-auto lg:overflow-visible" role="group" aria-label={t('typeAria')}>
                         <Link href={buildHref({ type: undefined, letter: undefined, page: '1' })} className={chipListagem(!type)}>{t('all')}</Link>
                         {TYPE_FILTERS.map(f => (
                             <Link key={f} href={buildHref({ type: f, letter: undefined, page: '1' })} className={chipListagem(type === f)}>{tipos[f]}</Link>

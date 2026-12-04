@@ -1,4 +1,5 @@
 import Link from '@/components/i18n/LocalizedLink'
+import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { chipListagem } from '@/lib/ui/listagem'
 import { BookOpen, Sparkles, ArrowRight } from 'lucide-react'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
@@ -192,16 +193,16 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                 breadcrumb, e um título grande aqui mexeria no layout. */}
             <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
-                    <h1 className="whitespace-nowrap font-[family-name:var(--font-playfair)] text-[26px] font-bold leading-none sm:text-[44px]">
+                    <h1 className="whitespace-nowrap max-sm:sr-only font-[family-name:var(--font-playfair)] text-[26px] font-bold leading-none sm:text-[44px]">
                         {currentCategoryLabel ?? t('articles')}
                         <span className="sr-only"> {tituloDoBlog({ categoria: currentCategoryLabel, tag: currentTag, busca: currentSearch }, t)}</span>
                         <span className="text-accent">.</span>
                         <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{formatNumber(total, undefined, locale)}</span>
                     </h1>
-                    <div className="min-w-[150px] flex-1 lg:contents">
+                    <BuscaRecolhivel rotulo={t('searchPlaceholder')} aberta={Boolean(currentSearch)} className="min-w-[150px] flex-1 lg:contents">
                         <SearchInput placeholder={t('searchPlaceholder')} param="search" current={currentSearch} className="!h-11 sm:!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[520px] lg:flex-1" />
-                    </div>
-                    <div className="-mx-4 flex gap-2 overflow-x-auto px-4 max-lg:basis-[calc(100%+2rem)] max-sm:[&>*]:h-9 max-sm:[&>*]:text-[13px] lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0" role="group" aria-label={t('categoriesAria')}>
+                    </BuscaRecolhivel>
+                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-[13px] lg:ml-auto lg:overflow-visible" role="group" aria-label={t('categoriesAria')}>
                         <Link href={tipo === 'guias' ? '/blog?tipo=guias' : '/blog'} className={chipListagem(!currentCategory)}>{t('all')}</Link>
                         {categoriasChip.map(c => (
                             <Link key={c.id} href={`/blog?category=${c.slug}`} className={chipListagem(currentCategory === c.slug)}>{c.name}</Link>

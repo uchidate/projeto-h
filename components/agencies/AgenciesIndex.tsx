@@ -1,4 +1,5 @@
 import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
+import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import Image from 'next/image'
@@ -193,9 +194,9 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
             </ResponsiveFilterBar>
 
             {/* ── Header ──────────────────────────────────────── */}
-            <div className="border-b border-border/40">
-                <div className="page-wrap flex items-center gap-3 py-3 sm:block sm:py-10">
-                    <div className="shrink-0 sm:mt-4">
+            <div className="relative z-10 border-b border-border/40 max-sm:has-[button[aria-expanded=false]]:-mb-12 max-sm:has-[button[aria-expanded=false]]:border-0 max-sm:has-[button[aria-expanded=false]]:pointer-events-none max-sm:[&_button]:pointer-events-auto">
+                <div className="page-wrap flex flex-wrap items-center justify-end gap-2 py-2 sm:block sm:py-10">
+                    <div className="max-sm:sr-only sm:mt-4">
                         <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1 max-sm:hidden">Entretenimento</p>
                         <h1 className="font-serif text-[26px] sm:text-[44px] font-bold leading-none">
                             Agências<span className="max-sm:sr-only"> K-Pop</span><span className="text-accent">.</span>
@@ -204,7 +205,8 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                             As empresas por trás dos maiores artistas e grupos da Coreia do Sul — das Big 4 às independentes.
                         </p>
                     </div>
-                    <div className="flex min-w-0 flex-1 flex-col gap-3 sm:mt-5 sm:flex-row sm:items-center">
+                    <BuscaRecolhivel rotulo="Buscar agência" aberta={Boolean(search)} className="min-w-0 sm:block">
+                    <div className="flex min-w-0 flex-col gap-3 sm:mt-5 sm:flex-row sm:items-center">
                         <form method="get" action="/agencies" className="flex gap-2">
                             {type && type !== 'all' && <input type="hidden" name="type" value={type} />}
                             {sortBy && sortBy !== 'roster' && <input type="hidden" name="sortBy" value={sortBy} />}
@@ -225,6 +227,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                             </p>
                         )}
                     </div>
+                    </BuscaRecolhivel>
                 </div>
             </div>
 
