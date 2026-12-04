@@ -34,7 +34,7 @@ async function HeroPost({ post, locale, primeiro = true, album }: { post: WPPost
         <div className="relative">
             <Link {...postLink(post.slug, locale)}
                 className="group relative block min-w-0 overflow-hidden border-b border-border">
-                <div className="relative aspect-video w-full">
+                <div className="relative aspect-video w-full max-lg:aspect-4/3">
                     {image ? (
                         <Image src={image.src} alt={image.alt || title} fill priority={primeiro} fetchPriority={primeiro ? 'high' : 'auto'}
                             sizes="(max-width: 1024px) 100vw, 46vw"
@@ -47,8 +47,8 @@ async function HeroPost({ post, locale, primeiro = true, album }: { post: WPPost
                 </div>
             </Link>
 
-            <div className="flex min-w-0 flex-col border-b border-border bg-background px-4 py-3 sm:px-6 lg:px-5 lg:py-6">
-                <div className="pointer-events-none absolute inset-x-0 top-0 flex aspect-video flex-col justify-end bg-linear-to-t from-black/85 via-black/35 to-transparent px-4 pb-4 lg:px-5 lg:pb-5">
+            <div className={`flex min-w-0 flex-col border-b border-border bg-background px-4 py-3 sm:px-6 lg:px-5 lg:py-6 ${album ? '' : 'max-lg:border-0 max-lg:p-0'}`}>
+                <div className="pointer-events-none absolute inset-x-0 top-0 flex aspect-video max-lg:aspect-4/3 flex-col justify-end bg-linear-to-t from-black/85 via-black/35 to-transparent px-4 pb-4 lg:px-5 lg:pb-5">
                 <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
                     <span className="text-white">{primeiro ? tc('capa') : tc('emDestaque')}</span>
                     <span className="text-white/50" aria-hidden="true">·</span>
@@ -69,7 +69,7 @@ async function HeroPost({ post, locale, primeiro = true, album }: { post: WPPost
                 {/* No celular a capa é só imagem, título e data: o resumo e o botão ficam para o desktop (imagem e título já são o link). */}
                 {excerpt && <p className="mt-3 hidden max-w-[58ch] text-[13px] leading-5 text-muted line-clamp-2 lg:block">{excerpt}</p>}
                 {album && <HeroAlbum album={album} slug={post.slug} locale={locale} />}
-                <div className={`flex flex-col gap-3 lg:mt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:border-t lg:border-border lg:pt-4 ${album ? 'mt-3' : ''}`}>
+                <div className={`flex flex-col gap-3 lg:mt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:border-t lg:border-border lg:pt-4 ${album ? 'mt-3' : 'max-lg:hidden'}`}>
                     <span className="min-w-0 truncate text-[11px] text-muted">{data}</span>
                     <Link {...postLink(post.slug, locale)}
                         className="hidden shrink-0 whitespace-nowrap border-b border-accent pb-0.5 font-mono text-[11px] font-black uppercase tracking-widest text-foreground transition-colors hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent lg:inline">
