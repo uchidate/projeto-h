@@ -207,7 +207,7 @@ export function ArtistFichaC({
 
     // Cantor com carreira solo de verdade: lançamentos, momentos e prêmios numa linha do tempo só.
     const lancamentos = lancamentosDe(discography)
-    const emMusica = !atorPrincipal && temCarreiraEmMusica(lancamentos)
+    const emMusica = temCarreiraEmMusica(lancamentos)
 
     const blocoPremios = (
         <>
@@ -302,7 +302,10 @@ export function ArtistFichaC({
     // Quem vive de atuação ganha "na tela" (linha do tempo + filmografia numa seção só); a faixa de marcos
     // e a tabela repetiam as mesmas obras.
     const obrasDaTela = obrasNaTela(productions)
-    const naTela = atorPrincipal && temCarreiraNaTela(obrasDaTela)
+    const naTela = temCarreiraNaTela(obrasDaTela)
+    // As duas seções convivem (idol que atua, atriz que canta); o papel principal só decide qual abre.
+    const abreNaTela = atorPrincipal && naTela
+    const abreEmMusica = !atorPrincipal && emMusica
     const grafias = naTela ? grafiasAlternativas(name) : []
 
     const blocoObras = naTela ? (
@@ -587,7 +590,7 @@ export function ArtistFichaC({
                 </div>
             </section>
 
-            {!naTela && !emMusica && blocoMapa}
+            {!abreNaTela && !abreEmMusica && blocoMapa}
 
             {quiz}
 
@@ -618,7 +621,7 @@ export function ArtistFichaC({
             )}
 
             {/* Mesma ordem das abas (lib/artists/abas.ts). Ator com "na tela": obras logo após a visão geral. */}
-            {naTela ? (
+            {abreNaTela ? (
                 <>
                     {blocoObras}
                     {!semAnuncio && <Anuncio placement="artist_apos_obras" />}
@@ -626,7 +629,7 @@ export function ArtistFichaC({
                     {lojaMeio && <div className="page-wrap my-8">{lojaMeio}</div>}
                     {blocoLer}{blocoMapa}{blocoUniverso}{blocoMusica}
                 </>
-            ) : emMusica ? (
+            ) : abreEmMusica ? (
                 <>
                     {blocoMusica}{blocoObras}{blocoPremios}{blocoCarreira}
                     {lojaMeio && <div className="page-wrap my-8">{lojaMeio}</div>}
