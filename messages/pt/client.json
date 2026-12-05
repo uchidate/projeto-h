@@ -195,7 +195,8 @@
     "menuButton": "Menu",
     "groupCatalog": "Catálogo",
     "groupRead": "Para ler",
-    "groupExplore": "Explorar"
+    "groupExplore": "Explorar",
+    "shopHint": "Produtos coreanos e de K-pop"
   },
   "auth": {
     "login": {
