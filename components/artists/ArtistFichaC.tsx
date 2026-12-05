@@ -21,6 +21,9 @@ import { GroupDiscography, type DiscographyAlbum } from '@/components/groups/Gro
 import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
 import { ArtistCarreira } from '@/components/artists/ArtistCarreira'
 import { PremiosSelos } from '@/components/artists/PremiosSelos'
+import { NaTela } from '@/components/artists/NaTela'
+import { obrasNaTela, temCarreiraNaTela } from '@/lib/artists/naTela'
+import { grafiasAlternativas } from '@/lib/seo/grafias'
 import { MarcosFaixa, temMarcosSuficientes, type Marco } from '@/components/artists/MarcosFaixa'
 import { ArtistAtalhos } from '@/components/artists/ArtistAtalhos'
 
@@ -108,6 +111,7 @@ export function ArtistFichaC({
     const locale = useLocale()
     const t = useTranslations('profile.artistC')
     const tp = useTranslations('profile')
+    const tc = useTranslations('client')
     const acf = artist.acf ?? {}
     const grupo = groups[0]
     const nomeGrupo = grupo ? stripHtml(grupo.title?.rendered ?? '') : null
@@ -159,6 +163,7 @@ export function ArtistFichaC({
         ator: atorPrincipalDaFicha, temMusica, musicas: videos.length + discography.length, obras: productions.length,
         premios: awards.length, temCarreira: fases.length > 0, temUniverso, grupo: grupo ? nomeGrupo ?? null : null,
         noticias: Math.min(3, relatedPosts.length),
+        naTela: atorPrincipalDaFicha && temCarreiraNaTela(obrasNaTela(productions)),
     }, nomesDasAbas(t))
 
     const atalhos = [
@@ -266,7 +271,20 @@ export function ArtistFichaC({
         </>
     )
 
-    const blocoObras = (
+    // Quem vive de atuação ganha "na tela" (linha do tempo + filmografia numa seção só); a faixa de marcos
+    // e a tabela repetiam as mesmas obras.
+    const obrasDaTela = obrasNaTela(productions)
+    const naTela = atorPrincipal && temCarreiraNaTela(obrasDaTela)
+    const grafias = naTela ? grafiasAlternativas(name) : []
+
+    const blocoObras = naTela ? (
+        <section id="obras" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
+            <div className={COL}>
+                <NaTela obras={obrasDaTela} accent={accent} kicker={t('marcosKicker')} titulo={tc('filmography.titleNamed', { name })}
+                    alternativas={grafias.length > 0 ? tc('filmography.alsoSpelled', { names: grafias.join(', ') }) : undefined} />
+            </div>
+        </section>
+    ) : (
         <>
             {/* Obras: as três de maior nota e o caminho para a lista inteira */}
             {productions.length > 0 && (
@@ -296,6 +314,83 @@ export function ArtistFichaC({
                         <summary className={`${BOTAO} list-none cursor-pointer`} style={{ borderColor: accent, color: accent }}>{t('seeAllWorks')}</summary>
                         <div className="mt-4">{nodes.filmografia}</div>
                     </details>
+                </Sec>
+            )}
+        </>
+    )
+
+    const blocoMapa = (
+        <>
+            {/* Mapa de conexões logo após a visão geral: converte ~21% de quem o vê, mas na 7ª seção só ~11% dos visitantes chegavam a ele (Umami, 30d, 2026-10). */}
+            {temMapa && (
+                <Sec id="mapa" kicker={t('mapKicker')} title={t('mapTitle', { name })}>
+                    <MapaConexoes centro={{ label: name, img: image?.src ?? null, href: `/artists/${artist.slug}`, tipo: 'artist' }} nos={nosMapa} accent={accent} ariaLabel={t('mapAria', { name })} textos={{ voltar: t('mapBack'), abrir: t('mapOpen', { name: '{name}' }) }} />
+                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[13px] text-muted">{t('mapHint')}</p>
+                </Sec>
+            )}
+        </>
+    )
+
+    const blocoUniverso = (
+        <>
+            {/* Universo: integrantes do grupo (quando há grupo) ou colegas do mesmo catálogo */}
+            {temUniverso && (
+                <Sec id="universo" kicker={t('universeKicker')} title={grupo ? t('insideGroup', { group: nomeGrupo ?? '' }) : t('alsoTitle')}>
+                    <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
+                        {membros.slice(0, grupo ? 11 : 3).map(r => {
+                            const foto = getWPImage(r._embedded, r.featured_image_url)
+                            const nome = stripHtml(r.title?.rendered ?? '')
+                            return (
+                                <li key={r.id}>
+                                    <Link href={`/artists/${r.slug}`} className="flex items-center gap-4 border border-border bg-surface p-4 hover:border-accent/60 sm:p-[18px]">
+                                        <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full text-[26px] font-bold" style={{ background: `linear-gradient(135deg, ${accent}, #5a2a6a)` }}>
+                                            {foto ? <Image src={foto.src} alt="" fill sizes="64px" className="object-cover object-top" /> : nome.charAt(0)}
+                                        </span>
+                                        <span><span className="block text-[16px] font-bold">{nome}</span><span className="mt-1 block text-[13px] text-muted">{t('seeProfile')}</span></span>
+                                    </Link>
+                                </li>
+                            )
+                        })}
+                        {grupo && (
+                            <li>
+                                <Link href={`/groups/${grupo.slug}`} className="flex items-center gap-4 border p-4 hover:opacity-90 sm:p-[18px]" style={{ borderColor: accent }}>
+                                    <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-[26px] font-bold text-[#0d0b0f]" style={{ background: accent }}>{(nomeGrupo ?? '').charAt(0)}</span>
+                                    <span><span className="block text-[16px] font-bold">{nomeGrupo}</span><span className="mt-1 block text-[13px]" style={{ color: accent }}>{t('groupPage')}</span></span>
+                                </Link>
+                            </li>
+                        )}
+                    </ul>
+                    {grupo && <Link href={`/groups/${grupo.slug}`} className={`${BOTAO} list-none`} style={{ borderColor: accent, color: accent }}>{t('exploreUniverse', { group: nomeGrupo ?? '' })}</Link>}
+                </Sec>
+            )}
+            {!semAnuncio && temUniverso && <Anuncio placement="artist_apos_universo" />}
+        </>
+    )
+
+    const blocoLer = (
+        <>
+            {/* Leitura */}
+            {temLer && (
+                <Sec id="ler" kicker={t('readKicker')} title={t('readTitle')}>
+                    <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
+                        {relatedPosts.slice(0, 3).map(p => {
+                            const capa = getWPImage(p._embedded, p.featured_image_url)
+                            return (
+                                <li key={p.id}>
+                                    <Link href={`/blog/${p.slug}`} className="group block h-full overflow-hidden border border-border bg-surface hover:border-accent/60">
+                                        <span className="relative block aspect-[16/9] overflow-hidden bg-background">
+                                            {capa && <Image src={capa.src} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />}
+                                        </span>
+                                        <span className="block p-5">
+                                            <span className="block text-[16px] font-bold leading-snug">{stripHtml(p.title?.rendered ?? '')}</span>
+                                            <span className="mt-1.5 block text-[13px] text-muted">{t('article')}</span>
+                                        </span>
+                                    </Link>
+                                </li>
+                            )
+                        })}
+                    </ul>
+                    <Link href={`/blog?search=${encodeURIComponent(name)}`} className={`${BOTAO} list-none`} style={{ borderColor: accent, color: accent }}>{t('seeAllArticles')}</Link>
                 </Sec>
             )}
         </>
@@ -464,17 +559,11 @@ export function ArtistFichaC({
                 </div>
             </section>
 
-            {/* Mapa de conexões logo após a visão geral: converte ~21% de quem o vê, mas na 7ª seção só ~11% dos visitantes chegavam a ele (Umami, 30d, 2026-10). */}
-            {temMapa && (
-                <Sec id="mapa" kicker={t('mapKicker')} title={t('mapTitle', { name })}>
-                    <MapaConexoes centro={{ label: name, img: image?.src ?? null, href: `/artists/${artist.slug}`, tipo: 'artist' }} nos={nosMapa} accent={accent} ariaLabel={t('mapAria', { name })} textos={{ voltar: t('mapBack'), abrir: t('mapOpen', { name: '{name}' }) }} />
-                    <p className="mx-auto mt-4 max-w-[560px] text-center text-[13px] text-muted">{t('mapHint')}</p>
-                </Sec>
-            )}
+            {!naTela && blocoMapa}
 
             {quiz}
 
-            {temMarcos && (
+            {temMarcos && !naTela && (
                 <section id="marcos" data-bloco="ficha-linha-do-tempo" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
                     <div className={COL}>
                         <p className={`${KICKER} text-muted`}>{t('marcosKicker')}</p>
@@ -500,68 +589,23 @@ export function ArtistFichaC({
                 </section>
             )}
 
-            {/* Mesma ordem das abas (lib/artists/abas.ts): ator abre pelas obras; cantor, pela música. */}
-            {atorPrincipalDaFicha
-                ? <>{blocoObras}{blocoPremios}{blocoCarreira}{blocoMusica}</>
-                : <>{blocoMusica}{blocoObras}{blocoPremios}{blocoCarreira}</>}
-
-            {lojaMeio && <div className="page-wrap my-8">{lojaMeio}</div>}
-
-            {/* Universo: integrantes do grupo (quando há grupo) ou colegas do mesmo catálogo */}
-            {temUniverso && (
-                <Sec id="universo" kicker={t('universeKicker')} title={grupo ? t('insideGroup', { group: nomeGrupo ?? '' }) : t('alsoTitle')}>
-                    <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
-                        {membros.slice(0, grupo ? 11 : 3).map(r => {
-                            const foto = getWPImage(r._embedded, r.featured_image_url)
-                            const nome = stripHtml(r.title?.rendered ?? '')
-                            return (
-                                <li key={r.id}>
-                                    <Link href={`/artists/${r.slug}`} className="flex items-center gap-4 border border-border bg-surface p-4 hover:border-accent/60 sm:p-[18px]">
-                                        <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full text-[26px] font-bold" style={{ background: `linear-gradient(135deg, ${accent}, #5a2a6a)` }}>
-                                            {foto ? <Image src={foto.src} alt="" fill sizes="64px" className="object-cover object-top" /> : nome.charAt(0)}
-                                        </span>
-                                        <span><span className="block text-[16px] font-bold">{nome}</span><span className="mt-1 block text-[13px] text-muted">{t('seeProfile')}</span></span>
-                                    </Link>
-                                </li>
-                            )
-                        })}
-                        {grupo && (
-                            <li>
-                                <Link href={`/groups/${grupo.slug}`} className="flex items-center gap-4 border p-4 hover:opacity-90 sm:p-[18px]" style={{ borderColor: accent }}>
-                                    <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-[26px] font-bold text-[#0d0b0f]" style={{ background: accent }}>{(nomeGrupo ?? '').charAt(0)}</span>
-                                    <span><span className="block text-[16px] font-bold">{nomeGrupo}</span><span className="mt-1 block text-[13px]" style={{ color: accent }}>{t('groupPage')}</span></span>
-                                </Link>
-                            </li>
-                        )}
-                    </ul>
-                    {grupo && <Link href={`/groups/${grupo.slug}`} className={`${BOTAO} list-none`} style={{ borderColor: accent, color: accent }}>{t('exploreUniverse', { group: nomeGrupo ?? '' })}</Link>}
-                </Sec>
-            )}
-            {!semAnuncio && temUniverso && <Anuncio placement="artist_apos_universo" />}
-
-            {/* Leitura */}
-            {temLer && (
-                <Sec id="ler" kicker={t('readKicker')} title={t('readTitle')}>
-                    <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
-                        {relatedPosts.slice(0, 3).map(p => {
-                            const capa = getWPImage(p._embedded, p.featured_image_url)
-                            return (
-                                <li key={p.id}>
-                                    <Link href={`/blog/${p.slug}`} className="group block h-full overflow-hidden border border-border bg-surface hover:border-accent/60">
-                                        <span className="relative block aspect-[16/9] overflow-hidden bg-background">
-                                            {capa && <Image src={capa.src} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />}
-                                        </span>
-                                        <span className="block p-5">
-                                            <span className="block text-[16px] font-bold leading-snug">{stripHtml(p.title?.rendered ?? '')}</span>
-                                            <span className="mt-1.5 block text-[13px] text-muted">{t('article')}</span>
-                                        </span>
-                                    </Link>
-                                </li>
-                            )
-                        })}
-                    </ul>
-                    <Link href={`/blog?search=${encodeURIComponent(name)}`} className={`${BOTAO} list-none`} style={{ borderColor: accent, color: accent }}>{t('seeAllArticles')}</Link>
-                </Sec>
+            {/* Mesma ordem das abas (lib/artists/abas.ts). Ator com "na tela": obras logo após a visão geral. */}
+            {naTela ? (
+                <>
+                    {blocoObras}
+                    {!semAnuncio && <Anuncio placement="artist_apos_obras" />}
+                    {blocoPremios}{blocoCarreira}
+                    {lojaMeio && <div className="page-wrap my-8">{lojaMeio}</div>}
+                    {blocoLer}{blocoMapa}{blocoUniverso}{blocoMusica}
+                </>
+            ) : (
+                <>
+                    {atorPrincipalDaFicha
+                        ? <>{blocoObras}{blocoPremios}{blocoCarreira}{blocoMusica}</>
+                        : <>{blocoMusica}{blocoObras}{blocoPremios}{blocoCarreira}</>}
+                    {lojaMeio && <div className="page-wrap my-8">{lojaMeio}</div>}
+                    {blocoUniverso}{blocoLer}
+                </>
             )}
 
             {nodes.faq}

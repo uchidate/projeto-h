@@ -27,7 +27,7 @@
     "title": "出演作品",
     "titleNamed": "{name}の出演映画・ドラマ",
     "alsoSpelled": "別表記：{names}。",
-    "intro": "__SITE__に掲載されている作品のマップです。新しい作品から古い記録の順に並んでいます。プレミアムプロフィールでは、このセクションから各作品のページへ進めます。",
+    "intro": "__SITE__に掲載されている映画・ドラマ・番組を新しい順に紹介します。",
     "year": "年",
     "titleCol": "タイトル",
     "typeCol": "種類",
@@ -1172,5 +1172,31 @@
         }
       }
     }
+  },
+  "naTela": {
+    "jaVi": "視聴済み",
+    "queroVer": "見たい",
+    "trailer": "予告編",
+    "destaque": "高評価作品",
+    "episodios": "全{count}話",
+    "placar": "{count, plural, =0 {見た作品にチェック} other {#作品を視聴済み}}",
+    "naLista": "{count, plural, =0 {リストは空です} other {リストに#作品}}",
+    "mapaAno": "{ano}年：{count, plural, =0 {作品なし} other {#作品}}",
+    "visao": "表示",
+    "linha": "年表",
+    "capas": "ポスター",
+    "onde": "配信サービス",
+    "antigas": "古い順",
+    "recentes": "新しい順",
+    "nenhuma": "該当する作品はありません。",
+    "verMais": "{count, plural, other {あと#作品を表示}}",
+    "filtro": {
+      "tudo": "すべて",
+      "naoVi": "未視聴",
+      "quero": "見たい",
+      "series": "ドラマ",
+      "filmes": "映画"
+    },
+    "comece": "まずはここから"
   }
 }

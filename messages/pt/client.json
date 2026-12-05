@@ -27,7 +27,7 @@
     "title": "Obras e participações",
     "titleNamed": "Filmes e programas de TV de {name}",
     "alsoSpelled": "Também grafado como {names}.",
-    "intro": "Um mapa do catálogo conectado no __SITE__, organizado do trabalho mais recente aos primeiros registros. Em perfis premium, esta seção funciona como ponto de saída para produções específicas.",
+    "intro": "Filmes, séries e programas do catálogo do __SITE__, do mais recente ao mais antigo.",
     "year": "Ano",
     "titleCol": "Título",
     "typeCol": "Tipo",
@@ -1172,5 +1172,31 @@
         }
       }
     }
+  },
+  "naTela": {
+    "jaVi": "Já vi",
+    "queroVer": "Quero ver",
+    "trailer": "Trailer",
+    "destaque": "entre as mais bem avaliadas",
+    "episodios": "{count} ep.",
+    "placar": "{count, plural, =0 {Marque o que você já viu} one {Você já viu # obra} other {Você já viu # obras}}",
+    "naLista": "{count, plural, =0 {Nenhuma na sua lista} one {# na sua lista} other {# na sua lista}}",
+    "mapaAno": "{ano}: {count, plural, =0 {nenhuma obra} one {# obra} other {# obras}}",
+    "visao": "Modo de exibição",
+    "linha": "Linha do tempo",
+    "capas": "Capas",
+    "onde": "Onde assistir",
+    "antigas": "Mais antigas",
+    "recentes": "Mais recentes",
+    "nenhuma": "Nenhuma obra com esse filtro.",
+    "verMais": "{count, plural, one {Ver mais # obra} other {Ver mais # obras}}",
+    "filtro": {
+      "tudo": "Tudo",
+      "naoVi": "Não vi ainda",
+      "quero": "Quero ver",
+      "series": "Séries",
+      "filmes": "Filmes"
+    },
+    "comece": "Comece por aqui"
   }
 }
