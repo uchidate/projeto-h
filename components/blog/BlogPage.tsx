@@ -1,3 +1,4 @@
+import { AgendaSecao } from '@/components/agenda/AgendaSecao'
 import Link from '@/components/i18n/LocalizedLink'
 import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { chipListagem } from '@/lib/ui/listagem'
@@ -231,6 +232,8 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                 {showHero && ADSENSE.slots.leaderboard && (
                     <div className="mt-6"><AdSlotInline slot={ADSENSE.slots.leaderboard} layout="topo" analyticsPlacement="blog_leaderboard" /></div>
                 )}
+                {/* Versão curta; a completa fica no calendário. Só em português: cidades e rótulos são em PT. */}
+                {showHero && emPt && <div className="mt-8 empty:hidden"><AgendaSecao /></div>}
 
                 {posts.length === 0 ? (
                     <EmptyState

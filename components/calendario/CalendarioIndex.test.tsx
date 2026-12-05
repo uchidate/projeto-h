@@ -16,6 +16,7 @@ vi.mock('next-intl/server', () => ({
     getTranslations: async () => (key: string, values?: Record<string, unknown>) =>
         values ? `${key}~${JSON.stringify(values)}` : key,
 }))
+vi.mock('@/components/agenda/AgendaSecao', () => ({ AgendaSecao: (p: { completa?: boolean }) => <div data-agenda={p.completa ? 'completa' : 'curta'} /> }))
 vi.mock('@/lib/i18n/recursos', () => ({ temRecurso: vi.fn(() => true) }))
 vi.mock('@/lib/i18n/routes', () => ({
     href: (rota: string, params: { slug?: string } | undefined, locale: string) => `/${locale}/${rota}${params?.slug ? `/${params.slug}` : ''}`,
