@@ -14,6 +14,13 @@ describe('tipoDePagina', () => {
         ['/entrar', 'conta'],
         ['/minhas-listas', 'area-logada'],
         ['/termos', 'outra'],
+        // Idioma não muda o tipo: em 12/2026, 2.904 vistas em 7 dias caíam em "outra" por isso.
+        ['/en', 'home'],
+        ['/en/artists/y', 'ficha-artista'],
+        ['/es/productions/x', 'ficha-producao'],
+        ['/ja/blog/um-post', 'artigo'],
+        ['/en/groups', 'listagem-grupos'],
+        ['/entrar', 'conta'],
     ])('%s -> %s', (caminho, tipo) => {
         expect(tipoDePagina(caminho)).toBe(tipo)
     })
