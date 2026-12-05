@@ -1228,5 +1228,43 @@
       "single": "Single",
       "coletanea": "Recopilatorio"
     }
+  },
+  "linha": {
+    "titulo": "La historia de {name}",
+    "kicker": "La carrera · {de}–{ate}",
+    "ouvidas": "escuchadas",
+    "vistas": "vistas",
+    "premios": "Premios",
+    "faixa": {
+      "solo": "Solista",
+      "tela": "Actuación"
+    },
+    "recentes": "Más recientes",
+    "antigas": "Más antiguas",
+    "jaOuvi": "Ya escuché",
+    "jaVi": "Ya vi",
+    "favorita": "Favorita",
+    "quero": "Quiero ver",
+    "tipo": {
+      "album": "Álbum",
+      "ep": "EP",
+      "single": "Sencillo",
+      "coletanea": "Recopilatorio",
+      "drama": "Serie",
+      "movie": "Película",
+      "special": "Especial",
+      "variety": "Variedades"
+    },
+    "estreia": "Debut",
+    "comecoNo": "Comienzo en {grupo}",
+    "maisNoAno": "{count, plural, one {+ # en {ano}} other {+ # en {ano}}}",
+    "verMais": "Ver de {de} a {ate}",
+    "capitulo": "Leer el capítulo",
+    "trailer": "Tráiler",
+    "artigo": "Leer sobre el álbum",
+    "ouvir": "Escuchar {titulo}",
+    "mapaAno": "{ano}: {count, plural, =0 {sin elementos} one {# elemento} other {# elementos}}",
+    "clipes": "Videoclips",
+    "nenhum": "No hay nada que mostrar con estos filtros."
   }
 }

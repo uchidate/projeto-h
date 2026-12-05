@@ -1228,5 +1228,43 @@
       "single": "Single",
       "coletanea": "Compilation"
     }
+  },
+  "linha": {
+    "titulo": "{name}’s story",
+    "kicker": "Career · {de}–{ate}",
+    "ouvidas": "listened",
+    "vistas": "watched",
+    "premios": "Awards",
+    "faixa": {
+      "solo": "Solo",
+      "tela": "Acting"
+    },
+    "recentes": "Newest first",
+    "antigas": "Oldest first",
+    "jaOuvi": "Listened",
+    "jaVi": "Watched",
+    "favorita": "Favorite",
+    "quero": "Watchlist",
+    "tipo": {
+      "album": "Album",
+      "ep": "EP",
+      "single": "Single",
+      "coletanea": "Compilation",
+      "drama": "Series",
+      "movie": "Film",
+      "special": "Special",
+      "variety": "Variety"
+    },
+    "estreia": "Debut",
+    "comecoNo": "Start with {grupo}",
+    "maisNoAno": "{count, plural, one {+ # in {ano}} other {+ # in {ano}}}",
+    "verMais": "Show {de} to {ate}",
+    "capitulo": "Read the chapter",
+    "trailer": "Trailer",
+    "artigo": "Read about the album",
+    "ouvir": "Play {titulo}",
+    "mapaAno": "{ano}: {count, plural, =0 {no items} one {# item} other {# items}}",
+    "clipes": "Music videos",
+    "nenhum": "Nothing to show with these filters."
   }
 }

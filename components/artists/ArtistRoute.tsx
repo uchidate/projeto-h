@@ -16,7 +16,7 @@ import { getHubsForArtist } from '@/lib/guias/hub-lookup'
 import { getStoreProductsByArtistId, getStoreProductsByGroupId } from '@/lib/wordpress/store'
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
 import { comDescobertas, getVitrineGeral } from '@/lib/wordpress/vitrine'
-import { getMusicReleases } from '@/lib/wordpress/music'
+import { getMusicReleases, type MusicRelease } from '@/lib/wordpress/music'
 import { getArtigosDeAlbum, ligarArtigosAosAlbuns } from '@/lib/blog/albumArticles'
 import type { DiscographyAlbum } from '@/components/groups/GroupDiscography'
 import { applyArtistManifestPreview, applyArtistProductionsPreview } from '@/lib/agencies/preview'
@@ -41,6 +41,21 @@ import { getMencoesNoAcervo } from '@/lib/wordpress/mentions'
  * Em outro idioma, a ficha só existe com tradução publicada (`hasLocale`) e o
  * texto vem da sobreposição `translations` (lib/i18n/entity-translation.ts).
  */
+function paraAlbum(r: MusicRelease): DiscographyAlbum {
+    return {
+        id: String(r.id),
+        title: r.title,
+        type: r.release_type === 'album' ? 'ALBUM'
+            : r.release_type === 'ep' ? 'EP'
+            : r.release_type === 'compilation' ? 'COMPILATION'
+            : 'SINGLE',
+        releaseYear: r.release_date ? parseInt(r.release_date.slice(0, 4)) : null,
+        coverUrl: r.cover_url,
+        spotifyUrl: r.spotify_url ?? '',
+        tracks: [],
+    }
+}
+
 export async function buildArtistMetadata(slug: string, locale: Locale): Promise<Metadata> {
     const found = await getArtistBySlug(slug)
     if (!found) return {}
@@ -110,18 +125,7 @@ export async function ArtistRoute({ slug, locale }: { slug: string; locale: Loca
     const productions = await applyArtistProductionsPreview(slug, productionsRaw)
     const categoryMap = Object.fromEntries(categories.map(c => [c.id, { name: c.name, slug: c.slug }]))
 
-    const discographyBase: DiscographyAlbum[] = wpReleases.map(r => ({
-        id: String(r.id),
-        title: r.title,
-        type: r.release_type === 'album' ? 'ALBUM'
-            : r.release_type === 'ep' ? 'EP'
-            : r.release_type === 'compilation' ? 'COMPILATION'
-            : 'SINGLE',
-        releaseYear: r.release_date ? parseInt(r.release_date.slice(0, 4)) : null,
-        coverUrl: r.cover_url,
-        spotifyUrl: r.spotify_url ?? '',
-        tracks: [],
-    }))
+    const discographyBase: DiscographyAlbum[] = wpReleases.map(paraAlbum)
     // Álbum com artigo no site ganha o link na discografia (só em PT: os artigos EN usam outra rota).
     const artigosDeAlbum = locale === DEFAULT_LOCALE && discographyBase.length > 0 ? await getArtigosDeAlbum('artist', slug) : []
     const ligacoesDeAlbum = ligarArtigosAosAlbuns(discographyBase, artigosDeAlbum)
@@ -130,12 +134,16 @@ export async function ArtistRoute({ slug, locale }: { slug: string; locale: Loca
     const connectionGroup = groups.find(group => group.acf?.active !== false) ?? groups[0]
     const groupMemberIds = (connectionGroup?.acf?.members ?? []).filter(id => id !== artist.id)
     const primaryRole = artist.acf?.roles?.[0] ?? undefined
-    const [groupShopProductsRaw, relatedArtists] = await Promise.all([
+    // Lançamentos do grupo para a linha do tempo única: só de quem ainda está nele, para não creditar o que saiu depois.
+    const grupoDaLinha = groups[0]?.acf?.members?.includes(artist.id) ? groups[0] : undefined
+    const [groupShopProductsRaw, relatedArtists, releasesDoGrupo] = await Promise.all([
         connectionGroup && locale === DEFAULT_LOCALE ? getStoreProductsByGroupId(connectionGroup.id) : Promise.resolve([]),
         groupMemberIds.length > 0
             ? getArtistsByIds(groupMemberIds.slice(0, 10))
             : getRelatedArtists(artist.id, artist.acf?.agency ?? undefined, primaryRole),
+        grupoDaLinha ? getMusicReleases({ groupId: grupoDaLinha.id, perPage: 100 }) : Promise.resolve([]),
     ])
+    const discografiaDoGrupo: DiscographyAlbum[] = (releasesDoGrupo ?? []).map(paraAlbum)
     const groupShopProducts = connectionGroup
         ? ordenarPrateleira(groupShopProductsRaw, `artista:${slug}:grupo:${connectionGroup.slug}`)
         : groupShopProductsRaw
@@ -174,6 +182,7 @@ export async function ArtistRoute({ slug, locale }: { slug: string; locale: Loca
             relatedArtists={relatedArtists}
             connectionGroup={groupMemberIds.length > 0 ? connectionGroup : undefined}
             discography={discography}
+            discografiaDoGrupo={discografiaDoGrupo}
             relatedHubs={relatedHubs}
             shopProducts={shopProductsFicha}
             groupShopProducts={groupShopProducts}

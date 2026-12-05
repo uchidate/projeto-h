@@ -1228,5 +1228,43 @@
       "single": "シングル",
       "coletanea": "コンピレーション"
     }
+  },
+  "linha": {
+    "titulo": "{name}の歩み",
+    "kicker": "キャリア · {de}–{ate}",
+    "ouvidas": "聴いた",
+    "vistas": "観た",
+    "premios": "受賞",
+    "faixa": {
+      "solo": "ソロ",
+      "tela": "出演"
+    },
+    "recentes": "新しい順",
+    "antigas": "古い順",
+    "jaOuvi": "聴いた",
+    "jaVi": "観た",
+    "favorita": "お気に入り",
+    "quero": "観たい",
+    "tipo": {
+      "album": "アルバム",
+      "ep": "EP",
+      "single": "シングル",
+      "coletanea": "コンピレーション",
+      "drama": "ドラマ",
+      "movie": "映画",
+      "special": "特別番組",
+      "variety": "バラエティ"
+    },
+    "estreia": "デビュー",
+    "comecoNo": "{grupo}でのスタート",
+    "maisNoAno": "{count, plural, other {{ano}年の残り#件}}",
+    "verMais": "{de}年〜{ate}年を表示",
+    "capitulo": "この章を読む",
+    "trailer": "予告編",
+    "artigo": "アルバムの記事を読む",
+    "ouvir": "{titulo}を再生",
+    "mapaAno": "{ano}年：{count, plural, =0 {なし} other {#件}}",
+    "clipes": "ミュージックビデオ",
+    "nenhum": "この条件に合うものはありません。"
   }
 }
