@@ -1,142 +1,76 @@
 'use client'
 
-import { useEffect, useRef, useState } from 'react'
+import { useState } from 'react'
+import { Check } from 'lucide-react'
+import { tempoRestante, useGuiaDeLeitura, type Titulo } from '@/components/blog/guiaDeLeitura'
 
-const WINDOW = 5 // headings visible at once, quando a lista é longa
+const WINDOW = 5 // passos visíveis de uma vez, quando a lista é longa
 const LISTA_INTEIRA_ATE = 8 // até aqui mostra tudo: uma lista parada não se mexe sob o cursor
 
-export function BlogToc({ headings }: { headings: { id: string; text: string; level: 2 | 3 }[] }) {
-    const [activeIdx, setActiveIdx] = useState(0)
-    // Com o mouse sobre o índice a janela não desliza: a seção ativa muda durante a rolagem e a lista se moveria sob o cursor (clique no link errado).
+/**
+ * Guia de leitura do artigo (2026-12-05): onde estou, o que vem e quanto falta. Passos numerados (lidos com ✓),
+ * avanço dentro da seção atual e do texto todo; "Referências" vira atalho no rodapé, fora dos passos.
+ */
+export function BlogToc({ headings, minutos, aoEscolher }: { headings: Titulo[]; minutos?: number; aoEscolher?: () => void }) {
+    const { passos, referencias, atual, secao, total } = useGuiaDeLeitura(headings)
+    // Com o mouse sobre o índice a janela não desliza: a seção ativa muda durante a rolagem e a lista se moveria sob o cursor.
     const [congelado, setCongelado] = useState<number | null>(null)
-    const rafRef = useRef<number>(0)
 
-    useEffect(() => {
-        if (headings.length < 2) return
+    if (headings.length < 2 || passos.length < 2) return null
 
-        // BlogMobileReadMore renders children twice (mobile + desktop),
-        // causing duplicate IDs. getElementById returns the first match
-        // which is inside `lg:hidden` (display:none on desktop) — the
-        // IntersectionObserver never fires on hidden elements.
-        // Use querySelectorAll and pick the visible instance.
-        const elements = headings
-            .map(h => {
-                const all = document.querySelectorAll(`[id="${CSS.escape(h.id)}"]`)
-                for (const el of all) {
-                    if ((el as HTMLElement).offsetHeight > 0) return el as HTMLElement
-                }
-                return null
-            })
-            .filter((el): el is HTMLElement => el !== null)
-
-        const visibilityMap = new Map<string, boolean>()
-        elements.forEach(el => visibilityMap.set(el.id, false))
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach(e => visibilityMap.set(e.target.id, e.isIntersecting))
-                cancelAnimationFrame(rafRef.current)
-                rafRef.current = requestAnimationFrame(() => {
-                    const first = elements.find(el => visibilityMap.get(el.id))
-                    if (first) {
-                        const idx = headings.findIndex(h => h.id === first.id)
-                        if (idx !== -1) setActiveIdx(idx)
-                    }
-                })
-            },
-            { rootMargin: '-80px 0px -55% 0px', threshold: 0 },
-        )
-
-        elements.forEach(el => observer.observe(el))
-        return () => {
-            observer.disconnect()
-            cancelAnimationFrame(rafRef.current)
-        }
-    }, [headings])
-
-    if (headings.length < 2) return null
-
-    // Janela de itens visíveis: lista curta aparece inteira; a longa desliza com a seção ativa, exceto sob o cursor.
-    const total = headings.length
-    const tamanho = total <= LISTA_INTEIRA_ATE ? total : WINDOW
-    const half = Math.floor(tamanho / 2)
-    const primeiro = Math.max(0, activeIdx - half)
-    const end0 = Math.min(total, primeiro + tamanho)
-    const inicioNatural = Math.max(0, end0 - tamanho)
-    const start = congelado ?? inicioNatural
-    const end = Math.min(total, start + tamanho)
-    const hiddenAbove = start
-    const hiddenBelow = total - end
-    const visible = headings.slice(start, end)
+    const quantos = passos.length
+    const tamanho = quantos <= LISTA_INTEIRA_ATE ? quantos : WINDOW
+    const inicioNatural = Math.max(0, Math.min(quantos, Math.max(0, atual - Math.floor(tamanho / 2)) + tamanho) - tamanho)
+    const inicio = congelado ?? inicioNatural
+    const fim = Math.min(quantos, inicio + tamanho)
+    const abaixo = quantos - fim
+    const tempo = tempoRestante(minutos, total)
+    // Número só das seções principais; subseção (H3) fica recuada, com um ponto.
+    const numeros = passos.map((p, i) => p.level === 3 ? null : passos.slice(0, i + 1).filter(x => x.level !== 3).length)
+    const contador = 'block py-1 pl-9 text-[11px] font-semibold text-muted hover:text-foreground'
 
     return (
         <nav aria-label="Neste artigo" onMouseEnter={() => setCongelado(inicioNatural)} onMouseLeave={() => setCongelado(null)} onFocus={() => setCongelado(inicioNatural)} onBlur={() => setCongelado(null)}>
-            <p className="mb-2.5 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">
-                Neste artigo
-            </p>
-
-            <div className="border-l border-border pl-3 space-y-0">
-                {/* Counter above */}
-                {hiddenAbove > 0 && (
-                    <a
-                        href={`#${headings[0].id}`}
-                        className="flex items-center gap-1 py-1 font-mono text-[10px] text-muted/60 hover:text-muted transition-colors"
-                    >
-                        <span className="inline-block w-3 h-px bg-border/60" />
-                        {hiddenAbove} {hiddenAbove === 1 ? 'seção acima' : 'seções acima'}
-                    </a>
-                )}
-
-                {/* Visible window */}
-                {visible.map((h, i) => {
-                    const globalIdx = start + i
-                    const isActive = globalIdx === activeIdx
-                    return (
-                        <div key={h.id} className={`py-[3px] ${h.level === 3 ? 'pl-3' : ''}`}>
-                            <a
-                                href={`#${h.id}`}
-                                className={`block font-semibold text-[12px] leading-snug transition-colors ${
-                                    isActive
-                                        ? 'text-accent'
-                                        : 'text-muted hover:text-foreground'
-                                }`}
-                            >
-                                {h.text}
-                            </a>
-                        </div>
-                    )
-                })}
-
-                {/* Counter below */}
-                {hiddenBelow > 0 && (
-                    <a
-                        href={`#${headings[total - 1].id}`}
-                        className="flex items-center gap-1 py-1 font-mono text-[10px] text-muted/60 hover:text-muted transition-colors"
-                    >
-                        <span className="inline-block w-3 h-px bg-border/60" />
-                        {hiddenBelow} {hiddenBelow === 1 ? 'seção abaixo' : 'seções abaixo'}
-                    </a>
-                )}
+            <div className="flex items-baseline justify-between gap-3">
+                <p className="font-[family-name:var(--font-playfair)] text-[18px] font-bold leading-tight text-foreground">Neste artigo</p>
+                {tempo && <span className="shrink-0 text-[12px] font-semibold text-muted">{tempo}</span>}
+            </div>
+            <div className="mb-2.5 mt-2 h-1 rounded-full bg-border/50" role="progressbar" aria-label="Progresso da leitura" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(total * 100)}>
+                <div className="h-full rounded-full bg-accent transition-[width] duration-150" style={{ width: `${Math.round(total * 100)}%` }} />
             </div>
 
-            {/* Progress dots */}
-            {total > tamanho && (
-                <div className="mt-3 flex items-center gap-[3px]">
-                    {headings.map((_, i) => (
-                        <a
-                            key={i}
-                            href={`#${headings[i].id}`}
-                            className={`block rounded-full transition-all duration-200 ${
-                                i === activeIdx
-                                    ? 'w-3 h-1.5 bg-accent'
-                                    : i >= start && i < end
-                                    ? 'w-1.5 h-1.5 bg-border'
-                                    : 'w-1 h-1 bg-border/40'
-                            }`}
-                            aria-label={headings[i].text}
-                        />
-                    ))}
-                </div>
+            {inicio > 0 && <a href={`#${passos[0].id}`} onClick={aoEscolher} className={contador}>{inicio} {inicio === 1 ? 'seção acima' : 'seções acima'}</a>}
+            <ol>
+                {passos.slice(inicio, fim).map((p, i) => {
+                    const n = inicio + i
+                    const aqui = n === atual
+                    const lido = n < atual || total >= 0.97
+                    const bola = lido
+                        ? 'border-foreground bg-foreground text-background'
+                        : aqui ? 'border-accent-a11y bg-accent-a11y text-white' : 'border-border-strong text-muted'
+                    return (
+                        <li key={p.id} className={`relative ${p.level === 3 ? 'pl-4' : ''} [&+li]:before:absolute [&+li]:before:-top-1.5 [&+li]:before:left-[11px] [&+li]:before:h-3 [&+li]:before:w-0.5 [&+li]:before:bg-border/60`}>
+                            <a href={`#${p.id}`} onClick={aoEscolher} aria-current={aqui ? 'step' : undefined} className="group flex gap-2.5 py-2">
+                                <span aria-hidden className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-full border-2 text-[11px] font-black ${bola}`}>
+                                    {lido ? <Check size={13} strokeWidth={3} /> : numeros[n] ?? '·'}
+                                </span>
+                                <span className="min-w-0 flex-1 pt-0.5">
+                                    <span className={`block text-[13.5px] leading-snug transition-colors group-hover:text-accent ${aqui ? 'font-extrabold text-foreground' : lido ? 'font-semibold text-muted' : 'font-semibold text-foreground-subtle'}`}>{p.text}</span>
+                                    {aqui && !lido && (
+                                        <span aria-hidden className="mt-1.5 block h-[3px] rounded-full bg-accent/20"><span className="block h-full rounded-full bg-accent" style={{ width: `${Math.round(secao * 100)}%` }} /></span>
+                                    )}
+                                </span>
+                            </a>
+                        </li>
+                    )
+                })}
+            </ol>
+            {abaixo > 0 && <a href={`#${passos[quantos - 1].id}`} onClick={aoEscolher} className={contador}>{abaixo} {abaixo === 1 ? 'seção abaixo' : 'seções abaixo'}</a>}
+
+            {referencias && (
+                <a href={`#${referencias.id}`} onClick={aoEscolher} className="mt-2 flex justify-between border-t border-border/60 pt-2.5 text-[12px] font-semibold text-muted hover:text-foreground">
+                    <span>{referencias.text}</span><span aria-hidden>↓</span>
+                </a>
             )}
         </nav>
     )
