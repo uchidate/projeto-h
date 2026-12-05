@@ -3,8 +3,8 @@
     "home": "Início",
     "artists": "Artistas",
     "groups": "Grupos",
-    "productions": "Produções",
-    "blog": "Artigos",
+    "productions": "Doramas",
+    "blog": "Notícias",
     "guides": "Guias",
     "foods": "Gastronomia",
     "quiz": "Quiz",
@@ -95,7 +95,7 @@
         "ecosystem": "Ecossistema",
         "groups": "Grupos",
         "artists": "Artistas",
-        "articles": "Artigos",
+        "articles": "Matérias",
         "faq": "FAQ"
       },
       "facts": {
@@ -484,7 +484,7 @@
       "count": "{count} guias · para descobrir o que assistir, quem acompanhar e por onde começar",
       "countWithCulture": "{count} guias · {culture} de cultura · para descobrir o que assistir, quem acompanhar e por onde começar",
       "kinds": {
-        "productions": "Produções",
+        "productions": "Doramas",
         "artists": "Artistas",
         "groups": "Grupos"
       },
@@ -524,12 +524,12 @@
   },
   "blog": {
     "categories": "Categorias",
-    "title": "Blog",
+    "title": "Notícias",
     "description": "Artigos, reviews e guias sobre K-Drama, K-Pop e cultura coreana.",
     "note": "Os artigos sem tradução são publicados em português e abrem no original.",
-    "count": "{count, plural, one {# artigo} other {# artigos}}",
-    "empty": "Nenhum artigo por aqui ainda.",
-    "back": "Todos os artigos",
+    "count": "{count, plural, one {# matéria} other {# matérias}}",
+    "empty": "Nenhuma matéria por aqui ainda.",
+    "back": "Todas as notícias",
     "publishedOn": "Publicado em {date}",
     "translatedNote": "Tradução do artigo original em português.",
     "readOriginal": "Ler o original em português"

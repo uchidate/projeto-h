@@ -46,7 +46,7 @@ describe('SearchResultsPage', () => {
             result({ type: 'production', title: 'Prod' }),
             result({ id: 2, type: 'artist', title: 'Art' }),
         ]} />)
-        expect(screen.getByText('Produções')).toBeInTheDocument()
+        expect(screen.getByText('Doramas')).toBeInTheDocument()
         expect(screen.getByText('Artistas')).toBeInTheDocument()
     })
 

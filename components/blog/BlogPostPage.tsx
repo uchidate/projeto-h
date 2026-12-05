@@ -291,7 +291,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                         <ol className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-muted">
                             <li><Link href="/" className="transition-colors hover:text-foreground">Início</Link></li>
                             <li className="text-muted/50">/</li>
-                            <li><Link href="/blog" className="transition-colors hover:text-foreground">Artigos</Link></li>
+                            <li><Link href="/blog" className="transition-colors hover:text-foreground">Notícias</Link></li>
                             <li className="text-muted/50">/</li>
                             <li className="truncate sm:overflow-visible sm:whitespace-normal text-foreground">{title}</li>
                         </ol>

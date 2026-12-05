@@ -119,7 +119,7 @@ export async function ProductionsListagem({ searchParams, locale = DEFAULT_LOCAL
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Produções', path: '/productions' }]} />
+            <PageBreadcrumb items={[{ name: 'Doramas', path: '/productions' }]} />
         <ProductionsPage
             locale={locale}
             productions={productionsResult.items}

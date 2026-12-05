@@ -105,7 +105,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
      */
     navigation: [
         { label: 'Início', href: '/' },
-        { label: 'Doramas e Filmes', href: '/productions' },
+        { label: 'Doramas', href: '/productions' },
         { label: 'Artistas', href: '/artists' },
         { label: 'Grupos', href: '/groups' },
         { label: 'Notícias', href: '/blog' },
@@ -120,7 +120,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
         {
             heading: 'Catálogo',
             links: [
-                { label: 'Doramas & Filmes', href: '/productions' },
+                { label: 'Doramas', href: '/productions' },
                 { label: 'Artistas', href: '/artists' },
                 { label: 'Grupos K-Pop', href: '/groups' },
                 { label: 'Agências', href: '/agencies' },
@@ -140,7 +140,7 @@ export const DEFAULT_SITE_SETTINGS: SiteSettings = {
         {
             heading: 'Conteúdo',
             links: [
-                { label: 'Blog', href: '/blog' },
+                { label: 'Notícias', href: '/blog' },
                 { label: 'K-Drama', href: '/blog?category=k-drama' },
                 { label: 'K-Pop', href: '/blog?category=k-pop' },
                 { label: 'Guias', href: '/blog?category=guias' },

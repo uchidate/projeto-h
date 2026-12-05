@@ -105,7 +105,7 @@ export default async function PostPage({ params }: { params: Params }) {
 
     const breadcrumbSchema = buildBreadcrumbSchema([
         { name: `${SITE_NAME}`, url: SITE_URL },
-        { name: 'Blog', url: `${SITE_URL}/blog` },
+        { name: 'Notícias', url: `${SITE_URL}/blog` },
         ...(cats[0] ? [{ name: cats[0].name, url: `${SITE_URL}/blog?categoria=${cats[0].slug}` }] : []),
         { name: title, url },
     ])

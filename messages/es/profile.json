@@ -73,7 +73,7 @@
       "cast": "Reparto",
       "gallery": "Galería",
       "trivia": "Curiosidades",
-      "articles": "Artículos",
+      "articles": "Notas",
       "related": "Relacionados",
       "faq": "FAQ"
     },
@@ -221,7 +221,7 @@
     "officialTrailer": "Tráiler oficial",
     "video": "Video",
     "trailerOf": "Tráiler — {title}",
-    "articles": "Artículos",
+    "articles": "Notas",
     "seeMore": "Ver más →",
     "heroClips": "Ver videoclips",
     "heroMembers": "Integrantes",

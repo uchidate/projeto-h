@@ -33,7 +33,7 @@
     "fallbackEyebrow": "Edição em atualização",
     "fallbackTitulo": "A cultura coreana em português.",
     "fallbackSubtitulo": "Dramas, filmes e artistas coreanos, cobertos todo dia.",
-    "verArtigos": "Ver artigos",
+    "verArtigos": "Ver matérias",
     "artistas": "Artistas"
   },
   "hubs": {
@@ -145,7 +145,7 @@
   "editorias": {
     "rotulo": "Editorias",
     "kpop": "K-Pop",
-    "doramas": "Doramas e filmes",
+    "doramas": "Doramas",
     "cultura": "Cultura e K-Beauty",
     "verMais": "ver mais →",
     "loja": {
@@ -186,7 +186,7 @@
       "tag": "Ranking",
       "artistas": "Artistas em alta",
       "grupos": "Grupos em alta",
-      "producoes": "Produções em alta",
+      "producoes": "Doramas em alta",
       "verTodos": "Ver todos →",
       "membros": "{n} membros"
   },
@@ -197,7 +197,7 @@
     "solo": "Solo"
   },
   "producoes": {
-    "titulo": "Doramas & Filmes",
+    "titulo": "Doramas",
     "eyebrow": "K-Drama & Cinema",
     "verTodos": "ver todos →"
   },
