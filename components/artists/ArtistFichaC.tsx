@@ -327,6 +327,10 @@ export function ArtistFichaC({
             {/* Atalhos por intenção */}
             <ArtistAtalhos destinos={atalhos} accent={accent} />
 
+            {/* Primeiro anúncio logo depois do topo, para aparecer na primeira rolagem (dono, 2026-12-04).
+                Fica fora do topo: nada entre o nome e os botões. Também deixa o mapa colado na visão geral. */}
+            {!semAnuncio && <Anuncio placement="artist_topo" />}
+
             {/* Visão geral */}
             <section id="visao" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
                 <div className={COL}>
@@ -355,7 +359,6 @@ export function ArtistFichaC({
                     </div>
                 </div>
             </section>
-            {!semAnuncio && <Anuncio placement="artist_apos_visao" layout="leaderboard" />}
 
             {/* Mapa de conexões logo após a visão geral: converte ~21% de quem o vê, mas na 7ª seção só ~11% dos visitantes chegavam a ele (Umami, 30d, 2026-10). */}
             {temMapa && (

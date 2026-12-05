@@ -395,9 +395,9 @@ describe('ArtistFichaC · anúncios e recolhidos', () => {
     })
     const anuncios = (c: HTMLElement) => [...c.querySelectorAll('[data-ad]')].map(e => e.getAttribute('data-ad'))
 
-    it('ficha cheia tem anúncio após visão, música, universo e antes do FAQ', () => {
+    it('ficha cheia tem anúncio no topo, após música, universo e antes do FAQ', () => {
         const { container } = render(<ArtistFichaC {...completo()} />)
-        expect(anuncios(container)).toEqual(['artist_apos_visao', 'artist_apos_musica', 'artist_apos_universo', 'artist_pre_faq'])
+        expect(anuncios(container)).toEqual(['artist_topo', 'artist_apos_musica', 'artist_apos_universo', 'artist_pre_faq'])
     })
 
     it('ficha magra não carrega nenhum anúncio', () => {
