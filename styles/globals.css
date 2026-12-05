@@ -2819,3 +2819,37 @@ body:has([data-bloco="home-hero"]) footer[data-bloco="rodape"] { margin-top: 0; 
     font-size: 16px;
   }
 }
+
+/* Agenda viva (components/blog/AgendaViva.tsx): a tabela de datas da matéria marcada pelo dia de hoje. */
+.wp-article-content .agenda-chamada {
+  display: inline-block;
+  margin: 1.25rem 0 0.5rem;
+  padding: 0.35rem 0.9rem;
+  border-radius: 999px;
+  background: var(--color-accent-a11y);
+  color: #fff;
+  font-size: 0.8rem;
+  font-weight: 800;
+  line-height: 1.4;
+}
+.wp-article-content table[data-agenda] .agenda-selo {
+  display: table;
+  margin-top: 0.25rem;
+  padding: 0.1rem 0.5rem;
+  border-radius: 999px;
+  background: color-mix(in srgb, currentColor 9%, transparent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  line-height: 1.5;
+  white-space: nowrap;
+}
+.wp-article-content table[data-agenda] tr[data-estado='proxima'] > td {
+  background: color-mix(in srgb, var(--color-accent-a11y) 10%, transparent);
+  font-weight: 700;
+}
+.wp-article-content table[data-agenda] tr[data-estado='proxima'] > td:first-child { box-shadow: inset 4px 0 0 var(--color-accent-a11y); }
+.wp-article-content table[data-agenda] tr[data-estado='proxima'] .agenda-selo,
+.wp-article-content table[data-agenda] tr[data-estado='agora'] .agenda-selo { background: var(--color-accent-a11y); color: #fff; }
+.wp-article-content table[data-agenda] tr[data-estado='passou'] > td { opacity: 0.5; }
+/* a data não quebra no meio do número no celular */
+.wp-article-content table[data-agenda] td:first-child { min-width: 6.75rem; word-break: normal; overflow-wrap: normal; }
