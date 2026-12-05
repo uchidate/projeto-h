@@ -1,4 +1,5 @@
 import { abasDoArtista } from '@/lib/artists/abas'
+import { abrePelasObras, lancamentosDe } from '@/lib/artists/emMusica'
 import { nomesDasAbas } from '@/lib/artists/nomes-das-abas'
 import { AbasDaFicha } from '@/components/artists/AbasDaFicha'
 import Link from '@/components/i18n/LocalizedLink'
@@ -191,7 +192,7 @@ export function ArtistDetailPage({
     if (nav && productions.length > 0) restoC.push(nodesC.grupos)
     const temMusica = model.videoList.length > 0 || discography.length > 0 || !!acf.spotify
     const abasDaBarra = abasDoArtista({
-        ator: artist.acf?.roles?.[0] === 'actor', temMusica, musicas: model.videoList.length + discography.length, obras: productions.length,
+        ator: abrePelasObras(artist.acf?.roles, groups.length > 0, lancamentosDe(discography)), temMusica, musicas: model.videoList.length + discography.length, obras: productions.length,
         premios: model.awards.length, temCarreira: hasStoryChapters, temUniverso: relatedArtists.some(r => r.id !== artist.id) || groups.length > 0,
         grupo: groups[0] ? stripHtml(groups[0].title?.rendered ?? '') : null, noticias: Math.min(3, relatedPosts.length),
     }, nomesDasAbas(tC))

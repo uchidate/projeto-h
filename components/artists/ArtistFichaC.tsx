@@ -21,6 +21,8 @@ import { GroupDiscography, type DiscographyAlbum } from '@/components/groups/Gro
 import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
 import { ArtistCarreira } from '@/components/artists/ArtistCarreira'
 import { PremiosSelos } from '@/components/artists/PremiosSelos'
+import { EmMusica } from '@/components/artists/EmMusica'
+import { abrePelasObras, lancamentosDe, temCarreiraEmMusica } from '@/lib/artists/emMusica'
 import { NaTela } from '@/components/artists/NaTela'
 import { obrasNaTela, temCarreiraNaTela } from '@/lib/artists/naTela'
 import { grafiasAlternativas } from '@/lib/seo/grafias'
@@ -158,12 +160,13 @@ export function ArtistFichaC({
 
     const temUniverso = relatedArtists.filter(r => r.id !== artist.id).length > 0 || !!grupo
     const temLer = relatedPosts.length > 0
-    const atorPrincipalDaFicha = acf.roles?.[0] === 'actor'
+    const atorPrincipalDaFicha = abrePelasObras(acf.roles, groups.length > 0, lancamentosDe(discography))
     const abas = abasDoArtista({
         ator: atorPrincipalDaFicha, temMusica, musicas: videos.length + discography.length, obras: productions.length,
         premios: awards.length, temCarreira: fases.length > 0, temUniverso, grupo: grupo ? nomeGrupo ?? null : null,
         noticias: Math.min(3, relatedPosts.length),
         naTela: atorPrincipalDaFicha && temCarreiraNaTela(obrasNaTela(productions)),
+        emMusica: !atorPrincipalDaFicha && temCarreiraEmMusica(lancamentosDe(discography)),
     }, nomesDasAbas(t))
 
     const atalhos = [
@@ -198,9 +201,13 @@ export function ArtistFichaC({
     ]
     const temMapa = nosMapa.length >= 4
     // O botão de destaque segue a atividade principal (1º papel cadastrado): ator leva às obras, não à música.
-    const atorPrincipal = acf.roles?.[0] === 'actor'
+    const atorPrincipal = abrePelasObras(acf.roles, groups.length > 0, lancamentosDe(discography))
     const obrasPrimeiro = productions.length > 0 && (atorPrincipal || !temMusica)
     const papelAtual = [...roleLabels.slice(0, 3), ...(nomeGrupo ? [nomeGrupo] : [])].join(' · ')
+
+    // Cantor com carreira solo de verdade: lançamentos, momentos e prêmios numa linha do tempo só.
+    const lancamentos = lancamentosDe(discography)
+    const emMusica = !atorPrincipal && temCarreiraEmMusica(lancamentos)
 
     const blocoPremios = (
         <>
@@ -254,7 +261,28 @@ export function ArtistFichaC({
     const blocoMusica = (
         <>
             {/* Música: player e Spotify lado a lado, discografia abaixo */}
-            {temMusica && (
+            {emMusica && (
+                <section id="musica" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
+                    <div className={COL}>
+                        <EmMusica
+                            titulo={tc('emMusica.titulo', { name })}
+                            lancamentos={lancamentos}
+                            accent={accent}
+                            momentos={storyChapters.flatMap(c => {
+                                const ano = anosDoPeriodo(c.period)[0]
+                                return ano ? [{ ano, titulo: c.title, fala: c.quote_text || undefined, quem: c.quote_author || undefined }] : []
+                            })}
+                            premios={awards.flatMap(a => {
+                                const ano = parseInt(String(a.year))
+                                return ano ? [{ ano, categoria: a.category, obra: a.title || undefined, evento: a.event || undefined }] : []
+                            })}
+                            clipes={videos.length > 0 && <GroupMVPlayer videos={videos} accent={accent} />}
+                            rodape={spotify && <GroupSpotifyEmbed spotifyUrl={spotify} name={name} accent={accent} />}
+                        />
+                    </div>
+                </section>
+            )}
+            {temMusica && !emMusica && (
                 <section id="musica" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
                     <div className={`${COL} space-y-10`}>
                         {(videos.length > 0 || spotify) && (
@@ -559,11 +587,11 @@ export function ArtistFichaC({
                 </div>
             </section>
 
-            {!naTela && blocoMapa}
+            {!naTela && !emMusica && blocoMapa}
 
             {quiz}
 
-            {temMarcos && !naTela && (
+            {temMarcos && !naTela && !emMusica && (
                 <section id="marcos" data-bloco="ficha-linha-do-tempo" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
                     <div className={COL}>
                         <p className={`${KICKER} text-muted`}>{t('marcosKicker')}</p>
@@ -597,6 +625,12 @@ export function ArtistFichaC({
                     {blocoPremios}{blocoCarreira}
                     {lojaMeio && <div className="page-wrap my-8">{lojaMeio}</div>}
                     {blocoLer}{blocoMapa}{blocoUniverso}{blocoMusica}
+                </>
+            ) : emMusica ? (
+                <>
+                    {blocoMusica}{blocoObras}{blocoPremios}{blocoCarreira}
+                    {lojaMeio && <div className="page-wrap my-8">{lojaMeio}</div>}
+                    {blocoLer}{blocoMapa}{blocoUniverso}
                 </>
             ) : (
                 <>

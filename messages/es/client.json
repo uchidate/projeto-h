@@ -1198,5 +1198,35 @@
       "filmes": "Películas"
     },
     "comece": "Empieza por aquí"
+  },
+  "emMusica": {
+    "titulo": "La música de {name}",
+    "solo": "Carrera en solitario",
+    "placar": "{count, plural, =0 {Marca lo que ya escuchaste} one {Ya escuchaste # lanzamiento} other {Ya escuchaste # lanzamientos}}",
+    "favoritas": "{count, plural, =0 {Aún sin favoritas} one {# favorita} other {# favoritas}}",
+    "mapaAno": "{ano}: {count, plural, =0 {ningún lanzamiento} one {# lanzamiento} other {# lanzamientos}}",
+    "comece": "Empieza por aquí",
+    "visao": "Vista",
+    "linha": "Cronología",
+    "lista": "Toda la música",
+    "jaOuvi": "Ya la escuché",
+    "favorita": "Favorita",
+    "ouvir": "Escuchar {titulo}",
+    "artigo": "Leer el artículo",
+    "capitulo": "Leer el capítulo",
+    "nenhum": "Nada con ese filtro.",
+    "verMais": "Ver de {de} a {ate}",
+    "filtro": {
+      "tudo": "Todo",
+      "naoOuvi": "Sin escuchar",
+      "favoritas": "Favoritas",
+      "albuns": "Álbumes y EP"
+    },
+    "tipo": {
+      "album": "Álbum",
+      "ep": "EP",
+      "single": "Single",
+      "coletanea": "Recopilatorio"
+    }
   }
 }
