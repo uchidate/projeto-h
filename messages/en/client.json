@@ -1198,5 +1198,35 @@
       "filmes": "Movies"
     },
     "comece": "Start here"
+  },
+  "emMusica": {
+    "titulo": "{name}'s music",
+    "solo": "Solo career",
+    "placar": "{count, plural, =0 {Mark what you have heard} one {You heard # release} other {You heard # releases}}",
+    "favoritas": "{count, plural, =0 {No favorites yet} one {# favorite} other {# favorites}}",
+    "mapaAno": "{ano}: {count, plural, =0 {no releases} one {# release} other {# releases}}",
+    "comece": "Start here",
+    "visao": "View",
+    "linha": "Timeline",
+    "lista": "All music",
+    "jaOuvi": "Heard it",
+    "favorita": "Favorite",
+    "ouvir": "Play {titulo}",
+    "artigo": "Read the article",
+    "capitulo": "Read the chapter",
+    "nenhum": "Nothing matches this filter.",
+    "verMais": "Show {de} to {ate}",
+    "filtro": {
+      "tudo": "All",
+      "naoOuvi": "Not heard yet",
+      "favoritas": "Favorites",
+      "albuns": "Albums and EPs"
+    },
+    "tipo": {
+      "album": "Album",
+      "ep": "EP",
+      "single": "Single",
+      "coletanea": "Compilation"
+    }
   }
 }

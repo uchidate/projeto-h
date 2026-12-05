@@ -313,15 +313,15 @@ describe('ArtistFichaC · música, obras, universo e leitura', () => {
         expect(sec.querySelector('[data-mv]')).toBeNull()
     })
 
-    it('obras: 3 destaques numerados por nota + cartão da filmografia completa', () => {
+    it('poucas obras: 3 destaques numerados por nota + cartão da filmografia completa', () => {
         const { container } = render(<ArtistFichaC {...props({
-            productions: [prod(1, 'a', 'A', 2020, 5), prod(2, 'b', 'B', 2021, 9), prod(3, 'c', 'C', 2022, 7), prod(4, 'd', 'D', 2023, 6)],
+            productions: [prod(1, 'a', 'A', 2020, 5), prod(2, 'b', 'B', 2021, 9), prod(3, 'c', 'C', 2022, 7)],
             nodes: { filmografia: <p data-filmografia /> },
         })} />)
         const sec = container.querySelector('#obras')!
         const links = [...sec.querySelectorAll('ul a[href^="/productions/"]')].map(a => a.getAttribute('href'))
-        expect(links).toEqual(['/productions/b', '/productions/c', '/productions/d'])
-        expect(sec.textContent).toContain('seeFilmography|{"count":4}')
+        expect(links).toEqual(['/productions/b', '/productions/c', '/productions/a'])
+        expect(sec.textContent).toContain('seeFilmography|{"count":3}')
         expect(sec.querySelector('[data-filmografia]')).not.toBeNull()
     })
 

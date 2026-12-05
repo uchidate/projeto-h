@@ -1198,5 +1198,35 @@
       "filmes": "Filmes"
     },
     "comece": "Comece por aqui"
+  },
+  "emMusica": {
+    "titulo": "{name} em música",
+    "solo": "Carreira solo",
+    "placar": "{count, plural, =0 {Marque o que você já ouviu} one {Você já ouviu # lançamento} other {Você já ouviu # lançamentos}}",
+    "favoritas": "{count, plural, =0 {Nenhuma favorita ainda} one {# favorita} other {# favoritas}}",
+    "mapaAno": "{ano}: {count, plural, =0 {nenhum lançamento} one {# lançamento} other {# lançamentos}}",
+    "comece": "Comece por aqui",
+    "visao": "Modo de exibição",
+    "linha": "Linha do tempo",
+    "lista": "Todas as músicas",
+    "jaOuvi": "Já ouvi",
+    "favorita": "Favorita",
+    "ouvir": "Ouvir {titulo}",
+    "artigo": "Ler o artigo",
+    "capitulo": "Ler o capítulo",
+    "nenhum": "Nada com esse filtro.",
+    "verMais": "Ver de {de} a {ate}",
+    "filtro": {
+      "tudo": "Tudo",
+      "naoOuvi": "Não ouvi ainda",
+      "favoritas": "Favoritas",
+      "albuns": "Álbuns e EPs"
+    },
+    "tipo": {
+      "album": "Álbum",
+      "ep": "EP",
+      "single": "Single",
+      "coletanea": "Coletânea"
+    }
   }
 }
