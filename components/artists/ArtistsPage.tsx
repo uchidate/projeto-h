@@ -248,8 +248,14 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
             <EmAlta artistas={emAltaArtistas} verTodos="#diretorio" grupos={grupos} />
             {inicio && ADSENSE.slots.leaderboard && (
                 <div className="page-wrap pb-8 max-sm:hidden">
-                    {/* Celular sem anúncio aqui (2026-11-18): preenchia 19–30% das vezes, e o resto era uma caixa de até 400px que aparecia e sumia vazia. */}
                     <AdSlotInline slot={ADSENSE.slots.leaderboard} layout="topo" analyticsPlacement="artists_apos_destaque" mediaQuery="(min-width: 640px)" />
+                </div>
+            )}
+            {/* Celular: um anúncio só nesta posição (dono, 2026-12-04). Sem preenchimento o bloco some inteiro;
+                nome próprio para medir o preenchimento, que era de 19–30% em 2026-11-18. */}
+            {inicio && ADSENSE.slots.inline && (
+                <div className="page-wrap sm:hidden">
+                    <AdSlotInline slot={ADSENSE.slots.inline} layout="feed" analyticsPlacement="artists_celular" mediaQuery="(max-width: 639px)" />
                 </div>
             )}
             {inicio && <AniversariosSemana itens={aniversarios} />}

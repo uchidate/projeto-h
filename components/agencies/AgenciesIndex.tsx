@@ -284,9 +284,9 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                                     no celular e não tinha anúncio nenhum. Cortar a grade (em
                                     vez de inserir no meio dela) evita fileira pela metade. */}
                                 {(() => {
-                                    // A cada 12 subsidiárias, não só uma vez: com um corte só,
-                                    // a página ficou com 2 anúncios em 27 telas de rolagem.
-                                    const CORTE = 12
+                                    // A cada 24 subsidiárias. Um corte só deixava 2 anúncios em 27 telas;
+                                    // a cada 12 eram 8, demais (dono, 2026-12-04).
+                                    const CORTE = 24
                                     const blocos: typeof rest[] = []
                                     if (ADSENSE.slots.inline) for (let i = 0; i < rest.length; i += CORTE) blocos.push(rest.slice(i, i + CORTE))
                                     else blocos.push(rest)
