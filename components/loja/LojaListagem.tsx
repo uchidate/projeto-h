@@ -33,12 +33,12 @@ const filtro = (ativo: boolean) => `flex shrink-0 items-center justify-between g
 
 export const metadataLoja: Metadata = {
     title: 'Loja K-Pop',
-    description: `Produtos K-Pop, K-Beauty e K-Drama selecionados pela curadoria ${SITE_NAME}: álbuns, lightsticks, photocards, skincare coreana e muito mais.`,
+    description: `Produtos K-Pop, K-Beauty e K-Drama selecionados pelo ${SITE_NAME}: álbuns, lightsticks, photocards, skincare coreana e muito mais.`,
     alternates: { canonical: `${SITE_URL}/loja` },
     openGraph: {
         ...baseOG(`${SITE_URL}/loja`),
         title: `Loja K-Pop — ${SITE_NAME}`,
-        description: 'Curadoria de produtos K-Pop, K-Beauty e K-Drama. Comprar pelo nosso link apoia o site sem custo extra.',
+        description: 'Produtos de K-Pop, K-Beauty e K-Drama. Comprar pelo nosso link apoia o site sem custo extra.',
     },
     twitter: { ...baseTwitter() },
 }
@@ -193,7 +193,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
                             {!hasActive && featured.length > 0 && (
                                 <section>
                                     <div className={CABECALHO_DE_SECAO}>
-                                        <h2 className={TITULO_DE_SECAO}>Escolhas da curadoria</h2>
+                                        <h2 className={TITULO_DE_SECAO}>Destaques</h2>
                                     </div>
                                     <VitrineVista contexto="loja:destaques" produtoIds={featured.slice(0, 4).map(p => p.id)} className={GRADE}>
                                         {featured.slice(0, 4).map(p => <div key={p.id} className="[&>*]:h-full"><StoreCard product={p} vitrine contexto="loja:destaques" link={productLinks.get(p.id)} /></div>)}

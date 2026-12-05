@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const url = `${SITE_URL}/loja/empresa/${slug}`
     return {
         title: `Loja ${name}`,
-        description: `Produtos de ${name} selecionados pela curadoria ${SITE_NAME}.`,
+        description: `Produtos de ${name} selecionados pelo ${SITE_NAME}.`,
         alternates: { canonical: url },
         openGraph: { ...baseOG(url), title: `Loja ${name} — ${SITE_NAME}` },
         twitter: { ...baseTwitter() },

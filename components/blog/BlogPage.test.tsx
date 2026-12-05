@@ -265,9 +265,9 @@ describe('BlogPage — faixa de descoberta e loja', () => {
         expect(container.querySelector('[data-loja]')).toBeNull()
     })
 
-    it('"Achados da curadoria" só em português', async () => {
+    it('"Na nossa Loja" só em português', async () => {
         const { container } = await montar({ shopProducts: produtos(3) })
-        expect(container.querySelector('[data-loja="geral"]')?.getAttribute('data-titulo')).toBe('Achados da curadoria')
+        expect(container.querySelector('[data-loja="geral"]')?.getAttribute('data-titulo')).toBe('Na nossa Loja')
         if (!OUTRO) return
         cleanup()
         expect((await montar({ shopProducts: produtos(3), locale: OUTRO })).container.querySelector('[data-loja]')).toBeNull()

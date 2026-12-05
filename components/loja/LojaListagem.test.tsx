@@ -98,13 +98,13 @@ describe('LojaListagem', () => {
         expect(document.getElementById('categoria-kbeauty')).toBeTruthy()
     })
 
-    it('"Escolhas da curadoria" só com destaque e só sem filtro ativo', async () => {
+    it('"Destaques" só com destaque e só sem filtro ativo', async () => {
         getStoreProducts.mockResolvedValue([produto({ featured: true }), produto()])
         const { unmount } = await montar()
-        expect(screen.getByRole('heading', { name: 'Escolhas da curadoria' })).toBeTruthy()
+        expect(screen.getByRole('heading', { name: 'Destaques' })).toBeTruthy()
         unmount()
         await montar({ categoria: 'kpop_album' })
-        expect(screen.queryByRole('heading', { name: 'Escolhas da curadoria' })).toBeNull()
+        expect(screen.queryByRole('heading', { name: 'Destaques' })).toBeNull()
     })
 
     it('faixa "Por grupo" aparece com 3 grupos que têm 3+ produtos cada, e some com filtro', async () => {
