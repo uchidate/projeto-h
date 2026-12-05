@@ -2,7 +2,7 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest'
 import { render, screen, fireEvent } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { BlogSuggestedNext } from './BlogSuggestedNext'
+import { BlogSuggestedNext, rotuloDaProxima } from './BlogSuggestedNext'
 import type { WPPost } from '@/lib/wordpress/types'
 
 function post(overrides: Partial<WPPost> = {}): WPPost {
@@ -55,6 +55,19 @@ describe('BlogSuggestedNext', () => {
             // a unica saida no fim do artigo.
             expect(await screen.findAllByText('Primeiro')).not.toHaveLength(0)
         })
+    })
+
+    it('o rótulo só cita o grupo quando as duas matérias o têm', () => {
+        const ateez = { related_entities: { groups: [{ id: 1, name: 'ATEEZ', slug: 'ateez', image: null }] } } as Partial<WPPost>
+        const outro = { related_entities: { groups: [{ id: 2, name: 'TWS', slug: 'tws', image: null }] }, tags: [9] } as Partial<WPPost>
+        expect(rotuloDaProxima(post(ateez), post(ateez))).toBe('Próxima sobre ATEEZ')
+        expect(rotuloDaProxima(post(outro), post({ ...ateez, tags: [9] }))).toBe('Sobre o mesmo assunto')
+        expect(rotuloDaProxima(post(outro), post(ateez))).toBe('Para ler em seguida')
+    })
+
+    it('sem tempo de leitura nem texto, mostra a data e não inventa minutos', () => {
+        render(<BlogSuggestedNext candidatos={[post({ content: undefined as never })]} />)
+        expect(screen.queryByText(/min de leitura/)).not.toBeInTheDocument()
     })
 
     it('mostra o título do post sugerido', () => {

@@ -418,6 +418,14 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                                     />
                                 )}
 
+                                {/* Próxima matéria: logo no fim do texto, antes dos demais blocos, com ou sem cartão de perfil. */}
+                                {relatedPosts[0] && (
+                                    <div data-bloco="artigo-sugerido" className="mt-10">
+                                        {/* A LISTA, não o primeiro: a escolha pula o que este visitante já leu, e isso só o navegador sabe. */}
+                                        <BlogSuggestedNext candidatos={relatedPosts} atual={post} />
+                                    </div>
+                                )}
+
                                 {/* Tags / Explorar por tema */}
                                 {tags.length > 0 && (
                                     <div className="mt-10 pt-8 border-t border-border">
@@ -542,20 +550,12 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                             </BlogMobileReadMore>
                         </article>
 
-                        {/* Sugerido para você — logo abaixo do botão SAIBA MAIS, vira sticky ao subir */}
+                        {/* Perfil de quem a matéria cita */}
                         {perfilPrincipal && (
                             <div className="mx-4 mt-6 mb-4 sm:mx-6 sm:mt-8 lg:mx-8">
                                 <BlogPerfilPrincipal entidade={perfilPrincipal} color={primaryGroupColor} />
                             </div>
                         )}
-                        {!perfilPrincipal && relatedPosts[0] && (
-                            <div data-bloco="artigo-sugerido" className="mx-4 mt-6 mb-4 sm:mx-6 sm:mt-8 lg:mx-8">
-                                {/* Passa a LISTA, nao o primeiro: a escolha final pula o que este
-                                  * visitante ja leu, e isso so o navegador sabe. */}
-                                <BlogSuggestedNext candidatos={relatedPosts} />
-                            </div>
-                        )}
-
                         {/* Fechamento logo depois do texto (2026-11-18): no fim da página, abaixo da loja, do anúncio,
                             do autor e do quiz, só ~19% dos leitores chegavam até ele (rolagem ≥75%), embora seja o bloco
                             de recirculação com melhor taxa de clique (~6%). Mantém o experimento por artigo (id par/ímpar). */}
