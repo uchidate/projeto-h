@@ -19,9 +19,14 @@ export const STORE_CONFIG: Record<string, { label: string; color: string; bg: st
     outro:        { label: 'Ver produto',   color: 'text-muted',      bg: 'bg-muted',       textColor: 'text-white', stripe: 'bg-muted' },
 }
 
+/** "na Shopee", "no Mercado Livre": o botão diz para onde leva. */
+const ARTIGO_DA_LOJA: Record<string, string> = { mercadolivre: 'no', magalu: 'no' }
+
 interface StoreCardProps {
     product: StoreProduct
     compact?: boolean
+    /** Cartão das páginas da Loja: foto inteira sobre branco, nota e vendidos juntos e botão com o nome da loja. */
+    vitrine?: boolean
     /** Cartão em linha (foto à esquerda, texto e botão "Ver oferta" sempre visível à direita): produto isolado no meio do artigo. */
     linha?: boolean
     /** Página/vitrine onde o card aparece (ex.: "artista:jisoo-kim") — base do ranking por CTR. */
@@ -31,7 +36,7 @@ interface StoreCardProps {
 }
 
 
-export function StoreCard({ product, compact = false, linha = false, contexto = 'loja', link }: StoreCardProps) {
+export function StoreCard({ product, compact = false, vitrine = false, linha = false, contexto = 'loja', link }: StoreCardProps) {
     const { acf, title } = product
     const name = stripHtml(title.rendered)
     const store = acf.store ?? 'outro'
@@ -121,6 +126,62 @@ export function StoreCard({ product, compact = false, linha = false, contexto = 
                 </div>
                 <ExternalLink className="h-4 w-4 shrink-0 self-center text-muted" />
             </a>
+        )
+    }
+
+    const chamada = store === 'outro' || !STORE_CONFIG[store] ? 'Ver produto' : `Ver ${ARTIGO_DA_LOJA[store] ?? 'na'} ${cfg.label}`
+
+    if (vitrine) {
+        const zoom = zoomDaFoto(product.id)
+        const nota = acf.rating && acf.rating > 0 ? acf.rating.toFixed(1) : null
+        return (
+            <div className="flex h-full flex-col overflow-hidden rounded-xl border border-border bg-background transition-shadow duration-200 hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.45)]">
+                <a href={acf.affiliate_url} target="_blank" rel="noopener noreferrer sponsored" title={`${chamada} (link externo)`} onClick={registrarClique}
+                    className="group flex flex-1 flex-col">
+                    <div className="relative aspect-square overflow-hidden bg-white">
+                        {acf.image_url ? (
+                            // Foto com zoom (revendedora) precisa cobrir o quadro; as demais aparecem inteiras.
+                            <Image src={acf.image_url} alt={name} fill sizes="(max-width: 640px) 45vw, (max-width: 1280px) 30vw, 260px"
+                                className={zoom ? `object-cover ${zoom}` : 'object-contain p-2'} />
+                        ) : (
+                            <div className="flex h-full w-full items-end bg-linear-to-br from-foreground/90 to-foreground/70 p-3">
+                                <span className="line-clamp-4 text-sm font-black uppercase leading-tight text-background/60">{name}</span>
+                            </div>
+                        )}
+                        <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
+                            {desconto !== null && <span className="rounded-md bg-foreground px-1.5 py-0.5 text-[11px] font-black tabular-nums text-background">-{desconto}%</span>}
+                            {badgeTexto && <span className="rounded-md bg-accent-a11y px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">{badgeTexto}</span>}
+                            {novo && <span className="rounded-md bg-accent-a11y px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">Novo</span>}
+                        </div>
+                    </div>
+                    <div className="flex flex-1 flex-col border-t border-border/60 px-3 pb-3 pt-2.5">
+                        <span className="line-clamp-2 min-h-[2.6em] text-[14px] font-semibold leading-snug text-foreground group-hover:text-accent">{name}</span>
+                        <span className="mt-1 flex min-h-4 items-center gap-1 truncate text-[12px] text-muted">
+                            {nota && <><Star className="h-3 w-3 shrink-0 fill-amber-400 text-amber-400" />{nota}</>}
+                            {nota && vendidos ? <span aria-hidden>·</span> : null}
+                            {vendidos ? <span className="truncate">{vendidos} vendidos</span> : null}
+                        </span>
+                        <div className="mt-auto pt-2">
+                            {queda && <span className="block text-[11px] font-bold text-accent-a11y">Caiu {queda.percentual}% (era {queda.de.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })})</span>}
+                            {menorPreco && <span className="block text-[11px] font-bold text-accent-a11y">Menor preço em 30 dias</span>}
+                            <div className="flex min-h-7 flex-wrap items-baseline gap-x-1.5">
+                                {acf.price && <span className="whitespace-nowrap text-[19px] font-black tracking-tight text-foreground sm:text-[21px]"><Preco valor={acf.price} /></span>}
+                                {acf.original_price && <span className="whitespace-nowrap text-[12px] text-muted line-through">{acf.original_price}</span>}
+                                {product.precoVistoEm && <span className="whitespace-nowrap text-[11px] text-muted">visto em {product.precoVistoEm}</span>}
+                            </div>
+                            <span className="mt-2 flex h-10 items-center justify-center gap-1.5 rounded-[9px] border-[1.5px] border-accent-a11y px-2 text-center text-[13px] font-bold text-accent-a11y transition-colors group-hover:bg-accent-a11y group-hover:text-white">
+                                {chamada} <ExternalLink className="h-3.5 w-3.5 shrink-0" aria-hidden />
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                {link && (
+                    <Link href={link.type === 'company' ? `/empresas/${link.slug}` : `/comidas/${link.slug}`}
+                        className="block truncate border-t border-border/60 px-3 py-2 text-[11px] font-semibold text-accent-a11y hover:underline">
+                        {link.type === 'company' ? '🏢' : '🍽️'} Sobre {link.title}
+                    </Link>
+                )}
+            </div>
         )
     }
 

@@ -71,7 +71,7 @@ export default async function LojaComidaPage({ params }: { params: Params }) {
                     </div>
                 ) : (
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                        {produtos.map(p => <StoreCard key={p.id} product={p} contexto={contexto} />)}
+                        {produtos.map(p => <StoreCard key={p.id} product={p} vitrine contexto={contexto} />)}
                     </div>
                 )}
                 <div className="mt-10 flex flex-wrap gap-4 border-t border-border pt-6">

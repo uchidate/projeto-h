@@ -97,3 +97,20 @@ describe('StoreCard em linha', () => {
         expect(screen.getByRole('link')).toHaveAttribute('rel', 'noopener noreferrer sponsored')
     })
 })
+
+describe('StoreCard de vitrine', () => {
+    it.each([['shopee', 'Ver na Shopee'], ['mercadolivre', 'Ver no Mercado Livre']] as const)('%s: o botão diz para onde leva', (store, chamada) => {
+        render(<StoreCard product={product({ store })} vitrine />)
+        expect(screen.getByText(chamada)).toBeTruthy()
+    })
+
+    it('loja desconhecida não inventa nome no botão', () => {
+        render(<StoreCard product={product({ store: undefined })} vitrine />)
+        expect(screen.getByText('Ver produto')).toBeTruthy()
+    })
+
+    it('sem link de afiliado não renderiza', () => {
+        const { container } = render(<StoreCard product={product({ affiliate_url: undefined })} vitrine />)
+        expect(container.innerHTML).toBe('')
+    })
+})
