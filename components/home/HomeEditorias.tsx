@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import Image from 'next/image'
+import { Music, ShoppingBag, Sparkles, Utensils } from 'lucide-react'
 import Link from '@/components/i18n/LocalizedLink'
 import { postLink } from '@/components/home/postLink'
 import { href as rota } from '@/lib/i18n/routes'
@@ -10,6 +11,12 @@ import { AbasCelular } from '@/components/home/AbasCelular'
 import { HomeProdutoMini } from '@/components/home/HomeProdutoMini'
 import type { EditoriaMontada } from '@/lib/home/editorias'
 import type { PrateleirasEditorias } from '@/lib/home/editorias-loja'
+
+/** Ícone do assunto de cada prateleira (K-pop, comida, beleza). */
+function IconeDaPrateleira({ chave }: { chave: string }) {
+    const Icone = { kpop: Music, doramas: Utensils, cultura: Sparkles }[chave] ?? ShoppingBag
+    return <Icone size={18} className="shrink-0" aria-hidden />
+}
 
 type Props = {
     editorias: EditoriaMontada[]
@@ -67,9 +74,14 @@ export async function HomeEditorias({ editorias: colunas, prateleiras = {}, loca
                                 })}
                             </div>
                             {(prateleiras[coluna.chave]?.length ?? 0) > 0 && (
-                                <div className="mx-4 mb-4 mt-auto border-2 border-[#ff246e] bg-[#fff0f5] p-3 dark:bg-[#2a1018]">
-                                    <p className="mb-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted">{t('loja.naLoja', { assunto: t(`loja.${coluna.chave}`) })}</p>
-                                    <div className="grid grid-cols-2 gap-3">
+                                <div className="mx-4 mb-4 mt-auto overflow-hidden rounded-xl border-2 bg-surface" style={{ borderColor: coluna.cor }}>
+                                    {/* Faixa na cor da coluna: diz de longe se a caixa é de K-pop, de comida ou de beleza. */}
+                                    <div className="flex items-center gap-2 px-3 py-2 text-white" style={{ backgroundColor: coluna.cor }}>
+                                        <IconeDaPrateleira chave={coluna.chave} />
+                                        <p className="min-w-0 flex-1 truncate text-[15px] font-extrabold uppercase tracking-wide">{t(`loja.${coluna.chave}`)}</p>
+                                        <span className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.08em]">{t('loja.naLoja')}</span>
+                                    </div>
+                                    <div className="grid grid-cols-2 items-stretch gap-2 p-2.5">
                                         {prateleiras[coluna.chave]!.map(p => <HomeProdutoMini key={p.id} product={p} contexto={`home_editoria_${coluna.chave}`} />)}
                                     </div>
                                 </div>

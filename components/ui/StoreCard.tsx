@@ -22,6 +22,12 @@ export const STORE_CONFIG: Record<string, { label: string; color: string; bg: st
 /** "na Shopee", "no Mercado Livre": o botão diz para onde leva. */
 const ARTIGO_DA_LOJA: Record<string, string> = { mercadolivre: 'no', magalu: 'no' }
 
+/** Texto do botão de compra: diz para qual loja o clique leva. */
+export function chamadaDaLoja(store: string | null | undefined): string {
+    const cfg = store && store !== 'outro' ? STORE_CONFIG[store] : undefined
+    return cfg ? `Ver ${ARTIGO_DA_LOJA[store!] ?? 'na'} ${cfg.label}` : 'Ver produto'
+}
+
 interface StoreCardProps {
     product: StoreProduct
     compact?: boolean
@@ -129,7 +135,7 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
         )
     }
 
-    const chamada = store === 'outro' || !STORE_CONFIG[store] ? 'Ver produto' : `Ver ${ARTIGO_DA_LOJA[store] ?? 'na'} ${cfg.label}`
+    const chamada = chamadaDaLoja(acf.store)
 
     if (vitrine) {
         const zoom = zoomDaFoto(product.id)
