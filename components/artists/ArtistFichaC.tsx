@@ -24,6 +24,8 @@ import { PremiosSelos } from '@/components/artists/PremiosSelos'
 import { EmMusica } from '@/components/artists/EmMusica'
 import { abrePelasObras, lancamentosDe, temCarreiraEmMusica } from '@/lib/artists/emMusica'
 import { NaTela } from '@/components/artists/NaTela'
+import { LinhaUnica } from '@/components/artists/LinhaUnica'
+import { itensDaLinha, temLinhaUnica } from '@/lib/artists/linhaUnica'
 import { obrasNaTela, temCarreiraNaTela } from '@/lib/artists/naTela'
 import { grafiasAlternativas } from '@/lib/seo/grafias'
 import { MarcosFaixa, temMarcosSuficientes, type Marco } from '@/components/artists/MarcosFaixa'
@@ -40,6 +42,8 @@ interface Props {
     relatedPosts: WPPost[]
     relatedArtists: WPArtist[]
     discography: DiscographyAlbum[]
+    /** Lançamentos do grupo atual, só para a linha do tempo única. */
+    discografiaDoGrupo?: DiscographyAlbum[]
     model: ArtistProfileModel
     magra: boolean
     /** Faixa de loja no meio da ficha (após as obras). */
@@ -107,7 +111,7 @@ function fasesDe<T>(itens: T[]): T[][] {
  */
 export function ArtistFichaC({
     artist, name, image, roleLabels, groups, agency, productions, relatedPosts, relatedArtists, discography,
-    model, magra, nodes, resto, titulos, quiz, lojaMeio, lojaLateral, lojaPremios,
+    model, magra, nodes, resto, titulos, quiz, lojaMeio, lojaLateral, lojaPremios, discografiaDoGrupo = [],
 }: Props) {
     const accent = ROSA
     const locale = useLocale()
@@ -161,7 +165,9 @@ export function ArtistFichaC({
     const temUniverso = relatedArtists.filter(r => r.id !== artist.id).length > 0 || !!grupo
     const temLer = relatedPosts.length > 0
     const atorPrincipalDaFicha = abrePelasObras(acf.roles, groups.length > 0, lancamentosDe(discography))
+    const linhaUnica = temLinhaUnica(lancamentosDe(discography), obrasNaTela(productions), lancamentosDe(discografiaDoGrupo))
     const abas = abasDoArtista({
+        linhaUnica,
         ator: atorPrincipalDaFicha, temMusica, musicas: videos.length + discography.length, obras: productions.length,
         premios: awards.length, temCarreira: fases.length > 0, temUniverso, grupo: grupo ? nomeGrupo ?? null : null,
         noticias: Math.min(3, relatedPosts.length),
@@ -208,6 +214,15 @@ export function ArtistFichaC({
     // Cantor com carreira solo de verdade: lançamentos, momentos e prêmios numa linha do tempo só.
     const lancamentos = lancamentosDe(discography)
     const emMusica = temCarreiraEmMusica(lancamentos)
+
+    const momentos = storyChapters.flatMap(c => {
+        const ano = anosDoPeriodo(c.period)[0]
+        return ano ? [{ ano, titulo: c.title, fala: c.quote_text || undefined, quem: c.quote_author || undefined }] : []
+    })
+    const premiosPorAno = awards.flatMap(a => {
+        const ano = parseInt(String(a.year))
+        return ano ? [{ ano, categoria: a.category, obra: a.title || undefined, evento: a.event || undefined }] : []
+    })
 
     const blocoPremios = (
         <>
@@ -268,14 +283,8 @@ export function ArtistFichaC({
                             titulo={tc('emMusica.titulo', { name })}
                             lancamentos={lancamentos}
                             accent={accent}
-                            momentos={storyChapters.flatMap(c => {
-                                const ano = anosDoPeriodo(c.period)[0]
-                                return ano ? [{ ano, titulo: c.title, fala: c.quote_text || undefined, quem: c.quote_author || undefined }] : []
-                            })}
-                            premios={awards.flatMap(a => {
-                                const ano = parseInt(String(a.year))
-                                return ano ? [{ ano, categoria: a.category, obra: a.title || undefined, evento: a.event || undefined }] : []
-                            })}
+                            momentos={momentos}
+                            premios={premiosPorAno}
                             clipes={videos.length > 0 && <GroupMVPlayer videos={videos} accent={accent} />}
                             rodape={spotify && <GroupSpotifyEmbed spotifyUrl={spotify} name={name} accent={accent} />}
                         />
@@ -306,7 +315,41 @@ export function ArtistFichaC({
     // As duas seções convivem (idol que atua, atriz que canta); o papel principal só decide qual abre.
     const abreNaTela = atorPrincipal && naTela
     const abreEmMusica = !atorPrincipal && emMusica
-    const grafias = naTela ? grafiasAlternativas(name) : []
+    const grafias = naTela || linhaUnica ? grafiasAlternativas(name) : []
+
+    // Grupo, solo e tela num eixo só: toma o lugar das seções de música, obras e carreira.
+    const blocoLinhaUnica = linhaUnica && (
+        <>
+            <section id="carreira" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
+                <div className={COL}>
+                    {/* Âncoras antigas continuam levando a algum lugar. */}
+                    <span id="obras" className="block scroll-mt-28" />
+                    {videos.length === 0 && <span id="musica" className="block scroll-mt-28" />}
+                    <LinhaUnica
+                        titulo={tc('linha.titulo', { name })}
+                        itens={itensDaLinha(lancamentos, obrasDaTela, lancamentosDe(discografiaDoGrupo), nomeGrupo ?? '')}
+                        grupo={nomeGrupo ?? ''}
+                        estreiaDoGrupo={anoDe4(grupo?.acf?.debut_date)}
+                        momentos={momentos}
+                        premios={premiosPorAno}
+                        accent={accent}
+                        alternativas={grafias.length > 0 ? tc('filmography.alsoSpelled', { names: grafias.join(', ') }) : undefined}
+                        clipes={videos.length > 0 && <GroupMVPlayer videos={videos} accent={accent} />}
+                        rodape={spotify && <GroupSpotifyEmbed spotifyUrl={spotify} name={name} accent={accent} />}
+                    />
+                    {storyChapters.length > 0 && (
+                        <details id="carreira-completa" className="mt-6 scroll-mt-28">
+                            <summary className={`${BOTAO} list-none cursor-pointer`} style={{ borderColor: accent, color: accent }}>{t('timelineFull')}</summary>
+                            <div className="mt-2">
+                                <ArtistCarreira id="capitulos" eyebrow={titulos.dossier} titulo={titulos.story} tituloPremios={titulos.awards} capitulos={storyChapters} metricas={keyMetrics} premios={[]} accent={accent} />
+                            </div>
+                        </details>
+                    )}
+                </div>
+            </section>
+            {!semAnuncio && <Anuncio placement="artist_apos_obras" />}
+        </>
+    )
 
     const blocoObras = naTela ? (
         <section id="obras" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
@@ -590,11 +633,11 @@ export function ArtistFichaC({
                 </div>
             </section>
 
-            {!abreNaTela && !abreEmMusica && blocoMapa}
+            {!linhaUnica && !abreNaTela && !abreEmMusica && blocoMapa}
 
             {quiz}
 
-            {temMarcos && !naTela && !emMusica && (
+            {temMarcos && !naTela && !emMusica && !linhaUnica && (
                 <section id="marcos" data-bloco="ficha-linha-do-tempo" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
                     <div className={COL}>
                         <p className={`${KICKER} text-muted`}>{t('marcosKicker')}</p>
@@ -621,7 +664,13 @@ export function ArtistFichaC({
             )}
 
             {/* Mesma ordem das abas (lib/artists/abas.ts). Ator com "na tela": obras logo após a visão geral. */}
-            {abreNaTela ? (
+            {linhaUnica ? (
+                <>
+                    {blocoLinhaUnica}{blocoPremios}
+                    {lojaMeio && <div className="page-wrap my-8">{lojaMeio}</div>}
+                    {blocoLer}{blocoMapa}{blocoUniverso}
+                </>
+            ) : abreNaTela ? (
                 <>
                     {blocoObras}
                     {!semAnuncio && <Anuncio placement="artist_apos_obras" />}

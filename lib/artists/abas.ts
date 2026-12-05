@@ -20,6 +20,8 @@ export type DadosDasAbas = {
     naTela?: boolean
     /** Cantor com a seção "em música": notícias sobem, como na de ator. */
     emMusica?: boolean
+    /** Uma linha do tempo só no lugar das seções de música, obras e carreira. */
+    linhaUnica?: boolean
 }
 
 export type NomesDasAbas = { sobre: string; musicas: string; obras: string; premios: string; carreira: string; vejaTambem: string; noticias: string }
@@ -35,5 +37,6 @@ export function abasDoArtista(d: DadosDasAbas, nomes: NomesDasAbas): Aba[] {
         ? [obras, premios, carreira, noticias, universo, musica]
         : d.emMusica ? [musica, obras, premios, carreira, noticias, universo]
         : d.ator ? [obras, premios, carreira, musica, universo, noticias] : [musica, obras, premios, carreira, universo, noticias]
-    return [{ href: '#visao', label: nomes.sobre }, ...meio].filter(Boolean) as Aba[]
+    const juntas: (Aba | false)[] = [{ href: '#carreira', label: nomes.carreira }, musica, premios, noticias, universo]
+    return [{ href: '#visao', label: nomes.sobre }, ...(d.linhaUnica ? juntas : meio)].filter(Boolean) as Aba[]
 }

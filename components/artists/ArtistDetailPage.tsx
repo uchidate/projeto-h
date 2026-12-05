@@ -1,5 +1,7 @@
 import { abasDoArtista } from '@/lib/artists/abas'
 import { abrePelasObras, lancamentosDe } from '@/lib/artists/emMusica'
+import { temLinhaUnica } from '@/lib/artists/linhaUnica'
+import { obrasNaTela } from '@/lib/artists/naTela'
 import { nomesDasAbas } from '@/lib/artists/nomes-das-abas'
 import { AbasDaFicha } from '@/components/artists/AbasDaFicha'
 import Link from '@/components/i18n/LocalizedLink'
@@ -51,6 +53,7 @@ interface Props {
     relatedArtists?: WPArtist[]
     connectionGroup?: WPGroup
     discography?: DiscographyAlbum[]
+    discografiaDoGrupo?: DiscographyAlbum[]
     relatedHubs?: ArchiveHub[]
     categoryMap?: Record<number, { name: string; slug: string }>
     shopProducts?: StoreProduct[]
@@ -75,6 +78,7 @@ export function ArtistDetailPage({
     relatedArtists = [],
     connectionGroup,
     discography = [],
+    discografiaDoGrupo = [],
     relatedHubs = [],
     categoryMap,
     shopProducts = [],
@@ -195,6 +199,7 @@ export function ArtistDetailPage({
         ator: abrePelasObras(artist.acf?.roles, groups.length > 0, lancamentosDe(discography)), temMusica, musicas: model.videoList.length + discography.length, obras: productions.length,
         premios: model.awards.length, temCarreira: hasStoryChapters, temUniverso: relatedArtists.some(r => r.id !== artist.id) || groups.length > 0,
         grupo: groups[0] ? stripHtml(groups[0].title?.rendered ?? '') : null, noticias: Math.min(3, relatedPosts.length),
+        linhaUnica: temLinhaUnica(lancamentosDe(discography), obrasNaTela(productions), lancamentosDe(discografiaDoGrupo)),
     }, nomesDasAbas(tC))
 
     const lojaMeio = (
@@ -285,7 +290,7 @@ export function ArtistDetailPage({
             <ArtistFichaC
                 artist={artist} name={name} image={image} roleLabels={roleLabels}
                 groups={groups} agency={agency} productions={productions} relatedPosts={relatedPosts}
-                relatedArtists={relatedArtists} discography={discography} model={model} magra={magra}
+                relatedArtists={relatedArtists} discography={discography} discografiaDoGrupo={discografiaDoGrupo} model={model} magra={magra}
                 lojaMeio={lojaMeio} lojaLateral={lojaLateral} lojaPremios={lojaPremios} nodes={nodesC} resto={restoC} quiz={<QuizFacts entityId={artist.id} entitySlug={artist.slug} entityType="artist" entityName={name} />}
                 titulos={{ dossier: t('blocks.dossier'), story: t('blocks.artistStoryTitle', { name }), awards: t('ui.awardsTitle') }}
             />
