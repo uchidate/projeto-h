@@ -1,3 +1,5 @@
+import { abasDoArtista } from '@/lib/artists/abas'
+import { nomesDasAbas } from '@/lib/artists/nomes-das-abas'
 import type { ReactNode } from 'react'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
@@ -152,14 +154,12 @@ export function ArtistFichaC({
 
     const temUniverso = relatedArtists.filter(r => r.id !== artist.id).length > 0 || !!grupo
     const temLer = relatedPosts.length > 0
-    const abas = [
-        { href: '#visao', label: t('tabs.visao') },
-        fases.length > 0 && { href: '#carreira', label: t('tabs.carreira') },
-        temMusica && { href: '#musica', label: t('tabs.musica') },
-        productions.length > 0 && { href: '#obras', label: t('tabs.obras') },
-        temUniverso && { href: '#universo', label: t('tabs.universo') },
-        temLer && { href: '#ler', label: t('tabs.ler') },
-    ].filter(Boolean) as { href: string; label: string }[]
+    const atorPrincipalDaFicha = acf.roles?.[0] === 'actor'
+    const abas = abasDoArtista({
+        ator: atorPrincipalDaFicha, temMusica, musicas: videos.length + discography.length, obras: productions.length,
+        premios: awards.length, temCarreira: fases.length > 0, temUniverso, grupo: grupo ? nomeGrupo ?? null : null,
+        noticias: Math.min(3, relatedPosts.length),
+    }, nomesDasAbas(t))
 
     const atalhos = [
         temMusica && { id: 'musica', tipo: 'listen' as const, detalhe: discography[0]?.title ?? videos[0]?.title },
@@ -196,6 +196,110 @@ export function ArtistFichaC({
     const atorPrincipal = acf.roles?.[0] === 'actor'
     const obrasPrimeiro = productions.length > 0 && (atorPrincipal || !temMusica)
     const papelAtual = [...roleLabels.slice(0, 3), ...(nomeGrupo ? [nomeGrupo] : [])].join(' · ')
+
+    const blocoPremios = (
+        <>
+            <PremiosSelos awards={awards} kicker={t('marcoTipoPremio')} title={titulos.awards} labels={{ won: t('premioVencedor'), nominated: t('premioIndicado') }} preencher={lojaPremios} />
+        </>
+    )
+
+    const blocoCarreira = (
+        <>
+            {/* Carreira em fases (a linha do tempo completa fica recolhida logo abaixo) */}
+            {fases.length > 0 && (
+                <section id="carreira" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
+                    <div className={COL}>
+                        <p className={`${KICKER} text-muted`}>{t('phasesKicker')}</p>
+                        <h2 className={`mt-2 ${H2}`}>{t('phasesTitle', { count: fases.length })}</h2>
+                        <ol className="mt-8 grid border-t-2 md:grid-cols-3" style={{ borderColor: accent }}>
+                            {fases.map((f, i) => (
+                                <li key={`${i}-${f.periodo}`} className="pb-2 pr-6 pt-[22px]">
+                                    <span className="font-mono text-[12px]" style={{ color: accent }}>{f.periodo}</span>
+                                    <span className={`mt-1.5 block ${SERIF} text-[24px] font-bold leading-tight`}>{f.titulo}</span>
+                                    <span className="mt-2 line-clamp-3 block text-[14px] leading-[1.55] text-muted">{f.texto}</span>
+                                    <a href="#carreira-completa" className="mt-3 inline-block text-[13px]">→ {t('readChapter').replace(' →', '')}</a>
+                                </li>
+                            ))}
+                        </ol>
+                        <details id="carreira-completa" className="mt-6 scroll-mt-28">
+                            <summary className={`${BOTAO} list-none cursor-pointer`} style={{ borderColor: accent, color: accent }}>{t('timelineFull')}</summary>
+                            <div className="mt-2">
+                                <ArtistCarreira id="capitulos" eyebrow={titulos.dossier} titulo={titulos.story} tituloPremios={titulos.awards} capitulos={storyChapters} metricas={keyMetrics} premios={[]} accent={accent} />
+                            </div>
+                        </details>
+                    </div>
+                </section>
+            )}
+            {fases.length === 0 && awards.length > 0 && (
+                <Sec id="carreira" kicker={t('phasesKicker')} title={t('awardsAndFacts')}>
+                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+                        {awards.map((a, i) => (
+                            <li key={i} className="border border-border p-4">
+                                <span className={`${KICKER} text-[10px] text-muted`}>{a.year}</span>
+                                <span className="mt-1.5 block font-bold">{a.category}{a.title ? ` · ${a.title}` : ''}</span>
+                                {a.event && <span className="mt-1 block text-[12px] text-muted">{a.event}</span>}
+                            </li>
+                        ))}
+                    </ul>
+                </Sec>
+            )}
+        </>
+    )
+
+    const blocoMusica = (
+        <>
+            {/* Música: player e Spotify lado a lado, discografia abaixo */}
+            {temMusica && (
+                <section id="musica" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
+                    <div className={`${COL} space-y-10`}>
+                        {(videos.length > 0 || spotify) && (
+                            <div className={`grid gap-8 ${videos.length > 0 && spotify ? 'lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-6' : ''}`}>
+                                {videos.length > 0 && <GroupMVPlayer videos={videos} accent={accent} />}
+                                {spotify && <GroupSpotifyEmbed spotifyUrl={spotify} name={name} accent={accent} />}
+                            </div>
+                        )}
+                        {discography.length > 0 && <GroupDiscography albums={discography} accent={accent} />}
+                    </div>
+                </section>
+            )}
+            {!semAnuncio && temMusica && <Anuncio placement="artist_apos_musica" />}
+        </>
+    )
+
+    const blocoObras = (
+        <>
+            {/* Obras: as três de maior nota e o caminho para a lista inteira */}
+            {productions.length > 0 && (
+                <Sec id="obras" kicker={t('worksKicker')} title={t('worksTitle')}>
+                    <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
+                        {destaques.map(({ p, img }, i) => (
+                            <li key={p.id}>
+                                <Link href={`/productions/${p.slug}`} className="group relative flex h-[260px] flex-col justify-end overflow-hidden border border-border p-4 sm:h-[300px] sm:p-[18px]">
+                                    <Image src={img!.src} alt={img!.alt || tituloDe(p)} fill sizes="(min-width: 1024px) 25vw, 50vw" className="-z-20 object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
+                                    <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
+                                    <span aria-hidden className="absolute right-2.5 -top-1.5 text-[88px] font-extrabold leading-none text-white/15 sm:text-[120px]">{String(i + 1).padStart(2, '0')}</span>
+                                    <span className={`${KICKER} block text-[10px] sm:text-[11px]`} style={{ color: accent }}>{[anoDe(p) || null].filter(Boolean).join(' · ')}</span>
+                                    <span className={`mt-1.5 block ${SERIF} text-[19px] font-bold leading-[1.1] text-white sm:text-[22px]`}>{tituloDe(p)}</span>
+                                    <span className="mt-2 block text-[12px] text-white/80">{t('watch')}</span>
+                                </Link>
+                            </li>
+                        ))}
+                        <li>
+                            <a href="#obras-completas" className="relative flex h-[260px] flex-col justify-end overflow-hidden border border-border bg-linear-to-br from-[#241a33] to-[#15101a] p-4 sm:h-[300px] sm:p-[18px]">
+                                <span aria-hidden className="absolute right-2.5 -top-1.5 text-[88px] font-extrabold leading-none text-white/10 sm:text-[120px]">→</span>
+                                <span className={`${KICKER} block text-[10px] sm:text-[11px]`} style={{ color: accent }}>{t('workListKicker')}</span>
+                                <span className={`mt-1.5 block ${SERIF} text-[19px] font-bold leading-[1.1] sm:text-[22px]`}>{t('seeFilmography', { count: productions.length })}</span>
+                            </a>
+                        </li>
+                    </ul>
+                    <details id="obras-completas" className="mt-6 scroll-mt-28">
+                        <summary className={`${BOTAO} list-none cursor-pointer`} style={{ borderColor: accent, color: accent }}>{t('seeAllWorks')}</summary>
+                        <div className="mt-4">{nodes.filmografia}</div>
+                    </details>
+                </Sec>
+            )}
+        </>
+    )
 
     return (
         <>
@@ -318,7 +422,7 @@ export function ArtistFichaC({
                     {abas.map((a, i) => (
                         <li key={a.href} className="shrink-0">
                             <a href={a.href} data-posicao={i + 1} className="flex h-14 items-center border-b-2 text-[14px] font-semibold"
-                                style={i === 0 ? { borderColor: accent, color: 'var(--foreground)' } : { borderColor: 'transparent', color: 'var(--muted)' }}>{a.label}</a>
+                                style={i === 0 ? { borderColor: accent, color: 'var(--foreground)' } : { borderColor: 'transparent', color: 'var(--muted)' }}>{a.label}{a.quantos ? <span className="ml-2 rounded-full bg-surface px-1.5 py-0.5 text-[11px] font-black tabular-nums text-muted">{a.quantos}</span> : null}</a>
                         </li>
                     ))}
                 </ul>
@@ -396,93 +500,10 @@ export function ArtistFichaC({
                 </section>
             )}
 
-            <PremiosSelos awards={awards} kicker={t('marcoTipoPremio')} title={titulos.awards} labels={{ won: t('premioVencedor'), nominated: t('premioIndicado') }} preencher={lojaPremios} />
-
-            {/* Carreira em fases (a linha do tempo completa fica recolhida logo abaixo) */}
-            {fases.length > 0 && (
-                <section id="carreira" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
-                    <div className={COL}>
-                        <p className={`${KICKER} text-muted`}>{t('phasesKicker')}</p>
-                        <h2 className={`mt-2 ${H2}`}>{t('phasesTitle', { count: fases.length })}</h2>
-                        <ol className="mt-8 grid border-t-2 md:grid-cols-3" style={{ borderColor: accent }}>
-                            {fases.map((f, i) => (
-                                <li key={`${i}-${f.periodo}`} className="pb-2 pr-6 pt-[22px]">
-                                    <span className="font-mono text-[12px]" style={{ color: accent }}>{f.periodo}</span>
-                                    <span className={`mt-1.5 block ${SERIF} text-[24px] font-bold leading-tight`}>{f.titulo}</span>
-                                    <span className="mt-2 line-clamp-3 block text-[14px] leading-[1.55] text-muted">{f.texto}</span>
-                                    <a href="#carreira-completa" className="mt-3 inline-block text-[13px]">→ {t('readChapter').replace(' →', '')}</a>
-                                </li>
-                            ))}
-                        </ol>
-                        <details id="carreira-completa" className="mt-6 scroll-mt-28">
-                            <summary className={`${BOTAO} list-none cursor-pointer`} style={{ borderColor: accent, color: accent }}>{t('timelineFull')}</summary>
-                            <div className="mt-2">
-                                <ArtistCarreira id="capitulos" eyebrow={titulos.dossier} titulo={titulos.story} tituloPremios={titulos.awards} capitulos={storyChapters} metricas={keyMetrics} premios={[]} accent={accent} />
-                            </div>
-                        </details>
-                    </div>
-                </section>
-            )}
-            {fases.length === 0 && awards.length > 0 && (
-                <Sec id="carreira" kicker={t('phasesKicker')} title={t('awardsAndFacts')}>
-                    <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-                        {awards.map((a, i) => (
-                            <li key={i} className="border border-border p-4">
-                                <span className={`${KICKER} text-[10px] text-muted`}>{a.year}</span>
-                                <span className="mt-1.5 block font-bold">{a.category}{a.title ? ` · ${a.title}` : ''}</span>
-                                {a.event && <span className="mt-1 block text-[12px] text-muted">{a.event}</span>}
-                            </li>
-                        ))}
-                    </ul>
-                </Sec>
-            )}
-
-            {/* Música: player e Spotify lado a lado, discografia abaixo */}
-            {temMusica && (
-                <section id="musica" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
-                    <div className={`${COL} space-y-10`}>
-                        {(videos.length > 0 || spotify) && (
-                            <div className={`grid gap-8 ${videos.length > 0 && spotify ? 'lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-6' : ''}`}>
-                                {videos.length > 0 && <GroupMVPlayer videos={videos} accent={accent} />}
-                                {spotify && <GroupSpotifyEmbed spotifyUrl={spotify} name={name} accent={accent} />}
-                            </div>
-                        )}
-                        {discography.length > 0 && <GroupDiscography albums={discography} accent={accent} />}
-                    </div>
-                </section>
-            )}
-            {!semAnuncio && temMusica && <Anuncio placement="artist_apos_musica" />}
-
-            {/* Obras: as três de maior nota e o caminho para a lista inteira */}
-            {productions.length > 0 && (
-                <Sec id="obras" kicker={t('worksKicker')} title={t('worksTitle')}>
-                    <ul className="grid grid-cols-2 gap-3 sm:gap-4 lg:grid-cols-4">
-                        {destaques.map(({ p, img }, i) => (
-                            <li key={p.id}>
-                                <Link href={`/productions/${p.slug}`} className="group relative flex h-[260px] flex-col justify-end overflow-hidden border border-border p-4 sm:h-[300px] sm:p-[18px]">
-                                    <Image src={img!.src} alt={img!.alt || tituloDe(p)} fill sizes="(min-width: 1024px) 25vw, 50vw" className="-z-20 object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
-                                    <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
-                                    <span aria-hidden className="absolute right-2.5 -top-1.5 text-[88px] font-extrabold leading-none text-white/15 sm:text-[120px]">{String(i + 1).padStart(2, '0')}</span>
-                                    <span className={`${KICKER} block text-[10px] sm:text-[11px]`} style={{ color: accent }}>{[anoDe(p) || null].filter(Boolean).join(' · ')}</span>
-                                    <span className={`mt-1.5 block ${SERIF} text-[19px] font-bold leading-[1.1] text-white sm:text-[22px]`}>{tituloDe(p)}</span>
-                                    <span className="mt-2 block text-[12px] text-white/80">{t('watch')}</span>
-                                </Link>
-                            </li>
-                        ))}
-                        <li>
-                            <a href="#obras-completas" className="relative flex h-[260px] flex-col justify-end overflow-hidden border border-border bg-linear-to-br from-[#241a33] to-[#15101a] p-4 sm:h-[300px] sm:p-[18px]">
-                                <span aria-hidden className="absolute right-2.5 -top-1.5 text-[88px] font-extrabold leading-none text-white/10 sm:text-[120px]">→</span>
-                                <span className={`${KICKER} block text-[10px] sm:text-[11px]`} style={{ color: accent }}>{t('workListKicker')}</span>
-                                <span className={`mt-1.5 block ${SERIF} text-[19px] font-bold leading-[1.1] sm:text-[22px]`}>{t('seeFilmography', { count: productions.length })}</span>
-                            </a>
-                        </li>
-                    </ul>
-                    <details id="obras-completas" className="mt-6 scroll-mt-28">
-                        <summary className={`${BOTAO} list-none cursor-pointer`} style={{ borderColor: accent, color: accent }}>{t('seeAllWorks')}</summary>
-                        <div className="mt-4">{nodes.filmografia}</div>
-                    </details>
-                </Sec>
-            )}
+            {/* Mesma ordem das abas (lib/artists/abas.ts): ator abre pelas obras; cantor, pela música. */}
+            {atorPrincipalDaFicha
+                ? <>{blocoObras}{blocoPremios}{blocoCarreira}{blocoMusica}</>
+                : <>{blocoMusica}{blocoObras}{blocoPremios}{blocoCarreira}</>}
 
             {lojaMeio && <div className="page-wrap my-8">{lojaMeio}</div>}
 

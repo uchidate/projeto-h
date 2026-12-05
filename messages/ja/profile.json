@@ -354,6 +354,12 @@
     "mapBack": "← 戻る",
     "mapOpen": "{name}のページを開く →",
     "tabs": {
+      "sobre": "プロフィール",
+      "musicas": "音楽",
+      "doramas": "ドラマ・映画",
+      "premios": "受賞",
+      "vejaTambem": "関連",
+      "noticias": "ニュース",
       "visao": "概要",
       "carreira": "キャリア",
       "musica": "音楽",

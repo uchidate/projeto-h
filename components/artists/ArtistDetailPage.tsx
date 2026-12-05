@@ -1,3 +1,6 @@
+import { abasDoArtista } from '@/lib/artists/abas'
+import { nomesDasAbas } from '@/lib/artists/nomes-das-abas'
+import { AbasDaFicha } from '@/components/artists/AbasDaFicha'
 import Link from '@/components/i18n/LocalizedLink'
 import { useLocale, useTranslations } from 'next-intl'
 import { href } from '@/lib/i18n/routes'
@@ -187,14 +190,11 @@ export function ArtistDetailPage({
     const nav = entries.find(e => !isInterstitial(e) && e.id === 'grupos' && e.present)
     if (nav && productions.length > 0) restoC.push(nodesC.grupos)
     const temMusica = model.videoList.length > 0 || discography.length > 0 || !!acf.spotify
-    const pageAnchors = ([
-            { href: '#visao', label: tC('tabs.visao') },
-            (hasStoryChapters || model.awards.length > 0) && { href: '#carreira', label: tC('tabs.carreira') },
-            temMusica && { href: '#musica', label: tC('tabs.musica') },
-            productions.length > 0 && { href: '#obras', label: tC('tabs.obras') },
-            (relatedArtists.some(r => r.id !== artist.id) || groups.length > 0) && { href: '#universo', label: tC('tabs.universo') },
-            relatedPosts.length > 0 && { href: '#ler', label: tC('tabs.ler') },
-        ].filter(Boolean) as { href: string; label: string }[])
+    const abasDaBarra = abasDoArtista({
+        ator: artist.acf?.roles?.[0] === 'actor', temMusica, musicas: model.videoList.length + discography.length, obras: productions.length,
+        premios: model.awards.length, temCarreira: hasStoryChapters, temUniverso: relatedArtists.some(r => r.id !== artist.id) || groups.length > 0,
+        grupo: groups[0] ? stripHtml(groups[0].title?.rendered ?? '') : null, noticias: Math.min(3, relatedPosts.length),
+    }, nomesDasAbas(tC))
 
     const lojaMeio = (
         <LojaEmLinha bloco="ficha-artista-loja-meio" products={shopProducts.length > 0 ? shopProducts : groupShopProducts}
@@ -276,7 +276,7 @@ export function ArtistDetailPage({
             }} />
 
 
-            <ReadingBar backHref={href('artists', undefined, locale)} backLabel={tEntity('breadcrumb.artists')} tagLabel={roleLabels[0]} title={name} pageUrl={artistUrl} pageAnchors={pageAnchors} />
+            <ReadingBar backHref={href('artists', undefined, locale)} backLabel={tEntity('breadcrumb.artists')} tagLabel={roleLabels[0]} title={name} pageUrl={artistUrl} pageAnchors={abasDaBarra.map(a => ({ href: a.href, label: a.quantos ? `${a.label} (${a.quantos})` : a.label }))} guiaCelular={<AbasDaFicha abas={abasDaBarra} titulo={name} />} />
 
             <RegistrarVisita item={{ slug: artist.slug, nome: name, foto: image?.src ?? null, papel: roleLabels[0] ?? null }} />
             <ListaBarra slug={artist.slug} idiomas={idiomas} />
