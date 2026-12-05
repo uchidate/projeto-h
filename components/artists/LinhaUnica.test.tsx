@@ -40,7 +40,7 @@ describe('linha do tempo única', () => {
 
     it('filtra por faixa e conta o que foi marcado', () => {
         render(
-            <NextIntlClientProvider locale="pt-BR" messages={{ client: (messages as { client?: object }).client ?? messages }}>
+            <NextIntlClientProvider locale="pt" messages={{ client: (messages as { client?: object }).client ?? messages }}>
                 <LinhaUnica titulo="A história" itens={itensDaLinha(SOLO, OBRAS, GRUPO, 'BLACKPINK')} grupo="BLACKPINK" estreiaDoGrupo={2016} momentos={[]} premios={[]} accent="#e0257f" />
             </NextIntlClientProvider>,
         )
