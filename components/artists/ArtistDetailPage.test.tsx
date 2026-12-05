@@ -167,13 +167,13 @@ describe('ArtistDetailPage — abas e ficha magra', () => {
     it('cada aba aparece com o seu motivo', () => {
         m.model = { ...modeloBase(), hasStoryChapters: true, videoList: [{}] }
         montar({ productions: [prod(1)], groups: [grupo('a')], relatedPosts: [{ id: 5 } as never] })
-        expect(abas()).toEqual(['#visao', '#carreira', '#musica', '#obras', '#universo', '#ler'])
+        expect(abas()).toEqual(['#visao', '#musica', '#obras', '#carreira', '#universo', '#ler'])
     })
 
-    it('"carreira" também vale só com prêmios; "música" com discografia ou Spotify', () => {
+    it('prêmios têm aba própria; "música" com discografia ou Spotify', () => {
         m.model = { ...modeloBase(), awards: [{}], acf: { spotify: 'x' } }
         montar()
-        expect(abas()).toEqual(['#visao', '#carreira', '#musica'])
+        expect(abas()).toEqual(['#visao', '#musica', '#premios'])
         cleanup()
         m.model = modeloBase()
         montar({ discography: [{} as never] })

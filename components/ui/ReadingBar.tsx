@@ -174,7 +174,7 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
 
                 {guiaCelular}
 
-                {hasAnchors && (
+                {hasAnchors && !guiaCelular && (
                     <label className="min-w-0 flex-1">
                         <span className="sr-only">{t('jumpToSection')}</span>
                         <select

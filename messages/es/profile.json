@@ -354,6 +354,12 @@
     "mapBack": "← Volver",
     "mapOpen": "Abrir la página de {name} →",
     "tabs": {
+      "sobre": "Sobre",
+      "musicas": "Música",
+      "doramas": "Doramas y películas",
+      "premios": "Premios",
+      "vejaTambem": "Ver también",
+      "noticias": "Noticias",
       "visao": "Resumen",
       "carreira": "Carrera",
       "musica": "Música",

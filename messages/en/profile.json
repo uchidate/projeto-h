@@ -354,6 +354,12 @@
     "mapBack": "← Back",
     "mapOpen": "Open {name}'s page →",
     "tabs": {
+      "sobre": "About",
+      "musicas": "Music",
+      "doramas": "Dramas and films",
+      "premios": "Awards",
+      "vejaTambem": "See also",
+      "noticias": "News",
       "visao": "Overview",
       "carreira": "Career",
       "musica": "Music",
