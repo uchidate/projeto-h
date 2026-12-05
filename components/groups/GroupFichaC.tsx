@@ -124,12 +124,12 @@ export function GroupFichaC({ group, model, activeMembers, formerMembers, former
 
             {/* Integrantes */}
             {activeMembers.length > 0 && (
-                <section id="membros" className="scroll-mt-28 py-10 sm:py-12" data-bloco="grupo-integrantes">
+                <section id="membros" className={`scroll-mt-28 py-10 max-md:py-5 sm:py-12 ${linhas.length === 0 ? 'max-md:hidden' : ''}`} data-bloco="grupo-integrantes">
                     <div className={COL}>
                         <div className="flex items-baseline justify-between gap-4">
                             <h2 className={H2}>{t('members')}<span className="ml-3.5 font-sans text-[13px] font-semibold text-muted sm:text-[14px]">{activeMembers.length}</span></h2>
                         </div>
-                        <ul className={`mt-6 grid grid-cols-2 gap-x-3 gap-y-5 sm:mt-7 sm:gap-5 md:grid-cols-[repeat(auto-fill,minmax(144px,172px))]`}>
+                        <ul className={`mt-6 grid grid-cols-2 gap-x-3 gap-y-5 max-md:hidden sm:mt-7 sm:gap-5 md:grid-cols-[repeat(auto-fill,minmax(144px,172px))]`}>
                             {activeMembers.map(m => {
                                 const foto = getWPImage(m._embedded, m.featured_image_url)
                                 const nome = stripHtml(m.title?.rendered ?? '')
