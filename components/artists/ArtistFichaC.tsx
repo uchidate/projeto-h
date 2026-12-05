@@ -327,6 +327,8 @@ export function ArtistFichaC({
                     {videos.length === 0 && <span id="musica" className="block scroll-mt-28" />}
                     <LinhaUnica
                         titulo={tc('linha.titulo', { name })}
+                        nome={name}
+                        anoDeNascimento={anoDe4(acf.birth_date)}
                         itens={itensDaLinha(lancamentos, obrasDaTela, lancamentosDe(discografiaDoGrupo), nomeGrupo ?? '')}
                         grupo={nomeGrupo ?? ''}
                         estreiaDoGrupo={anoDe4(grupo?.acf?.debut_date)}

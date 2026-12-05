@@ -46,4 +46,15 @@ export function itensDaLinha(solo: Lancamento[], obras: ObraNaTela[], doGrupo: L
     ]
 }
 
+/**
+ * O destaque do ano segue uma regra só: álbum ou EP, se houver; senão a obra de melhor nota; senão o
+ * primeiro lançamento. Nada de escolha à mão.
+ */
+export function destaqueDoAno(doAno: ItemDaLinha[]): ItemDaLinha | undefined {
+    const album = doAno.find(i => i.faixa === 'solo' && (i.musica?.type === 'ALBUM' || i.musica?.type === 'EP'))
+    if (album) return album
+    const obra = doAno.filter(i => i.obra && i.faixa === 'tela').sort((a, b) => b.obra!.nota - a.obra!.nota)[0]
+    return obra ?? doAno.find(i => i.faixa === 'solo') ?? doAno[0]
+}
+
 export const chaveDoItem = (i: ItemDaLinha) => (i.musica ? `m-${i.musica.id}` : `o-${i.obra.slug}`)
