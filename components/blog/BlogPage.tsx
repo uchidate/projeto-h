@@ -2,6 +2,7 @@ import { AgendaSecao } from '@/components/agenda/AgendaSecao'
 import Link from '@/components/i18n/LocalizedLink'
 import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { chipListagem } from '@/lib/ui/listagem'
+import { ContinueDeOndeParou } from '@/components/artists/lista/ContinueDeOndeParou'
 import { BookOpen, Sparkles, ArrowRight } from 'lucide-react'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
 import type { ArchiveHub } from '@/lib/guias'
@@ -232,6 +233,8 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                 {showHero && ADSENSE.slots.leaderboard && (
                     <div className="mt-6"><AdSlotInline slot={ADSENSE.slots.leaderboard} layout="topo" analyticsPlacement="blog_leaderboard" /></div>
                 )}
+                {/* Depois do anúncio, para não o empurrar; só aparece para quem já abriu alguma página. */}
+                {showHero && <div className="mt-8 empty:hidden"><ContinueDeOndeParou preferido="artigo" semMargem /></div>}
                 {/* Versão curta; a completa fica no calendário. Só em português: cidades e rótulos são em PT. */}
                 {showHero && emPt && <div className="mt-8 empty:hidden"><AgendaSecao /></div>}
 
