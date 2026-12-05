@@ -109,6 +109,17 @@ describe('StoreCard de vitrine', () => {
         expect(screen.getByText('Ver produto')).toBeTruthy()
     })
 
+    it('não risca "preço antigo" menor que o atual', () => {
+        render(<StoreCard product={product({ price: 'R$ 29,99', original_price: 'R$ 25,99' })} vitrine />)
+        expect(screen.queryByText('R$ 25,99')).toBeNull()
+    })
+
+    it('encurta vendas grandes e usa vírgula na nota', () => {
+        render(<StoreCard product={product({ rating: 4.9, sold_count: '10399' })} vitrine />)
+        expect(screen.getByText('4,9')).toBeTruthy()
+        expect(screen.getByText('10 mil+ vendidos', { normalizer: t => t.replace(/\s+/g, ' ').trim() })).toBeTruthy()
+    })
+
     it('sem link de afiliado não renderiza', () => {
         const { container } = render(<StoreCard product={product({ affiliate_url: undefined })} vitrine />)
         expect(container.innerHTML).toBe('')
