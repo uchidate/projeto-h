@@ -1,3 +1,4 @@
+import { AgendaSecao } from '@/components/agenda/AgendaSecao'
 import { temRecurso } from '@/lib/i18n/recursos'
 import type { Metadata } from 'next'
 import { getArtists } from '@/lib/wordpress/artists'
@@ -146,6 +147,7 @@ export default async function CalendarioPage({ locale = DEFAULT_LOCALE }: { loca
     return (
         <>
             <PageBreadcrumb items={[{ name: t('breadcrumb'), path: href('calendar', undefined, locale) }]} />
+            {locale === DEFAULT_LOCALE && <div className="page-wrap pt-4 empty:hidden"><AgendaSecao completa /></div>}
             <CalendarPage events={events} todayStr={todayStr} />
             <div className="page-wrap pb-10">
                 {temRecurso('loja', locale) && <LojaEmLinha bloco="calendario-loja" products={shopProducts} title="Presente para o aniversário do seu bias" contexto="calendario:meio" />}

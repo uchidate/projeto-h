@@ -1,3 +1,4 @@
+import { AgendaSecao } from '@/components/agenda/AgendaSecao'
 import Link from '@/components/i18n/LocalizedLink'
 import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { chipListagem } from '@/lib/ui/listagem'
@@ -234,6 +235,8 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                 )}
                 {/* Depois do anúncio, para não o empurrar; só aparece para quem já abriu alguma página. */}
                 {showHero && <div className="mt-8 empty:hidden"><ContinueDeOndeParou preferido="artigo" semMargem /></div>}
+                {/* Versão curta; a completa fica no calendário. Só em português: cidades e rótulos são em PT. */}
+                {showHero && emPt && <div className="mt-8 empty:hidden"><AgendaSecao /></div>}
 
                 {posts.length === 0 ? (
                     <EmptyState

@@ -47,6 +47,7 @@ vi.mock('@/components/ui/ShopRelatedSection', () => ({
 }))
 vi.mock('@/components/blog/BlogMarcasFaixa', () => ({ BlogMarcasFaixa: () => <div data-marcas /> }))
 vi.mock('@/components/artists/lista/ContinueDeOndeParou', () => ({ ContinueDeOndeParou: () => <div data-continue /> }))
+vi.mock('@/components/agenda/AgendaSecao', () => ({ AgendaSecao: (p: { completa?: boolean }) => <div data-agenda={p.completa ? 'completa' : 'curta'} /> }))
 
 import { BlogPage } from './BlogPage'
 
