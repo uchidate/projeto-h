@@ -39,8 +39,8 @@ interface Props {
     totalMembers?: number
     /** Há clipe na ficha: só então aparece o botão que leva até ele (celular). */
     temClipes?: boolean
-    /** Integrantes com foto, para a faixa de rostos (celular). */
-    rostos?: Array<{ slug: string; nome: string; foto: string }>
+    /** Todos os integrantes ativos: no celular esta faixa é a única lista deles. */
+    rostos?: Array<{ slug: string; nome: string; foto?: string; posicao?: string }>
 }
 
 /**
@@ -142,18 +142,18 @@ export function GroupHero({ groupId, name, image, acf, accent, agencyName, agenc
 
                     {rostos.length > 0 && (
                         <div className="relative mt-5 max-md:order-3 md:hidden" data-bloco="ficha-grupo-rostos">
-                            <div className="flex items-baseline justify-between">
-                                <h2 className="font-serif text-[20px] font-bold">{t('heroMembers')}</h2>
-                                <a href="#membros" className="text-[12px] font-bold text-accent">{t('heroSeeAll')} →</a>
-                            </div>
+                            <h2 className="font-serif text-[20px] font-bold">{t('heroMembers')}</h2>
                             <ul className="-mx-4 mt-3 flex gap-3 overflow-x-auto px-4 pb-1">
                                 {rostos.map(r => (
                                     <li key={r.slug} className="w-[72px] shrink-0 text-center">
                                         <Link href={`/artists/${r.slug}`} className="block">
                                             <span className="relative block h-[72px] w-[72px] overflow-hidden rounded-full border-2 border-accent">
-                                                <Image src={r.foto} alt="" fill sizes="72px" className="object-cover object-top" />
+                                                {r.foto
+                                                    ? <Image src={r.foto} alt="" fill sizes="72px" className="object-cover object-top" />
+                                                    : <span className="flex h-full items-center justify-center font-serif text-[28px] text-accent/60">{r.nome[0]}</span>}
                                             </span>
-                                            <span className="mt-1.5 block truncate text-[11px] font-bold">{r.nome}</span>
+                                            <span className="mt-1.5 line-clamp-2 block text-[11px] font-bold leading-tight">{r.nome}</span>
+                                            {r.posicao && <span className="mt-0.5 line-clamp-2 block text-[10px] leading-tight text-featured-muted">{r.posicao}</span>}
                                         </Link>
                                     </li>
                                 ))}
