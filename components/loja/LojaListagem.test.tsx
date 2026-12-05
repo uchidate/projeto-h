@@ -119,6 +119,17 @@ describe('LojaListagem', () => {
         expect(screen.queryByRole('navigation', { name: 'Produtos por grupo' })).toBeNull()
     })
 
+    it('com mais de 5 grupos, oferece abrir o restante sem tirar nenhum link', async () => {
+        const ids6 = [10, 20, 30, 40, 50, 60, 70]
+        getStoreProducts.mockResolvedValue(ids6.flatMap((g) => [1, 2, 3].map(() => produto({ related_group: g }))))
+        getGroupsByIds.mockResolvedValue(ids6.map((id) => ({ id, slug: `grupo-${id}`, title: { rendered: `Grupo ${id}` } })))
+        await montar()
+        const faixa = screen.getByRole('navigation', { name: 'Produtos por grupo' })
+        expect(within(faixa).getAllByRole('link')).toHaveLength(7)
+        expect(within(faixa).getByRole('checkbox')).toBeTruthy()
+        expect(faixa.textContent).toContain('+ 2 grupos')
+    })
+
     it('grupo com menos de 3 produtos fica fora da faixa e nem consulta o WordPress', async () => {
         getStoreProducts.mockResolvedValue([produto({ related_group: 5 }), produto({ related_group: 5 })])
         await montar()
