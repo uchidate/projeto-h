@@ -6,6 +6,7 @@ import type { StoreProduct } from '@/lib/wordpress/store'
 import { calcularDesconto } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
 import { trackLojaDeslizanteFechada, trackProductClick } from '@/lib/analytics'
+import { chamadaDaLoja } from '@/lib/wordpress/chamada-da-loja'
 import { Preco } from '@/components/ui/Preco'
 
 const LOJAS: Record<string, string> = { shopee: 'Shopee', amazon: 'Amazon', mercadolivre: 'Mercado Livre', magalu: 'Magalu', shein: 'Shein' }
@@ -97,7 +98,7 @@ export function LojaDeslizante({ product, bloco, contexto }: { product?: StorePr
                     </span>
                 </span>
                 <span className="mx-3 mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#e91562] py-2.5 text-[14px] font-black text-white transition-[filter] group-hover:brightness-110">
-                    Ver oferta <ExternalLink size={14} aria-hidden />
+                    {chamadaDaLoja(acf.store)} <ExternalLink size={14} aria-hidden />
                 </span>
                 <span className="block px-3 py-2 text-center text-[10px] text-foreground-subtle">Link de afiliado: o HallyuHub pode receber comissão.</span>
             </a>

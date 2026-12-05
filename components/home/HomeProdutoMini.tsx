@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { trackProductClick } from '@/lib/analytics'
 import { stripHtml } from '@/lib/utils'
 import type { StoreProduct } from '@/lib/wordpress/store'
-import { chamadaDaLoja } from '@/components/ui/StoreCard'
+import { chamadaDaLoja } from '@/lib/wordpress/chamada-da-loja'
 
 /**
  * Produto pequeno da prateleira de uma editoria: foto, nome, preço e botão com o nome da loja; o clique vai ao

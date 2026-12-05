@@ -9,6 +9,7 @@ import { trackProductClick } from '@/lib/analytics'
 import type { ProductLink } from '@/lib/wordpress/productLinks'
 import { zoomDaFoto } from '@/lib/wordpress/fotoDeRevendedora'
 import { Preco } from '@/components/ui/Preco'
+import { chamadaDaLoja } from '@/lib/wordpress/chamada-da-loja'
 
 export const STORE_CONFIG: Record<string, { label: string; color: string; bg: string; textColor: string; stripe: string }> = {
     shopee:       { label: 'Shopee',        color: 'text-orange-500', bg: 'bg-orange-700',  textColor: 'text-white', stripe: 'bg-orange-600' },
@@ -17,15 +18,6 @@ export const STORE_CONFIG: Record<string, { label: string; color: string; bg: st
     magalu:       { label: 'Magalu',        color: 'text-blue-600',   bg: 'bg-[#0072d9]',  textColor: 'text-white', stripe: 'bg-[#0072d9]' },
     shein:        { label: 'Shein',         color: 'text-foreground', bg: 'bg-foreground',  textColor: 'text-background', stripe: 'bg-foreground' },
     outro:        { label: 'Ver produto',   color: 'text-muted',      bg: 'bg-muted',       textColor: 'text-white', stripe: 'bg-muted' },
-}
-
-/** "na Shopee", "no Mercado Livre": o botão diz para onde leva. */
-const ARTIGO_DA_LOJA: Record<string, string> = { mercadolivre: 'no', magalu: 'no' }
-
-/** Texto do botão de compra: diz para qual loja o clique leva. */
-export function chamadaDaLoja(store: string | null | undefined): string {
-    const cfg = store && store !== 'outro' ? STORE_CONFIG[store] : undefined
-    return cfg ? `Ver ${ARTIGO_DA_LOJA[store!] ?? 'na'} ${cfg.label}` : 'Ver produto'
 }
 
 interface StoreCardProps {
@@ -101,7 +93,7 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
                     )}
                     {vendidos ? <span className="mt-0.5 truncate text-[11px] font-medium text-muted">{vendidos} vendidos</span> : null}
                     <span className="mt-auto inline-flex w-fit items-center gap-1 bg-accent-a11y px-3 py-1.5 pt-1.5 text-[11px] font-black uppercase tracking-wide text-white">
-                        Ver oferta <ExternalLink className="h-3 w-3" />
+                        {chamadaDaLoja(acf.store)} <ExternalLink className="h-3 w-3" />
                     </span>
                 </div>
             </a>
