@@ -1,20 +1,17 @@
 import { intlLocale } from '@/lib/i18n/format'
 import type { Metadata } from 'next'
-import { ExternalLink, ShoppingBag } from 'lucide-react'
-import Image from 'next/image'
+import { ShoppingBag } from 'lucide-react'
 import { getGroupsByIds } from '@/lib/wordpress/groups'
 import { stripHtml } from '@/lib/utils'
 import Link from '@/components/i18n/LocalizedLink'
-import { getStoreProductsDaLoja, STORE_LABELS, CATEGORY_LABELS, formatCategory, calcularDesconto } from '@/lib/wordpress/store'
+import { getStoreProductsDaLoja, STORE_LABELS, CATEGORY_LABELS, formatCategory } from '@/lib/wordpress/store'
 import { ordenarPrateleira, ordenarCategorias } from '@/lib/wordpress/store-ranking'
 import { contarOfertasEQuedas, filtrarLoja, montarHref, type ChaveFiltroLoja, type ParamsLoja } from '@/lib/wordpress/store-filtro'
 import { StoreCard } from '@/components/ui/StoreCard'
 import { getProductLinksMap } from '@/lib/wordpress/productLinks'
-import { LojaClique } from '@/components/ui/LojaClique'
 import { VitrineVista } from '@/components/ui/VitrineVista'
 import { SITE_URL, SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
 import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
-import { Preco } from '@/components/ui/Preco'
 
 /** Por categoria na /loja sem filtro: os mais clicados primeiro; o resto fica em "Ver todos" (a página chegava a ~31 mil px no celular). */
 const ITENS_POR_CATEGORIA = 12
@@ -23,14 +20,25 @@ const ITENS_POR_CATEGORIA_CELULAR = 6
 /** Grupos na faixa "Por grupo": só quem tem pelo menos este tanto de produto, para a página de destino não ficar rala. */
 const MINIMO_POR_GRUPO = 3
 
+const TITULO_DE_FILTRO = 'mb-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted'
+const CONTAGEM = 'text-[11.5px] font-medium text-muted'
+const CABECALHO_DE_SECAO = 'mb-4 flex items-baseline justify-between gap-4 border-t-2 border-foreground pt-2.5'
+const TITULO_DE_SECAO = 'font-[family-name:var(--font-playfair)] text-[22px] font-semibold'
+const GRADE = 'grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 lg:gap-4'
+
+/** Etiqueta que rola de lado no celular e linha da coluna de filtros no computador. */
+const filtro = (ativo: boolean) => `flex shrink-0 items-center justify-between gap-2 whitespace-nowrap border px-3.5 py-2 text-[13px] font-semibold transition-colors lg:rounded-lg lg:border-0 lg:px-2.5 lg:py-1.5 lg:text-[14px] ${
+    ativo ? 'border-accent text-accent-a11y lg:bg-accent/10 lg:font-bold' : 'border-border-strong text-foreground hover:border-accent/50 hover:text-accent lg:hover:bg-accent/5'
+}`
+
 export const metadataLoja: Metadata = {
     title: 'Loja K-Pop',
-    description: `Produtos K-Pop, K-Beauty e K-Drama selecionados pela curadoria ${SITE_NAME}: álbuns, lightsticks, photocards, skincare coreana e muito mais.`,
+    description: `Produtos K-Pop, K-Beauty e K-Drama selecionados pelo ${SITE_NAME}: álbuns, lightsticks, photocards, skincare coreana e muito mais.`,
     alternates: { canonical: `${SITE_URL}/loja` },
     openGraph: {
         ...baseOG(`${SITE_URL}/loja`),
         title: `Loja K-Pop — ${SITE_NAME}`,
-        description: 'Curadoria de produtos K-Pop, K-Beauty e K-Drama. Comprar pelo nosso link apoia o site sem custo extra.',
+        description: 'Produtos de K-Pop, K-Beauty e K-Drama. Comprar pelo nosso link apoia o site sem custo extra.',
     },
     twitter: { ...baseTwitter() },
 }
@@ -90,199 +98,160 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
         <>
             <PageBreadcrumb items={[{ name: 'Loja', path: '/loja' }]} />
         <main className="min-h-dvh bg-background pb-20">
-            {/* Header — mesmo padrão de /artists */}
-            <section className="page-wrap pb-2 pt-6 sm:pt-7">
-                <h1 className="font-[family-name:var(--font-playfair)] whitespace-nowrap text-[34px] font-bold leading-none sm:text-[44px]">
+            {/* Cabeçalho: título, busca e um único aviso de afiliado. */}
+            <section className="page-wrap flex flex-col gap-3 pb-1 pt-6 sm:pt-7 lg:flex-row lg:items-center lg:gap-8 lg:border-b lg:border-border lg:pb-5">
+                <h1 className="font-[family-name:var(--font-playfair)] shrink-0 whitespace-nowrap text-[34px] font-bold leading-none sm:text-[44px] lg:text-[40px]">
                     Loja<span className="text-accent">.</span>
-                    <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted sm:text-[14px]">{products.length} produtos</span>
+                    <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted lg:sr-only">{products.length} produtos</span>
                 </h1>
-                <p className="mt-1 text-[11px] text-foreground-subtle">Links de afiliado — podemos ganhar comissão sem custo extra pra você.</p>
-                <div className="sticky top-0 z-20 -mx-4 mt-3.5 border-y border-border bg-background px-4 py-2.5">
-                    <div className="no-scrollbar flex gap-2 overflow-x-auto" role="group">
-                        <a href={setParam('categoria', '')}
-                            className={`shrink-0 px-4 py-2 text-[13px] font-semibold transition-colors ${!sp.categoria ? 'border border-accent text-accent' : 'border border-border-strong text-foreground-subtle hover:border-accent/50 hover:text-accent'}`}>
-                            Todos
+                <form role="search" className="flex items-center gap-2 lg:max-w-xl lg:flex-1">
+                    {sp.categoria && <input type="hidden" name="categoria" value={sp.categoria} />}
+                    {sp.loja && <input type="hidden" name="loja" value={sp.loja} />}
+                    {sp.ofertas === '1' && <input type="hidden" name="ofertas" value="1" />}
+                    {sp.queda === '1' && <input type="hidden" name="queda" value="1" />}
+                    {sp.ordem && <input type="hidden" name="ordem" value={sp.ordem} />}
+                    <input name="busca" type="search" aria-label="Buscar na loja" defaultValue={sp.busca ?? ''} placeholder="Procure seu grupo, álbum ou skincare…"
+                        className="h-11 min-w-0 flex-1 rounded-full border border-border-strong bg-surface px-4 text-[14px] text-foreground placeholder:text-muted focus:border-foreground focus:outline-hidden" />
+                    <button type="submit" className="h-11 shrink-0 rounded-full bg-foreground px-5 text-[13px] font-bold text-background transition-opacity hover:opacity-85">
+                        Buscar
+                    </button>
+                    {hasActive && (
+                        <a href="/loja" className="flex h-11 shrink-0 items-center rounded-full border border-border px-4 text-[13px] font-semibold text-muted transition-colors hover:border-accent/50 hover:text-accent">
+                            Limpar
                         </a>
-                        {totalOfertas > 0 && (
-                            <a href={setParam('ofertas', sp.ofertas === '1' ? '' : '1')}
-                                className={`shrink-0 whitespace-nowrap px-4 py-2 text-[13px] font-black transition-colors ${sp.ofertas === '1' ? 'border border-red-500 bg-red-500 text-white' : 'border border-red-500/50 text-red-500 hover:bg-red-500/10'}`}>
-                                🔥 Ofertas ({totalOfertas})
-                            </a>
-                        )}
-                        {totalQuedas > 0 && (
-                            <a href={setParam('queda', sp.queda === '1' ? '' : '1')}
-                                className={`shrink-0 whitespace-nowrap px-4 py-2 text-[13px] font-black transition-colors ${sp.queda === '1' ? 'border border-accent bg-accent text-white' : 'border border-accent/60 text-accent hover:bg-accent/10'}`}>
-                                📉 Baixou de preço ({totalQuedas})
-                            </a>
-                        )}
-                        {Object.entries(categoryCount)
-                            .sort((a, b) => (CATEGORY_LABELS[a[0]] ?? a[0]).localeCompare(CATEGORY_LABELS[b[0]] ?? b[0], intlLocale()))
-                            .map(([cat, count]) => (
-                                <a key={cat} href={setParam('categoria', cat)}
-                                    className={`shrink-0 whitespace-nowrap px-4 py-2 text-[13px] font-semibold transition-colors ${sp.categoria === cat ? 'border border-accent text-accent' : 'border border-border-strong text-foreground-subtle hover:border-accent/50 hover:text-accent'}`}>
-                                    {formatCategory(cat)} ({count})
-                                </a>
-                            ))}
-                    </div>
-                </div>
-                <p className="mt-3 hidden items-start gap-2 text-[12px] text-muted sm:flex">
-                    <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
-                    Os links desta página são de afiliados. Você paga o mesmo preço — a comissão ajuda a manter o {SITE_NAME} no ar.
+                    )}
+                </form>
+                <p className="text-[11.5px] leading-snug text-foreground-subtle lg:ml-auto lg:max-w-72 lg:text-right">
+                    Comprando por aqui você paga o mesmo e ajuda o {SITE_NAME} a continuar. (Links de afiliado.)
                 </p>
-
-                {/* Mosaico — mesmas imagens da vitrine, com desconto/preço no hover em vez de decoração pura.
-                    No celular fica escondido: repete os produtos de "Escolhas da curadoria" logo abaixo e empurra o 1º card para ~650px. */}
-                {featured.length > 0 && (
-                    <div className="mt-5 hidden grid-cols-6 gap-2 sm:grid lg:grid-cols-8">
-                        {featured.slice(0, 8).map(p => {
-                            const descontoMosaico = calcularDesconto(p.acf.price, p.acf.original_price)
-                            return (
-                                <LojaClique key={p.id} href={p.acf.affiliate_url ?? '#'} productId={p.id} store={p.acf.store ?? 'outro'} contexto="loja:mosaico"
-                                    className="group relative aspect-square overflow-hidden bg-surface">
-                                    {p.acf.image_url && (
-                                        <Image src={p.acf.image_url} alt="" fill
-                                            className="object-cover transition-transform duration-300 group-hover:scale-105" unoptimized />
-                                    )}
-                                    {descontoMosaico !== null && (
-                                        <span className="absolute left-1 top-1 bg-foreground px-1 py-0.5 font-mono text-[10px] font-black tabular-nums text-background">
-                                            -{descontoMosaico}%
-                                        </span>
-                                    )}
-                                    {p.acf.price && (
-                                        <span className="absolute inset-x-0 bottom-0 translate-y-full bg-foreground/90 px-1 py-1 text-center font-mono text-[10px] font-black text-background transition-transform duration-200 group-hover:translate-y-0">
-                                            <Preco valor={p.acf.price} />
-                                        </span>
-                                    )}
-                                </LojaClique>
-                            )
-                        })}
-                    </div>
-                )}
             </section>
 
-            <div className="page-wrap py-6 space-y-8">
-                {/* Filtros secundários */}
-                <div className="flex flex-col gap-3 lg:flex-row lg:items-end lg:justify-between lg:gap-6">
-                    <div className="flex flex-col gap-1.5">
-                        <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted">Loja</span>
-                        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:px-0" role="group">
-                            <a href={setParam('loja', '')}
-                                className={`shrink-0 px-3 py-1.5 text-[12px] font-bold transition-colors ${!sp.loja ? 'border border-accent text-accent' : 'border border-border-strong text-foreground-subtle hover:border-accent/50 hover:text-accent'}`}>
-                                Todas
-                            </a>
-                            {Object.entries(storeCount)
-                                .sort((a, b) => (STORE_LABELS[a[0]] ?? a[0]).localeCompare(STORE_LABELS[b[0]] ?? b[0], intlLocale()))
-                                .map(([s, count]) => (
-                                    <a key={s} href={setParam('loja', s)}
-                                        className={`shrink-0 whitespace-nowrap px-3 py-1.5 text-[12px] font-bold transition-colors ${sp.loja === s ? 'border border-accent text-accent' : 'border border-border-strong text-foreground-subtle hover:border-accent/50 hover:text-accent'}`}>
-                                        {STORE_LABELS[s] ?? s} ({count})
+            <div className="page-wrap py-4 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start lg:gap-8 lg:py-6">
+                {/* No celular `contents`: as faixas rolam de lado e a de categorias continua fixa no topo. */}
+                <aside className="contents lg:block lg:space-y-6">
+                    <div className="sticky top-0 z-20 -mx-4 border-y border-border bg-background px-4 py-2.5 lg:static lg:mx-0 lg:border-x-0 lg:border-b-0 lg:border-t-2 lg:border-foreground lg:px-0 lg:pb-0 lg:pt-2.5">
+                        <p className={`${TITULO_DE_FILTRO} hidden lg:block`}>Categorias</p>
+                        <div className="no-scrollbar flex gap-2 overflow-x-auto lg:flex-col lg:gap-0.5" role="group" aria-label="Categorias">
+                            <a href={setParam('categoria', '')} className={filtro(!sp.categoria)}>Todos</a>
+                            {totalOfertas > 0 && (
+                                <a href={setParam('ofertas', sp.ofertas === '1' ? '' : '1')} className={filtro(sp.ofertas === '1')}>
+                                    <span>🔥 Ofertas</span><span className={CONTAGEM}>{totalOfertas}</span>
+                                </a>
+                            )}
+                            {totalQuedas > 0 && (
+                                <a href={setParam('queda', sp.queda === '1' ? '' : '1')} className={filtro(sp.queda === '1')}>
+                                    <span>📉 Baixou de preço</span><span className={CONTAGEM}>{totalQuedas}</span>
+                                </a>
+                            )}
+                            {Object.entries(categoryCount)
+                                .sort((a, b) => (CATEGORY_LABELS[a[0]] ?? a[0]).localeCompare(CATEGORY_LABELS[b[0]] ?? b[0], intlLocale()))
+                                .map(([cat, count]) => (
+                                    <a key={cat} href={setParam('categoria', cat)} className={filtro(sp.categoria === cat)}>
+                                        <span>{formatCategory(cat)}</span><span className={CONTAGEM}>{count}</span>
                                     </a>
                                 ))}
                         </div>
                     </div>
-                    <form className="order-first flex items-end gap-2 lg:order-none lg:shrink-0">
-                        {sp.categoria && <input type="hidden" name="categoria" value={sp.categoria} />}
-                        {sp.loja && <input type="hidden" name="loja" value={sp.loja} />}
-                        {sp.ofertas === '1' && <input type="hidden" name="ofertas" value="1" />}
-                        {sp.queda === '1' && <input type="hidden" name="queda" value="1" />}
-                        {sp.ordem && <input type="hidden" name="ordem" value={sp.ordem} />}
-                        <label className="flex min-w-0 flex-1 flex-col gap-1 lg:min-w-70">
-                            <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted">Busca</span>
-                            <input name="busca" type="search" defaultValue={sp.busca ?? ''} placeholder="Buscar produto, grupo ou marca…"
-                                className="h-11 sm:h-8 border border-border bg-surface px-2.5 text-[12px] text-foreground placeholder:text-muted focus:border-foreground focus:outline-hidden" />
-                        </label>
-                        <button type="submit"
-                            className="h-11 bg-foreground px-4 text-[12px] font-bold text-background transition-opacity hover:opacity-85 sm:h-8 sm:px-3">
-                            Buscar
-                        </button>
-                        {hasActive && (
-                            <a href="/loja" className="flex h-11 items-center sm:h-8 border border-border px-3 text-[12px] font-semibold text-muted transition-colors hover:border-accent/50 hover:text-accent">
-                                Limpar
-                            </a>
-                        )}
-                    </form>
-                </div>
 
-                {products.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center gap-3 py-20 text-muted">
-                        <ShoppingBag className="h-12 w-12 opacity-20" />
-                        <p className="text-sm">Em breve: produtos selecionados chegando.</p>
+                    {!hasActive && gruposDaLoja.length >= 3 && (
+                        <nav data-bloco="loja-por-grupo" aria-label="Produtos por grupo" className="mt-3 lg:mt-0">
+                            <p className={TITULO_DE_FILTRO}>Pelo seu grupo</p>
+                            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:gap-0.5 lg:px-0">
+                                {gruposDaLoja.map(g => (
+                                    <Link key={g.id} href={`/loja/grupo/${g.slug}`} className={filtro(false)}>
+                                        <span>{stripHtml(g.title.rendered)}</span> <span className={CONTAGEM}>{porGrupo.get(g.id)}</span>
+                                    </Link>
+                                ))}
+                            </div>
+                        </nav>
+                    )}
+
+                    <div className="mt-3 lg:mt-0">
+                        <p className={TITULO_DE_FILTRO}>Loja</p>
+                        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:gap-0.5 lg:px-0" role="group" aria-label="Loja">
+                            <a href={setParam('loja', '')} className={filtro(!sp.loja)}>Todas</a>
+                            {Object.entries(storeCount)
+                                .sort((a, b) => (STORE_LABELS[a[0]] ?? a[0]).localeCompare(STORE_LABELS[b[0]] ?? b[0], intlLocale()))
+                                .map(([loja, count]) => (
+                                    <a key={loja} href={setParam('loja', loja)} className={filtro(sp.loja === loja)}>
+                                        <span>{STORE_LABELS[loja] ?? loja}</span><span className={CONTAGEM}>{count}</span>
+                                    </a>
+                                ))}
+                        </div>
                     </div>
-                ) : (
-                    <>
-                        {!hasActive && gruposDaLoja.length >= 3 && (
-                            <nav data-bloco="loja-por-grupo" aria-label="Produtos por grupo">
-                                <p className="mb-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted">Por grupo</p>
-                                <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 sm:mx-0 sm:flex-wrap sm:px-0">
-                                    {gruposDaLoja.map(g => (
-                                        <Link key={g.id} href={`/loja/grupo/${g.slug}`}
-                                            className="flex h-11 shrink-0 items-center whitespace-nowrap border border-border-strong px-4 text-[13px] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent sm:h-9">
-                                            {stripHtml(g.title.rendered)} <span className="ml-1.5 text-[11px] font-medium text-muted">{porGrupo.get(g.id)}</span>
-                                        </Link>
-                                    ))}
-                                </div>
-                            </nav>
-                        )}
+                </aside>
 
-                        {/* Destaques — só quando não há filtro ativo */}
-                        {!hasActive && featured.length > 0 && (
-                            <section>
-                                <h2 className="font-[family-name:var(--font-playfair)] mb-4 text-[22px] font-semibold">
-                                    Escolhas da curadoria
-                                </h2>
-                                <VitrineVista contexto="loja:destaques" produtoIds={featured.slice(0, 5).map(p => p.id)} className="grid grid-cols-2 gap-3 sm:grid-cols-4 lg:grid-cols-5">
-                                    {/* 5º card só no desktop: em 2 ou 4 colunas ele sobrava sozinho na última linha. */}
-                                    {featured.slice(0, 5).map((p, i) => <div key={p.id} className={`[&>*]:h-full ${i === 4 ? 'max-lg:hidden' : ''}`}><StoreCard product={p} contexto="loja:destaques" link={productLinks.get(p.id)} /></div>)}
-                                </VitrineVista>
-                            </section>
-                        )}
-
-                        {/* Resultado filtrado sem agrupamento */}
-                        {hasActive ? (
-                            filtered.length === 0 ? (
-                                <p className="py-16 text-center text-sm text-muted">Nenhum produto encontrado.</p>
-                            ) : (
+                <div className="mt-5 min-w-0 space-y-10 lg:mt-0">
+                    {products.length === 0 ? (
+                        <div className="flex flex-col items-center justify-center gap-3 py-20 text-muted">
+                            <ShoppingBag className="h-12 w-12 opacity-20" />
+                            <p className="text-sm">Em breve: produtos selecionados chegando.</p>
+                        </div>
+                    ) : (
+                        <>
+                            {/* Destaques — só quando não há filtro ativo */}
+                            {!hasActive && featured.length > 0 && (
                                 <section>
-                                    <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                                        <p className="text-[12px] text-muted">{filtered.length} produto{filtered.length !== 1 ? 's' : ''} encontrado{filtered.length !== 1 ? 's' : ''}</p>
-                                        <div className="flex items-center gap-2" role="group" aria-label="Ordenar por preço">
-                                            {([['', 'Relevância'], ['menor', 'Menor preço'], ['maior', 'Maior preço']] as const).map(([valor, rotulo]) => (
-                                                <a key={rotulo} href={setParam('ordem', valor)} aria-current={(sp.ordem ?? '') === valor ? 'true' : undefined}
-                                                    className={`flex h-9 items-center whitespace-nowrap border px-3 text-[12px] font-bold transition-colors ${(sp.ordem ?? '') === valor ? 'border-accent text-accent' : 'border-border-strong text-foreground-subtle hover:border-accent/50 hover:text-accent'}`}>
-                                                    {rotulo}
-                                                </a>
-                                            ))}
+                                    <div className={CABECALHO_DE_SECAO}>
+                                        <h2 className={TITULO_DE_SECAO}>Os queridinhos</h2>
+                                    </div>
+                                    <VitrineVista contexto="loja:destaques" produtoIds={featured.slice(0, 4).map(p => p.id)} className={GRADE}>
+                                        {featured.slice(0, 4).map(p => <div key={p.id} className="[&>*]:h-full"><StoreCard product={p} vitrine contexto="loja:destaques" link={productLinks.get(p.id)} /></div>)}
+                                    </VitrineVista>
+                                </section>
+                            )}
+
+                            {/* Resultado filtrado sem agrupamento */}
+                            {hasActive ? (
+                                filtered.length === 0 ? (
+                                    <p className="py-16 text-center text-sm text-muted">Não achamos nada com esse nome. Tente o nome do grupo.</p>
+                                ) : (
+                                    <section>
+                                        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
+                                            <p className="text-[12px] text-muted">{filtered.length} produto{filtered.length !== 1 ? 's' : ''} encontrado{filtered.length !== 1 ? 's' : ''}</p>
+                                            <div className="flex items-center gap-2" role="group" aria-label="Ordenar por preço">
+                                                {([['', 'Relevância'], ['menor', 'Menor preço'], ['maior', 'Maior preço']] as const).map(([valor, rotulo]) => (
+                                                    <a key={rotulo} href={setParam('ordem', valor)} aria-current={(sp.ordem ?? '') === valor ? 'true' : undefined}
+                                                        className={`flex h-9 items-center whitespace-nowrap rounded-full border px-3.5 text-[12px] font-bold transition-colors ${(sp.ordem ?? '') === valor ? 'border-accent text-accent-a11y' : 'border-border-strong text-foreground-subtle hover:border-accent/50 hover:text-accent'}`}>
+                                                        {rotulo}
+                                                    </a>
+                                                ))}
+                                            </div>
                                         </div>
-                                    </div>
-                                    <VitrineVista contexto="loja:filtro" produtoIds={filtered.slice(0, 8).map(p => p.id)} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                                        {filtered.map(p => <StoreCard key={p.id} product={p} contexto="loja:filtro" link={productLinks.get(p.id)} />)}
-                                    </VitrineVista>
-                                </section>
-                            )
-                        ) : (
-                            /* Agrupado por categoria */
-                            ordenarCategorias(byCategory).map(cat => [cat, byCategory[cat]] as const).map(([cat, items]) => (
-                                <section key={cat} id={`categoria-${cat}`}>
-                                    <div className="mb-4 flex items-baseline justify-between">
-                                        <h2 className="font-[family-name:var(--font-playfair)] text-[22px] font-semibold">
-                                            {formatCategory(cat)}
-                                        </h2>
-                                        <span className="text-[12px] font-semibold text-muted">{items.length} produto{items.length !== 1 ? 's' : ''}</span>
-                                    </div>
-                                    <VitrineVista contexto={`loja:categoria:${cat}`} produtoIds={items.slice(0, 8).map(p => p.id)} className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                                        {items.slice(0, ITENS_POR_CATEGORIA).map((p, i) => <div key={p.id} className={`[&>*]:h-full ${i >= ITENS_POR_CATEGORIA_CELULAR ? 'max-sm:hidden' : ''}`}><StoreCard product={p} contexto={`loja:categoria:${cat}`} link={productLinks.get(p.id)} /></div>)}
-                                    </VitrineVista>
-                                    {items.length > ITENS_POR_CATEGORIA_CELULAR && (
-                                        <a href={setParam('categoria', cat)}
-                                            className={`mt-4 h-11 ${items.length > ITENS_POR_CATEGORIA ? 'flex' : 'flex sm:hidden'} items-center justify-center border border-border-strong text-[13px] font-bold text-foreground transition-colors hover:border-accent hover:text-accent`}>
-                                            Ver todos os {items.length} de {formatCategory(cat)} →
-                                        </a>
-                                    )}
-                                </section>
-                            ))
-                        )}
-                    </>
-                )}
+                                        <VitrineVista contexto="loja:filtro" produtoIds={filtered.slice(0, 8).map(p => p.id)} className={GRADE}>
+                                            {filtered.map(p => <StoreCard key={p.id} product={p} vitrine contexto="loja:filtro" link={productLinks.get(p.id)} />)}
+                                        </VitrineVista>
+                                    </section>
+                                )
+                            ) : (
+                                /* Agrupado por categoria */
+                                ordenarCategorias(byCategory).map(cat => [cat, byCategory[cat]] as const).map(([cat, items]) => (
+                                    <section key={cat} id={`categoria-${cat}`}>
+                                        <div className={CABECALHO_DE_SECAO}>
+                                            <h2 className={TITULO_DE_SECAO}>{formatCategory(cat)}</h2>
+                                            {items.length > ITENS_POR_CATEGORIA ? (
+                                                <a href={setParam('categoria', cat)} className="hidden text-[13.5px] font-bold text-accent-a11y hover:underline lg:block">
+                                                    Ver todos os {items.length} →
+                                                </a>
+                                            ) : (
+                                                <span className="text-[12px] font-semibold text-muted">{items.length} produto{items.length !== 1 ? 's' : ''}</span>
+                                            )}
+                                        </div>
+                                        <VitrineVista contexto={`loja:categoria:${cat}`} produtoIds={items.slice(0, 8).map(p => p.id)} className={GRADE}>
+                                            {items.slice(0, ITENS_POR_CATEGORIA).map((p, i) => <div key={p.id} className={`[&>*]:h-full ${i >= ITENS_POR_CATEGORIA_CELULAR ? 'max-sm:hidden' : ''}`}><StoreCard product={p} vitrine contexto={`loja:categoria:${cat}`} link={productLinks.get(p.id)} /></div>)}
+                                        </VitrineVista>
+                                        {items.length > ITENS_POR_CATEGORIA_CELULAR && (
+                                            <a href={setParam('categoria', cat)}
+                                                className={`mt-4 h-11 ${items.length > ITENS_POR_CATEGORIA ? 'flex lg:hidden' : 'flex sm:hidden'} items-center justify-center rounded-full border border-border-strong text-[13px] font-bold text-foreground transition-colors hover:border-accent hover:text-accent`}>
+                                                Ver todos os {items.length} de {formatCategory(cat)} →
+                                            </a>
+                                        )}
+                                    </section>
+                                ))
+                            )}
+                        </>
+                    )}
+                </div>
             </div>
         </main>
         </>

@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const url = `${SITE_URL}/loja/comida/${slug}`
     return {
         title: `Loja ${name}`,
-        description: `Produtos para provar ${name} em casa, selecionados pela curadoria ${SITE_NAME}.`,
+        description: `Produtos para provar ${name} em casa, selecionados pelo ${SITE_NAME}.`,
         alternates: { canonical: url },
         openGraph: { ...baseOG(url), title: `Loja ${name} — ${SITE_NAME}` },
         twitter: { ...baseTwitter() },
@@ -71,7 +71,7 @@ export default async function LojaComidaPage({ params }: { params: Params }) {
                     </div>
                 ) : (
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                        {produtos.map(p => <StoreCard key={p.id} product={p} contexto={contexto} />)}
+                        {produtos.map(p => <StoreCard key={p.id} product={p} vitrine contexto={contexto} />)}
                     </div>
                 )}
                 <div className="mt-10 flex flex-wrap gap-4 border-t border-border pt-6">

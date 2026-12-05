@@ -30,7 +30,7 @@ interface Props {
  * para sair do cinza da página. Não cobre conteúdo nem rola sozinha: o clique é escolha do leitor.
  * Some quando não há produto com link de afiliado.
  */
-export function LojaEmLinha({ products, bloco, contexto, title = 'Achados da loja', href = '/loja', verTudoLabel = 'Ver loja', className = '', motivos }: Props) {
+export function LojaEmLinha({ products, bloco, contexto, title = 'Da nossa Loja', href = '/loja', verTudoLabel = 'Ver loja', className = '', motivos }: Props) {
     const comLink = products.filter(p => p.acf.affiliate_url)
     // Sempre um cartão da Shopee quando o contexto tem: o clique dela vale 7 dias de compras (ver garantirLoja).
     const itens = garantirLoja(comLink.slice(0, 3), comLink, 'shopee')

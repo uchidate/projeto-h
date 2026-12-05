@@ -19,9 +19,14 @@ export const STORE_CONFIG: Record<string, { label: string; color: string; bg: st
     outro:        { label: 'Ver produto',   color: 'text-muted',      bg: 'bg-muted',       textColor: 'text-white', stripe: 'bg-muted' },
 }
 
+/** "na Shopee", "no Mercado Livre": o botão diz para onde leva. */
+const ARTIGO_DA_LOJA: Record<string, string> = { mercadolivre: 'no', magalu: 'no' }
+
 interface StoreCardProps {
     product: StoreProduct
     compact?: boolean
+    /** Cartão das páginas da Loja: foto inteira sobre branco, nota e vendidos juntos e botão com o nome da loja. */
+    vitrine?: boolean
     /** Cartão em linha (foto à esquerda, texto e botão "Ver oferta" sempre visível à direita): produto isolado no meio do artigo. */
     linha?: boolean
     /** Página/vitrine onde o card aparece (ex.: "artista:jisoo-kim") — base do ranking por CTR. */
@@ -31,7 +36,7 @@ interface StoreCardProps {
 }
 
 
-export function StoreCard({ product, compact = false, linha = false, contexto = 'loja', link }: StoreCardProps) {
+export function StoreCard({ product, compact = false, vitrine = false, linha = false, contexto = 'loja', link }: StoreCardProps) {
     const { acf, title } = product
     const name = stripHtml(title.rendered)
     const store = acf.store ?? 'outro'
@@ -121,6 +126,74 @@ export function StoreCard({ product, compact = false, linha = false, contexto = 
                 </div>
                 <ExternalLink className="h-4 w-4 shrink-0 self-center text-muted" />
             </a>
+        )
+    }
+
+    const chamada = store === 'outro' || !STORE_CONFIG[store] ? 'Ver produto' : `Ver ${ARTIGO_DA_LOJA[store] ?? 'na'} ${cfg.label}`
+
+    if (vitrine) {
+        const zoom = zoomDaFoto(product.id)
+        const nota = acf.rating && acf.rating > 0 ? acf.rating.toFixed(1).replace('.', ',') : null
+        // Cabe na linha do celular: "10399 vendidos" saía cortado.
+        const total = Number(vendidos)
+        const quantos = total >= 1000 ? `${Math.floor(total / 1000)} mil+` : vendidos
+        // Cada informação tem posição fixa, ocupada ou não: preço e botão ficam na mesma altura em todos os cartões.
+        const faixa = /^a partir de (.+)$/i.exec(acf.price ?? '')
+        const destaque = queda ? `Caiu ${queda.percentual}%` : menorPreco ? 'Menor preço em 30 dias' : null
+        const visto = product.precoVistoEm ? `visto em ${product.precoVistoEm}` : null
+        const era = queda && !visto ? ` (era ${queda.de.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })})` : ''
+        return (
+            <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-background transition-shadow duration-200 hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.45)]">
+                <a href={acf.affiliate_url} target="_blank" rel="noopener noreferrer sponsored" title={`${chamada} (link externo)`} onClick={registrarClique}
+                    className="group flex flex-1 flex-col">
+                    <div className="relative aspect-square overflow-hidden bg-white">
+                        {acf.image_url ? (
+                            // Foto com zoom (revendedora) precisa cobrir o quadro; as demais aparecem inteiras.
+                            <Image src={acf.image_url} alt={name} fill sizes="(max-width: 640px) 45vw, (max-width: 1280px) 30vw, 260px"
+                                className={zoom ? `object-cover ${zoom}` : 'object-contain p-2'} />
+                        ) : (
+                            <div className="flex h-full w-full items-end bg-linear-to-br from-foreground/90 to-foreground/70 p-3">
+                                <span className="line-clamp-4 text-sm font-black uppercase leading-tight text-background/60">{name}</span>
+                            </div>
+                        )}
+                        <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
+                            {desconto !== null && <span className="rounded-md bg-foreground px-1.5 py-0.5 text-[11px] font-black tabular-nums text-background">-{desconto}%</span>}
+                            {badgeTexto && <span className="rounded-md bg-accent-a11y px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">{badgeTexto}</span>}
+                            {novo && <span className="rounded-md bg-accent-a11y px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">Novo</span>}
+                        </div>
+                    </div>
+                    <div className="flex flex-1 flex-col border-t border-border/60 px-3 pb-3 pt-2.5">
+                        <span className="line-clamp-2 h-[2.75em] text-[14px] font-semibold leading-snug text-foreground group-hover:text-accent">{name}</span>
+                        <span className="mt-1 flex h-4 items-center gap-1 overflow-hidden whitespace-nowrap text-[12px] text-muted">
+                            {nota && <><Star className="h-3 w-3 shrink-0 fill-amber-400 text-amber-400" />{nota}</>}
+                            {nota && vendidos ? <span aria-hidden>·</span> : null}
+                            {vendidos ? <span className="truncate">{quantos} vendidos</span> : null}
+                        </span>
+                        <div className="mt-auto pt-2.5">
+                            <span className="block h-4 text-[11px] font-medium leading-4 text-muted">{faixa ? 'a partir de' : ''}</span>
+                            <div className="flex h-7 items-baseline gap-x-1.5 overflow-hidden whitespace-nowrap">
+                                {acf.price && <span className="text-[19px] font-black leading-7 tracking-tight tabular-nums text-foreground sm:text-[21px]">{faixa ? faixa[1] : acf.price}</span>}
+                                {/* Só risca quando há desconto real: havia "preço antigo" menor que o atual (R$ 29,99 com 25,99 riscado). */}
+                                {desconto !== null && <span className="truncate text-[12px] text-muted line-through">{acf.original_price}</span>}
+                            </div>
+                            <span className="block h-4 truncate text-[11px] leading-4 text-muted">
+                                {destaque && <span className="font-bold text-accent-a11y">{destaque}{era}</span>}
+                                {destaque && visto ? ' · ' : ''}{visto}
+                            </span>
+                            <span className="mt-2.5 flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] border-[1.5px] border-accent-a11y px-1 text-[12px] font-bold text-accent-a11y transition-colors group-hover:bg-accent-a11y group-hover:text-white sm:text-[13px]">
+                                {chamada} <ExternalLink className="hidden h-3.5 w-3.5 shrink-0 sm:block" aria-hidden />
+                            </span>
+                        </div>
+                    </div>
+                </a>
+                {/* Sobre a foto, e não numa linha própria: numa linha ele subia o botão só nos cartões que têm marca. */}
+                {link && (
+                    <Link href={link.type === 'company' ? `/empresas/${link.slug}` : `/comidas/${link.slug}`}
+                        className="absolute right-2 top-2 max-w-[70%] truncate rounded-full border border-black/10 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#a80f57] hover:underline">
+                        {link.type === 'company' ? '🏢' : '🍽️'} <span className="hidden sm:inline">Sobre </span>{link.title}
+                    </Link>
+                )}
+            </div>
         )
     }
 

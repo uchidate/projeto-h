@@ -237,7 +237,7 @@ describe('ArtistDetailPage — loja', () => {
 
     it('com produtos do artista, o título cita o artista e o link vai à loja dele', () => {
         montar({ shopProducts: produtos(8) })
-        expect(m.lojas.secao.title).toBe('Curtiu IU? Leva pra casa')
+        expect(m.lojas.secao.title).toBe('IU na sua coleção')
         expect(m.lojas.secao.href).toBe('/loja/artista/iu')
         expect(m.lojas.secao.contexto).toBe('artista:iu')
     })
@@ -281,10 +281,10 @@ describe('ArtistDetailPage — loja', () => {
         expect(m.lojas.meio.title).toBe('Achados de K-pop')
         expect(m.lojas.meio.href).toBe('/loja')
         expect(m.lojas.meio.contexto).toBe('artista:fallback:meio')
-        expect(m.lojas.secao.title).toBe('Recomendados pra você')
+        expect(m.lojas.secao.title).toBe('Para sua coleção')
         cleanup()
         montar({ shopProducts: produtos(3), shopFallback: true, shopFallbackTipo: 'drama' })
-        expect(m.lojas.meio.title).toBe('Achados da loja')
+        expect(m.lojas.meio.title).toBe('Da nossa Loja')
     })
 
     it('o deslizante usa o 3º produto', () => {
