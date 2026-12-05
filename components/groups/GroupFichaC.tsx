@@ -17,6 +17,8 @@ import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
 import { toMemberSummary } from '@/lib/artists/memberSummary'
 import { linhasIntegrantes } from '@/lib/seo/integrantes'
 import { GroupMembersTable } from '@/components/groups/GroupMembersTable'
+import { VerRapido, type MembroRapido } from '@/components/groups/VerRapido'
+import { intlLocale } from '@/lib/i18n/format'
 import type { GroupProfileModel } from '@/lib/profiles/groupProfile'
 import type { WPArtist, WPGroup, WPPost } from '@/lib/wordpress/types'
 
@@ -74,6 +76,23 @@ export function GroupFichaC({ group, model, activeMembers, formerMembers, former
     const temFandom = activeMembers.length > 1 || !!acf.color
     const linhas = linhasIntegrantes(activeMembers.map(toMemberSummary), memberPositions, undefined, rotuloPosicao)
     const linhaDe = (slug: string) => linhas.find(l => l.slug === slug)
+    const textosRapido = { abrir: t('quickView'), idade: t('quickAge'), nascimento: t('quickBorn'), noGrupo: t('quickRole'), ficha: t('quickProfile'), fechar: t('quickClose') }
+    /** O essencial do integrante, só com o que a ficha tem. */
+    const rapido = (m: WPArtist): MembroRapido => {
+        const nascimento = String(m.acf?.birth_date ?? '').replace(/\D/g, '')
+        const idade = linhaDe(m.slug)?.idade
+        return {
+            slug: m.slug,
+            nome: stripHtml(m.title?.rendered ?? ''),
+            hangul: m.acf?.name_hangul,
+            foto: getWPImage(m._embedded, m.featured_image_url)?.src,
+            idade: idade != null ? t('years', { count: idade }) : null,
+            nascimento: nascimento.length === 8
+                ? new Intl.DateTimeFormat(intlLocale(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(+nascimento.slice(0, 4), +nascimento.slice(4, 6) - 1, +nascimento.slice(6, 8)))
+                : null,
+            posicao: (memberPositions[m.slug] ?? []).map(rotuloPosicao).join(t('positionSep')) || null,
+        }
+    }
     const citacao = capitulos.find(c => c.quote_text && c.quote_author)
     const semAnuncio = magra
     const nomeDoGrupo = name
@@ -127,7 +146,7 @@ export function GroupFichaC({ group, model, activeMembers, formerMembers, former
 
             {/* Integrantes */}
             {activeMembers.length > 0 && (
-                <section id="membros" className={`scroll-mt-28 py-10 max-md:py-5 sm:py-12 ${linhas.length === 0 ? 'max-md:hidden' : ''}`} data-bloco="grupo-integrantes">
+                <section id="membros" className={`scroll-mt-28 py-10 max-md:py-5 sm:py-12 `} data-bloco="grupo-integrantes">
                     <div className={COL}>
                         <div className="flex items-baseline justify-between gap-4">
                             <h2 className={H2}>{t('members')}<span className="ml-3.5 font-sans text-[13px] font-semibold text-muted sm:text-[14px]">{activeMembers.length}</span></h2>
@@ -140,7 +159,9 @@ export function GroupFichaC({ group, model, activeMembers, formerMembers, former
                                 const pos = (memberPositions[m.slug] ?? []).map(rotuloPosicao)
                                 const meta = [...pos, linha?.idade != null ? t('years', { count: linha.idade }) : null].filter(Boolean).join(t('positionSep'))
                                 return (
-                                    <li key={m.id}>
+                                    <li key={m.id} className="relative">
+                                        {/* Fora do link: o toque na foto continua indo à ficha. */}
+                                        <VerRapido membro={rapido(m)} textos={textosRapido} className="absolute right-2 top-2 z-10 flex h-8 items-center gap-1.5 rounded-full bg-black/65 px-3 text-[12px] font-bold text-white backdrop-blur-sm transition-colors hover:bg-accent-a11y" />
                                         <Link href={`/artists/${m.slug}`} className="group block">
                                             <span className="relative block aspect-3/4 md:aspect-4/5 overflow-hidden bg-surface shadow-[0_18px_44px_rgba(0,0,0,.55)]">
                                                 {foto && <Image src={foto.src} alt={foto.alt || nome} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />}
@@ -155,6 +176,17 @@ export function GroupFichaC({ group, model, activeMembers, formerMembers, former
                                 )
                             })}
                         </ul>
+                        {/* No celular as fotos estão no topo da página; aqui vão só os nomes, para não repeti-las. */}
+                        <div className="mt-4 md:hidden">
+                            <p className="mb-2 text-[12px] font-bold text-muted">{t('quickView')}</p>
+                            <div className="flex flex-wrap gap-2">
+                                {activeMembers.map(m => (
+                                    <VerRapido key={m.id} membro={rapido(m)} textos={textosRapido} className="flex h-11 items-center rounded-full border border-border-strong px-4 text-[13px] font-semibold text-foreground">
+                                        {stripHtml(m.title?.rendered ?? '')}
+                                    </VerRapido>
+                                ))}
+                            </div>
+                        </div>
                         {linhas.length > 0 && (
                             <details className="mt-5 sm:mt-6">
                                 <summary className="touch-target flex h-12 cursor-pointer list-none items-center justify-center border border-border-strong text-[14px] font-semibold sm:inline-flex sm:h-auto sm:border-0 sm:text-[14px]" style={{ color: accent }}>{t('agePosition')} ▾</summary>
