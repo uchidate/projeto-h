@@ -5,6 +5,7 @@ import type { WPTerm } from '@/lib/wordpress/types'
 import { href } from '@/lib/i18n/routes'
 import { AtribuicaoJustWatch } from '@/components/productions/AtribuicaoJustWatch'
 import { linkDaPlataforma } from '@/lib/productions/plataformas'
+import { AncoraElencoCelular } from '@/components/productions/AncoraElencoCelular'
 
 interface Props {
     title: string
@@ -12,7 +13,7 @@ interface Props {
     genres: WPTerm[]
     platforms: WPTerm[]
     /** Rostos do elenco para o celular, logo depois de "Onde assistir". */
-    rostos?: Array<{ slug: string; nome: string; foto: string }>
+    rostos?: Array<{ slug: string; nome: string; foto?: string; papel?: string }>
 }
 
 /**
@@ -32,7 +33,6 @@ interface Props {
  * nenhuma, e uma caixa vazia em toda página seria pior que nada.
  */
 export function ProductionResumo({ title, synopsis, genres, platforms, rostos = [] }: Props) {
-    const tp = useTranslations('profile')
     const t = useTranslations('profile.production')
     const locale = useLocale()
     const listagem = href('productions', undefined, locale)
@@ -58,19 +58,20 @@ export function ProductionResumo({ title, synopsis, genres, platforms, rostos = 
                 </div>
 
                 {rostos.length > 0 && (
-                    <div className="order-[-1] min-w-0 lg:hidden" data-bloco="ficha-producao-rostos">
-                        <div className="flex items-baseline justify-between">
-                            <h2 className="font-serif text-[20px] font-bold text-foreground">{t('summary.mainCast')}</h2>
-                            <a href="#elenco" className="text-[12px] font-bold text-accent">{tp('ui.heroSeeAll')} →</a>
-                        </div>
+                    <div id="elenco-celular" className="order-[-1] min-w-0 scroll-mt-28 lg:hidden" data-bloco="ficha-producao-rostos">
+                        <AncoraElencoCelular />
+                        <h2 className="font-serif text-[20px] font-bold text-foreground">{t('summary.mainCast')}</h2>
                         <ul className="no-scrollbar -mx-4 mt-3 flex gap-3 overflow-x-auto px-4">
                             {rostos.map(r => (
                                 <li key={r.slug} className="w-[72px] shrink-0 text-center">
                                     <Link href={`/artists/${r.slug}`} className="block">
                                         <span className="relative block h-[72px] w-[72px] overflow-hidden rounded-full border-2 border-accent">
-                                            <Image src={r.foto} alt="" fill sizes="72px" className="object-cover object-top" />
+                                            {r.foto
+                                                ? <Image src={r.foto} alt="" fill sizes="72px" className="object-cover object-top" />
+                                                : <span className="flex h-full items-center justify-center font-serif text-[28px] text-accent/40">{r.nome[0]}</span>}
                                         </span>
-                                        <span className="mt-1.5 block truncate text-[11px] font-bold text-foreground">{r.nome}</span>
+                                        <span className="mt-1.5 line-clamp-2 block text-[11px] font-bold leading-tight text-foreground">{r.nome}</span>
+                                        {r.papel && <span className="mt-0.5 line-clamp-2 block text-[10px] leading-tight text-muted">{r.papel}</span>}
                                     </Link>
                                 </li>
                             ))}
