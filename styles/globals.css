@@ -2819,3 +2819,27 @@ body:has([data-bloco="home-hero"]) footer[data-bloco="rodape"] { margin-top: 0; 
     font-size: 16px;
   }
 }
+
+/* Agenda viva (components/blog/AgendaViva.tsx): a tabela de datas da matéria vira cartões. O prefixo duplo
+   vence os estilos de lista e de tabela do corpo do artigo. */
+.wp-article-content figure.agenda-figura { overflow: visible; border: 0; background: transparent; }
+.wp-article-content .agenda-cabeca { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.5rem; margin: 0.5rem 0 0.75rem; }
+.wp-article-content .agenda-cabeca > strong { font-family: var(--font-playfair), Georgia, serif; font-size: 1.35rem; line-height: 1.2; }
+.wp-article-content .agenda-chamada { padding: 0.35rem 0.9rem; border-radius: 999px; background: var(--color-accent-a11y); color: #fff; font-size: 0.8rem; font-weight: 800; line-height: 1.4; }
+.wp-article-content ol.agenda-cartoes { margin: 0 0 0.75rem; padding: 0; list-style: none; display: grid; gap: 0.5rem; text-align: left; }
+.wp-article-content ol.agenda-cartoes > li.agenda-item { display: flex; align-items: center; gap: 0.9rem; margin: 0; padding: 0.7rem 0.85rem; border: 1px solid var(--color-border); border-radius: 12px; background: var(--color-background); list-style: none; }
+.wp-article-content ol.agenda-cartoes > li.agenda-item::before, .wp-article-content ol.agenda-cartoes > li.agenda-item::marker { content: none; }
+.wp-article-content .agenda-data { flex: 0 0 4.5rem; text-align: center; }
+.wp-article-content .agenda-data b { display: block; font-size: 1.35rem; font-weight: 900; line-height: 1.1; white-space: nowrap; }
+.wp-article-content .agenda-data small { display: block; font-size: 0.72rem; font-weight: 700; text-transform: uppercase; color: var(--color-muted); white-space: nowrap; }
+.wp-article-content .agenda-data-texto { display: block; font-size: 0.75rem; font-weight: 700; line-height: 1.25; color: var(--color-muted); }
+.wp-article-content .agenda-meio { flex: 1; min-width: 0; line-height: 1.35; }
+.wp-article-content .agenda-nome { font-size: 0.95rem; font-weight: 800; }
+.wp-article-content .agenda-detalhe { font-size: 0.82rem; color: var(--color-muted); }
+.wp-article-content .agenda-detalhe > span + span::before { content: ' · '; }
+.wp-article-content .agenda-selo { flex-shrink: 0; padding: 0.25rem 0.65rem; border-radius: 999px; background: color-mix(in srgb, currentColor 8%, transparent); font-size: 0.74rem; font-weight: 800; white-space: nowrap; }
+.wp-article-content ol.agenda-cartoes > li.agenda-item[data-estado='proxima'] { border: 2px solid var(--color-accent-a11y); background: color-mix(in srgb, var(--color-accent-a11y) 6%, var(--color-background)); }
+.wp-article-content li[data-estado='proxima'] .agenda-data b { color: var(--color-accent-a11y); }
+.wp-article-content li[data-estado='proxima'] .agenda-selo, .wp-article-content li[data-estado='agora'] .agenda-selo { background: var(--color-accent-a11y); color: #fff; }
+.wp-article-content ol.agenda-cartoes > li.agenda-item[data-estado='passou'] { opacity: 0.5; }
+.wp-article-content li[data-estado='passou'] .agenda-nome { text-decoration: line-through; }

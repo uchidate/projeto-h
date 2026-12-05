@@ -22,6 +22,7 @@ import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import { BlogReadingProgress } from '@/components/blog/BlogReadingProgress'
 import { BlogToc } from '@/components/blog/BlogToc'
+import { AgendaViva } from '@/components/blog/AgendaViva'
 import { BlogEntityCard, type EntidadeDoCard } from '@/components/blog/BlogEntityCard'
 import { BlogPerfilPrincipal } from '@/components/blog/BlogPerfilPrincipal'
 import { RegistrarVisita } from '@/components/artists/lista/RegistrarVisita'
@@ -385,6 +386,8 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                                 <BlogToc headings={enhancedContent.headings} minutos={mins} />
                             </div>
                         )}
+
+                        <AgendaViva />
 
                         {/* Article content */}
                         <article
