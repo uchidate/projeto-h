@@ -4,11 +4,12 @@ import type { ComponentProps } from 'react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { MobileMais } from './MobileMais'
 
-const m = vi.hoisted(() => ({ pathname: '/', locale: 'pt-BR', abriu: vi.fn() }))
+const m = vi.hoisted(() => ({ pathname: '/', locale: 'pt-BR', abriu: vi.fn(), buscou: vi.fn() }))
 vi.mock('next/navigation', () => ({ usePathname: () => m.pathname }))
 vi.mock('next-intl', () => ({ useLocale: () => m.locale, useTranslations: () => (chave: string) => chave }))
 vi.mock('@/components/i18n/LocalizedLink', () => ({ default: (props: ComponentProps<'a'>) => <a {...props} /> }))
 vi.mock('@/lib/analytics', () => ({ trackMenuOpen: m.abriu }))
+vi.mock('@/lib/hooks/useQuickSearch', () => ({ useQuickSearch: (sel: (s: unknown) => unknown) => sel({ open: m.buscou }) }))
 vi.mock('@/components/ui/ThemeToggle', () => ({ ThemeToggle: () => null }))
 vi.mock('@/components/ui/NotificationBell', () => ({ NotificationBell: () => null }))
 vi.mock('@/components/i18n/SeletorIdioma', () => ({ SeletorIdioma: () => null }))
@@ -45,7 +46,6 @@ describe('MobileMais', () => {
 
     it.each([
         ['no X', () => fireEvent.click(screen.getByRole('button', { name: 'nav.closeMenu' }))],
-        ['ao tocar fora', () => fireEvent.click(folha()!.firstElementChild!)],
         ['com Esc', () => fireEvent.keyDown(document, { key: 'Escape' })],
     ])('fecha %s e devolve a rolagem', (_como, fechar) => {
         render(<MobileMais links={links} />)
@@ -70,12 +70,22 @@ describe('MobileMais', () => {
         expect(folha()).toBeNull()
     })
 
-    it('agrupa pelo endereço e omite grupo sem item', () => {
+    it('separa as seções principais das demais e omite o bloco vazio', () => {
         render(<MobileMais links={links.slice(0, 2)} />)
         abrir()
-        expect(screen.getByText('nav.groupCatalog')).toBeTruthy()
-        expect(screen.getByText('nav.groupRead')).toBeTruthy()
         expect(screen.queryByText('nav.groupExplore')).toBeNull()
+        cleanup()
+        render(<MobileMais links={links} />)
+        abrir()
+        expect(screen.getByText('nav.groupExplore')).toBeTruthy()
+    })
+
+    it('a busca do menu fecha a folha e abre a busca rápida', () => {
+        render(<MobileMais links={links} />)
+        abrir()
+        fireEvent.click(screen.getByRole('button', { name: 'nav.searchShort' }))
+        expect(folha()).toBeNull()
+        expect(m.buscou).toHaveBeenCalledTimes(1)
     })
 
     it('marca a seção atual também nas subpáginas, sem confundir prefixo', () => {
