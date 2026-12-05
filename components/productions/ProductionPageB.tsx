@@ -111,6 +111,10 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                         foto: getWPImage(a._embedded, a.featured_image_url)?.src,
                     }))} />
                 {platforms.length === 0 && <OndeAssistirForaDoBrasil disponibilidade={disponibilidade} className="mt-6" />}
+                {/* Primeiro anúncio logo depois do resumo, para aparecer na primeira rolagem (dono, 2026-12-04). */}
+                {ADSENSE.slots.inline && (
+                    <div className="pt-6"><AdSlotInline slot={ADSENSE.slots.inline} layout="content" analyticsPlacement="production_topo" /></div>
+                )}
 
                 <div className="flex items-start gap-10 pt-10 lg:gap-16 lg:pt-14">
                     <div className="flex min-w-0 flex-1 flex-col gap-14 lg:gap-16">
@@ -166,10 +170,6 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                                 <MapaConexoes centro={{ label: title, img: poster?.src ?? null, href: `/productions/${production.slug}`, tipo: 'production' }} nos={nosMapa} accent="#ff2d78" ariaLabel={t('production.mapAria', { title })} textos={{ voltar: t('artistC.mapBack'), abrir: t('artistC.mapOpen', { name: '{name}' }) }} />
                                 <p className="mx-auto mt-4 max-w-[560px] text-center text-[13px] text-muted">{t('production.mapHint')}</p>
                             </section>
-                        )}
-
-                        {ADSENSE.slots.inline && (
-                            <AdSlotInline slot={ADSENSE.slots.inline} layout="feed" analyticsPlacement="production_after_cast" />
                         )}
 
                         {temFicha && (

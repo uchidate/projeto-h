@@ -122,6 +122,9 @@ export function GroupFichaC({ group, model, activeMembers, formerMembers, former
                 </nav>
             )}
 
+            {/* Primeiro anúncio logo depois do topo, para aparecer na primeira rolagem (dono, 2026-12-04). */}
+            {!semAnuncio && <Anuncio placement="group_topo" />}
+
             {/* Integrantes */}
             {activeMembers.length > 0 && (
                 <section id="membros" className="scroll-mt-28 py-10 sm:py-12" data-bloco="grupo-integrantes">
@@ -161,7 +164,6 @@ export function GroupFichaC({ group, model, activeMembers, formerMembers, former
                     </div>
                 </section>
             )}
-            {!semAnuncio && <Anuncio placement="group_apos_integrantes" layout="leaderboard" />}
 
             {/* Comece por aqui */}
             {comeceAqui && (
