@@ -167,10 +167,7 @@ const NavBar = ({
         const nav = navRef.current
         if (!nav) return
         const update = () => {
-            // offsetHeight, não getBoundingClientRect: com `zoom` no body (desktop, ver
-            // globals.css) o retângulo vem em pixels de tela e a variável, usada em
-            // `top`/`height` dentro do body, seria multiplicada de novo — a barra
-            // de leitura ficava 12% abaixo do cabeçalho, com um vão no meio.
+            // offsetHeight: a altura de layout, que não muda com transformações.
             const altura = Math.ceil(nav.offsetHeight)
             // ESPACO RESERVADO — constante, nunca zero.
             //

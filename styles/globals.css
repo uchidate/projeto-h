@@ -421,7 +421,7 @@
 
   @media (min-width: 1024px) {
     :root {
-      /* Altura do nav em px do body: com o zoom de 1.12 abaixo ele mede 188px na tela. */
+      /* Altura do nav antes de o NavBar medir a real. */
       --site-header-h: 168px;
       --section-bar-h: 44px;
       --profile-section-gap: 3rem;
@@ -2783,9 +2783,27 @@ html[data-player-dock] .oc-back-to-top { bottom: calc(var(--bottom-nav-h, 62px) 
   .wp-article-content .oc-album-hero .oc-stats dl { grid-template-columns: 1fr; }
 }
 
-/* Site todo no desktop: escala proporcional (fontes, imagens, espaços e menu juntos). Ajustar só este número. */
 @media (min-width: 1024px) {
-  body { zoom: 1.12; }
+  .profile-kicker, .text-caption, .wp-article-content th {
+    font-size: 12px;
+  }
+}
+
+/* No computador, texto miúdo (rótulos de 9 a 11,5px) sobe para 12px. Substitui o `zoom: 1.12` do body (2026-10-25 a
+   2026-12-05), que esticava o site inteiro e errava contas de altura. Quem define um tamanho maior em sm/md/lg/xl
+   fica com o seu. Fora de @layer para vencer as utilities. */
+@media (min-width: 1024px) {
+  .text-\[9px\]:not([class*="md:text-["], [class*="lg:text-["]:not([class*="lg:text-[1"]), [class*="xl:text-"], [class*="sm:text-[1"]:not([class*="sm:text-[10"], [class*="sm:text-[11"]), [class*="sm:text-x"], [class*="sm:text-s"], [class*="sm:text-b"], [class*="lg:text-x"], [class*="lg:text-s"], [class*="lg:text-b"]),
+  .text-\[9\.5px\]:not([class*="md:text-["], [class*="lg:text-["]:not([class*="lg:text-[1"]), [class*="xl:text-"], [class*="sm:text-[1"]:not([class*="sm:text-[10"], [class*="sm:text-[11"]), [class*="sm:text-x"], [class*="sm:text-s"], [class*="sm:text-b"], [class*="lg:text-x"], [class*="lg:text-s"], [class*="lg:text-b"]),
+  .text-\[10px\]:not([class*="md:text-["], [class*="lg:text-["]:not([class*="lg:text-[1"]), [class*="xl:text-"], [class*="sm:text-[1"]:not([class*="sm:text-[10"], [class*="sm:text-[11"]), [class*="sm:text-x"], [class*="sm:text-s"], [class*="sm:text-b"], [class*="lg:text-x"], [class*="lg:text-s"], [class*="lg:text-b"]),
+  .text-\[11px\]:not([class*="md:text-["], [class*="lg:text-["]:not([class*="lg:text-[1"]), [class*="xl:text-"], [class*="sm:text-[1"]:not([class*="sm:text-[10"], [class*="sm:text-[11"]), [class*="sm:text-x"], [class*="sm:text-s"], [class*="sm:text-b"], [class*="lg:text-x"], [class*="lg:text-s"], [class*="lg:text-b"]),
+  .text-\[11\.5px\]:not([class*="md:text-["], [class*="lg:text-["]:not([class*="lg:text-[1"]), [class*="xl:text-"], [class*="sm:text-[1"]:not([class*="sm:text-[10"], [class*="sm:text-[11"]), [class*="sm:text-x"], [class*="sm:text-s"], [class*="sm:text-b"], [class*="lg:text-x"], [class*="lg:text-s"], [class*="lg:text-b"]),
+  .sm\:text-\[10px\]:not([class*="md:text-["], [class*="lg:text-["]:not([class*="lg:text-[1"]), [class*="xl:text-"], [class*="sm:text-[1"]:not([class*="sm:text-[10"], [class*="sm:text-[11"]), [class*="sm:text-x"], [class*="sm:text-s"], [class*="sm:text-b"], [class*="lg:text-x"], [class*="lg:text-s"], [class*="lg:text-b"]),
+  .sm\:text-\[11px\]:not([class*="md:text-["], [class*="lg:text-["]:not([class*="lg:text-[1"]), [class*="xl:text-"], [class*="sm:text-[1"]:not([class*="sm:text-[10"], [class*="sm:text-[11"]), [class*="sm:text-x"], [class*="sm:text-s"], [class*="sm:text-b"], [class*="lg:text-x"], [class*="lg:text-s"], [class*="lg:text-b"]),
+  .lg\:text-\[10px\]:not([class*="md:text-["], [class*="lg:text-["]:not([class*="lg:text-[1"]), [class*="xl:text-"], [class*="sm:text-[1"]:not([class*="sm:text-[10"], [class*="sm:text-[11"]), [class*="sm:text-x"], [class*="sm:text-s"], [class*="sm:text-b"], [class*="lg:text-x"], [class*="lg:text-s"], [class*="lg:text-b"]),
+  .lg\:text-\[11px\]:not([class*="md:text-["], [class*="lg:text-["]:not([class*="lg:text-[1"]), [class*="xl:text-"], [class*="sm:text-[1"]:not([class*="sm:text-[10"], [class*="sm:text-[11"]), [class*="sm:text-x"], [class*="sm:text-s"], [class*="sm:text-b"], [class*="lg:text-x"], [class*="lg:text-s"], [class*="lg:text-b"]) {
+    font-size: 12px;
+  }
 }
 
 /* Home: o fundo cinza vai até o rodapé, sem a faixa clara de margem entre a loja e o rodapé. */

@@ -17,17 +17,19 @@ import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
 const ITENS_POR_CATEGORIA = 12
 /** No celular (2 colunas) a categoria abre com 6; os outros 6 só aparecem a partir de `sm`. */
 const ITENS_POR_CATEGORIA_CELULAR = 6
+/** Grupos à vista na coluna do computador; os demais abrem no "+ N grupos". */
+const GRUPOS_A_VISTA = 5
 /** Grupos na faixa "Por grupo": só quem tem pelo menos este tanto de produto, para a página de destino não ficar rala. */
 const MINIMO_POR_GRUPO = 3
 
-const TITULO_DE_FILTRO = 'mb-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted'
+const TITULO_DE_FILTRO = 'mb-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted'
 const CONTAGEM = 'text-[11.5px] font-medium text-muted'
 const CABECALHO_DE_SECAO = 'mb-4 flex items-baseline justify-between gap-4 border-t-2 border-foreground pt-2.5'
 const TITULO_DE_SECAO = 'font-[family-name:var(--font-playfair)] text-[22px] font-semibold'
 const GRADE = 'grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-4 lg:gap-4'
 
 /** Etiqueta que rola de lado no celular e linha da coluna de filtros no computador. */
-const filtro = (ativo: boolean) => `flex shrink-0 items-center justify-between gap-2 whitespace-nowrap border px-3.5 py-2 text-[13px] font-semibold transition-colors lg:rounded-lg lg:border-0 lg:px-2.5 lg:py-1.5 lg:text-[14px] ${
+const filtro = (ativo: boolean) => `flex shrink-0 items-center justify-between gap-2 whitespace-nowrap border px-3.5 py-2 text-[13px] font-semibold transition-colors lg:rounded-lg lg:border-0 lg:px-2.5 lg:py-0.5 lg:text-[13.5px] lg:leading-5 ${
     ativo ? 'border-accent text-accent-a11y lg:bg-accent/10 lg:font-bold' : 'border-border-strong text-foreground hover:border-accent/50 hover:text-accent lg:hover:bg-accent/5'
 }`
 
@@ -128,10 +130,10 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
 
             <div className="page-wrap py-4 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start lg:gap-8 lg:py-6">
                 {/* No celular `contents`: as faixas rolam de lado e a de categorias continua fixa no topo. */}
-                <aside className="contents lg:block lg:space-y-6">
+                <aside aria-label="Filtros" className="contents lg:sticky lg:top-[60px] lg:block lg:max-h-[calc(100dvh-72px)] lg:space-y-2 lg:overflow-y-auto lg:overscroll-contain lg:pr-1 lg:[scrollbar-width:thin]">
                     <div className="sticky top-0 z-20 -mx-4 border-y border-border bg-background px-4 py-2.5 lg:static lg:mx-0 lg:border-x-0 lg:border-b-0 lg:border-t-2 lg:border-foreground lg:px-0 lg:pb-0 lg:pt-2.5">
                         <p className={`${TITULO_DE_FILTRO} hidden lg:block`}>Categorias</p>
-                        <div className="no-scrollbar flex gap-2 overflow-x-auto lg:flex-col lg:gap-0.5" role="group" aria-label="Categorias">
+                        <div className="no-scrollbar flex gap-2 overflow-x-auto lg:flex-col lg:gap-0" role="group" aria-label="Categorias">
                             <a href={setParam('categoria', '')} className={filtro(!sp.categoria)}>Todos</a>
                             {totalOfertas > 0 && (
                                 <a href={setParam('ofertas', sp.ofertas === '1' ? '' : '1')} className={filtro(sp.ofertas === '1')}>
@@ -154,21 +156,28 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
                     </div>
 
                     {!hasActive && gruposDaLoja.length >= 3 && (
-                        <nav data-bloco="loja-por-grupo" aria-label="Produtos por grupo" className="mt-3 lg:mt-0">
+                        <nav data-bloco="loja-por-grupo" aria-label="Produtos por grupo" className="group mt-3 lg:mt-0">
                             <p className={TITULO_DE_FILTRO}>Pelo seu grupo</p>
-                            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:gap-0.5 lg:px-0">
-                                {gruposDaLoja.map(g => (
-                                    <Link key={g.id} href={`/loja/grupo/${g.slug}`} className={filtro(false)}>
+                            <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:gap-0 lg:px-0">
+                                {gruposDaLoja.map((g, i) => (
+                                    <Link key={g.id} href={`/loja/grupo/${g.slug}`} className={`${filtro(false)} ${i >= GRUPOS_A_VISTA ? 'lg:hidden lg:group-has-[:checked]:flex' : ''}`}>
                                         <span>{stripHtml(g.title.rendered)}</span> <span className={CONTAGEM}>{porGrupo.get(g.id)}</span>
                                     </Link>
                                 ))}
                             </div>
+                            {gruposDaLoja.length > GRUPOS_A_VISTA && (
+                                <label className="hidden cursor-pointer px-2.5 py-1 text-[12.5px] font-bold text-accent-a11y hover:underline has-[:focus-visible]:outline-2 lg:block">
+                                    <input type="checkbox" className="sr-only" />
+                                    <span className="group-has-[:checked]:hidden">+ {gruposDaLoja.length - GRUPOS_A_VISTA} grupos</span>
+                                    <span className="hidden group-has-[:checked]:inline">Mostrar menos</span>
+                                </label>
+                            )}
                         </nav>
                     )}
 
                     <div className="mt-3 lg:mt-0">
                         <p className={TITULO_DE_FILTRO}>Loja</p>
-                        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:gap-0.5 lg:px-0" role="group" aria-label="Loja">
+                        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:gap-0 lg:px-0" role="group" aria-label="Loja">
                             <a href={setParam('loja', '')} className={filtro(!sp.loja)}>Todas</a>
                             {Object.entries(storeCount)
                                 .sort((a, b) => (STORE_LABELS[a[0]] ?? a[0]).localeCompare(STORE_LABELS[b[0]] ?? b[0], intlLocale()))
