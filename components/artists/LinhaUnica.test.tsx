@@ -4,7 +4,7 @@ import { cleanup, fireEvent, render, screen } from '@testing-library/react'
 import { NextIntlClientProvider } from 'next-intl'
 import messages from '@/messages/pt/client.json'
 import { LinhaUnica } from './LinhaUnica'
-import { citaOGrupo, itensDaLinha, temLinhaUnica } from '@/lib/artists/linhaUnica'
+import { citaOGrupo, destaqueDoAno, itensDaLinha, temLinhaUnica } from '@/lib/artists/linhaUnica'
 import type { Lancamento } from '@/lib/artists/emMusica'
 import type { ObraNaTela } from '@/lib/artists/naTela'
 
@@ -38,15 +38,24 @@ describe('linha do tempo única', () => {
         expect(itens.filter(i => i.faixa === 'tela')).toHaveLength(3)
     })
 
+    it('escolhe o destaque por regra: álbum, depois a obra de melhor nota', () => {
+        const ep = { ...musica('ep', 2025), type: 'EP' as const }
+        const boa = { ...obra('boa', 2025), nota: 9 }
+        const doAno = itensDaLinha([musica('s', 2025), ep], [obra('fraca', 2025), boa], [], '')
+        expect(destaqueDoAno(doAno)?.musica?.id).toBe('ep')
+        expect(destaqueDoAno(doAno.filter(i => i.musica?.id !== 'ep'))?.obra?.slug).toBe('boa')
+    })
+
     it('filtra por faixa e conta o que foi marcado', () => {
         render(
             <NextIntlClientProvider locale="pt" messages={{ client: (messages as { client?: object }).client ?? messages }}>
-                <LinhaUnica titulo="A história" itens={itensDaLinha(SOLO, OBRAS, GRUPO, 'BLACKPINK')} grupo="BLACKPINK" estreiaDoGrupo={2016} momentos={[]} premios={[]} accent="#e0257f" />
+                <LinhaUnica titulo="A história" nome="Jisoo" anoDeNascimento={1995} itens={itensDaLinha(SOLO, OBRAS, GRUPO, 'BLACKPINK')} grupo="BLACKPINK" estreiaDoGrupo={2016} momentos={[]} premios={[]} accent="#e0257f" />
             </NextIntlClientProvider>,
         )
         expect(screen.getByText('0/5')).toBeTruthy()
         fireEvent.click(screen.getByRole('button', { name: 'Já ouvi: a' }))
         expect(screen.getByText('1/5')).toBeTruthy()
+        expect(screen.getByText('1 de 9')).toBeTruthy()
         expect(screen.getByText('o1')).toBeTruthy()
         fireEvent.click(screen.getByRole('button', { name: 'Atuação' }))
         expect(screen.queryByText('o1')).toBeNull()

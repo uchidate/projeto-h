@@ -1265,6 +1265,10 @@
     "ouvir": "{titulo}を再生",
     "mapaAno": "{ano}年：{count, plural, =0 {なし} other {#件}}",
     "clipes": "ミュージックビデオ",
-    "nenhum": "この条件に合うものはありません。"
+    "nenhum": "この条件に合うものはありません。",
+    "voceE": "あなたと{name}",
+    "deTotal": "{total}件中{feitas}件",
+    "idade": "{idade}歳の年",
+    "destaque": "この年の注目"
   }
 }

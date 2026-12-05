@@ -1265,6 +1265,10 @@
     "ouvir": "Escuchar {titulo}",
     "mapaAno": "{ano}: {count, plural, =0 {sin elementos} one {# elemento} other {# elementos}}",
     "clipes": "Videoclips",
-    "nenhum": "No hay nada que mostrar con estos filtros."
+    "nenhum": "No hay nada que mostrar con estos filtros.",
+    "voceE": "Tú y {name}",
+    "deTotal": "{feitas} de {total}",
+    "idade": "El año de los {idade}",
+    "destaque": "Lo destacado del año"
   }
 }

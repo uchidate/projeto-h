@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { enderecoDoPlayer, type MomentoDoAno, type PremioDoAno } from '@/lib/artists/emMusica'
-import { chaveDoItem, FAIXAS, type Faixa, type ItemDaLinha } from '@/lib/artists/linhaUnica'
+import { chaveDoItem, destaqueDoAno, FAIXAS, type Faixa, type ItemDaLinha } from '@/lib/artists/linhaUnica'
 import { alternarMarcaMusica, assinarMarcasMusica, marcasMusica, marcasMusicaNoServidor, type MarcaMusica } from '@/lib/musica/marcadas'
 import { alternarMarca, assinarMarcas, marcas as marcasDeObra, marcasNoServidor, type Marca } from '@/lib/obras/marcadas'
 import { intlLocale } from '@/lib/i18n/format'
@@ -14,6 +14,8 @@ import { trackConteudoMarcado } from '@/lib/analytics'
 
 interface Props {
     titulo: string
+    nome: string
+    anoDeNascimento: number
     itens: ItemDaLinha[]
     grupo: string
     /** Ano de estreia do grupo, para o marco que abre a história. */
@@ -27,13 +29,14 @@ interface Props {
 }
 
 const COR: Record<Faixa, string> = { grupo: '#8b6dff', solo: '#e0257f', tela: '#12a594' }
+const ERAS = ['#7a1743', '#2b1d52', '#0d3f3a', '#4a2410']
 const ANOS_INICIAIS = 4
 const POR_ANO = 6
 const PILULA = 'flex min-h-9 shrink-0 items-center gap-1.5 whitespace-nowrap rounded-full border px-3.5 text-[12.5px] font-bold'
 const BOTAO = 'flex h-9 min-w-9 shrink-0 items-center justify-center gap-1 rounded-lg border px-2 text-[11.5px] font-black'
 const NOME_DO_TIPO = { ALBUM: 'album', EP: 'ep', SINGLE: 'single', COMPILATION: 'coletanea' } as const
 
-export function LinhaUnica({ titulo, itens, grupo, estreiaDoGrupo, momentos, premios, accent, alternativas, clipes, rodape }: Props) {
+export function LinhaUnica({ titulo, nome: nomeDoArtista, anoDeNascimento, itens, grupo, estreiaDoGrupo, momentos, premios, accent, alternativas, clipes, rodape }: Props) {
     const t = useTranslations('client.linha')
     const locale = useLocale() as Locale
     const musicasMarcadas = useSyncExternalStore(assinarMarcasMusica, marcasMusica, marcasMusicaNoServidor)
@@ -50,6 +53,9 @@ export function LinhaUnica({ titulo, itens, grupo, estreiaDoGrupo, momentos, pre
     const obras = itens.filter(i => i.obra)
     const ouvidas = musicas.filter(i => musicasMarcadas.ouvi.includes(i.musica!.id)).length
     const vistas = obras.filter(i => obrasMarcadas[i.obra!.slug] === 'vi').length
+
+    const total = itens.length
+    const feitas = ouvidas + vistas
 
     const anosComAlgo = [...itens.map(i => i.ano), ...premios.map(p => p.ano), ...(estreiaDoGrupo ? [estreiaDoGrupo] : [])]
     const primeiro = Math.min(...anosComAlgo)
@@ -100,24 +106,24 @@ export function LinhaUnica({ titulo, itens, grupo, estreiaDoGrupo, momentos, pre
 
     const cartao = (item: ItemDaLinha) => {
         const rotuloDaFaixa = <strong style={{ color: COR[item.faixa] }}>{nome(item.faixa)}</strong>
-        const caixa = 'min-w-0 border border-l-4 border-border bg-surface p-2'
+        const caixa = 'min-w-0 rounded-xl border-b-[3px] bg-surface p-2 shadow-lg shadow-black/10'
         if (item.musica) {
             const m = item.musica
             const player = enderecoDoPlayer(m.spotifyUrl)
             const aberto = tocando === m.id
             const capa = (
                 <>
-                    {m.coverUrl && <Image src={m.coverUrl} alt="" fill sizes="52px" className="object-cover" unoptimized />}
+                    {m.coverUrl && <Image src={m.coverUrl} alt="" fill sizes="68px" className="object-cover" unoptimized />}
                     <span aria-hidden className="absolute inset-0 m-auto flex h-6 w-6 items-center justify-center rounded-full bg-white/90 text-[9px] text-black">{aberto ? '■' : '▶'}</span>
                 </>
             )
             return (
-                <div className={caixa} style={{ borderLeftColor: COR[item.faixa] }}>
+                <div className={caixa} style={{ borderBottomColor: COR[item.faixa] }}>
                     <div className="flex items-center gap-2.5">
                         {player ? (
-                            <button type="button" onClick={() => setTocando(aberto ? '' : m.id)} aria-expanded={aberto} aria-label={t('ouvir', { titulo: m.title })} className="relative h-[52px] w-[52px] shrink-0 overflow-hidden bg-border">{capa}</button>
+                            <button type="button" onClick={() => setTocando(aberto ? '' : m.id)} aria-expanded={aberto} aria-label={t('ouvir', { titulo: m.title })} className="relative h-[52px] w-[52px] rounded-lg sm:h-[68px] sm:w-[68px] shrink-0 overflow-hidden bg-border">{capa}</button>
                         ) : (
-                            <a href={m.spotifyUrl} target="_blank" rel="noopener noreferrer" aria-label={t('ouvir', { titulo: m.title })} className="relative h-[52px] w-[52px] shrink-0 overflow-hidden bg-border">{capa}</a>
+                            <a href={m.spotifyUrl} target="_blank" rel="noopener noreferrer" aria-label={t('ouvir', { titulo: m.title })} className="relative h-[52px] w-[52px] rounded-lg sm:h-[68px] sm:w-[68px] shrink-0 overflow-hidden bg-border">{capa}</a>
                         )}
                         <div className="min-w-0 flex-1">
                             <p className="line-clamp-2 text-[13.5px] font-bold leading-snug">{m.title}</p>
@@ -135,10 +141,10 @@ export function LinhaUnica({ titulo, itens, grupo, estreiaDoGrupo, momentos, pre
         }
         const o = item.obra
         return (
-            <div className={caixa} style={{ borderLeftColor: COR[item.faixa] }}>
+            <div className={caixa} style={{ borderBottomColor: COR[item.faixa] }}>
                 <div className="flex items-center gap-2.5">
-                    <Link href={`/productions/${o.slug}`} tabIndex={-1} aria-hidden className="relative h-[72px] w-[52px] shrink-0 overflow-hidden bg-border">
-                        {o.capa && <Image src={o.capa} alt="" fill sizes="52px" className="object-cover" />}
+                    <Link href={`/productions/${o.slug}`} tabIndex={-1} aria-hidden className="relative h-[72px] w-[52px] rounded-lg sm:h-[88px] sm:w-[62px] shrink-0 overflow-hidden bg-border">
+                        {o.capa && <Image src={o.capa} alt="" fill sizes="68px" className="object-cover" />}
                     </Link>
                     <div className="min-w-0 flex-1">
                         <Link href={`/productions/${o.slug}`} className="line-clamp-2 text-[13.5px] font-bold leading-snug hover:underline">{o.titulo}</Link>
@@ -150,6 +156,49 @@ export function LinhaUnica({ titulo, itens, grupo, estreiaDoGrupo, momentos, pre
                     </div>
                     {marcar(t('jaVi'), o.titulo, obrasMarcadas[o.slug] === 'vi', () => marcarObra(o.slug, 'vi'))}
                     {segundo('＋', t('quero'), o.titulo, obrasMarcadas[o.slug] === 'quero', () => marcarObra(o.slug, 'quero'))}
+                </div>
+            </div>
+        )
+    }
+
+    /** A faixa do ano: número, idade, capítulo, prêmios e o destaque, que não se repete nos cartões. */
+    function era(ano: number, indice: number, idade: number, estreia: boolean, historia: MomentoDoAno[], trofeus: PremioDoAno[], destaque?: ItemDaLinha) {
+        const cor = ERAS[indice % ERAS.length]
+        const fundo = destaque?.obra ? destaque.obra.cena || destaque.obra.capa : destaque?.musica?.coverUrl
+        return (
+            <div className="relative overflow-hidden rounded-2xl pb-8 text-white" style={{ background: cor }}>
+                {fundo && <Image src={fundo} alt="" fill sizes="(min-width: 1024px) 1100px, 100vw" unoptimized={!!destaque?.musica} className="object-cover object-[center_25%]" />}
+                <span aria-hidden className="absolute inset-0" style={{ background: `linear-gradient(100deg, ${cor}f2 35%, ${cor}99)` }} />
+                <span aria-hidden className="absolute -top-3 right-3 font-[family-name:var(--font-playfair)] text-[92px] font-black leading-none text-white/10 sm:text-[150px]">{ano}</span>
+                <div className="relative flex flex-col gap-4 p-4 sm:p-6 md:flex-row md:items-center md:justify-between">
+                    <div className="min-w-0 md:max-w-[55%]">
+                        <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em]">{ano}{idade > 10 && idade < 90 ? ` · ${t('idade', { idade })}` : ''}{estreia ? ` · ${t('estreia')}` : ''}</p>
+                        {estreia && <h3 className="mt-2 font-[family-name:var(--font-playfair)] text-[23px] font-bold leading-tight sm:text-[32px]">{t('comecoNo', { grupo })}</h3>}
+                        {historia.map(m => (
+                            <div key={m.titulo} className="mt-2">
+                                <h3 className="font-[family-name:var(--font-playfair)] text-[21px] font-bold leading-tight sm:text-[30px]">{m.titulo}</h3>
+                                {m.fala && (
+                                    <blockquote className="mt-2 border-l-2 border-white/60 pl-3 text-[13px] leading-5 text-white/90">
+                                        “{m.fala}”{m.quem && <footer className="text-[11px] text-white/70">{m.quem}</footer>}
+                                    </blockquote>
+                                )}
+                                <a href="#carreira-completa" className="mt-1 inline-block text-[12px] font-bold underline underline-offset-2">{t('capitulo')}</a>
+                            </div>
+                        ))}
+                        {trofeus.length > 0 && (
+                            <ul className="mt-3 flex flex-wrap gap-2">
+                                {trofeus.map((p, j) => (
+                                    <li key={j} className="rounded-xl bg-linear-to-br from-[#ffe7a3] to-[#d9a21b] px-3 py-1.5 text-[12px] text-[#3a2a00]">🏆 <strong>{p.categoria}</strong>{p.obra ? ` · ${p.obra}` : ''}{p.evento && ` · ${p.evento}`}</li>
+                                ))}
+                            </ul>
+                        )}
+                    </div>
+                    {destaque && (
+                        <div className="min-w-0 rounded-2xl border border-white/20 bg-black/40 p-2 md:w-[42%] md:max-w-[400px]">
+                            <p className="px-1 pb-1.5 font-mono text-[10px] font-black uppercase tracking-[0.14em]">{t('destaque')}</p>
+                            <div className="text-foreground">{cartao(destaque)}</div>
+                        </div>
+                    )}
                 </div>
             </div>
         )
@@ -170,7 +219,16 @@ export function LinhaUnica({ titulo, itens, grupo, estreiaDoGrupo, momentos, pre
                 </dl>
             </div>
 
-            <div className="mt-5 flex gap-1.5 bg-[#17131b] px-2 pb-1 pt-2 sm:gap-2 sm:px-4">
+            {total > 0 && (
+                <div className="mt-4 sm:ml-auto sm:max-w-sm">
+                    <p className="mb-1.5 flex justify-between gap-3 text-[12px] font-bold"><span>{t('voceE', { name: nomeDoArtista })}</span><span>{t('deTotal', { feitas, total })}</span></p>
+                    <div aria-hidden className="h-2 overflow-hidden rounded-full bg-border">
+                        <div className="h-full bg-linear-to-r from-[#8b6dff] via-[#e0257f] to-[#12a594]" style={{ width: `${(feitas / total) * 100}%` }} />
+                    </div>
+                </div>
+            )}
+
+            <div className="mt-5 flex gap-1.5 rounded-2xl bg-[#17131b] px-2 pb-1 pt-2 sm:gap-2 sm:px-4">
                 <div aria-hidden className="w-[62px] shrink-0 sm:w-24">
                     {faixas.map(f => (
                         <p key={f} className="flex h-5 items-center truncate text-[9px] font-black uppercase tracking-wider sm:h-11 sm:text-[11px]" style={{ color: COR[f] }}>{nome(f)}</p>
@@ -230,53 +288,28 @@ export function LinhaUnica({ titulo, itens, grupo, estreiaDoGrupo, momentos, pre
             <ol className="mt-5">
                 {anos.map((ano, indice) => {
                     const doAno = visiveis.filter(i => i.ano === ano).sort((a, b) => FAIXAS.indexOf(a.faixa) - FAIXAS.indexOf(b.faixa))
+                    const destaque = destaqueDoAno(doAno)
+                    const resto = doAno.filter(i => i !== destaque)
                     const historia = filtrando ? [] : momentos.filter(m => m.ano === ano)
                     const trofeus = comPremios ? premios.filter(p => p.ano === ano) : []
                     const escondido = !tudo && !filtrando && indice >= ANOS_INICIAIS
                     const aberto = abertos.includes(ano)
+                    const estreia = comGrupo && ano === estreiaDoGrupo
+                    const idade = anoDeNascimento ? ano - anoDeNascimento : 0
                     return (
-                        <li key={ano} id={`linha-${ano}`} className={`scroll-mt-28 border-l-2 border-border pl-4 sm:grid-cols-[96px_minmax(0,1fr)] sm:border-l-0 sm:pl-0 ${escondido ? 'hidden' : 'sm:grid'}`}>
-                            <p className="relative pb-2 sm:border-r-2 sm:border-border sm:pb-0 sm:pt-1">
-                                <span aria-hidden className="absolute -left-[22px] top-2 h-2.5 w-2.5 rounded-full sm:-right-[6px] sm:left-auto sm:top-3" style={{ background: accent }} />
-                                <span className="font-[family-name:var(--font-playfair)] text-[23px] font-black sm:text-[30px]" style={{ color: accent }}>{ano}</span>
-                            </p>
-                            <div className="min-w-0 pb-7 sm:pl-6">
-                                {comGrupo && ano === estreiaDoGrupo && (
-                                    <div className="mb-3 bg-[#1d1733] px-4 py-3 text-white">
-                                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-[#b9a8ff]">{t('estreia')}</p>
-                                        <p className="mt-1 font-[family-name:var(--font-playfair)] text-[19px] font-bold">{t('comecoNo', { grupo })}</p>
-                                    </div>
-                                )}
-                                {historia.map(m => (
-                                    <div key={m.titulo} className="mb-3">
-                                        <h3 className="font-[family-name:var(--font-playfair)] text-[17px] font-bold leading-snug sm:text-[22px]">{m.titulo}</h3>
-                                        {m.fala && (
-                                            <blockquote className="mt-2 border-l-2 pl-3 text-[14px] leading-6" style={{ borderColor: accent }}>
-                                                “{m.fala}”{m.quem && <footer className="text-[12px] text-muted">{m.quem}</footer>}
-                                            </blockquote>
-                                        )}
-                                        <a href="#carreira-completa" className="mt-1 inline-block text-[12px] font-bold underline underline-offset-2">{t('capitulo')}</a>
-                                    </div>
-                                ))}
-                                {/* Tudo fica no HTML: o que passa do limite do ano só é escondido, os links continuam. */}
-                                {doAno.length > 0 && (
-                                    <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-2">
-                                        {doAno.map((i, n) => <li key={chaveDoItem(i)} className={`min-w-0 ${!aberto && n >= POR_ANO ? 'hidden' : ''} ${i.musica && tocando === i.musica.id ? 'lg:col-span-2' : ''}`}>{cartao(i)}</li>)}
-                                    </ul>
-                                )}
-                                {!aberto && doAno.length > POR_ANO && (
-                                    <button type="button" onClick={() => setAbertos(a => [...a, ano])} className="mt-2 min-h-9 text-[12.5px] font-extrabold" style={{ color: accent }}>
-                                        {t('maisNoAno', { count: doAno.length - POR_ANO, ano: String(ano) })} ▾
-                                    </button>
-                                )}
-                                {trofeus.length > 0 && (
-                                    <ul className="mt-2.5 flex flex-wrap gap-2">
-                                        {trofeus.map((p, j) => (
-                                            <li key={j} className="border border-[#d9a21b]/60 px-2.5 py-1.5 text-[12px]">🏆 <strong>{p.categoria}</strong>{p.obra ? ` · ${p.obra}` : ''}{p.evento && <span className="text-muted"> · {p.evento}</span>}</li>
-                                        ))}
-                                    </ul>
-                                )}
-                            </div>
+                        <li key={ano} id={`linha-${ano}`} className={`mb-8 scroll-mt-28 ${escondido ? 'hidden' : ''}`}>
+                            {era(ano, indice, idade, estreia, historia, trofeus, destaque)}
+                            {/* Tudo fica no HTML: o que passa do limite do ano só é escondido, os links continuam. */}
+                            {resto.length > 0 && (
+                                <ul className="relative -mt-4 grid grid-cols-[minmax(0,1fr)] gap-2.5 px-1.5 sm:px-4 lg:grid-cols-2">
+                                    {resto.map((i, n) => <li key={chaveDoItem(i)} className={`min-w-0 ${!aberto && n >= POR_ANO ? 'hidden' : ''} ${i.musica && tocando === i.musica.id ? 'lg:col-span-2' : ''}`}>{cartao(i)}</li>)}
+                                </ul>
+                            )}
+                            {!aberto && resto.length > POR_ANO && (
+                                <button type="button" onClick={() => setAbertos(a => [...a, ano])} className="mt-2 min-h-9 px-4 text-[12.5px] font-extrabold" style={{ color: accent }}>
+                                    {t('maisNoAno', { count: resto.length - POR_ANO, ano: String(ano) })} ▾
+                                </button>
+                            )}
                         </li>
                     )
                 })}

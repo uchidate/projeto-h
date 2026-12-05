@@ -1265,6 +1265,10 @@
     "ouvir": "Play {titulo}",
     "mapaAno": "{ano}: {count, plural, =0 {no items} one {# item} other {# items}}",
     "clipes": "Music videos",
-    "nenhum": "Nothing to show with these filters."
+    "nenhum": "Nothing to show with these filters.",
+    "voceE": "You and {name}",
+    "deTotal": "{feitas} of {total}",
+    "idade": "The year of turning {idade}",
+    "destaque": "Highlight of the year"
   }
 }
