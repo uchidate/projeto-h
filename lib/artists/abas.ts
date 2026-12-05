@@ -16,6 +16,8 @@ export type DadosDasAbas = {
     temUniverso: boolean
     grupo: string | null
     noticias: number
+    /** Ator com a seção "na tela": notícias sobem e a música vai para o fim. */
+    naTela?: boolean
 }
 
 export type NomesDasAbas = { sobre: string; musicas: string; obras: string; premios: string; carreira: string; vejaTambem: string; noticias: string }
@@ -25,11 +27,10 @@ export function abasDoArtista(d: DadosDasAbas, nomes: NomesDasAbas): Aba[] {
     const obras: Aba | false = d.obras > 0 && { href: '#obras', label: nomes.obras, quantos: d.obras }
     const premios: Aba | false = d.premios > 0 && { href: '#premios', label: nomes.premios, quantos: d.premios }
     const carreira: Aba | false = d.temCarreira && { href: '#carreira', label: nomes.carreira }
-    const meio = d.ator ? [obras, premios, carreira, musica] : [musica, obras, premios, carreira]
-    return [
-        { href: '#visao', label: nomes.sobre },
-        ...meio,
-        d.temUniverso && { href: '#universo', label: d.grupo ?? nomes.vejaTambem },
-        d.noticias > 0 && { href: '#ler', label: nomes.noticias, quantos: d.noticias },
-    ].filter(Boolean) as Aba[]
+    const universo: Aba | false = d.temUniverso && { href: '#universo', label: d.grupo ?? nomes.vejaTambem }
+    const noticias: Aba | false = d.noticias > 0 && { href: '#ler', label: nomes.noticias, quantos: d.noticias }
+    const meio = d.naTela
+        ? [obras, premios, carreira, noticias, universo, musica]
+        : d.ator ? [obras, premios, carreira, musica, universo, noticias] : [musica, obras, premios, carreira, universo, noticias]
+    return [{ href: '#visao', label: nomes.sobre }, ...meio].filter(Boolean) as Aba[]
 }
