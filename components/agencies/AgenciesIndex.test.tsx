@@ -180,11 +180,11 @@ describe('AgenciesIndex · seções', () => {
         expect(so.container.querySelector('[data-ad="agencies_feed"]')).toBeNull()
     })
 
-    it('grade das demais é cortada de 12 em 12, com anúncio entre os blocos', async () => {
-        dados(Array.from({ length: 25 }, (_, i) => agencia(`a${i}`, `Agência ${String(i).padStart(2, '0')}`)))
+    it('grade das demais é cortada de 24 em 24, com anúncio entre os blocos', async () => {
+        dados(Array.from({ length: 49 }, (_, i) => agencia(`a${i}`, `Agência ${String(i).padStart(2, '0')}`)))
         const { container } = await pagina({ sortBy: 'name' })
         expect(container.querySelectorAll('[data-ad="agencies_grid"]')).toHaveLength(2)
-        expect(cards(container)).toHaveLength(25)
+        expect(cards(container)).toHaveLength(49)
     })
 
     it('sem slot de anúncio, a grade fica inteira e sem anúncios', async () => {

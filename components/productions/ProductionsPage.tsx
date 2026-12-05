@@ -134,6 +134,8 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
                 </section>
             )}
             {inicio && ADSENSE.slots.leaderboard && <div className="page-wrap pt-7 max-sm:hidden"><AdSlotInline slot={ADSENSE.slots.leaderboard} layout="topo" analyticsPlacement="productions_leaderboard" mediaQuery="(min-width: 640px)" /></div>}
+            {/* Celular: um anúncio só nesta posição (dono, 2026-12-04); sem preenchimento o bloco some inteiro. */}
+            {inicio && ADSENSE.slots.inline && <div className="page-wrap sm:hidden"><AdSlotInline slot={ADSENSE.slots.inline} layout="feed" analyticsPlacement="productions_celular" mediaQuery="(max-width: 639px)" /></div>}
 
             {/* ── Onde assistir ── */}
             {inicio && plataformasTop.length > 0 && (
@@ -213,7 +215,7 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
                                 offset += bloco.length
                                 return (
                                     <Fragment key={b}>
-                                        {/* Celular sem anúncio aqui (2026-11-18): preenchia 19–30% das vezes, e o resto era uma caixa de até 400px que aparecia e sumia vazia. */}
+                                        {/* Só no computador: o anúncio do celular fica mais acima, antes de "Onde assistir". */}
                                         {b > 0 && <div className="my-6 max-sm:hidden"><AdSlotInline slot={ADSENSE.slots.inline!} layout="feed" analyticsPlacement="productions_grid_1" mediaQuery="(min-width: 640px)" /></div>}
                                         <div data-bloco="listagem-producoes" className={`${b > 0 ? 'max-sm:mt-4 ' : ''}grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 md:grid-cols-4 xl:grid-cols-6`}>
                                             {bloco.map((p, i) => (
