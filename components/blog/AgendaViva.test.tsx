@@ -39,18 +39,21 @@ describe('datas da agenda', () => {
 describe('marcarAgendas', () => {
     const tabela = (cabecalho: string, datas: string[], classe = '') =>
         `<div class="wp-article-content"><figure class="wp-block-table ${classe}"><table><thead><tr><th>${cabecalho}</th><th>Local</th></tr></thead><tbody>${datas.map(d => `<tr><td>${d}</td><td>x</td></tr>`).join('')}</tbody></table></figure></div>`
-    const estados = () => [...document.querySelectorAll<HTMLElement>('tbody tr')].map(l => l.dataset.estado ?? '-')
+    const estados = () => [...document.querySelectorAll<HTMLElement>('li.agenda-item')].map(l => l.dataset.estado)
 
     beforeEach(() => { document.body.innerHTML = '' })
 
-    it('destaca a próxima data, apaga as passadas e deixa a sem dia como está', () => {
+    it('vira cartões: destaca a próxima, apaga as passadas e mantém a linha sem dia', () => {
         document.body.innerHTML = tabela('Data', ['1/12/2026', '12/12/2026', '25/12/2026', 'Julho de 2027'])
         marcarAgendas(document, hoje)
         marcarAgendas(document, hoje)
-        expect(estados()).toEqual(['passou', 'proxima', 'futuro', '-'])
+        expect(estados()).toEqual(['passou', 'proxima', 'futuro', 'sem-data'])
         expect(document.querySelectorAll('.agenda-chamada')).toHaveLength(1)
         expect(document.querySelector('.agenda-chamada')?.textContent).toBe('Próxima data em 7 dias')
         expect(document.querySelectorAll('.agenda-selo')).toHaveLength(3)
+        expect(document.querySelector('table')?.hidden).toBe(true)
+        expect(document.querySelectorAll('.agenda-data-texto')[0].textContent).toBe('Julho de 2027')
+        expect(document.querySelector('li.agenda-item .agenda-data b')?.textContent).toBe('01')
     })
 
     it.each([
