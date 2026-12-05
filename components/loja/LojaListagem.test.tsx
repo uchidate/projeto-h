@@ -98,13 +98,13 @@ describe('LojaListagem', () => {
         expect(document.getElementById('categoria-kbeauty')).toBeTruthy()
     })
 
-    it('"Destaques" só com destaque e só sem filtro ativo', async () => {
+    it('"Os queridinhos" só com destaque e só sem filtro ativo', async () => {
         getStoreProducts.mockResolvedValue([produto({ featured: true }), produto()])
         const { unmount } = await montar()
-        expect(screen.getByRole('heading', { name: 'Destaques' })).toBeTruthy()
+        expect(screen.getByRole('heading', { name: 'Os queridinhos' })).toBeTruthy()
         unmount()
         await montar({ categoria: 'kpop_album' })
-        expect(screen.queryByRole('heading', { name: 'Destaques' })).toBeNull()
+        expect(screen.queryByRole('heading', { name: 'Os queridinhos' })).toBeNull()
     })
 
     it('faixa "Por grupo" aparece com 3 grupos que têm 3+ produtos cada, e some com filtro', async () => {
@@ -154,7 +154,7 @@ describe('LojaListagem', () => {
         expect(ids()).toEqual([1])
         unmount()
         await montar({ busca: 'inexistente' })
-        expect(screen.getByText('Nenhum produto encontrado.')).toBeTruthy()
+        expect(screen.getByText('Não achamos nada com esse nome. Tente o nome do grupo.')).toBeTruthy()
     })
 
     it('ofertas=1 mostra só produto com desconto real, do maior para o menor', async () => {

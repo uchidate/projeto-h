@@ -73,7 +73,7 @@ export function LojaDeslizante({ product, bloco, contexto }: { product?: StorePr
     const desconto = calcularDesconto(acf.price, acf.original_price)
     const loja = LOJAS[acf.store ?? ''] ?? 'Loja parceira'
     return (
-        <aside ref={cartao} data-bloco={bloco} aria-label="Achado da loja" aria-hidden={sobreAnuncio || undefined} inert={sobreAnuncio || undefined}
+        <aside ref={cartao} data-bloco={bloco} aria-label="Da nossa Loja" aria-hidden={sobreAnuncio || undefined} inert={sobreAnuncio || undefined}
             className={`${sobreAnuncio ? 'pointer-events-none invisible' : ''} fixed bottom-6 left-6 z-40 w-[320px] animate-in slide-in-from-bottom-4 fade-in overflow-hidden rounded-xl border-2 border-accent bg-surface shadow-[0_14px_40px_rgb(233_21_98/0.35)] duration-300`}>
             <button type="button" onClick={fechar} aria-label="Fechar" className="absolute right-1.5 top-1 z-10 flex h-7 w-7 items-center justify-center rounded-full text-white transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-white/20">
                 <X size={14} aria-hidden />
@@ -81,7 +81,7 @@ export function LojaDeslizante({ product, bloco, contexto }: { product?: StorePr
             <a href={url} target="_blank" rel="noopener noreferrer sponsored" className="group block"
                 onClick={() => trackProductClick({ productId: product.id, store: acf.store ?? 'outro', contexto })}>
                 <span className="block bg-linear-to-r from-[#e91562] to-[#ff246e] py-2.5 pl-3 pr-10 font-mono text-[11px] font-black uppercase tracking-[0.14em] text-white">
-                    Achado da loja · {loja}
+                    Da nossa Loja · {loja}
                 </span>
                 <span className="flex gap-3 px-3 pt-3">
                     <span className="relative block h-[96px] w-[96px] shrink-0 overflow-hidden rounded-lg bg-background">

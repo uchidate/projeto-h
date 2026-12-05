@@ -199,9 +199,9 @@ export function ArtistDetailPage({
     const lojaMeio = (
         <LojaEmLinha bloco="ficha-artista-loja-meio" products={shopProducts.length > 0 ? shopProducts : groupShopProducts}
             // O título diz de onde vem o que está à vista: antes era "Para quem curte {artista}" mesmo mostrando merch do grupo.
-            title={shopFallback ? (shopFallbackTipo === 'merch' ? 'Achados de K-pop' : 'Achados da loja')
-                : shopProducts.length > 0 ? `Para quem curte ${name}`
-                : connectionGroup ? `Merch do ${stripHtml(connectionGroup.title.rendered)}` : `Para quem curte ${name}`}
+            title={shopFallback ? (shopFallbackTipo === 'merch' ? 'Achados de K-pop' : 'Da nossa Loja')
+                : shopProducts.length > 0 ? `Para fãs de ${name}`
+                : connectionGroup ? `Merch do ${stripHtml(connectionGroup.title.rendered)}` : `Para fãs de ${name}`}
             href={shopFallback ? '/loja' : `/loja/artista/${artist.slug}`}
             contexto={shopFallback ? 'artista:fallback:meio' : `artista:${artist.slug}:meio`} />
     )
@@ -217,17 +217,17 @@ export function ArtistDetailPage({
         .filter((x, i, arr) => arr.findIndex((y) => y.product.id === x.product.id) === i)
     const lojaLateral = itensLateral.length > 0 ? (
         <LojaLateral bloco="ficha-artista-loja-lateral" itens={itensLateral}
-            title={shopFallback ? 'Achados da loja' : `Para quem curte ${name}`} />
+            title={shopFallback ? 'Da nossa Loja' : `Para fãs de ${name}`} />
     ) : null
 
     const destaquePremios = poolLoja[5] ?? poolLoja[2]
     const lojaPremios = destaquePremios ? (
-        <LojaDestaque product={destaquePremios} bloco="ficha-artista-loja-premios" contexto={`artista:${artist.slug}:premios`} title="Comemore com um achado" />
+        <LojaDestaque product={destaquePremios} bloco="ficha-artista-loja-premios" contexto={`artista:${artist.slug}:premios`} title="Para comemorar junto" />
     ) : null
 
     const shopSection = (
         <ShopRelatedSection bloco="ficha-artista-loja"
-            title={shopFallback ? 'Recomendados pra você' : `Curtiu ${name}? Leva pra casa`}
+            title={shopFallback ? 'Para sua coleção' : `${name} na sua coleção`}
             products={shopProducts}
             href={shopFallback ? '/loja' : `/loja/artista/${artist.slug}`}
             verTudoLabel={shopFallback ? 'Ver toda a loja' : `Ver tudo de ${name}`}

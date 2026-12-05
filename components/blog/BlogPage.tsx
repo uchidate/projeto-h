@@ -178,7 +178,7 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
 
                 {emPt && showHero && shopProducts.length > 0 && (
                     <div className="mt-10">
-                        <ShopRelatedSection title="Na nossa Loja" products={shopProducts} verTudoLabel="Ver toda a loja" contexto="listagem:blog" />
+                        <ShopRelatedSection title="Para sua coleção" products={shopProducts} verTudoLabel="Ver toda a loja" contexto="listagem:blog" />
                     </div>
                 )}
         </div>

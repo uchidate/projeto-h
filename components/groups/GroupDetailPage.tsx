@@ -165,8 +165,8 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
     const lojaLateral = destaqueA ? (
         <>
             <LojaDestaque tamanho="grande" product={destaqueA} bloco="ficha-grupo-loja-lateral" contexto={`grupo:${group.slug}:lateral`}
-                title={shopFallback ? 'Achado da loja' : `Para quem curte ${name}`} />
-            {destaqueB && <LojaDestaque tamanho="grande" product={destaqueB} bloco="ficha-grupo-loja-lateral-2" contexto={`grupo:${group.slug}:lateral2`} title="Mais da loja" />}
+                title={shopFallback ? 'Da nossa Loja' : `Para fãs de ${name}`} />
+            {destaqueB && <LojaDestaque tamanho="grande" product={destaqueB} bloco="ficha-grupo-loja-lateral-2" contexto={`grupo:${group.slug}:lateral2`} title="Tem mais na Loja" />}
         </>
     ) : null
 
@@ -240,7 +240,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
                 agencyName={agencyName} generation={generation} magra={magra}
                 lojaLateral={lojaLateral} nodes={nodesC} resto={restoC} quiz={<QuizFacts entityId={group.id} entitySlug={group.slug} entityType="group" entityName={name} />}
             />
-            <ShopRelatedSection bloco="ficha-grupo-loja" title={shopFallback ? 'Recomendados pra você' : `Curtiu ${name}? Leva pra casa`} products={shopProducts}
+            <ShopRelatedSection bloco="ficha-grupo-loja" title={shopFallback ? 'Para sua coleção' : `${name} na sua coleção`} products={shopProducts}
                 href={shopFallback ? '/loja' : `/loja/grupo/${group.slug}`} verTudoLabel={shopFallback ? 'Ver toda a loja' : `Ver tudo de ${name}`}
                 contexto={shopFallback ? 'grupo:fallback' : `grupo:${group.slug}`} />
             {companyMentions.length > 0 && (

@@ -110,7 +110,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
                     {sp.ofertas === '1' && <input type="hidden" name="ofertas" value="1" />}
                     {sp.queda === '1' && <input type="hidden" name="queda" value="1" />}
                     {sp.ordem && <input type="hidden" name="ordem" value={sp.ordem} />}
-                    <input name="busca" type="search" aria-label="Buscar na loja" defaultValue={sp.busca ?? ''} placeholder="Buscar produto, grupo ou marca…"
+                    <input name="busca" type="search" aria-label="Buscar na loja" defaultValue={sp.busca ?? ''} placeholder="Procure seu grupo, álbum ou skincare…"
                         className="h-11 min-w-0 flex-1 rounded-full border border-border-strong bg-surface px-4 text-[14px] text-foreground placeholder:text-muted focus:border-foreground focus:outline-hidden" />
                     <button type="submit" className="h-11 shrink-0 rounded-full bg-foreground px-5 text-[13px] font-bold text-background transition-opacity hover:opacity-85">
                         Buscar
@@ -122,7 +122,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
                     )}
                 </form>
                 <p className="text-[11.5px] leading-snug text-foreground-subtle lg:ml-auto lg:max-w-72 lg:text-right">
-                    Links de afiliado: você paga o mesmo preço e a comissão ajuda a manter o {SITE_NAME}.
+                    Comprando por aqui você paga o mesmo e ajuda o {SITE_NAME} a continuar. (Links de afiliado.)
                 </p>
             </section>
 
@@ -155,7 +155,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
 
                     {!hasActive && gruposDaLoja.length >= 3 && (
                         <nav data-bloco="loja-por-grupo" aria-label="Produtos por grupo" className="mt-3 lg:mt-0">
-                            <p className={TITULO_DE_FILTRO}>Por grupo</p>
+                            <p className={TITULO_DE_FILTRO}>Pelo seu grupo</p>
                             <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:gap-0.5 lg:px-0">
                                 {gruposDaLoja.map(g => (
                                     <Link key={g.id} href={`/loja/grupo/${g.slug}`} className={filtro(false)}>
@@ -193,7 +193,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
                             {!hasActive && featured.length > 0 && (
                                 <section>
                                     <div className={CABECALHO_DE_SECAO}>
-                                        <h2 className={TITULO_DE_SECAO}>Destaques</h2>
+                                        <h2 className={TITULO_DE_SECAO}>Os queridinhos</h2>
                                     </div>
                                     <VitrineVista contexto="loja:destaques" produtoIds={featured.slice(0, 4).map(p => p.id)} className={GRADE}>
                                         {featured.slice(0, 4).map(p => <div key={p.id} className="[&>*]:h-full"><StoreCard product={p} vitrine contexto="loja:destaques" link={productLinks.get(p.id)} /></div>)}
@@ -204,7 +204,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
                             {/* Resultado filtrado sem agrupamento */}
                             {hasActive ? (
                                 filtered.length === 0 ? (
-                                    <p className="py-16 text-center text-sm text-muted">Nenhum produto encontrado.</p>
+                                    <p className="py-16 text-center text-sm text-muted">Não achamos nada com esse nome. Tente o nome do grupo.</p>
                                 ) : (
                                     <section>
                                         <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">

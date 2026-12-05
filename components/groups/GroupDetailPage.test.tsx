@@ -269,9 +269,9 @@ describe('GroupDetailPage — ficha C', () => {
     it('a faixa lateral da loja usa o primeiro produto e, havendo, o segundo', () => {
         montar({ group: grupo({ slug: 'twice' }), shopProducts: [produto(1), produto(2), produto(3)] })
         expect(m.lojas).toHaveLength(2)
-        expect(m.lojas[0].title).toBe('Para quem curte TWICE')
+        expect(m.lojas[0].title).toBe('Para fãs de TWICE')
         expect(m.lojas[0].contexto).toBe('grupo:twice:lateral')
-        expect(m.lojas[1].title).toBe('Mais da loja')
+        expect(m.lojas[1].title).toBe('Tem mais na Loja')
     })
 
     it('com um só produto, só um destaque; sem produto, nenhum', () => {
@@ -286,15 +286,15 @@ describe('GroupDetailPage — ficha C', () => {
 
     it('vitrine geral (fallback) muda os títulos e leva à loja toda', () => {
         montar({ shopProducts: [produto(1)], shopFallback: true })
-        expect(m.lojas[0].title).toBe('Achado da loja')
-        expect(m.secao!.title).toBe('Recomendados pra você')
+        expect(m.lojas[0].title).toBe('Da nossa Loja')
+        expect(m.secao!.title).toBe('Para sua coleção')
         expect(m.secao!.href).toBe('/loja')
         expect(m.secao!.contexto).toBe('grupo:fallback')
     })
 
     it('vitrine do grupo leva à loja do grupo', () => {
         montar({ shopProducts: [produto(1)] })
-        expect(m.secao!.title).toBe('Curtiu TWICE? Leva pra casa')
+        expect(m.secao!.title).toBe('TWICE na sua coleção')
         expect(m.secao!.href).toBe('/loja/grupo/twice')
         expect(m.secao!.verTudoLabel).toBe('Ver tudo de TWICE')
         expect(m.secao!.contexto).toBe('grupo:twice')

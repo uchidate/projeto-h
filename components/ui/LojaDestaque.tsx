@@ -21,7 +21,7 @@ interface Props {
 }
 
 /** Um produto em destaque. Borda e brilho na cor do site para sair do cinza das fichas, sem imitar anúncio nem cobrir conteúdo. */
-export function LojaDestaque({ product, bloco, contexto, title = 'Achado da loja', tamanho = 'compacto' }: Props) {
+export function LojaDestaque({ product, bloco, contexto, title = 'Da nossa Loja', tamanho = 'compacto' }: Props) {
     const url = product?.acf.affiliate_url
     if (!product || !url) return null
     const { acf } = product

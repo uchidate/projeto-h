@@ -140,7 +140,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
     const idsNoTexto = new Set(produtosNoTexto.map(p => p.id))
     const shopProducts = guiaDeProduto ? shopProductsDaPagina.filter(p => !idsNoTexto.has(p.id)) : shopProductsDaPagina
     const lojaMeio = shopProducts.length > 0 && !guiaDeProduto
-        ? <LojaEmLinha bloco="artigo-loja-meio" products={shopProducts} title={origemLoja ? `Achados de ${origemLoja}` : 'Achados do assunto'} contexto={`blog:${post.slug}:meio`} />
+        ? <LojaEmLinha bloco="artigo-loja-meio" products={shopProducts} title={origemLoja ? `Achados de ${origemLoja}` : 'Sobre o que você leu'} contexto={`blog:${post.slug}:meio`} />
         : null
     const deslizante = shopProducts[3] ?? shopProducts[0]
     // Experimento: metade dos artigos (id par) recebe o fechamento novo, a outra metade
@@ -622,7 +622,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                         {/* Loja do fim abaixo do fechamento: quase nenhum clique em 28 dias (os cliques de produto
                             em artigo vêm do cartão deslizante e da prateleira dentro do texto). */}
                         {/* Começa depois dos três da faixa do meio, que o leitor já viu; os três voltam no fim da fila. */}
-                        <ShopRelatedSection bloco="artigo-loja" title={origemLoja ? `Mais de ${origemLoja} na loja` : 'Mais achados do assunto'}
+                        <ShopRelatedSection bloco="artigo-loja" title={origemLoja ? `Mais de ${origemLoja} na loja` : 'Mais do mesmo assunto'}
                             products={guiaDeProduto ? shopProducts : [...shopProducts.slice(3), ...shopProducts.slice(0, 3)]} />
 
                         {ADSENSE.slots.post_suggestion && !structuredModel?.guiaDeProduto && (
