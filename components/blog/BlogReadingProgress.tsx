@@ -22,7 +22,7 @@ export function BlogReadingProgress({ title, catName, catSlug, catColor, postUrl
     return (
         <ReadingBar
             backHref="/blog"
-            backLabel="Artigos"
+            backLabel="Notícias"
             tagLabel={catName}
             tagHref={catSlug ? `/blog?category=${catSlug}` : '/blog'}
             tagColor={catColor}

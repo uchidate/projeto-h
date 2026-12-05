@@ -45,7 +45,7 @@ describe('HomePopulares', () => {
         const producoes = Array.from({ length: 7 }, (_, i) => producao(100 + i, `Série ${i + 1}`, 8.5))
         const artistas = Array.from({ length: 7 }, (_, i) => artista(i + 1, `Artista ${i + 1}`, 0))
         render(await HomePopulares({ artistas, grupos: [], producoes }))
-        expect(nomesDa('Produções em alta')).toHaveLength(5)
+        expect(nomesDa('Doramas em alta')).toHaveLength(5)
         expect(nomesDa('Artistas em alta')).toHaveLength(5)
         expect(screen.getAllByText('★ 8,5')).toHaveLength(5)
         expect(screen.getByRole('heading', { level: 2 })).toHaveTextContent('Em alta agora')

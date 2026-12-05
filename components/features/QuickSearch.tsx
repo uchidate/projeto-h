@@ -19,11 +19,11 @@ const SHORTCUTS = [
     { label: 'Doramas', href: '/productions?type=drama', icon: <Film size={16} /> },
     { label: 'Artistas', href: '/artists', icon: <Mic2 size={16} /> },
     { label: 'Grupos', href: '/groups', icon: <Users size={16} /> },
-    { label: 'Blog', href: '/blog', icon: <BookOpen size={16} /> },
+    { label: 'Notícias', href: '/blog', icon: <BookOpen size={16} /> },
 ]
 
 const TYPE_LABEL: Record<SearchResult['type'], { label: string; plural: string; icon: React.ReactNode }> = {
-    post:       { label: 'Artigo', plural: 'Artigos',    icon: <BookOpen size={14} /> },
+    post:       { label: 'Matéria', plural: 'Matérias',    icon: <BookOpen size={14} /> },
     production: { label: 'Produção', plural: 'Produções',  icon: <Film size={14} /> },
     artist:     { label: 'Artista', plural: 'Artistas',   icon: <Mic2 size={14} /> },
     group:      { label: 'Grupo', plural: 'Grupos',     icon: <Users size={14} /> },

@@ -4,7 +4,7 @@
     "artists": "アーティスト",
     "groups": "グループ",
     "productions": "作品",
-    "blog": "記事",
+    "blog": "ニュース",
     "guides": "ガイド",
     "foods": "グルメ",
     "quiz": "クイズ",
@@ -524,12 +524,12 @@
   },
   "blog": {
     "categories": "カテゴリ",
-    "title": "ブログ",
+    "title": "ニュース",
     "description": "K-ドラマ、K-POP、韓国カルチャーに関する記事、レビュー、ガイド。",
     "note": "翻訳のない記事はポルトガル語で公開されており、原文で開きます。",
     "count": "{count, plural, other {#件の記事}}",
     "empty": "まだ記事はありません。",
-    "back": "すべての記事",
+    "back": "すべてのニュース",
     "publishedOn": "{date}公開",
     "translatedNote": "ポルトガル語の原文記事を翻訳したものです。",
     "readOriginal": "ポルトガル語の原文を読む"

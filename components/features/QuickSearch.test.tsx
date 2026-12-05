@@ -60,8 +60,8 @@ describe('QuickSearch', () => {
         const user = userEvent.setup()
         render(<QuickSearch />)
         await user.type(screen.getByRole('combobox'), 'xx') // sai do zero-state (query >= 2 chars)
-        const headings = screen.getAllByText(/^(Produções|Artistas|Grupos|Artigos)$/).map(el => el.textContent)
-        expect(headings).toEqual(['Artigos', 'Produções', 'Artistas'])
+        const headings = screen.getAllByText(/^(Matérias|Produções|Artistas|Grupos|Matérias)$/).map(el => el.textContent)
+        expect(headings).toEqual(['Matérias', 'Produções', 'Artistas'])
     })
 
     it('"bts": o grupo (melhor resultado) aparece antes das produções', async () => {

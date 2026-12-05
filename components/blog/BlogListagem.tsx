@@ -179,7 +179,7 @@ export async function BlogListagem({ searchParams, locale = DEFAULT_LOCALE }: { 
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Blog', path: '/blog' }]} />
+            <PageBreadcrumb items={[{ name: 'Notícias', path: '/blog' }]} />
         <BlogPage
             locale={locale}
             posts={itens}

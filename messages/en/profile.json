@@ -73,7 +73,7 @@
       "cast": "Cast",
       "gallery": "Gallery",
       "trivia": "Trivia",
-      "articles": "Articles",
+      "articles": "Stories",
       "related": "Related",
       "faq": "FAQ"
     },
@@ -221,7 +221,7 @@
     "officialTrailer": "Official trailer",
     "video": "Video",
     "trailerOf": "Trailer — {title}",
-    "articles": "Articles",
+    "articles": "Stories",
     "seeMore": "See more →",
     "heroClips": "Watch music videos",
     "heroMembers": "Members",
