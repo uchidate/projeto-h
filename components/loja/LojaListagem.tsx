@@ -129,9 +129,8 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
             </section>
 
             <div className="page-wrap py-4 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start lg:gap-8 lg:py-6">
-                {/* 1.12: o site é ampliado no computador (globals.css, body zoom) e o dvh não é dividido sozinho. */}
                 {/* No celular `contents`: as faixas rolam de lado e a de categorias continua fixa no topo. */}
-                <aside aria-label="Filtros" className="contents lg:sticky lg:top-[60px] lg:block lg:max-h-[calc(100dvh/1.12-68px)] lg:space-y-2 lg:overflow-y-auto lg:overscroll-contain lg:pr-1 lg:[scrollbar-width:thin]">
+                <aside aria-label="Filtros" className="contents lg:sticky lg:top-[60px] lg:block lg:max-h-[calc(100dvh-72px)] lg:space-y-2 lg:overflow-y-auto lg:overscroll-contain lg:pr-1 lg:[scrollbar-width:thin]">
                     <div className="sticky top-0 z-20 -mx-4 border-y border-border bg-background px-4 py-2.5 lg:static lg:mx-0 lg:border-x-0 lg:border-b-0 lg:border-t-2 lg:border-foreground lg:px-0 lg:pb-0 lg:pt-2.5">
                         <p className={`${TITULO_DE_FILTRO} hidden lg:block`}>Categorias</p>
                         <div className="no-scrollbar flex gap-2 overflow-x-auto lg:flex-col lg:gap-0" role="group" aria-label="Categorias">
