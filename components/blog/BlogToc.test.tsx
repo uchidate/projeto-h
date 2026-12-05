@@ -3,135 +3,111 @@ import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { fireEvent, render, screen } from '@testing-library/react'
 import { act } from 'react'
 import { BlogToc } from './BlogToc'
+import { GuiaNaBarra } from './GuiaNaBarra'
+import { posicaoNaLeitura, tempoRestante, type Titulo } from './guiaDeLeitura'
 
-type ObserverCallback = (entries: { target: { id: string }; isIntersecting: boolean }[]) => void
+const heading = (id: string, text: string, level: 2 | 3 = 2): Titulo => ({ id, text, level })
+const lista = (n: number) => Array.from({ length: n }, (_, i) => heading(`h${i}`, `Heading ${i}`))
 
-function heading(id: string, text: string, level: 2 | 3 = 2) {
-    return { id, text, level }
+/** Cria os títulos no DOM; `topos[id]` diz onde cada um está na janela e pode mudar entre rolagens. */
+const topos: Record<string, number> = {}
+function montarNoDom(headings: Titulo[]) {
+    headings.forEach((h, i) => {
+        const el = document.createElement('h2')
+        el.id = h.id
+        topos[h.id] = 600 + i * 400
+        Object.defineProperty(el, 'offsetHeight', { value: 20, configurable: true })
+        el.getBoundingClientRect = () => ({ top: topos[h.id], bottom: topos[h.id] + 20 }) as DOMRect
+        document.body.appendChild(el)
+    })
+}
+/** Rola até a seção `n` estar na linha de leitura. */
+function rolarAte(headings: Titulo[], n: number) {
+    headings.forEach((h, i) => { topos[h.id] = 100 + (i - n) * 400 })
+    act(() => { window.dispatchEvent(new Event('scroll')) })
 }
 
+beforeEach(() => {
+    document.body.innerHTML = ''
+    vi.stubGlobal('CSS', { escape: (s: string) => s })
+    vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => { cb(0); return 0 })
+    vi.stubGlobal('cancelAnimationFrame', () => {})
+})
+afterEach(() => vi.unstubAllGlobals())
+
+describe('posição na leitura', () => {
+    it('antes da primeira seção, nada está em andamento', () => {
+        expect(posicaoNaLeitura([500, 900], 1300, 180)).toEqual({ atual: -1, secao: 0, total: 0 })
+    })
+
+    it('mede o avanço dentro da seção e no texto todo', () => {
+        expect(posicaoNaLeitura([-20, 380], 780, 180)).toEqual({ atual: 0, secao: 0.5, total: 0.25 })
+        expect(posicaoNaLeitura([-900, -500], -100, 180)).toEqual({ atual: 1, secao: 1, total: 1 })
+    })
+
+    it('tempo: de leitura no começo, restante no meio e concluída no fim', () => {
+        expect([tempoRestante(4, 0), tempoRestante(4, 0.5), tempoRestante(4, 0.9), tempoRestante(4, 1), tempoRestante(undefined, 0)])
+            .toEqual(['4 min de leitura', 'faltam 2 min', 'falta 1 min', 'leitura concluída', null])
+    })
+})
+
 describe('BlogToc', () => {
-    let observerCallbacks: ObserverCallback[]
+    const montar = (headings: Titulo[]) => { montarNoDom(headings); return render(<BlogToc headings={headings} minutos={4} />) }
 
-    beforeEach(() => {
-        observerCallbacks = []
-        vi.stubGlobal('CSS', { escape: (s: string) => s })
-        vi.stubGlobal('IntersectionObserver', class {
-            constructor(cb: ObserverCallback) { observerCallbacks.push(cb) }
-            observe() {}
-            disconnect() {}
-        })
-        vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => { cb(0); return 0 })
-        vi.stubGlobal('cancelAnimationFrame', () => {})
-    })
-
-    afterEach(() => {
-        vi.unstubAllGlobals()
-    })
-
-    function renderWithVisibleHeadings(headings: ReturnType<typeof heading>[]) {
-        // simula os headings existindo no DOM com offsetHeight > 0 (visíveis)
-        for (const h of headings) {
-            const el = document.createElement('h2')
-            el.id = h.id
-            Object.defineProperty(el, 'offsetHeight', { value: 20, configurable: true })
-            document.body.appendChild(el)
-        }
-        return render(<BlogToc headings={headings} />)
-    }
-
-    // Com >5 headings, o componente também renderiza "progress dots" cujo
-    // aria-label repete o texto do heading — desambigua pegando só o link
-    // cujo texto visível (não aria-label) é o esperado.
-    function getTextLink(name: string) {
-        const links = screen.getAllByRole('link', { name })
-        const match = links.find(l => l.textContent === name)
-        if (!match) throw new Error(`Nenhum link de texto (não-dot) encontrado com nome "${name}"`)
-        return match
-    }
-    function queryTextLink(name: string) {
-        const links = screen.queryAllByRole('link', { name })
-        return links.find(l => l.textContent === name) ?? null
-    }
-
-    it('não renderiza nada com menos de 2 headings', () => {
-        const { container } = render(<BlogToc headings={[heading('a', 'Intro')]} />)
+    it.each([[[]], [[heading('a', 'Intro')]], [[heading('a', 'Intro'), heading('r', 'Referências')]]])('não renderiza sem dois passos', (headings) => {
+        const { container } = render(<BlogToc headings={headings as Titulo[]} />)
         expect(container).toBeEmptyDOMElement()
     })
 
-    it('não renderiza nada sem nenhum heading', () => {
-        const { container } = render(<BlogToc headings={[]} />)
-        expect(container).toBeEmptyDOMElement()
+    it('"Referências" não é passo: vira atalho no rodapé', () => {
+        montar([heading('a', 'A'), heading('b', 'B'), heading('r', 'Referências')])
+        expect(screen.getAllByRole('listitem')).toHaveLength(2)
+        expect(screen.getByRole('link', { name: /Referências/ })).toHaveAttribute('href', '#r')
     })
 
-    it('mostra todos os headings quando o total é curto (até 8)', () => {
-        const headings = [heading('a', 'A'), heading('b', 'B'), heading('c', 'C')]
-        renderWithVisibleHeadings(headings)
-        expect(screen.getByRole('link', { name: 'A' })).toBeInTheDocument()
-        expect(screen.getByRole('link', { name: 'B' })).toBeInTheDocument()
-        expect(screen.getByRole('link', { name: 'C' })).toBeInTheDocument()
+    it('no começo nenhum passo está ativo; ao rolar, marca onde está', () => {
+        const headings = lista(3)
+        montar(headings)
+        expect(screen.getByText('4 min de leitura')).toBeInTheDocument()
+        expect(document.querySelector('[aria-current="step"]')).toBeNull()
+        rolarAte(headings, 1)
+        expect(document.querySelector('[aria-current="step"]')?.getAttribute('href')).toBe('#h1')
+        expect(screen.getByText(/faltam? \d min/)).toBeInTheDocument()
     })
 
-    it('marca o primeiro heading como ativo por padrão (activeIdx inicial = 0)', () => {
-        const headings = [heading('a', 'A'), heading('b', 'B')]
-        renderWithVisibleHeadings(headings)
-        expect(screen.getByRole('link', { name: 'A' })).toHaveClass('text-accent')
-        expect(screen.getByRole('link', { name: 'B' })).not.toHaveClass('text-accent')
+    it('lista longa mostra uma janela com contadores', () => {
+        const headings = lista(10)
+        montar(headings)
+        expect(screen.getAllByRole('listitem')).toHaveLength(5)
+        expect(screen.getByText('5 seções abaixo')).toBeInTheDocument()
+        rolarAte(headings, 8)
+        expect(screen.getByText('5 seções acima')).toBeInTheDocument()
+        expect(screen.queryByText(/seções abaixo/)).toBeNull()
     })
 
-    it('mostra a lista inteira até 8 headings, sem contador (a lista não se move sob o cursor)', () => {
-        const headings = Array.from({ length: 8 }, (_, i) => heading(`h${i}`, `Heading ${i}`))
-        renderWithVisibleHeadings(headings)
-        expect(getTextLink('Heading 0')).toBeInTheDocument()
-        expect(getTextLink('Heading 7')).toBeInTheDocument()
-        expect(screen.queryByText(/seções (abaixo|acima)/i)).not.toBeInTheDocument()
-    })
-
-    it('com mais de 8 headings, trunca a janela e mostra o contador "N seções abaixo"', () => {
-        const headings = Array.from({ length: 10 }, (_, i) => heading(`h${i}`, `Heading ${i}`))
-        renderWithVisibleHeadings(headings)
-        // janela inicial: activeIdx=0, half=2, start=0, end=5
-        expect(getTextLink('Heading 0')).toBeInTheDocument()
-        expect(getTextLink('Heading 4')).toBeInTheDocument()
-        expect(queryTextLink('Heading 5')).toBeNull()
-        expect(screen.getByText(/5 seções abaixo/i)).toBeInTheDocument()
-    })
-
-    it('atualiza a janela quando o IntersectionObserver reporta um heading diferente como ativo', () => {
-        const headings = Array.from({ length: 10 }, (_, i) => heading(`h${i}`, `Heading ${i}`))
-        renderWithVisibleHeadings(headings)
-
-        act(() => {
-            observerCallbacks[0]([{ target: { id: 'h8' }, isIntersecting: true }])
-        })
-
-        // activeIdx=8, janela encostada no fim: start=5
-        expect(getTextLink('Heading 8')).toHaveClass('text-accent')
-        expect(screen.getByText(/5 seções acima/i)).toBeInTheDocument()
-        expect(screen.queryByText(/seções abaixo/i)).not.toBeInTheDocument()
-    })
-
-    it('contador usa singular ("1 seção acima") quando só falta 1', () => {
-        const headings = Array.from({ length: 9 }, (_, i) => heading(`h${i}`, `Heading ${i}`))
-        renderWithVisibleHeadings(headings)
-        act(() => {
-            observerCallbacks[0]([{ target: { id: 'h3' }, isIntersecting: true }])
-        })
-        expect(screen.getByText(/1 seção acima/i)).toBeInTheDocument()
-    })
-
-    it('com o mouse sobre o índice, a janela não desliza mesmo que a seção ativa mude', () => {
-        const headings = Array.from({ length: 10 }, (_, i) => heading(`h${i}`, `Heading ${i}`))
-        renderWithVisibleHeadings(headings)
+    it('com o mouse sobre o índice, a janela não desliza', () => {
+        const headings = lista(10)
+        montar(headings)
         const nav = screen.getByRole('navigation', { name: 'Neste artigo' })
-        act(() => { fireEvent.mouseEnter(nav) })
-        act(() => {
-            observerCallbacks[0]([{ target: { id: 'h8' }, isIntersecting: true }])
-        })
-        // congelada em start=0: a lista continua igual à que o cursor estava vendo
-        expect(getTextLink('Heading 0')).toBeInTheDocument()
-        expect(queryTextLink('Heading 8')).toBeNull()
-        act(() => { fireEvent.mouseLeave(nav) })
-        expect(getTextLink('Heading 8')).toBeInTheDocument()
+        fireEvent.mouseEnter(nav)
+        rolarAte(headings, 8)
+        expect(screen.queryByRole('link', { name: /Heading 8/ })).toBeNull()
+        fireEvent.mouseLeave(nav)
+        expect(screen.getByRole('link', { name: /Heading 8/ })).toBeInTheDocument()
+    })
+})
+
+describe('GuiaNaBarra', () => {
+    it('mostra o título até a primeira seção; depois a seção atual, que abre e fecha o guia', () => {
+        const headings = lista(3)
+        montarNoDom(headings)
+        render(<GuiaNaBarra headings={headings} minutos={3} titulo="Meu artigo" />)
+        expect(screen.getByText('Meu artigo')).toBeInTheDocument()
+        rolarAte(headings, 1)
+        const botao = screen.getByRole('button', { name: /Heading 1\s*2\/3/ })
+        fireEvent.click(botao)
+        expect(screen.getByRole('navigation', { name: 'Neste artigo' })).toBeInTheDocument()
+        fireEvent.click(screen.getByRole('link', { name: /Heading 2/ }))
+        expect(screen.queryByRole('navigation', { name: 'Neste artigo' })).toBeNull()
     })
 })

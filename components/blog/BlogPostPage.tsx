@@ -224,6 +224,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
             <BlogTextShare shareUrl={postUrl} />
             <BlogDaysUntil />
             <BlogReadingProgress
+                headings={enhancedContent.headings}
                 title={title}
                 catName={cat?.name}
                 catSlug={cat?.slug}
@@ -380,15 +381,9 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                         )}
 
                         {enhancedContent.headings.length > 2 && (
-                            <details className="group mb-7 rounded-md border border-border bg-surface xl:hidden">
-                                <summary className="flex cursor-pointer select-none items-center justify-between gap-4 p-4 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-foreground list-none [&::-webkit-details-marker]:hidden">
-                                    <span>O que você vai encontrar <span className="text-muted font-semibold normal-case">· {enhancedContent.headings.length} seções</span></span>
-                                    <svg className="h-3.5 w-3.5 text-muted transition-transform group-open:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="2"><path d="M2 4l4 4 4-4" /></svg>
-                                </summary>
-                                <div className="border-t border-border p-4">
-                                    <BlogToc headings={enhancedContent.headings} />
-                                </div>
-                            </details>
+                            <div className="mb-7 rounded-xl border border-border bg-surface p-4 xl:hidden">
+                                <BlogToc headings={enhancedContent.headings} minutos={mins} />
+                            </div>
                         )}
 
                         {/* Article content */}
@@ -662,7 +657,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                                 Abaixo disso o índice desce e o anúncio fica sozinho na parte fixa. */}
                             {enhancedContent.headings.length > 2 && (
                                 <div className="rounded-md border border-border bg-surface p-4 [@media(max-height:799px)]:hidden">
-                                    <BlogToc headings={enhancedContent.headings} />
+                                    <BlogToc headings={enhancedContent.headings} minutos={mins} />
                                 </div>
                             )}
                             {ADSENSE.slots.article_sidebar && (
@@ -673,7 +668,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                         <div className="mt-auto flex flex-col gap-4 pt-10">
                             {enhancedContent.headings.length > 2 && (
                                 <div className="hidden rounded-md border border-border bg-surface p-4 [@media(max-height:799px)]:block">
-                                    <BlogToc headings={enhancedContent.headings} />
+                                    <BlogToc headings={enhancedContent.headings} minutos={mins} />
                                 </div>
                             )}
                             {blocosFinais}

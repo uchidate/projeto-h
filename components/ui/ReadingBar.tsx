@@ -21,9 +21,11 @@ interface Props {
     scrollThreshold?: number
     pageAnchors?: Anchor[]
     actions?: ReactNode
+    /** Celular: ocupa o lugar do título na barra (guia de leitura dos artigos). */
+    guiaCelular?: ReactNode
 }
 
-export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions }: Props) {
+export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular }: Props) {
     const tc = useTranslations('client')
     const t = useTranslations('client.readingBar')
     const [progress, setProgress] = useState(0)
@@ -163,12 +165,14 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
                     href={backHref}
                     // Sem seletor de seção, o título ocupa a faixa e o compartilhar fica no canto direito;
                     // com seletor, o título encolhe e o seletor toma o espaço do meio.
-                    className={`touch-target flex min-w-0 items-center gap-1 text-[13px] font-bold text-foreground transition-colors hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent ${hasAnchors ? 'max-w-[40%] shrink-0' : 'flex-1'}`}
+                    className={`touch-target flex min-w-0 items-center gap-1 text-[13px] font-bold text-foreground transition-colors hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent ${guiaCelular ? 'shrink-0' : hasAnchors ? 'max-w-[40%] shrink-0' : 'flex-1'}`}
                     aria-label={tc('readingBar.back', { label: backLabel })}
                 >
                     <ChevronLeft className="shrink-0" size={16} />
-                    <span className="min-w-0 truncate">{title}</span>
+                    {!guiaCelular && <span className="min-w-0 truncate">{title}</span>}
                 </Link>
+
+                {guiaCelular}
 
                 {hasAnchors && (
                     <label className="min-w-0 flex-1">
