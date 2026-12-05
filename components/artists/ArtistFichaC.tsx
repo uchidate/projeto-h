@@ -74,10 +74,10 @@ function Sec({ id, kicker, title, children, className = '' }: { id?: string; kic
     )
 }
 
-function Anuncio({ placement, layout = 'content' }: { placement: string; layout?: 'content' | 'leaderboard' }) {
-    const slot = layout === 'leaderboard' ? ADSENSE.slots.leaderboard : ADSENSE.slots.inline
+function Anuncio({ placement }: { placement: string }) {
+    const slot = ADSENSE.slots.inline
     if (!slot) return null
-    return <div className={`${COL} py-4`}><AdSlotInline slot={slot} layout={layout} analyticsPlacement={placement} /></div>
+    return <div className={`${COL} py-4`}><AdSlotInline slot={slot} layout="content" analyticsPlacement={placement} /></div>
 }
 
 /** Reparte os capítulos em até três fases seguidas, com tamanhos o mais parecidos possível. */
@@ -543,7 +543,6 @@ export function ArtistFichaC({
                 </Sec>
             )}
 
-            {!semAnuncio && nodes.faq && <Anuncio placement="artist_pre_faq" layout="leaderboard" />}
             {nodes.faq}
 
             {/* Tudo o que a proposta não mostra, recolhido e no HTML */}
