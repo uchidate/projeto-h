@@ -348,7 +348,7 @@ describe('GroupFichaC · fandom, leitura, recolhidos e anúncios', () => {
             activeMembers: trio(), nodes: { faq: <i data-n="faq" /> },
         }
         const cheia = render(<GroupFichaC {...props(base, { story_chapters: [cap('2016', 'X')] })} />)
-        expect(anuncios(cheia.container)).toEqual(['group_apos_integrantes', 'group_apos_carreira', 'group_lateral_fixa', 'group_pre_faq'])
+        expect(anuncios(cheia.container)).toEqual(['group_topo', 'group_apos_carreira', 'group_lateral_fixa', 'group_pre_faq'])
         cleanup()
         const magra = render(<GroupFichaC {...props({ ...base, magra: true }, { story_chapters: [cap('2016', 'X')] })} />)
         expect(anuncios(magra.container)).toEqual([])
