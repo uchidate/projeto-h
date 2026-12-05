@@ -179,7 +179,9 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                             </section>
                         )}
 
-                        <section id="dossie" className={ANCORA}>
+                        {/* A seção "Elenco de X" do texto repete os rostos e o trailer já mostrados: some da tela, fica no HTML.
+                            Sem elenco com ficha, o texto é a única lista e continua visível. */}
+                        <section id="dossie" className={cast.length > 0 ? `${ANCORA} [&_.hh-secao]:hidden` : ANCORA}>
                             <BlockHeader title={t('ui.synopsis')} eyebrow={t('ui.dossier')} tone="muted" size="lg" />
                             <div className="link-prosa prose prose-lg dark:prose-invert max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline prose-a:hover:underline"
                                 dangerouslySetInnerHTML={{ __html: contentBefore }} />
