@@ -8,7 +8,7 @@ import { LojaClique } from '@/components/ui/LojaClique'
 import { VitrineVista } from '@/components/ui/VitrineVista'
 import { garantirLoja } from '@/lib/wordpress/garantir-loja'
 import { ROTULO_MOTIVO, type MotivoPrateleira } from '@/lib/wordpress/prateleira-obra'
-import { Preco } from '@/components/ui/Preco'
+import { chamadaDaLoja, nomeDaLoja } from '@/lib/wordpress/chamada-da-loja'
 
 interface Props {
     products: StoreProduct[]
@@ -51,11 +51,13 @@ export function LojaEmLinha({ products, bloco, contexto, title = 'Da nossa Loja'
                     const { acf } = p
                     const nome = stripHtml(p.title.rendered)
                     const desconto = calcularDesconto(acf.price, acf.original_price)
+                    const faixa = /^a partir de (.+)$/i.exec(acf.price ?? '')
                     const motivo = motivos?.[p.id]
                     const selo = motivo && motivo !== 'maratona' ? ROTULO_MOTIVO[motivo] : null
                     return (
                         <LojaClique key={p.id} href={acf.affiliate_url!} productId={p.id} store={acf.store ?? 'outro'} contexto={contexto}
-                            className="group flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-background p-1.5 transition-colors hover:border-accent sm:flex-row sm:gap-3 sm:p-3">
+                            className="group flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-background p-1.5 transition-colors hover:border-accent sm:p-3">
+                            <span className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:gap-3">
                             <span className="relative aspect-square w-full shrink-0 overflow-hidden bg-surface sm:h-24 sm:w-24">
                                 {acf.image_url && <Image src={acf.image_url} alt={nome} fill sizes="(min-width: 640px) 96px, 33vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />}
                                 {desconto !== null && <span className="absolute left-0 top-0 bg-accent px-1.5 py-0.5 text-[10px] font-black text-white">-{desconto}%</span>}
@@ -64,17 +66,21 @@ export function LojaEmLinha({ products, bloco, contexto, title = 'Da nossa Loja'
                             <span className="flex min-w-0 flex-1 flex-col px-0.5 sm:px-0">
                                 {selo && <span className="mb-0.5 hidden text-[10px] font-black uppercase tracking-wider text-accent sm:block">{selo}</span>}
                                 <span className="line-clamp-2 text-[12px] font-semibold leading-snug sm:text-[13px]">{nome}</span>
+                                {/* "a partir de" tem linha própria, ocupada ou não: preço e botão alinham entre os cartões. */}
                                 <span className="mt-auto block pt-1">
-                                    {acf.price && (
-                                        <span className="block">
-                                            <span className="text-[15px] font-black leading-none sm:text-lg"><Preco valor={acf.price} /></span>
-                                            {desconto !== null && acf.original_price && <span className="ml-1.5 hidden text-[12px] text-muted line-through sm:inline">{acf.original_price}</span>}
-                                        </span>
-                                    )}
-                                    <span className="mt-auto hidden items-center gap-1 pt-2 text-[12px] font-black text-accent sm:inline-flex">
-                                        Ver oferta <ExternalLink size={12} aria-hidden />
+                                    <span className="block h-4 text-[11px] font-medium leading-4 text-muted">{faixa ? 'a partir de' : ''}</span>
+                                    <span className="flex h-6 items-baseline gap-x-1.5 overflow-hidden whitespace-nowrap">
+                                        <span className="text-[15px] font-black leading-6 tabular-nums sm:text-lg">{faixa ? faixa[1] : acf.price}</span>
+                                        {desconto !== null && acf.original_price && <span className="hidden truncate text-[12px] text-muted line-through sm:inline">{acf.original_price}</span>}
                                     </span>
                                 </span>
+                            </span>
+                            </span>
+                            {/* No celular só o nome da loja: três cartões lado a lado não comportam a frase. */}
+                            <span className="flex h-9 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-accent-a11y px-1 text-[11px] font-bold text-accent-a11y transition-colors group-hover:bg-accent-a11y group-hover:text-white sm:text-[13px]">
+                                <span className="sm:hidden">{nomeDaLoja(acf.store) ?? 'Ver'}</span>
+                                <span className="hidden sm:inline">{chamadaDaLoja(acf.store)}</span>
+                                <ExternalLink size={12} className="shrink-0 max-sm:hidden" aria-hidden />
                             </span>
                         </LojaClique>
                     )
