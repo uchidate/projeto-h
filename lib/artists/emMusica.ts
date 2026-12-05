@@ -1,13 +1,20 @@
-import type { DiscographyAlbum } from '@/components/groups/GroupDiscography'
-
 /** Lançamento sem a lista de faixas: o player do Spotify já a mostra. */
-export type Lancamento = Omit<DiscographyAlbum, 'tracks'>
+export type Lancamento = {
+    id: string
+    title: string
+    type: 'ALBUM' | 'EP' | 'SINGLE' | 'COMPILATION'
+    releaseYear: number | null
+    coverUrl: string | null
+    spotifyUrl: string
+    /** Artigo de álbum do site que cobre este lançamento (quando existe). */
+    articleHref?: string
+}
 export type MomentoDoAno = { ano: number; titulo: string; fala?: string; quem?: string }
 export type PremioDoAno = { ano: number; categoria: string; obra?: string; evento?: string }
 
 const MIN_LANCAMENTOS = 4
 
-export function lancamentosDe(albuns: DiscographyAlbum[]): Lancamento[] {
+export function lancamentosDe(albuns: Lancamento[]): Lancamento[] {
     return albuns
         .map(({ id, title, type, releaseYear, coverUrl, spotifyUrl, articleHref }) => ({ id, title, type, releaseYear, coverUrl, spotifyUrl, articleHref }))
         .sort((a, b) => (b.releaseYear ?? 0) - (a.releaseYear ?? 0))
