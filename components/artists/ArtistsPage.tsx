@@ -244,7 +244,7 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
                 </nav>
             )}
 
-            {inicio && <ContinueDeOndeParou textos={{ titulo: t('continueTitle'), limpar: t('clear') }} />}
+            {inicio && <ContinueDeOndeParou preferido="artista" />}
             <EmAlta artistas={emAltaArtistas} verTodos="#diretorio" grupos={grupos} />
             {inicio && ADSENSE.slots.leaderboard && (
                 <div className="page-wrap pb-8 max-sm:hidden">

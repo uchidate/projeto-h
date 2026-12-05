@@ -678,7 +678,6 @@
     "seeStore": "Ver toda la tienda",
     "quizTitle": "¿Te sabes el nombre de todos?",
     "quizText": "Pon a prueba tus conocimientos sobre grupos de K-Pop",
-    "continueTitle": "Sigue donde lo dejaste",
     "clear": "Limpiar",
     "metaTitle": "Grupos de K-Pop",
     "metaDescription": "Conoce todos los grupos de K-Pop: integrantes, discografía, curiosidades y más, en español.",
@@ -741,7 +740,6 @@
     "seeAll": "Ver todos →",
     "birthdaysWeek": "Cumpleaños de la semana",
     "birthdaysShort": "Cumpleaños",
-    "continueTitle": "Sigue donde lo dejaste",
     "schemaName": "Artistas de K-Pop y K-Drama",
     "schemaDescription": "Perfiles de artistas de K-Pop y K-Drama: cantantes, actores, idols y más.",
     "metaTitle": "Artistas de K-Pop",
@@ -784,7 +782,6 @@
     "platformLabel": "Plataforma",
     "platformAria": "Filtrar por plataforma",
     "platformAll": "Todas",
-    "continueTitle": "Sigue donde lo dejaste",
     "clear": "Limpiar",
     "metaTitle": "Doramas y películas coreanas",
     "metaDescription": "Catálogo completo de doramas y películas coreanas: de romances épicos a thrillers que te dejan sin aliento, todo en español."
@@ -1270,5 +1267,15 @@
     "deTotal": "{feitas} de {total}",
     "idade": "El año de los {idade}",
     "destaque": "Lo destacado del año"
+  },
+  "continuar": {
+    "titulo": "Sigue donde lo dejaste",
+    "limpar": "Borrar",
+    "jaVi": "Ya la vi",
+    "queroVer": "Quiero verla",
+    "lido": "{p}% leído",
+    "remover": "Quitar {nome}",
+    "mais": "Ver {n} más",
+    "menos": "Ver menos"
   }
 }

@@ -678,7 +678,6 @@
     "seeStore": "ショップをすべて見る",
     "quizTitle": "全員の名前、わかりますか？",
     "quizText": "K-POPグループの知識を試そう",
-    "continueTitle": "続きから見る",
     "clear": "クリア",
     "metaTitle": "K-POPグループ",
     "metaDescription": "K-POPグループを知ろう。メンバー、ディスコグラフィ、豆知識など。",
@@ -741,7 +740,6 @@
     "seeAll": "すべて見る →",
     "birthdaysWeek": "今週の誕生日",
     "birthdaysShort": "誕生日",
-    "continueTitle": "続きから見る",
     "schemaName": "K-POP＆韓国ドラマのアーティスト",
     "schemaDescription": "K-POPと韓国ドラマのアーティストのプロフィール — 歌手、俳優、アイドルなど。",
     "metaTitle": "K-POPアーティスト",
@@ -784,7 +782,6 @@
     "platformLabel": "プラットフォーム",
     "platformAria": "プラットフォームで絞り込む",
     "platformAll": "すべて",
-    "continueTitle": "続きから見る",
     "clear": "クリア",
     "metaTitle": "韓国ドラマ＆映画",
     "metaDescription": "韓国ドラマと映画の全カタログ — 壮大なロマンスから息をのむスリラーまで。"
@@ -1270,5 +1267,15 @@
     "deTotal": "{total}件中{feitas}件",
     "idade": "{idade}歳の年",
     "destaque": "この年の注目"
+  },
+  "continuar": {
+    "titulo": "続きから見る",
+    "limpar": "消去",
+    "jaVi": "視聴済み",
+    "queroVer": "見たい",
+    "lido": "{p}%読了",
+    "remover": "{nome}を削除",
+    "mais": "他{n}件を表示",
+    "menos": "閉じる"
   }
 }

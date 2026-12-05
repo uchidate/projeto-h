@@ -109,7 +109,7 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
                 </div>
             </section>
 
-            {inicio && <ContinueDeOndeParou apenas="producao" textos={{ titulo: t('continueTitle'), limpar: t('clear') }} />}
+            {inicio && <ContinueDeOndeParou apenas="producao" />}
 
             {inicio && emAlta[0] && (
                 <DestaqueListagem formato="capa" href={`/productions/${emAlta[0].slug}`}

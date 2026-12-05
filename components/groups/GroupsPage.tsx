@@ -297,7 +297,7 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                 </div>
             </section>
 
-            {inicio && <ContinueDeOndeParou textos={{ titulo: t('continueTitle'), limpar: t('clear') }} />}
+            {inicio && <ContinueDeOndeParou preferido="grupo" />}
 
             {inicio && emAlta[0] && (
                 <DestaqueListagem href={`/groups/${emAlta[0].slug}`} imagem={getWPImage(emAlta[0]._embedded, emAlta[0].featured_image_url) ?? undefined}

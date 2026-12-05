@@ -46,6 +46,7 @@ vi.mock('@/components/ui/ShopRelatedSection', () => ({
     ShopRelatedSection: (p: { title: string; bloco?: string }) => <div data-loja={p.bloco ?? 'geral'} data-titulo={p.title} />,
 }))
 vi.mock('@/components/blog/BlogMarcasFaixa', () => ({ BlogMarcasFaixa: () => <div data-marcas /> }))
+vi.mock('@/components/artists/lista/ContinueDeOndeParou', () => ({ ContinueDeOndeParou: () => <div data-continue /> }))
 
 import { BlogPage } from './BlogPage'
 
