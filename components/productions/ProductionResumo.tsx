@@ -1,3 +1,4 @@
+import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { useLocale, useTranslations } from 'next-intl'
 import type { WPTerm } from '@/lib/wordpress/types'
@@ -10,6 +11,8 @@ interface Props {
     synopsis: string
     genres: WPTerm[]
     platforms: WPTerm[]
+    /** Rostos do elenco para o celular, logo depois de "Onde assistir". */
+    rostos?: Array<{ slug: string; nome: string; foto: string }>
 }
 
 /**
@@ -28,7 +31,8 @@ interface Props {
  * O cartão de plataformas só existe com dado: em 2026-09 o catálogo inteiro não tinha
  * nenhuma, e uma caixa vazia em toda página seria pior que nada.
  */
-export function ProductionResumo({ title, synopsis, genres, platforms }: Props) {
+export function ProductionResumo({ title, synopsis, genres, platforms, rostos = [] }: Props) {
+    const tp = useTranslations('profile')
     const t = useTranslations('profile.production')
     const locale = useLocale()
     const listagem = href('productions', undefined, locale)
@@ -53,23 +57,44 @@ export function ProductionResumo({ title, synopsis, genres, platforms }: Props) 
                     </div>
                 </div>
 
+                {rostos.length > 0 && (
+                    <div className="order-[-1] min-w-0 lg:hidden" data-bloco="ficha-producao-rostos">
+                        <div className="flex items-baseline justify-between">
+                            <h2 className="font-serif text-[20px] font-bold text-foreground">{t('summary.mainCast')}</h2>
+                            <a href="#elenco" className="text-[12px] font-bold text-accent">{tp('ui.heroSeeAll')} →</a>
+                        </div>
+                        <ul className="no-scrollbar -mx-4 mt-3 flex gap-3 overflow-x-auto px-4">
+                            {rostos.map(r => (
+                                <li key={r.slug} className="w-[72px] shrink-0 text-center">
+                                    <Link href={`/artists/${r.slug}`} className="block">
+                                        <span className="relative block h-[72px] w-[72px] overflow-hidden rounded-full border-2 border-accent">
+                                            <Image src={r.foto} alt="" fill sizes="72px" className="object-cover object-top" />
+                                        </span>
+                                        <span className="mt-1.5 block truncate text-[11px] font-bold text-foreground">{r.nome}</span>
+                                    </Link>
+                                </li>
+                            ))}
+                        </ul>
+                    </div>
+                )}
+
                 {temCartao && (
-                    <div id="onde-assistir" data-bloco="ficha-producao-onde-assistir" className="order-first min-w-0 scroll-mt-28 self-start border border-border bg-surface p-4 sm:p-6 lg:order-none">
+                    <div id="onde-assistir" data-bloco="ficha-producao-onde-assistir" className="order-first min-w-0 scroll-mt-28 self-start border border-border bg-surface p-4 max-lg:w-full max-lg:border-0 max-lg:bg-transparent max-lg:p-0 sm:p-6 lg:order-none">
                         <h2 className="mb-3 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted lg:mb-4">{t('summary.whereToWatch')}</h2>
-                        <div className="flex flex-col gap-2.5">
+                        <div className="flex flex-wrap gap-2 lg:flex-col lg:gap-2.5">
                             {platforms.map(p => {
                                 const { href: destino, direto } = linkDaPlataforma(p.slug, title)
                                 return (
                                     <a key={p.id} href={destino} target="_blank" rel="noopener noreferrer nofollow"
                                         aria-label={t(direto ? 'summary.openOnPlatform' : 'summary.searchOnJustWatch', { platform: p.name })}
-                                        className="flex items-center justify-between gap-4 border border-border-strong bg-background px-4 py-3.5 transition-colors hover:border-accent/60">
-                                        <span className="text-[16px] font-bold text-foreground">{p.name}</span>
+                                        className="touch-target flex items-center justify-between gap-2 rounded-full border border-border-strong bg-background px-4 py-2 transition-colors hover:border-accent/60 lg:gap-4 lg:rounded-none lg:py-3.5">
+                                        <span className="text-[14px] font-bold text-foreground lg:text-[16px]">{p.name}</span>
                                         <span aria-hidden="true" className="text-[18px] text-accent">↗</span>
                                     </a>
                                 )
                             })}
                         </div>
-                        <Link href={listagem} className="mt-3 inline-block font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted hover:text-accent">
+                        <Link href={listagem} className="mt-3 inline-block font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted hover:text-accent max-lg:hidden">
                             {t('summary.browseByPlatform')} →
                         </Link>
                         <AtribuicaoJustWatch className="mt-3.5 block" />

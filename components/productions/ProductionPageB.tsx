@@ -105,7 +105,11 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
             />
 
             <div className="page-wrap">
-                <ProductionResumo title={title} synopsis={sinopseResumo} genres={genres} platforms={platforms} />
+                <ProductionResumo title={title} synopsis={sinopseResumo} genres={genres} platforms={platforms}
+                    rostos={cast.slice(0, 10).flatMap(a => {
+                        const foto = getWPImage(a._embedded, a.featured_image_url)?.src
+                        return foto ? [{ slug: a.slug, nome: stripHtml(a.title.rendered), foto }] : []
+                    })} />
                 {platforms.length === 0 && <OndeAssistirForaDoBrasil disponibilidade={disponibilidade} className="mt-6" />}
 
                 <div className="flex items-start gap-10 pt-10 lg:gap-16 lg:pt-14">

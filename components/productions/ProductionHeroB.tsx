@@ -143,7 +143,7 @@ export function ProductionHeroBMobile({
                 "adicionar à lista" quebrava em duas linhas com larguras diferentes. */}
             <div className="mt-4 grid grid-cols-2 gap-2.5">
                 {hasTrailer ? (
-                    <a href="#trailer" className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap bg-accent px-3 text-[13px] font-bold text-[#0d0b0f]">
+                    <a href="#trailer" className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-3 text-[13px] font-bold text-[#0d0b0f]">
                         <Play size={15} fill="currentColor" /> {t('production.watchTrailer')}
                     </a>
                 ) : <span />}
