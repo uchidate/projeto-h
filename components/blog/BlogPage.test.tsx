@@ -46,6 +46,7 @@ vi.mock('@/components/ui/ShopRelatedSection', () => ({
     ShopRelatedSection: (p: { title: string; bloco?: string }) => <div data-loja={p.bloco ?? 'geral'} data-titulo={p.title} />,
 }))
 vi.mock('@/components/blog/BlogMarcasFaixa', () => ({ BlogMarcasFaixa: () => <div data-marcas /> }))
+vi.mock('@/components/agenda/AgendaSecao', () => ({ AgendaSecao: (p: { completa?: boolean }) => <div data-agenda={p.completa ? 'completa' : 'curta'} /> }))
 
 import { BlogPage } from './BlogPage'
 

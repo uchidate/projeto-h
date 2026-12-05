@@ -1,0 +1,49 @@
+/** Regras puras da agenda do fã (2026-12-05): o que ainda vem, de quem, quanto falta e o arquivo de calendário. */
+
+export type EventoDaAgenda = {
+    id: number
+    grupoId: number
+    inicio: string
+    fim: string
+    cidade: string
+    local: string
+    brasil: boolean
+    fonte: string
+    materia?: string
+}
+
+export type GrupoDaAgenda = { id: number; slug: string; nome: string; foto: string }
+
+const CIDADES_DO_BRASIL = ['são paulo', 'rio de janeiro', 'belo horizonte', 'curitiba', 'porto alegre', 'brasília', 'recife', 'salvador', 'fortaleza']
+
+export const eNoBrasil = (cidade: string, pais: string) =>
+    /^bra[sz]il$/i.test(pais.trim()) || CIDADES_DO_BRASIL.includes(cidade.split(',')[0].trim().toLowerCase())
+
+/** O dia de hoje no Brasil, que é onde o leitor conta quanto falta. */
+export const hojeNoBrasil = (agora = new Date()) => new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Sao_Paulo' }).format(agora)
+
+export const faltam = (data: string, hoje: string) => Math.round((Date.parse(data) - Date.parse(hoje)) / 86_400_000)
+
+export const porVir = (eventos: EventoDaAgenda[], hoje: string) =>
+    eventos.filter(e => e.fim >= hoje).sort((a, b) => a.inicio.localeCompare(b.inicio) || a.cidade.localeCompare(b.cidade))
+
+export function quando(e: EventoDaAgenda, hoje: string): string {
+    const n = faltam(e.inicio, hoje)
+    if (n <= 0) return n === 0 ? 'é hoje' : 'acontecendo'
+    return n === 1 ? 'amanhã' : `em ${n} dias`
+}
+
+const semDia = (data: string) => data.replace(/-/g, '')
+const diaSeguinte = (data: string) => semDia(new Date(Date.parse(data) + 86_400_000).toISOString().slice(0, 10))
+const escapar = (t: string) => t.replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, ' ')
+
+/** Arquivo .ics de dia inteiro; o fim do iCalendar é exclusivo. */
+export function arquivoDeCalendario(e: EventoDaAgenda, grupo: string): string {
+    return [
+        'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HallyuHub//Agenda//PT', 'BEGIN:VEVENT',
+        `UID:evento-${e.id}@hallyuhub.com.br`, `DTSTAMP:${semDia(e.inicio)}T000000Z`,
+        `DTSTART;VALUE=DATE:${semDia(e.inicio)}`, `DTEND;VALUE=DATE:${diaSeguinte(e.fim)}`,
+        `SUMMARY:${escapar(`${grupo} em ${e.cidade}`)}`, `LOCATION:${escapar([e.local, e.cidade].filter(Boolean).join(', '))}`,
+        'END:VEVENT', 'END:VCALENDAR',
+    ].join('\r\n')
+}
