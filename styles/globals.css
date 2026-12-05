@@ -2625,7 +2625,7 @@ ins.adsbygoogle[data-ad-status^="unfill"] { display: none !important; }
 
 /* Banner de consentimento aberto: a vinheta dos Anúncios automáticos cobre a tela
    inteira no mesmo z-index do banner, então fica escondida até a decisão. A âncora
-   continua visível: o banner se posiciona acima dela (lib/ancora-google.ts). */
+   continua visível e pode cobrir o banner, que fica no rodapé (pedido do dono, 2026-12-05). */
 html[data-consent-pendente] ins.adsbygoogle[data-vignette-loaded] {
     visibility: hidden !important;
 }
