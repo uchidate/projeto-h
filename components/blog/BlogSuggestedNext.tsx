@@ -7,7 +7,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { X, ArrowRight } from 'lucide-react'
 import type { WPPost } from '@/lib/wordpress/types'
 import { slugsLidos } from '@/lib/leitura-local'
-import { getWPImage, stripHtml, readingTime, getWPTerms } from '@/lib/utils'
+import { getWPImage, stripHtml, readingTime } from '@/lib/utils'
 
 interface Props {
     /**
@@ -17,6 +17,8 @@ interface Props {
      * ESTE visitante já leu — informação que só existe no navegador.
      */
     candidatos: WPPost[]
+    /** Matéria que está sendo lida: o rótulo só promete "sobre o grupo" quando as duas têm esse grupo. */
+    atual?: WPPost
 }
 
 /** Fração do artigo já lida a partir da qual a sugestão aparece flutuando. */
@@ -76,7 +78,16 @@ function escolherNaoLido(candidatos: WPPost[]): number {
     return i > 0 ? i : 0
 }
 
-export function BlogSuggestedNext({ candidatos }: Props) {
+/** O rótulo diz o que de fato liga as duas matérias: o grupo, uma tag ou nada. */
+export function rotuloDaProxima(proxima: WPPost, atual?: WPPost): string {
+    const grupos = new Set((atual?.related_entities?.groups ?? []).map(g => g.slug))
+    const grupo = (proxima.related_entities?.groups ?? []).find(g => grupos.has(g.slug))
+    if (grupo) return `Próxima sobre ${grupo.name}`
+    const tags = new Set(atual?.tags ?? [])
+    return (proxima.tags ?? []).some(t => tags.has(t)) ? 'Sobre o mesmo assunto' : 'Para ler em seguida'
+}
+
+export function BlogSuggestedNext({ candidatos, atual }: Props) {
     /**
      * Índice do candidato exibido.
      *
@@ -135,28 +146,29 @@ export function BlogSuggestedNext({ candidatos }: Props) {
 
     const image = getWPImage(post._embedded, post.featured_image_url)
     const title = stripHtml(post.title.rendered)
-    const mins = post.acf?.reading_time ?? readingTime(post.content?.rendered ?? '')
+    // A lista de relacionados vem sem o texto: sem o campo, mostra a data em vez de um "1 min" inventado.
+    const mins = post.acf?.reading_time ?? (post.content?.rendered ? readingTime(post.content.rendered) : null)
     const dataCurta = dataCompacta(post.date)
-    const cat = getWPTerms(post._embedded, 'category')[0]
-    const rotulo = `Sugerido para você${cat ? ` · ${cat.name}` : ''}`
+    const rotulo = rotuloDaProxima(post, atual)
 
     return (
         <>
             <div ref={inlineRef}>
-                <Link href={`/blog/${post.slug}`} className="group flex items-stretch gap-4 border-y border-border py-4 sm:gap-5">
+                {/* As classes com "!" vencem o estilo de link do corpo do artigo. */}
+                <Link href={`/blog/${post.slug}`} className="group flex flex-col gap-3 rounded-2xl border-2 border-accent-a11y p-3 !no-underline sm:flex-row sm:items-center sm:gap-4 sm:p-3.5">
                     {image && (
-                        <div className="relative aspect-4/3 w-28 shrink-0 self-center overflow-hidden rounded-md bg-surface sm:w-40">
-                            <Image src={image.src} alt={image.alt || title} fill sizes="(min-width: 640px) 160px, 112px" className="object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
-                        </div>
+                        <span className="relative block h-44 w-full shrink-0 overflow-hidden rounded-xl bg-surface sm:h-28 sm:w-48">
+                            <Image src={image.src} alt={image.alt || title} fill sizes="(min-width: 640px) 192px, 100vw" className="!m-0 object-cover transition-transform duration-300 group-hover:scale-[1.03]" />
+                        </span>
                     )}
-                    <div className="flex min-w-0 flex-1 flex-col justify-center">
-                        <p className="mb-1 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent">{rotulo}</p>
-                        <p className="line-clamp-3 font-serif text-[19px] font-semibold leading-[1.15] tracking-[-0.02em] text-foreground transition-colors group-hover:text-accent sm:text-[23px]">
-                            {title}
-                        </p>
-                        <p className="mt-1.5 text-[12px] text-muted">{mins} min · {dataCurta}</p>
-                    </div>
-                    <ArrowRight className="hidden h-5 w-5 shrink-0 self-center text-muted transition-all group-hover:translate-x-0.5 group-hover:text-accent sm:block" />
+                    <span className="flex min-w-0 flex-1 flex-col items-start">
+                        <span className="font-mono text-[11px] font-black uppercase tracking-[0.12em] text-accent-a11y">{rotulo}</span>
+                        <span className="mt-1 line-clamp-3 font-serif text-[18px] font-semibold leading-snug text-foreground sm:text-[21px]">{title}</span>
+                        <span className="mt-1.5 text-[12.5px] font-medium text-muted">{mins ? `${mins} min de leitura` : dataCurta}</span>
+                        <span className="mt-2.5 flex h-10 w-full items-center justify-center gap-1.5 rounded-[9px] bg-accent-a11y px-5 text-[13px] font-bold text-white transition-[filter] group-hover:brightness-110 sm:h-9 sm:w-auto">
+                            Ler agora <ArrowRight size={15} aria-hidden />
+                        </span>
+                    </span>
                 </Link>
             </div>
 
