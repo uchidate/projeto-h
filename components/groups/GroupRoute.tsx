@@ -157,10 +157,10 @@ export async function GroupRoute({ slug, locale }: { slug: string; locale: Local
         <>
             <WpEditSetter postId={group.id} postType="group" />
             {emFallback && <AvisoSemTraducao locale={locale} hrefOriginal={href('group', { slug }, DEFAULT_LOCALE)} />}
-            {languageLinks.length > 0 && <LanguageSwitcher availableIn={tSwitcher('availableIn')} dismissLabel={tSwitcher('dismiss')} links={languageLinks} />}
             <RastreioDeRolagem caminho={href('group', { slug }, locale)} />
             <JsonLd data={breadcrumbSchema} />
             <GroupDetailPage group={group} members={members} relatedPosts={locale === DEFAULT_LOCALE ? relatedPosts : []} agency={agency} organizationContext={organizationContext} relatedGroups={relatedGroups} discography={discography} soloReleases={soloReleases} relatedHubs={relatedHubs} shopProducts={shopProductsFicha} shopFallback={semProdutoProprio} companyMentions={companyMentions} />
+            {languageLinks.length > 0 && <LanguageSwitcher availableIn={tSwitcher('availableIn')} dismissLabel={tSwitcher('dismiss')} links={languageLinks} />}
         </>
     )
 }

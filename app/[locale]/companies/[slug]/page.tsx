@@ -41,8 +41,8 @@ export default async function Page({ params }: { params: Params }) {
     return (
         <>
             {semTraducao(found, locale) && <AvisoSemTraducao locale={locale} hrefOriginal={href('company', { slug }, DEFAULT_LOCALE)} />}
-            {languageLinks.length > 0 && <LanguageSwitcher availableIn={tSwitcher('availableIn')} dismissLabel={tSwitcher('dismiss')} links={languageLinks} />}
             <CompanyPage params={Promise.resolve({ slug, locale })} />
+            {languageLinks.length > 0 && <LanguageSwitcher availableIn={tSwitcher('availableIn')} dismissLabel={tSwitcher('dismiss')} links={languageLinks} />}
         </>
     )
 }

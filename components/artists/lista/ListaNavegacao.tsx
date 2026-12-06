@@ -5,7 +5,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { useMemo, useSyncExternalStore } from 'react'
 import { interpretarContexto, lerContextoCru, vizinhos, type ItemLista, type Vizinhanca } from '@/lib/artists/listaContexto'
 import { formatNumber } from '@/lib/i18n/format'
-import { LanguageSwitcher, type LanguageLink } from '@/components/i18n/LanguageSwitcher'
+import type { LanguageLink } from '@/components/i18n/LanguageSwitcher'
 
 export type IdiomasDaPagina = { availableIn: string; dismissLabel: string; links: LanguageLink[] }
 
@@ -28,15 +28,12 @@ function Foto({ item, tamanho }: { item: ItemLista; tamanho: number }) {
 }
 
 /** Faixa logo abaixo do cabeçalho: volta à lista e vai ao artista anterior ou seguinte. */
-export function ListaBarra({ slug, idiomas }: { slug: string; idiomas?: IdiomasDaPagina }) {
+export function ListaBarra({ slug }: { slug: string }) {
     const v = useVizinhanca(slug)
-    const temIdiomas = !!idiomas && idiomas.links.length > 0
-    // Quem chegou direto na ficha não tem lista: as versões em outros idiomas seguem na faixa própria, como antes.
-    if (!v) return temIdiomas ? <LanguageSwitcher {...idiomas} /> : null
+    if (!v) return null
     return (
         <nav aria-label="Navegação na lista de artistas" data-bloco="ficha-lista-barra" className="border-b border-border bg-surface/60">
-            {/* Uma linha só também no celular (antes eram duas, ~85 px): volta à lista com o nome dela, idiomas em
-                sigla e o próximo perfil com nome e foto. Sem "4 de 3.424" e sem seta de anterior no celular: o número
+            {/* Uma linha só também no celular (antes eram duas, ~85 px): volta à lista com o nome dela e o próximo perfil com nome e foto. Sem "4 de 3.424" e sem seta de anterior no celular: o número
                 não orienta ninguém, a seta sem nome não diz para onde leva, e voltar já é o botão do navegador.
                 No desktop segue como antes: anterior e próximo com nome e foto. */}
             <div className="page-wrap flex items-center gap-x-3 py-1.5 lg:h-[60px] lg:gap-x-6 lg:py-0">
@@ -47,12 +44,7 @@ export function ListaBarra({ slug, idiomas }: { slug: string; idiomas?: IdiomasD
                         · {v.rotulo} · {numero(v.posicao)} de {numero(v.total)}
                     </span>
                 </Link>
-                {temIdiomas && (
-                    <div className="ml-auto shrink-0 lg:min-w-0 lg:flex-1">
-                        <LanguageSwitcher {...idiomas} embutido curto />
-                    </div>
-                )}
-                <div className={`flex min-w-0 shrink-0 gap-1.5 lg:gap-2.5 ${temIdiomas ? '' : 'ml-auto'}`}>
+                <div className="ml-auto flex min-w-0 shrink-0 gap-1.5 lg:gap-2.5">
                     {v.anterior ? (
                         <Link href={`/artists/${v.anterior.slug}`} aria-label={`Artista anterior: ${v.anterior.nome}`} data-posicao="anterior"
                             className="touch-target hidden h-11 items-center border border-border-strong text-foreground hover:border-accent/60 lg:flex lg:gap-3 lg:pl-1.5 lg:pr-4 lg:text-[14px] lg:font-semibold">
