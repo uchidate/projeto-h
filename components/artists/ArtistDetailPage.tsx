@@ -20,12 +20,12 @@ import { intlLocale } from '@/lib/i18n/format'
 import { localizePlace, placeWithPreposition } from '@/lib/i18n/place'
 import { firstSentence } from '@/lib/seo/firstSentence'
 import { alternateNames, performerIn } from '@/lib/seo/person'
-import { ReadingBar } from '@/components/ui/ReadingBar'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizFacts } from '@/components/ui/QuizFacts'
 import { buildArtistProfileModel } from '@/lib/profiles/artistProfile'
 import { ArtistFichaC } from '@/components/artists/ArtistFichaC'
-import { ListaBarra, ListaProxima, type IdiomasDaPagina } from '@/components/artists/lista/ListaNavegacao'
+import { ReadingBarDoArtista } from '@/components/artists/lista/ReadingBarDoArtista'
+import { ListaProxima, type IdiomasDaPagina } from '@/components/artists/lista/ListaNavegacao'
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher'
 import { RegistrarVisita } from '@/components/artists/lista/RegistrarVisita'
 import { ArtistColophon } from '@/components/artists/ArtistColophon'
@@ -287,10 +287,9 @@ export function ArtistDetailPage({
             }} />
 
 
-            <ReadingBar backHref={href('artists', undefined, locale)} backLabel={tEntity('breadcrumb.artists')} tagLabel={roleLabels[0]} title={name} pageUrl={artistUrl} pageAnchors={abasDaBarra.map(a => ({ href: a.href, label: a.quantos ? `${a.label} (${a.quantos})` : a.label }))} irmaos={irmaosDoGrupo} caminho={[{ href: href('home', undefined, locale), label: tEntity('breadcrumb.home') }, { href: href('artists', undefined, locale), label: tEntity('breadcrumb.artists') }, ...(groups[0] ? [{ href: href('group', { slug: groups[0].slug }, locale), label: primaryGroupName ?? '' }] : [])]} />
+            <ReadingBarDoArtista slug={artist.slug} backHref={href('artists', undefined, locale)} backLabel={tEntity('breadcrumb.artists')} tagLabel={roleLabels[0]} title={name} pageUrl={artistUrl} pageAnchors={abasDaBarra.map(a => ({ href: a.href, label: a.quantos ? `${a.label} (${a.quantos})` : a.label }))} irmaos={irmaosDoGrupo} caminho={[{ href: href('home', undefined, locale), label: tEntity('breadcrumb.home') }, { href: href('artists', undefined, locale), label: tEntity('breadcrumb.artists') }, ...(groups[0] ? [{ href: href('group', { slug: groups[0].slug }, locale), label: primaryGroupName ?? '' }] : [])]} />
 
             <RegistrarVisita item={{ slug: artist.slug, nome: name, foto: image?.src ?? null, papel: roleLabels[0] ?? null }} />
-            <ListaBarra slug={artist.slug} />
             <div hidden data-variante="artista-c" />
             <ArtistFichaC
                 artist={artist} name={name} image={image} roleLabels={roleLabels}

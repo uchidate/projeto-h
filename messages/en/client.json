@@ -6,7 +6,11 @@
     "back": "Back to {label}",
     "trocar": "Switch page",
     "outrosDoGrupo": "Other members of {grupo}",
-    "verTodos": "See all · {secao}"
+    "verTodos": "See all · {secao}",
+    "daLista": "{lista} · {n} of {total}",
+    "anterior": "Previous",
+    "proximo": "Next",
+    "proximoArtista": "Next artist: {nome}"
   },
   "common": {
     "close": "Close",

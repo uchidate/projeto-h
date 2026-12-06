@@ -41,3 +41,22 @@ describe('ReadingBar · irmãos', () => {
         expect(screen.queryByRole('button', { name: /Trocar|trocar|switch/i })).toBeNull()
     })
 })
+
+describe('ReadingBar · lista de origem', () => {
+    const caminho = [{ href: '/', label: 'Início' }]
+    const item = (n: number) => ({ href: `/artists/a${n}`, nome: `Artista ${n}`, foto: null })
+    const lista = { rotulo: 'Em alta', posicao: 2, total: 3, anterior: item(1), proximo: item(3) }
+
+    it('mostra a seta do próximo e, no painel, anterior e próximo com a posição na lista', () => {
+        render(<ReadingBar {...base} lista={lista} caminho={caminho} />)
+        expect(document.querySelector('a[data-posicao="proximo"][aria-label]')?.getAttribute('href')).toBe('/artists/a3')
+        fireEvent.click(screen.getByRole('button', { name: /Trocar|trocar|switch/i }))
+        expect(document.querySelector('[data-posicao="anterior"]')?.getAttribute('href')).toBe('/artists/a1')
+        expect(document.querySelector('[data-posicao="proximo"]:not([aria-label])')?.getAttribute('href')).toBe('/artists/a3')
+    })
+
+    it('sem lista de origem não há seta nem botão do painel', () => {
+        render(<ReadingBar {...base} lista={null} caminho={caminho} />)
+        expect(screen.queryByRole('button', { name: /Trocar|trocar|switch/i })).toBeNull()
+    })
+})

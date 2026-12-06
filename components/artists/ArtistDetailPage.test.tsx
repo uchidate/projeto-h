@@ -49,7 +49,7 @@ vi.mock('@/components/artists/ArtistFichaC', () => ({
         return <div data-ficha-c>{p.lojaMeio as ReactNode}{p.lojaLateral as ReactNode}{p.lojaPremios as ReactNode}</div>
     },
 }))
-vi.mock('@/components/artists/lista/ListaNavegacao', () => ({ ListaBarra: () => <div data-lista-barra />, ListaProxima: () => <div data-lista-proxima /> }))
+vi.mock('@/components/artists/lista/ListaNavegacao', () => ({ ListaProxima: () => <div data-lista-proxima /> }))
 vi.mock('@/components/artists/lista/RegistrarVisita', () => ({ RegistrarVisita: (p: { item: unknown }) => <div data-visita={JSON.stringify(p.item)} /> }))
 vi.mock('@/components/artists/ArtistColophon', () => ({ ArtistColophon: () => <div data-colophon /> }))
 vi.mock('@/components/artists/ArtistNextRead', () => ({ ArtistNextRead: (p: { artists: unknown[] }) => <div data-next-read data-n={p.artists.length} /> }))
