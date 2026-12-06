@@ -16,6 +16,8 @@ import { GroupHero } from '@/components/groups/GroupHero'
 import { rotuloDaPosicao } from '@/lib/constants/rotulo-posicao'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
 import { ReadingBar } from '@/components/ui/ReadingBar'
+import { AbasDaFicha } from '@/components/artists/AbasDaFicha'
+import type { Aba } from '@/lib/artists/abas'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizFacts } from '@/components/ui/QuizFacts'
 import type { EntityFAQItem } from '@/components/seo/EntityFAQ'
@@ -152,13 +154,14 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
         nodesC[e.id] = sectionNodes[i]
         if (!DESENHADOS.has(e.id) && !['analise', 'trajetoria', 'recordes'].includes(e.id)) restoC.push(sectionNodes[i])
     })
+    // Como na ficha de artista: cada aba diz o que há e quanto, e a faixa do celular mostra a seção em que a pessoa está.
     const anchorsC = [
-        activeMembers.length > 0 && { href: '#membros', label: tC('tabs.membros') },
-        (model.videoList.length > 0 || discography.length > 0 || !!acf.spotify) && { href: '#musica', label: tC('tabs.musica') },
+        activeMembers.length > 0 && { href: '#membros', label: tC('tabs.membros'), quantos: activeMembers.length },
+        (model.videoList.length > 0 || discography.length > 0 || !!acf.spotify) && { href: '#musica', label: tC('tabs.musica'), quantos: discography.length || undefined },
         ((acf.story_chapters ?? []).length > 0) && { href: '#carreira', label: tC('tabs.carreira') },
         (members.length > 1 || !!acf.color) && { href: '#fandom', label: tC('tabs.fandom') },
-        relatedPosts.length > 0 && { href: '#ler', label: tC('tabs.ler') },
-    ].filter(Boolean) as { href: string; label: string }[]
+        relatedPosts.length > 0 && { href: '#ler', label: tC('tabs.ler'), quantos: relatedPosts.length },
+    ].filter(Boolean) as Aba[]
 
     const destaqueA = shopProducts[0]
     const destaqueB = shopProducts[1]
@@ -211,7 +214,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
             ` }} />
             <ProfileProseStyles scope="group-bio" accent={accent} />
 
-            <ReadingBar backHref={href('groups', undefined, locale)} backLabel={tEntity('breadcrumb.groups')} tagLabel={generation ?? undefined} tagColor={accent} title={name} pageUrl={groupUrl} pageAnchors={anchorsC} />
+            <ReadingBar backHref={href('groups', undefined, locale)} backLabel={tEntity('breadcrumb.groups')} tagLabel={generation ?? undefined} tagColor={accent} title={name} pageUrl={groupUrl} pageAnchors={anchorsC.map(a => ({ href: a.href, label: a.quantos ? `${a.label} (${a.quantos})` : a.label }))} guiaCelular={<AbasDaFicha abas={anchorsC} titulo={name} />} />
 
             <GroupHero
                 groupId={group.id}
