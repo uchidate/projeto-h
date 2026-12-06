@@ -173,10 +173,10 @@ export async function ProductionRoute({ slug, locale }: { slug: string; locale: 
         <>
             <WpEditSetter postId={production.id} postType="production" />
             {emFallback && <AvisoSemTraducao locale={locale} hrefOriginal={href('production', { slug }, DEFAULT_LOCALE)} />}
-            {languageLinks.length > 0 && <LanguageSwitcher availableIn={tSwitcher('availableIn')} dismissLabel={tSwitcher('dismiss')} links={languageLinks} />}
             <RastreioDeRolagem caminho={href('production', { slug }, locale)} />
             <JsonLd data={breadcrumbSchema} />
             <ProductionDetailPage production={production} disponibilidade={disponibilidade} avaliacao={avaliacao} episodios={episodios} cast={cast} related={comTituloNoIdioma(related, 'production', locale)} relatedPosts={locale === DEFAULT_LOCALE ? relatedPosts : []} relatedHubs={relatedHubs} categoryMap={categoryMap} shopProducts={shopProducts} shopMotivos={prateleira.motivos} foodsInProduction={foodsInProduction} emAlta={emAlta} />
+            {languageLinks.length > 0 && <LanguageSwitcher availableIn={tSwitcher('availableIn')} dismissLabel={tSwitcher('dismiss')} links={languageLinks} />}
         </>
     )
 }

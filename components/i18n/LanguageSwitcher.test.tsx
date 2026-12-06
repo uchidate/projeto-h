@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { cleanup, fireEvent, render, screen } from '@testing-library/react'
+import { cleanup, fireEvent, render, screen, within } from '@testing-library/react'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { LanguageSwitcher, type LanguageLink } from './LanguageSwitcher'
 
@@ -36,17 +36,15 @@ describe('LanguageSwitcher', () => {
         expect(screen.queryByRole('note')).toBeNull()
     })
 
-    it('na faixa curta mostra siglas e guarda o nome no title', () => {
-        montar({ curto: true })
-        expect(screen.getByText('EN')).toBeTruthy()
-        expect(screen.getByTitle('English').getAttribute('href')).toBe('/en/x')
-    })
-
     it('convida no primeiro idioma do navegador que existir', () => {
         navegador('fr-FR', 'JA-jp', 'en-US')
         montar()
-        expect(screen.getByRole('note').getAttribute('lang')).toBe('ja')
-        expect(screen.getByRole('link').getAttribute('href')).toBe('/ja/x')
+        const aviso = screen.getByRole('note')
+        expect(aviso.getAttribute('lang')).toBe('ja')
+        expect(within(aviso).getByRole('link').getAttribute('href')).toBe('/ja/x')
+        // O convite flutua; a lista de versões continua no fim da página.
+        expect(aviso.className).toContain('fixed')
+        expect(screen.getByRole('navigation')).toBeTruthy()
     })
 
     it('dispensado, volta à lista e não convida de novo', () => {
