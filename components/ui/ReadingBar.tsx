@@ -62,10 +62,12 @@ const marcarPainelVisto = () => {
 }
 
 /** Altura reservada no fluxo enquanto a barra fixa ainda não mediu a si mesma (evita salto de layout). */
-const ALTURA_INICIAL = 'var(--reading-bar-h, 96px)'
+const ALTURA_INICIAL = 'calc(var(--reading-bar-h, 96px) - var(--reading-bar-abas-h, 44px))'
 
 export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular, caminho, irmaos }: Props) {
     const fixa = !!caminho
+    // Ficha com abas: a linha das abas é de vidro e a foto da ficha começa por trás dela, ganhando a altura da linha.
+    const vidro = fixa && pageAnchors.length > 0
     const tc = useTranslations('client')
     const t = useTranslations('client.readingBar')
     const { rotulo: rotuloDoVoltar, aoClicar: aoVoltar } = useDestinoDoVoltar(backLabel)
@@ -114,6 +116,7 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                 '--reading-bar-h',
                 visible ? `${Math.ceil(barra.offsetHeight)}px` : '0px',
             )
+            raiz.style.setProperty('--reading-bar-abas-h', vidro && navRef.current ? `${Math.ceil(navRef.current.offsetHeight)}px` : '0px')
         }
         atualizar()
         const ro = new ResizeObserver(atualizar)
@@ -121,8 +124,9 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
         return () => {
             ro.disconnect()
             raiz.style.removeProperty('--reading-bar-h')
+            raiz.style.removeProperty('--reading-bar-abas-h')
         }
-    }, [visible])
+    }, [visible, vidro])
 
     // Fichas: a seção atual é a última cujo topo já passou da linha de leitura. Mais firme que observar
     // interseção, que deixa a aba vazia nos vãos entre seções e depois de um salto de rolagem.
@@ -234,12 +238,13 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
             data-reading-bar=""
             className={`
                 w-full motion-reduce:transition-none
-                flex flex-col
-                bg-white border-b border-border/50 dark:bg-background
+                relative isolate flex flex-col
+                border-b border-border/50 ${vidro ? '' : 'bg-white dark:bg-background'}
                 transition-[opacity,transform] duration-200 ease-out
                 ${visible ? 'pointer-events-auto opacity-100 translate-y-0' : 'opacity-0 -translate-y-1 pointer-events-none'}
             `}
         >
+            {vidro && <div aria-hidden className="absolute inset-x-0 top-0 -z-10 bg-white dark:bg-background" style={{ bottom: 'var(--reading-bar-abas-h, 44px)' }} />}
             {/* Barra de progresso */}
             <div className="h-[2px] bg-border/30">
                 <div
@@ -376,7 +381,7 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
             {hasAnchors && (
                 <div
                     ref={navRef}
-                    className={`items-center gap-1 overflow-x-auto border-t border-border/40 px-[max(1rem,calc((100vw-1200px)/2))] scrollbar-none ${fixa ? 'flex py-0.5' : 'hidden py-1 lg:flex'}`}
+                    className={`items-center gap-1 overflow-x-auto border-t border-border/40 px-[max(1rem,calc((100vw-1200px)/2))] scrollbar-none ${fixa ? 'flex py-0.5' : 'hidden py-1 lg:flex'} ${vidro ? 'bg-white/75 backdrop-blur-md backdrop-saturate-150 dark:bg-background/70' : ''}`}
                 >
                     {pageAnchors.map(anchor => {
                         const isActive = activeAnchor === anchor.href
@@ -390,7 +395,7 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                                     border transition-colors duration-150 whitespace-nowrap
                                     ${isActive
                                         ? 'border-accent/35 bg-white text-accent shadow-[0_1px_0_rgba(0,0,0,0.04)] dark:bg-surface'
-                                        : 'border-transparent text-muted hover:border-border/70 hover:bg-white hover:text-foreground dark:hover:bg-surface'}
+                                        : `border-transparent hover:border-border/70 hover:bg-white hover:text-foreground dark:hover:bg-surface ${vidro ? 'text-foreground/70' : 'text-muted'}`}
                                 `}
                             >
                                 {anchor.label}
