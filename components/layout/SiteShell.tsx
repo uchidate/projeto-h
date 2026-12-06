@@ -18,6 +18,7 @@ import { NavegacaoDeListagem } from '@/components/layout/NavegacaoDeListagem'
 import { RolagemAoTopo } from '@/components/layout/RolagemAoTopo'
 import { RastroDeNavegacao } from '@/components/navegacao/RastroDeNavegacao'
 import { AlturaDaAncora } from '@/components/layout/AlturaDaAncora'
+import { BarraDeNavegacao } from '@/components/navegacao/BarraDeNavegacao'
 import { RastreioDeRecirculacao } from '@/components/analytics/RastreioDeRecirculacao'
 import { SinalDeHumano } from '@/components/analytics/SinalDeHumano'
 import { SinalDeRobo } from '@/components/analytics/SinalDeRobo'
@@ -244,6 +245,7 @@ export async function SiteShell({ locale, children }: { locale: Locale; children
                 <RolagemAoTopo />
                 <RastroDeNavegacao />
                 <AlturaDaAncora />
+                <BarraDeNavegacao />
                 <RastreioDeRecirculacao />
             <SinalDeHumano />
             <SinalDeRobo />

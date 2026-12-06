@@ -2842,3 +2842,8 @@ body:has([data-bloco="home-hero"]) footer[data-bloco="rodape"] { margin-top: 0; 
 .wp-article-content li[data-estado='proxima'] .agenda-selo, .wp-article-content li[data-estado='agora'] .agenda-selo { background: var(--color-accent-a11y); color: #fff; }
 .wp-article-content ol.agenda-cartoes > li.agenda-item[data-estado='passou'] { opacity: 0.5; }
 .wp-article-content li[data-estado='passou'] .agenda-nome { text-decoration: line-through; }
+
+/* Fio de progresso da navegação: sobe até ~85% e espera a página chegar. */
+@keyframes barra-navegacao { from { transform: scaleX(0.05); } to { transform: scaleX(0.85); } }
+.barra-navegacao { transform-origin: left; animation: barra-navegacao 6s cubic-bezier(0.1, 0.6, 0.2, 1) forwards; }
+@media (prefers-reduced-motion: reduce) { .barra-navegacao { animation: none; transform: scaleX(0.6); opacity: 0.8; } }
