@@ -306,7 +306,7 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                         onClick={() => { setPainel(v => !v); marcarPainelVisto() }}
                         aria-expanded={painel}
                         aria-label={t('trocar')}
-                        className={`touch-target relative flex shrink-0 items-center gap-1 rounded-full border py-0.5 pl-1 pr-1.5 text-foreground transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent ${painel ? 'border-accent bg-accent/15' : 'border-accent/40 bg-accent/10 hover:border-accent'}`}
+                        className={`touch-target relative ml-auto flex shrink-0 items-center gap-1 rounded-full border py-0.5 pl-1 pr-1.5 text-foreground transition-colors focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent ${painel ? 'border-accent bg-accent/15' : 'border-accent/40 bg-accent/10 hover:border-accent'}`}
                     >
                         {rostos.length > 0 && (
                             <span aria-hidden className="flex -space-x-2">
@@ -323,14 +323,16 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                     </button>
                 )}
 
-                <button
-                    type="button"
-                    onClick={sharePage}
-                    className="touch-target ml-auto flex min-w-(--tap-target-min) shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent active:bg-surface"
-                    aria-label={shared ? t('shared') : t('share')}
-                >
-                    {shared ? <Check size={15} /> : <Share2 size={16} />}
-                </button>
+                {!fixa && (
+                    <button
+                        type="button"
+                        onClick={sharePage}
+                        className="touch-target ml-auto flex min-w-(--tap-target-min) shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent active:bg-surface"
+                        aria-label={shared ? t('shared') : t('share')}
+                    >
+                        {shared ? <Check size={15} /> : <Share2 size={16} />}
+                    </button>
+                )}
             </div>
 
             {/* Desktop · linha 1: back + título + share */}
@@ -450,15 +452,35 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                             </>
                         )}
                         <Link href={backHref} className="mt-3 inline-flex text-[13px] font-bold underline underline-offset-2">{t('verTodos', { secao: backLabel })} →</Link>
-                        <button type="button" onClick={() => setPainel(false)} className="touch-target mt-4 flex w-full items-center justify-center gap-1.5 rounded-full border border-border-strong text-[13px] font-semibold text-foreground hover:border-foreground">
+                        <div className="mt-4 grid grid-cols-2 gap-2">
+                            <button type="button" onClick={sharePage} className="touch-target flex items-center justify-center gap-1.5 rounded-full border border-border-strong text-[13px] font-semibold text-foreground hover:border-foreground">
+                                {shared ? <Check size={14} aria-hidden /> : <Share2 size={14} aria-hidden />} {shared ? t('shared') : t('share')}
+                            </button>
+                        <button type="button" onClick={() => setPainel(false)} className="touch-target flex items-center justify-center gap-1.5 rounded-full border border-border-strong text-[13px] font-semibold text-foreground hover:border-foreground">
                             <X size={14} aria-hidden /> {tc('common.close')}
                         </button>
+                        </div>
                     </div>
                 </>
             )}
         </div>
         </BarraAncorada>
-        {fixa && <div aria-hidden style={{ height: ALTURA_INICIAL }} />}
+        {fixa && (
+            // O espaçador também carrega o compartilhar: fica no canto da foto da ficha (que começa por trás das abas),
+            // logo abaixo da linha de abas, sem exigir mudança em cada hero.
+            <div className="relative" style={{ height: ALTURA_INICIAL }}>
+                <button
+                    type="button"
+                    onClick={sharePage}
+                    aria-label={shared ? t('shared') : t('share')}
+                    style={{ top: 'calc(100% + var(--reading-bar-abas-h, 44px) + 10px)' }}
+                    className="absolute right-3 z-40 flex h-9 items-center justify-center gap-1.5 rounded-full bg-white/80 pl-3 pr-3.5 text-[12px] font-semibold text-neutral-900 shadow-md ring-1 ring-black/10 backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent dark:bg-black/55 dark:text-white dark:ring-white/20 dark:hover:bg-black/70"
+                >
+                    {shared ? <Check size={15} aria-hidden /> : <Share2 size={15} aria-hidden />}
+                    <span>{shared ? tc('share.copied') : tc('share.label')}</span>
+                </button>
+            </div>
+        )}
         </>
     )
 }
