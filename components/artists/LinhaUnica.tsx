@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
+import { TrailerModal } from '@/components/ui/TrailerModal'
 import { enderecoDoPlayer, type MomentoDoAno, type PremioDoAno } from '@/lib/artists/emMusica'
 import { chaveDoItem, destaqueDoAno, FAIXAS, type Faixa, type ItemDaLinha } from '@/lib/artists/linhaUnica'
 import { alternarMarcaMusica, assinarMarcasMusica, marcasMusica, marcasMusicaNoServidor, type MarcaMusica } from '@/lib/musica/marcadas'
@@ -152,7 +153,7 @@ export function LinhaUnica({ titulo, nome: nomeDoArtista, anoDeNascimento, itens
                             {rotuloDaFaixa} · {t(`tipo.${o.tipo}`)}
                             {o.nota > 0 && ` · ★ ${new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(o.nota)}`}
                         </p>
-                        {o.trailer && <a href={o.trailer} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-7 items-center text-[12px] font-bold underline underline-offset-2">▶ {t('trailer')}</a>}
+                        {o.trailer && <TrailerModal url={o.trailer} titulo={o.titulo} rotulo={t('trailer')} fechar={t('fecharTrailer')} className="inline-flex min-h-7 items-center text-[12px] font-bold underline underline-offset-2" />}
                     </div>
                     {marcar(t('jaVi'), o.titulo, obrasMarcadas[o.slug] === 'vi', () => marcarObra(o.slug, 'vi'))}
                     {segundo('＋', t('quero'), o.titulo, obrasMarcadas[o.slug] === 'quero', () => marcarObra(o.slug, 'quero'))}

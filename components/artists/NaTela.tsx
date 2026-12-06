@@ -4,6 +4,7 @@ import { useState, useSyncExternalStore } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
+import { TrailerModal } from '@/components/ui/TrailerModal'
 import { NOTA_DE_DESTAQUE, type ObraNaTela } from '@/lib/artists/naTela'
 import { alternarMarca, assinarMarcas, marcas as lerMarcas, marcasNoServidor, type Marca, type Marcas } from '@/lib/obras/marcadas'
 import { trackConteudoMarcado } from '@/lib/analytics'
@@ -89,7 +90,7 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
         <p className="flex flex-wrap gap-1.5">{o.plataformas.slice(0, 2).map(p => <span key={p} className="border border-current px-2 py-0.5 text-[11px] font-extrabold opacity-75">{p}</span>)}</p>
     )
     const trailer = (o: ObraNaTela) => o.trailer && (
-        <a href={o.trailer} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-10 items-center text-[12px] font-extrabold underline underline-offset-4">▶ {t('trailer')}</a>
+        <TrailerModal url={o.trailer} titulo={o.titulo} rotulo={t('trailer')} fechar={t('fecharTrailer')} className="inline-flex min-h-10 items-center text-[12px] font-extrabold underline underline-offset-4" />
     )
     const nota = (o: ObraNaTela) => (o.nota > 0 ? `★ ${o.nota.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}` : '')
 
