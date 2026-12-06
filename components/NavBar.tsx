@@ -230,7 +230,7 @@ const NavBar = ({
                 ref={navRef}
                 className={`fixed inset-x-0 z-320 mx-auto w-full max-w-[1440px] bg-background transition-[transform,translate,box-shadow] duration-200 motion-reduce:transition-none lg:translate-y-(--site-header-offset,0px) ${isScrolled ? 'shadow-[0_1px_0_var(--color-border)]' : ''} ${isHidden ? 'max-lg:-translate-y-full' : ''}`}
             >
-                {/* ── Mobile: logo, busca como campo e conta; abaixo, abas em pílulas e "Mais" ── */}
+                {/* ── Mobile: logo, busca como ícone e conta; abaixo, abas em pílulas e "Mais" ── */}
                 <div className="lg:hidden">
                     <div className="flex h-14 items-center gap-2 pl-4 pr-2">
                         <Link href={homeHref} className="flex shrink-0 items-center gap-1.5 text-foreground" aria-label={t('nav.home', { site: SITE_NAME })}>
@@ -240,11 +240,10 @@ const NavBar = ({
                         <button
                             type="button"
                             onClick={handleOpenSearch}
-                            className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-full border border-border-strong bg-surface px-3.5 text-left text-[14px] text-muted transition-colors hover:border-foreground"
+                            className="touch-target ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface"
                             aria-label={t('nav.search')}
                         >
-                            <Search className="h-4 w-4 shrink-0" />
-                            <span className="min-w-0 flex-1 truncate">{t('nav.searchShort')}</span>
+                            <Search className="h-5 w-5" />
                         </button>
                         <div className="flex h-11 w-11 shrink-0 items-center justify-center"><UserMenu /></div>
                     </div>
