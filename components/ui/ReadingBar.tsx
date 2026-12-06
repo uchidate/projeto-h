@@ -474,9 +474,10 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                     onClick={sharePage}
                     aria-label={shared ? t('shared') : t('share')}
                     style={{ top: 'calc(100% + var(--reading-bar-abas-h, 44px) + 10px)' }}
-                    className="absolute right-3 z-40 flex h-10 w-10 items-center justify-center rounded-full bg-white/80 text-neutral-900 shadow-md ring-1 ring-black/10 backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent dark:bg-black/55 dark:text-white dark:ring-white/20 dark:hover:bg-black/70"
+                    className="absolute right-3 z-40 flex h-9 items-center justify-center gap-1.5 rounded-full bg-white/80 pl-3 pr-3.5 text-[12px] font-semibold text-neutral-900 shadow-md ring-1 ring-black/10 backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent dark:bg-black/55 dark:text-white dark:ring-white/20 dark:hover:bg-black/70"
                 >
-                    {shared ? <Check size={17} /> : <Share2 size={17} />}
+                    {shared ? <Check size={15} aria-hidden /> : <Share2 size={15} aria-hidden />}
+                    <span>{shared ? tc('share.copied') : tc('share.label')}</span>
                 </button>
             </div>
         )}
