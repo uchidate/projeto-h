@@ -5,12 +5,14 @@ import { useEffect, useState, useCallback, useRef } from 'react'
 import type { ReactNode } from 'react'
 import Link from '@/components/i18n/LocalizedLink'
 import { useDestinoDoVoltar } from '@/components/navegacao/useDestinoDoVoltar'
-import { Check, ChevronLeft, Share2 } from 'lucide-react'
+import { Check, ChevronDown, ChevronLeft, Share2 } from 'lucide-react'
 import { CompartilharBotao } from '@/components/ui/CompartilharBotao'
 import { BarraAncorada } from '@/components/ui/BarraAncorada'
 
 interface Anchor { href: string; label: string }
 interface Passo { href: string; label: string }
+/** Páginas do mesmo nível (ex.: outros integrantes do grupo), para trocar sem voltar à lista. */
+interface Irmaos { grupo: string; itens: Passo[] }
 
 interface Props {
     backHref: string
@@ -30,12 +32,13 @@ interface Props {
      * … › nome) e as seções em abas. `caminho` traz os degraus acima da página, sem ela.
      */
     caminho?: Passo[]
+    irmaos?: Irmaos
 }
 
 /** Altura reservada no fluxo enquanto a barra fixa ainda não mediu a si mesma (evita salto de layout). */
 const ALTURA_INICIAL = 'var(--reading-bar-h, 96px)'
 
-export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular, caminho }: Props) {
+export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular, caminho, irmaos }: Props) {
     const fixa = !!caminho
     const tc = useTranslations('client')
     const t = useTranslations('client.readingBar')
@@ -44,6 +47,8 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
     const [visible, setVisible] = useState(fixa)
     const [activeAnchor, setActiveAnchor] = useState<string>('')
     const [shared, setShared] = useState(false)
+    const [painel, setPainel] = useState(false)
+    const temIrmaos = fixa && !!irmaos && irmaos.itens.length > 0
     const navRef = useRef<HTMLDivElement>(null)
     const barraRef = useRef<HTMLDivElement>(null)
 
@@ -151,6 +156,13 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
         setActiveAnchor(href)
     }
 
+    useEffect(() => {
+        if (!painel) return
+        const esc = (e: KeyboardEvent) => { if (e.key === 'Escape') setPainel(false) }
+        window.addEventListener('keydown', esc)
+        return () => window.removeEventListener('keydown', esc)
+    }, [painel])
+
     const sharePage = async () => {
         try {
             if (navigator.share) await navigator.share({ title, url: pageUrl })
@@ -242,6 +254,18 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
                     </label>
                 )}
 
+                {temIrmaos && (
+                    <button
+                        type="button"
+                        onClick={() => setPainel(v => !v)}
+                        aria-expanded={painel}
+                        aria-label={t('trocar')}
+                        className="touch-target flex min-w-(--tap-target-min) shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
+                    >
+                        <ChevronDown size={18} className={painel ? 'rotate-180' : ''} />
+                    </button>
+                )}
+
                 <button
                     type="button"
                     onClick={sharePage}
@@ -322,6 +346,20 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
                         )
                     })}
                 </div>
+            )}
+            {temIrmaos && painel && irmaos && (
+                <>
+                    <button type="button" tabIndex={-1} aria-label={tc('common.close')} onClick={() => setPainel(false)} className="pointer-events-auto fixed inset-0 -z-10 cursor-default bg-black/40" />
+                    <div className="pointer-events-auto absolute inset-x-0 top-full max-h-[60vh] overflow-y-auto rounded-b-2xl border-b border-border bg-background p-4 shadow-xl">
+                        <p className="mb-2 font-mono text-[11px] font-black uppercase tracking-widest text-muted">{t('outrosDoGrupo', { grupo: irmaos.grupo })}</p>
+                        <ul className="flex flex-wrap gap-2">
+                            {irmaos.itens.map(i => (
+                                <li key={i.href}><Link href={i.href} className="touch-target inline-flex items-center rounded-lg border border-border px-3 text-[13px] font-semibold hover:border-accent hover:text-accent">{i.label}</Link></li>
+                            ))}
+                        </ul>
+                        <Link href={backHref} className="mt-3 inline-flex text-[13px] font-bold underline underline-offset-2">{t('verTodos', { secao: backLabel })} →</Link>
+                    </div>
+                </>
             )}
         </div>
         </BarraAncorada>

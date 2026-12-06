@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from 'vitest'
-import { render, screen } from '@testing-library/react'
+import { render, screen, fireEvent } from '@testing-library/react'
 import { ReadingBar } from './ReadingBar'
 
 const base = { backHref: '/groups', backLabel: 'Grupos', title: 'BTS', pageUrl: 'https://x/bts', pageAnchors: [{ href: '#membros', label: 'Integrantes' }] }
@@ -20,5 +20,24 @@ describe('ReadingBar · onde estou', () => {
         render(<ReadingBar {...base} />)
         const bar = document.querySelector('[data-reading-bar]') as HTMLElement
         expect(bar.className).toContain('opacity-0')
+    })
+})
+
+describe('ReadingBar · irmãos', () => {
+    const irmaos = { grupo: 'BTS', itens: [{ href: '/artists/rm', label: 'RM' }, { href: '/artists/jin', label: 'Jin' }] }
+    const caminho = [{ href: '/', label: 'Início' }]
+
+    it('abre o painel com os outros do grupo e fecha com Esc', () => {
+        render(<ReadingBar {...base} caminho={caminho} irmaos={irmaos} />)
+        expect(screen.queryByRole('link', { name: 'RM' })).toBeNull()
+        fireEvent.click(screen.getByRole('button', { name: /Trocar|trocar|switch/i }))
+        expect(screen.getByRole('link', { name: 'RM' }).getAttribute('href')).toBe('/artists/rm')
+        fireEvent.keyDown(window, { key: 'Escape' })
+        expect(screen.queryByRole('link', { name: 'RM' })).toBeNull()
+    })
+
+    it('sem irmãos não há botão de troca', () => {
+        render(<ReadingBar {...base} caminho={caminho} />)
+        expect(screen.queryByRole('button', { name: /Trocar|trocar|switch/i })).toBeNull()
     })
 })

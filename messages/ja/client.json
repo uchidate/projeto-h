@@ -3,7 +3,10 @@
     "jumpToSection": "セクションへ移動",
     "shared": "リンクをコピーしました",
     "share": "ページを共有",
-    "back": "{label}に戻る"
+    "back": "{label}に戻る",
+    "trocar": "ページを切り替え",
+    "outrosDoGrupo": "{grupo}のほかのメンバー",
+    "verTodos": "すべて見る · {secao}"
   },
   "common": {
     "close": "閉じる",
