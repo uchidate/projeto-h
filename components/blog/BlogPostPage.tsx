@@ -394,7 +394,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                             className="wp-article-content oc-article-reading-column w-full [&_[id]]:scroll-mt-[calc(var(--site-sticky-top,92px)+var(--section-bar-h,44px)+20px)]"
                             style={primaryGroupColor ? { '--color-accent': primaryGroupColor } as React.CSSProperties : undefined}
                         >
-                            <BlogMobileReadMore semTrava slug={post.slug}>
+                            <BlogMobileReadMore slug={post.slug}>
                                 {structuredModel ? (
                                     <>
                                         <GutenbergArticleRenderer model={structuredModel} cardGrupo={cardGrupo} lojaMeio={lojaMeio} produtos={new Map(produtosNoTexto.map(p => [p.id, p]))} contextoProduto={`artigo:${post.slug}:produto`} />

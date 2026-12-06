@@ -6,7 +6,15 @@ import { interpretarRecentes, lerRecentesCru, pelaMetade, registrarLeitura, regi
 import { CHAVE_RETOMAR } from '@/lib/artists/retomar'
 import { podeGuardarHistorico } from '@/lib/consent'
 
-const corpo = () => document.querySelector<HTMLElement>('article.wp-article-content')
+/**
+ * O corpo do artigo. Com o "Leia mais" fechado, o `article` fica curto (o texto está cortado por
+ * altura máxima): mede-se o miolo, que mantém a altura inteira, ou o progresso marcaria 100% logo
+ * no corte.
+ */
+const corpo = () => {
+    const artigo = document.querySelector<HTMLElement>('article.wp-article-content')
+    return artigo?.querySelector<HTMLElement>('[data-leia-mais] > div') ?? artigo
+}
 
 /**
  * Na ficha ou matéria: guarda a visita no navegador para a faixa "Continue de onde parou". Na matéria,
