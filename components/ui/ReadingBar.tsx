@@ -6,7 +6,7 @@ import type { ReactNode } from 'react'
 import Link from '@/components/i18n/LocalizedLink'
 import { useDestinoDoVoltar } from '@/components/navegacao/useDestinoDoVoltar'
 import Image from 'next/image'
-import { Check, ChevronDown, ChevronLeft, ChevronRight, Share2 } from 'lucide-react'
+import { Check, ChevronDown, ChevronLeft, ChevronRight, Share2, X } from 'lucide-react'
 import { CompartilharBotao } from '@/components/ui/CompartilharBotao'
 import { BarraAncorada } from '@/components/ui/BarraAncorada'
 
@@ -313,7 +313,7 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                                 {rostos.map(r => <Image key={r} src={r} alt="" width={24} height={24} className="rounded-full object-cover object-top ring-2 ring-background" style={{ width: 24, height: 24 }} />)}
                             </span>
                         )}
-                        <ChevronDown size={16} className={`transition-transform ${painel ? 'rotate-180' : ''}`} />
+                        {painel ? <X size={16} aria-hidden /> : <ChevronDown size={16} aria-hidden />}
                         {!painelVisto && (
                             <span aria-hidden className="absolute -right-0.5 -top-0.5 flex h-2.5 w-2.5">
                                 <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-accent-a11y opacity-75" />
@@ -450,6 +450,9 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                             </>
                         )}
                         <Link href={backHref} className="mt-3 inline-flex text-[13px] font-bold underline underline-offset-2">{t('verTodos', { secao: backLabel })} →</Link>
+                        <button type="button" onClick={() => setPainel(false)} className="touch-target mt-4 flex w-full items-center justify-center gap-1.5 rounded-full border border-border-strong text-[13px] font-semibold text-foreground hover:border-foreground">
+                            <X size={14} aria-hidden /> {tc('common.close')}
+                        </button>
                     </div>
                 </>
             )}
