@@ -1,13 +1,34 @@
 'use client'
 
-import type { ComponentProps } from 'react'
-import { ReadingBar, type ItemVizinho } from '@/components/ui/ReadingBar'
+import { useMemo, useSyncExternalStore, type ComponentProps } from 'react'
+import { useTranslations } from 'next-intl'
+import { ReadingBar } from '@/components/ui/ReadingBar'
+import { interpretarRecentes, lerRecentesCru } from '@/lib/artists/recentes'
+import { escolherSugestoes, type Conexao } from '@/lib/artists/sugestoes'
 import { useVizinhanca } from './useVizinhanca'
 
-/** A barra "onde estou" da ficha de artista, com o anterior e o próximo da lista de onde a pessoa veio (se veio de uma). */
-export function ReadingBarDoArtista({ slug, ...barra }: { slug: string } & Omit<ComponentProps<typeof ReadingBar>, 'lista'>) {
+const nenhum = () => () => { /* os recentes só mudam em outra página */ }
+
+/**
+ * A barra "onde estou" da ficha de artista, com sugestões que explicam o motivo: quem tem conexão real com o
+ * artista (grupo, elenco) e o vizinho da lista de onde a pessoa veio, sem repetir o que ela já abriu.
+ */
+export function ReadingBarDoArtista({ slug, conexoes, ...barra }: { slug: string; conexoes: Conexao[] } & Omit<ComponentProps<typeof ReadingBar>, 'sugestoes'>) {
+    const t = useTranslations('client.readingBar')
     const v = useVizinhanca(slug)
-    const item = (i: { slug: string; nome: string; foto: string | null } | null | undefined): ItemVizinho | null => i ? { href: `/artists/${i.slug}`, nome: i.nome, foto: i.foto } : null
-    const lista = v ? { rotulo: v.rotulo, posicao: v.posicao, total: v.total, anterior: item(v.anterior), proximo: item(v.proximo) } : null
-    return <ReadingBar {...barra} lista={lista} />
+    const recentesCru = useSyncExternalStore(nenhum, lerRecentesCru, () => '')
+    const sugestoes = useMemo(() => {
+        const vistos = new Set(interpretarRecentes(recentesCru).map(r => r.slug))
+        const itens = escolherSugestoes({
+            atual: slug, conexoes, vizinhos: v, vistos,
+            textoProximo: () => t('proximoNaLista'),
+            textoAnterior: () => t('anteriorNaLista'),
+        }).map(s => ({ href: `/artists/${s.slug}`, nome: s.nome, foto: s.foto, texto: s.texto, motivo: s.motivo }))
+        return {
+            origem: v ? { rotulo: v.rotulo, href: v.href } : null,
+            proximo: v?.proximo ? { href: `/artists/${v.proximo.slug}`, nome: v.proximo.nome } : null,
+            itens,
+        }
+    }, [slug, conexoes, v, recentesCru, t])
+    return <ReadingBar {...barra} sugestoes={sugestoes} />
 }

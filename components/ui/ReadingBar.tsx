@@ -6,7 +6,6 @@ import type { ReactNode } from 'react'
 import Link from '@/components/i18n/LocalizedLink'
 import { useDestinoDoVoltar } from '@/components/navegacao/useDestinoDoVoltar'
 import Image from 'next/image'
-import { formatNumber } from '@/lib/i18n/format'
 import { Check, ChevronDown, ChevronLeft, ChevronRight, Share2 } from 'lucide-react'
 import { CompartilharBotao } from '@/components/ui/CompartilharBotao'
 import { BarraAncorada } from '@/components/ui/BarraAncorada'
@@ -16,13 +15,19 @@ interface Passo { href: string; label: string }
 /** Páginas do mesmo nível (ex.: outros integrantes do grupo), para trocar sem voltar à lista. */
 interface Irmaos { grupo: string; itens: Passo[] }
 
-/** Item vizinho numa lista de origem (a ficha foi aberta a partir dela). */
-export interface ItemVizinho { href: string; nome: string; foto: string | null }
-export interface ListaVizinha { rotulo: string; posicao: number; total: number; anterior?: ItemVizinho | null; proximo?: ItemVizinho | null }
+/** Quem sugerir na faixa de uma ficha e por quê: `texto` é o motivo, `motivo` serve para medir o clique. */
+export interface SugestaoDaFaixa { href: string; nome: string; foto: string | null; texto: string; motivo: string }
+export interface Sugestoes {
+    /** Lista de onde a pessoa veio, quando veio de uma. */
+    origem?: { rotulo: string; href: string } | null
+    /** Atalho › na barra: o próximo da lista de origem. */
+    proximo?: { href: string; nome: string } | null
+    itens: SugestaoDaFaixa[]
+}
 
 interface Props {
-    /** Ficha aberta a partir de uma lista: o anterior e o próximo dessa lista vão para o painel. */
-    lista?: ListaVizinha | null
+    /** Painel ⌄ da ficha: de onde a pessoa veio e quem ver em seguida, cada um com o motivo. */
+    sugestoes?: Sugestoes | null
     backHref: string
     backLabel: string
     tagLabel?: string
@@ -46,7 +51,7 @@ interface Props {
 /** Altura reservada no fluxo enquanto a barra fixa ainda não mediu a si mesma (evita salto de layout). */
 const ALTURA_INICIAL = 'var(--reading-bar-h, 96px)'
 
-export function ReadingBar({ lista, backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular, caminho, irmaos }: Props) {
+export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular, caminho, irmaos }: Props) {
     const fixa = !!caminho
     const tc = useTranslations('client')
     const t = useTranslations('client.readingBar')
@@ -56,7 +61,7 @@ export function ReadingBar({ lista, backHref, backLabel, tagLabel, tagColor, tag
     const [activeAnchor, setActiveAnchor] = useState<string>('')
     const [shared, setShared] = useState(false)
     const [painel, setPainel] = useState(false)
-    const temPainel = fixa && ((!!irmaos && irmaos.itens.length > 0) || !!lista)
+    const temPainel = fixa && ((!!irmaos && irmaos.itens.length > 0) || !!sugestoes?.itens.length)
     const navRef = useRef<HTMLDivElement>(null)
     const barraRef = useRef<HTMLDivElement>(null)
 
@@ -262,11 +267,11 @@ export function ReadingBar({ lista, backHref, backLabel, tagLabel, tagColor, tag
                     </label>
                 )}
 
-                {fixa && lista?.proximo && (
+                {fixa && sugestoes?.proximo && (
                     <Link
-                        href={lista.proximo.href}
+                        href={sugestoes.proximo.href}
                         data-posicao="proximo"
-                        aria-label={t('proximoArtista', { nome: lista.proximo.nome })}
+                        aria-label={t('proximoArtista', { nome: sugestoes.proximo.nome })}
                         className="touch-target flex min-w-(--tap-target-min) shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground"
                     >
                         <ChevronRight size={18} />
@@ -370,17 +375,25 @@ export function ReadingBar({ lista, backHref, backLabel, tagLabel, tagColor, tag
                 <>
                     <button type="button" tabIndex={-1} aria-label={tc('common.close')} onClick={() => setPainel(false)} className="pointer-events-auto fixed inset-0 -z-10 cursor-default bg-black/40" />
                     <div className="pointer-events-auto absolute inset-x-0 top-full max-h-[60vh] overflow-y-auto rounded-b-2xl border-b border-border bg-background p-4 shadow-xl">
-                        {lista && (
+                        {sugestoes && sugestoes.itens.length > 0 && (
                             <div className="mb-3 border-b border-border pb-3">
-                                <p className="mb-2 font-mono text-[11px] font-black uppercase tracking-widest text-muted">{t('daLista', { lista: lista.rotulo, n: formatNumber(lista.posicao), total: formatNumber(lista.total) })}</p>
-                                <div className="grid grid-cols-2 gap-2">
-                                    {([['anterior', lista.anterior, t('anterior')], ['proximo', lista.proximo, t('proximo')]] as const).map(([lado, v, rotulo]) => v ? (
-                                        <Link key={lado} href={v.href} data-posicao={lado} className="touch-target flex min-w-0 items-center gap-2 rounded-lg border border-border p-2 hover:border-accent">
-                                            {v.foto ? <Image src={v.foto} alt="" width={36} height={36} className="shrink-0 rounded-full object-cover object-top" style={{ width: 36, height: 36 }} /> : <span aria-hidden className="h-9 w-9 shrink-0 rounded-full bg-surface" />}
-                                            <span className="min-w-0"><span className="block font-mono text-[10px] font-black uppercase tracking-widest text-muted">{rotulo}</span><span className="block truncate text-[13px] font-semibold">{v.nome}</span></span>
-                                        </Link>
-                                    ) : <span key={lado} />)}
-                                </div>
+                                {sugestoes.origem && (
+                                    <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 font-mono text-[11px] font-black uppercase tracking-widest text-muted">
+                                        <span>{t('voceVeioDe', { lista: sugestoes.origem.rotulo })}</span>
+                                        <Link href={sugestoes.origem.href} className="font-bold normal-case tracking-normal underline underline-offset-2">{t('verLista')} →</Link>
+                                    </p>
+                                )}
+                                <ul className="flex flex-col gap-1.5">
+                                    {sugestoes.itens.map(v => (
+                                        <li key={v.href}>
+                                            <Link href={v.href} data-motivo={v.motivo} className="touch-target flex min-w-0 items-center gap-3 rounded-lg border border-border p-2 hover:border-accent">
+                                                {v.foto ? <Image src={v.foto} alt="" width={40} height={40} className="shrink-0 rounded-full object-cover object-top" style={{ width: 40, height: 40 }} /> : <span aria-hidden className="h-10 w-10 shrink-0 rounded-full bg-surface" />}
+                                                <span className="min-w-0"><span className="block truncate text-[14px] font-semibold">{v.nome}</span><span className="block truncate text-[12px] text-muted">{v.texto}</span></span>
+                                                <ChevronRight size={16} className="ml-auto shrink-0 text-muted" />
+                                            </Link>
+                                        </li>
+                                    ))}
+                                </ul>
                             </div>
                         )}
                         {irmaos && irmaos.itens.length > 0 && (

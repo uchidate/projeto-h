@@ -42,21 +42,29 @@ describe('ReadingBar · irmãos', () => {
     })
 })
 
-describe('ReadingBar · lista de origem', () => {
+describe('ReadingBar · sugestões', () => {
     const caminho = [{ href: '/', label: 'Início' }]
-    const item = (n: number) => ({ href: `/artists/a${n}`, nome: `Artista ${n}`, foto: null })
-    const lista = { rotulo: 'Em alta', posicao: 2, total: 3, anterior: item(1), proximo: item(3) }
+    const sugestoes = {
+        origem: { rotulo: 'Em alta', href: '/artists?aba=alta' },
+        proximo: { href: '/artists/a3', nome: 'Artista 3' },
+        itens: [
+            { href: '/artists/c1', nome: 'Conexão 1', foto: null, texto: 'Do grupo X', motivo: 'conexao' },
+            { href: '/artists/a3', nome: 'Artista 3', foto: null, texto: 'Próximo em Em alta', motivo: 'lista' },
+        ],
+    }
 
-    it('mostra a seta do próximo e, no painel, anterior e próximo com a posição na lista', () => {
-        render(<ReadingBar {...base} lista={lista} caminho={caminho} />)
-        expect(document.querySelector('a[data-posicao="proximo"][aria-label]')?.getAttribute('href')).toBe('/artists/a3')
+    it('mostra a seta do próximo e, no painel, de onde veio e cada sugestão com o motivo', () => {
+        render(<ReadingBar {...base} sugestoes={sugestoes} caminho={caminho} />)
+        expect(document.querySelector('a[aria-label][href="/artists/a3"]')).toBeTruthy()
         fireEvent.click(screen.getByRole('button', { name: /Trocar|trocar|switch/i }))
-        expect(document.querySelector('[data-posicao="anterior"]')?.getAttribute('href')).toBe('/artists/a1')
-        expect(document.querySelector('[data-posicao="proximo"]:not([aria-label])')?.getAttribute('href')).toBe('/artists/a3')
+        expect(screen.getByText('Do grupo X')).toBeTruthy()
+        expect(document.querySelector('[data-motivo="conexao"]')?.getAttribute('href')).toBe('/artists/c1')
+        expect(document.querySelector('[data-motivo="lista"]')?.getAttribute('href')).toBe('/artists/a3')
+        expect(document.querySelector('a[href="/artists?aba=alta"]')).toBeTruthy()
     })
 
-    it('sem lista de origem não há seta nem botão do painel', () => {
-        render(<ReadingBar {...base} lista={null} caminho={caminho} />)
+    it('sem sugestões não há seta nem botão do painel', () => {
+        render(<ReadingBar {...base} sugestoes={{ itens: [] }} caminho={caminho} />)
         expect(screen.queryByRole('button', { name: /Trocar|trocar|switch/i })).toBeNull()
     })
 })
