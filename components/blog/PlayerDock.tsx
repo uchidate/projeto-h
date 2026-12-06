@@ -97,7 +97,7 @@ export function PlayerDock({ titulo, pausado, capa, rotulo, numero, total, posic
             role="region"
             aria-label={t('region')}
             data-player-dock
-            className="oc-dock-in not-prose fixed bottom-[calc(var(--bottom-nav-h,0px)+8px)] left-2 right-2 z-[210] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[0_12px_40px_rgb(0_0_0/0.28)] lg:bottom-6 lg:left-6 lg:right-auto lg:w-[25rem]"
+            className="oc-dock-in not-prose fixed bottom-[calc(var(--ancora-h,0px)+8px)] left-2 right-2 z-[210] rounded-2xl border border-[var(--color-border)] bg-[var(--color-surface)] p-3 shadow-[0_12px_40px_rgb(0_0_0/0.28)] lg:bottom-[calc(var(--ancora-h,0px)+24px)] lg:left-6 lg:right-auto lg:w-[25rem]"
         >
             <div className="flex items-center gap-3">
                 <button type="button" onClick={onIr} aria-label={t('goTo', { title: titulo })} className="relative block h-14 w-14 shrink-0 overflow-hidden rounded-lg bg-[var(--color-border)] shadow-sm focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-accent)] max-lg:h-12 max-lg:w-12">
