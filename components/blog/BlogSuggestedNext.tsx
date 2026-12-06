@@ -175,7 +175,7 @@ export function BlogSuggestedNext({ candidatos, atual }: Props) {
             {flutuando && !fechado && (
                 <aside
                     aria-label="Sugestão de leitura"
-                    className="fixed inset-x-2 bottom-[calc(var(--bottom-nav-h,0px)+var(--ancora-h,0px)+8px)] z-200 animate-in slide-in-from-bottom-4 fade-in rounded-xl border border-border bg-surface shadow-[0_12px_40px_rgb(0_0_0/0.28)] duration-300 sm:left-auto sm:right-6 sm:w-[360px] lg:bottom-20"
+                    className="fixed inset-x-2 bottom-[calc(var(--ancora-h,0px)+8px)] z-200 animate-in slide-in-from-bottom-4 fade-in rounded-xl border border-border bg-surface shadow-[0_12px_40px_rgb(0_0_0/0.28)] duration-300 sm:left-auto sm:right-6 sm:w-[360px] lg:bottom-20"
                 >
                     <Link href={`/blog/${post.slug}`} className="group flex items-center gap-3 p-3 pr-10">
                         {image && (

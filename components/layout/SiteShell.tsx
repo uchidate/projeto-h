@@ -17,6 +17,7 @@ import { CookieBanner } from '@/components/consent/CookieBanner'
 import { NavegacaoDeListagem } from '@/components/layout/NavegacaoDeListagem'
 import { RolagemAoTopo } from '@/components/layout/RolagemAoTopo'
 import { RastroDeNavegacao } from '@/components/navegacao/RastroDeNavegacao'
+import { AlturaDaAncora } from '@/components/layout/AlturaDaAncora'
 import { RastreioDeRecirculacao } from '@/components/analytics/RastreioDeRecirculacao'
 import { SinalDeHumano } from '@/components/analytics/SinalDeHumano'
 import { SinalDeRobo } from '@/components/analytics/SinalDeRobo'
@@ -242,6 +243,7 @@ export async function SiteShell({ locale, children }: { locale: Locale; children
                 <NavegacaoDeListagem />
                 <RolagemAoTopo />
                 <RastroDeNavegacao />
+                <AlturaDaAncora />
                 <RastreioDeRecirculacao />
             <SinalDeHumano />
             <SinalDeRobo />

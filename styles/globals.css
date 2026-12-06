@@ -373,7 +373,6 @@
     /* Alturas fixas para cálculo de offsets sticky */
     --ticker-h: 40px;
     --nav-h: 52px;
-    --bottom-nav-h: 62px;
     /* Mobile: barra principal de 56px (h-14) + faixa de navegação de 44px (h-11, borda inclusa).
        Deve coincidir com a altura renderizada antes da hidratação; usar só
        --nav-h aqui deslocava todo o <main> em ~41px quando o ResizeObserver
@@ -2661,7 +2660,7 @@ html[data-consent-pendente] ins.adsbygoogle[data-vignette-loaded] {
 @media (prefers-reduced-motion: reduce) { .oc-dock-in { animation: none; } }
 
 /* Mini player aberto: o botão de voltar ao topo sobe para não ficar atrás dele. */
-html[data-player-dock] .oc-back-to-top { bottom: calc(var(--bottom-nav-h, 62px) + 88px); }
+html[data-player-dock] .oc-back-to-top { bottom: calc(var(--ancora-h, 0px) + 88px); }
 @media (min-width: 1024px) { html[data-player-dock] .oc-back-to-top { bottom: 6.5rem; } }
 
 /* Faixa que está tocando: destaque no cartão e equalizador na barra fixa (PlayerDock). */
