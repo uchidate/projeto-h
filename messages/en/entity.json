@@ -640,5 +640,8 @@
     "featuredTitle": "Dishes you need to know",
     "featuredDidYouKnow": "Did you know?",
     "featuredSee": "See the dish"
+  },
+  "suggestions": {
+    "fromGroup": "From the group {grupo}"
   }
 }

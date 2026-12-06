@@ -640,5 +640,8 @@
     "featuredTitle": "まず知っておきたい料理",
     "featuredDidYouKnow": "知っていましたか？",
     "featuredSee": "料理を見る"
+  },
+  "suggestions": {
+    "fromGroup": "グループ: {grupo}"
   }
 }

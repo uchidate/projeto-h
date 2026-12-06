@@ -6,7 +6,6 @@ import type { ReactNode } from 'react'
 import Link from '@/components/i18n/LocalizedLink'
 import { useDestinoDoVoltar } from '@/components/navegacao/useDestinoDoVoltar'
 import Image from 'next/image'
-import { formatNumber } from '@/lib/i18n/format'
 import { Check, ChevronDown, ChevronLeft, ChevronRight, Share2 } from 'lucide-react'
 import { CompartilharBotao } from '@/components/ui/CompartilharBotao'
 import { BarraAncorada } from '@/components/ui/BarraAncorada'
@@ -16,13 +15,19 @@ interface Passo { href: string; label: string }
 /** Páginas do mesmo nível (ex.: outros integrantes do grupo), para trocar sem voltar à lista. */
 interface Irmaos { grupo: string; itens: Passo[] }
 
-/** Item vizinho numa lista de origem (a ficha foi aberta a partir dela). */
-export interface ItemVizinho { href: string; nome: string; foto: string | null }
-export interface ListaVizinha { rotulo: string; posicao: number; total: number; anterior?: ItemVizinho | null; proximo?: ItemVizinho | null }
+/** Quem sugerir na faixa de uma ficha e por quê: `texto` é o motivo, `motivo` serve para medir o clique. */
+export interface SugestaoDaFaixa { href: string; nome: string; foto: string | null; texto: string; motivo: string; papel?: string | null }
+export interface Sugestoes {
+    /** Lista de onde a pessoa veio, quando veio de uma. */
+    origem?: { rotulo: string; href: string } | null
+    /** Atalho › na barra: o próximo da lista de origem. */
+    proximo?: { href: string; nome: string } | null
+    itens: SugestaoDaFaixa[]
+}
 
 interface Props {
-    /** Ficha aberta a partir de uma lista: o anterior e o próximo dessa lista vão para o painel. */
-    lista?: ListaVizinha | null
+    /** Painel ⌄ da ficha: de onde a pessoa veio e quem ver em seguida, cada um com o motivo. */
+    sugestoes?: Sugestoes | null
     backHref: string
     backLabel: string
     tagLabel?: string
@@ -46,7 +51,7 @@ interface Props {
 /** Altura reservada no fluxo enquanto a barra fixa ainda não mediu a si mesma (evita salto de layout). */
 const ALTURA_INICIAL = 'var(--reading-bar-h, 96px)'
 
-export function ReadingBar({ lista, backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular, caminho, irmaos }: Props) {
+export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular, caminho, irmaos }: Props) {
     const fixa = !!caminho
     const tc = useTranslations('client')
     const t = useTranslations('client.readingBar')
@@ -56,7 +61,9 @@ export function ReadingBar({ lista, backHref, backLabel, tagLabel, tagColor, tag
     const [activeAnchor, setActiveAnchor] = useState<string>('')
     const [shared, setShared] = useState(false)
     const [painel, setPainel] = useState(false)
-    const temPainel = fixa && ((!!irmaos && irmaos.itens.length > 0) || !!lista)
+    const destaque = sugestoes?.itens.find(i => i.href === sugestoes.proximo?.href) ?? sugestoes?.itens[0]
+    const carrossel = (sugestoes?.itens ?? []).filter(i => i !== destaque && i.motivo === 'conexao')
+    const temPainel = fixa && ((!!irmaos && irmaos.itens.length > 0) || !!sugestoes?.itens.length)
     const navRef = useRef<HTMLDivElement>(null)
     const barraRef = useRef<HTMLDivElement>(null)
 
@@ -262,11 +269,11 @@ export function ReadingBar({ lista, backHref, backLabel, tagLabel, tagColor, tag
                     </label>
                 )}
 
-                {fixa && lista?.proximo && (
+                {fixa && sugestoes?.proximo && (
                     <Link
-                        href={lista.proximo.href}
+                        href={sugestoes.proximo.href}
                         data-posicao="proximo"
-                        aria-label={t('proximoArtista', { nome: lista.proximo.nome })}
+                        aria-label={t('proximoArtista', { nome: sugestoes.proximo.nome })}
                         className="touch-target flex min-w-(--tap-target-min) shrink-0 items-center justify-center rounded-full text-muted transition-colors hover:bg-surface hover:text-foreground"
                     >
                         <ChevronRight size={18} />
@@ -370,17 +377,35 @@ export function ReadingBar({ lista, backHref, backLabel, tagLabel, tagColor, tag
                 <>
                     <button type="button" tabIndex={-1} aria-label={tc('common.close')} onClick={() => setPainel(false)} className="pointer-events-auto fixed inset-0 -z-10 cursor-default bg-black/40" />
                     <div className="pointer-events-auto absolute inset-x-0 top-full max-h-[60vh] overflow-y-auto rounded-b-2xl border-b border-border bg-background p-4 shadow-xl">
-                        {lista && (
-                            <div className="mb-3 border-b border-border pb-3">
-                                <p className="mb-2 font-mono text-[11px] font-black uppercase tracking-widest text-muted">{t('daLista', { lista: lista.rotulo, n: formatNumber(lista.posicao), total: formatNumber(lista.total) })}</p>
-                                <div className="grid grid-cols-2 gap-2">
-                                    {([['anterior', lista.anterior, t('anterior')], ['proximo', lista.proximo, t('proximo')]] as const).map(([lado, v, rotulo]) => v ? (
-                                        <Link key={lado} href={v.href} data-posicao={lado} className="touch-target flex min-w-0 items-center gap-2 rounded-lg border border-border p-2 hover:border-accent">
-                                            {v.foto ? <Image src={v.foto} alt="" width={36} height={36} className="shrink-0 rounded-full object-cover object-top" style={{ width: 36, height: 36 }} /> : <span aria-hidden className="h-9 w-9 shrink-0 rounded-full bg-surface" />}
-                                            <span className="min-w-0"><span className="block font-mono text-[10px] font-black uppercase tracking-widest text-muted">{rotulo}</span><span className="block truncate text-[13px] font-semibold">{v.nome}</span></span>
-                                        </Link>
-                                    ) : <span key={lado} />)}
-                                </div>
+                        {sugestoes && destaque && (
+                            <div className="mb-4">
+                                <p className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-black uppercase tracking-[0.14em] text-muted">
+                                    <span className="min-w-0 truncate">{sugestoes.origem ? `${t('proximoNaLista')} · ${sugestoes.origem.rotulo}` : destaque.texto}</span>
+                                    {sugestoes.origem && <Link href={sugestoes.origem.href} className="shrink-0 font-sans text-[12px] font-semibold normal-case tracking-normal text-foreground underline underline-offset-2">{t('verLista')} →</Link>}
+                                </p>
+                                <Link href={destaque.href} data-motivo={destaque.motivo} className="group mt-2.5 flex items-center gap-3.5 rounded-2xl border border-accent/30 bg-accent/10 p-3 transition-colors hover:border-accent">
+                                    {destaque.foto ? <Image src={destaque.foto} alt="" width={64} height={64} className="shrink-0 rounded-full object-cover object-top ring-2 ring-background" style={{ width: 64, height: 64 }} /> : <span aria-hidden className="h-16 w-16 shrink-0 rounded-full bg-surface ring-2 ring-background" />}
+                                    <span className="min-w-0">
+                                        <span className="block truncate font-[family-name:var(--font-playfair)] text-[20px] font-semibold leading-tight">{destaque.nome}</span>
+                                        {destaque.papel && <span className="mt-0.5 block truncate text-[12.5px] text-muted">{destaque.papel}</span>}
+                                    </span>
+                                    <span aria-hidden className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-a11y text-white transition-transform group-hover:translate-x-0.5"><ChevronRight size={18} /></span>
+                                </Link>
+                                {carrossel.length > 0 && (
+                                    <>
+                                        <p className="mt-4 font-mono text-[10.5px] font-black uppercase tracking-[0.14em] text-muted">{sugestoes.origem ? carrossel[0].texto : t('tambem')}</p>
+                                        <ul className="-mx-4 mt-2.5 flex gap-3.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+                                            {carrossel.map(v => (
+                                                <li key={v.href} className="w-[64px] shrink-0">
+                                                    <Link href={v.href} data-motivo={v.motivo} className="block text-center">
+                                                        {v.foto ? <Image src={v.foto} alt="" width={56} height={56} className="mx-auto rounded-full object-cover object-top ring-2 ring-background outline outline-1 outline-border" style={{ width: 56, height: 56 }} /> : <span aria-hidden className="mx-auto block h-14 w-14 rounded-full bg-surface" />}
+                                                        <span className="mt-1.5 block text-[11.5px] font-semibold leading-tight [overflow-wrap:anywhere] line-clamp-2">{v.nome}</span>
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </>
+                                )}
                             </div>
                         )}
                         {irmaos && irmaos.itens.length > 0 && (

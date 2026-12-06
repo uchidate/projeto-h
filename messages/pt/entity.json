@@ -640,5 +640,8 @@
     "featuredTitle": "Pratos que você precisa conhecer",
     "featuredDidYouKnow": "Você sabia?",
     "featuredSee": "Ver o prato"
+  },
+  "suggestions": {
+    "fromGroup": "Do grupo {grupo}"
   }
 }

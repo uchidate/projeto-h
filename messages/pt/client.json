@@ -7,10 +7,12 @@
     "trocar": "Trocar de página",
     "outrosDoGrupo": "Outros integrantes de {grupo}",
     "verTodos": "Ver todos · {secao}",
-    "daLista": "{lista} · {n} de {total}",
-    "anterior": "Anterior",
-    "proximo": "Próximo",
-    "proximoArtista": "Próximo artista: {nome}"
+    "proximoArtista": "Próximo artista: {nome}",
+    "voceVeioDe": "Você veio de · {lista}",
+    "verLista": "Ver lista",
+    "proximoNaLista": "Próximo na lista",
+    "anteriorNaLista": "Anterior na lista",
+    "tambem": "Também para ver"
   },
   "common": {
     "close": "Fechar",

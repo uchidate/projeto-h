@@ -102,9 +102,14 @@ export function ArtistDetailPage({
 
     // Os relacionados vêm dos integrantes do grupo quando há grupo (ArtistRoute); sem grupo são de outro critério.
     const grupoDeReferencia = groups.find(g => g.acf?.active !== false) ?? groups[0]
-    const irmaosDoGrupo = grupoDeReferencia
-        ? { grupo: stripHtml(grupoDeReferencia.title.rendered), itens: relatedArtists.filter(r => r.id !== artist.id).map(r => ({ href: href('artist', { slug: r.slug }, locale), label: stripHtml(r.title.rendered) })) }
-        : undefined
+    const conexoes = grupoDeReferencia
+        ? relatedArtists.filter(r => r.id !== artist.id).map(r => ({
+            slug: r.slug,
+            nome: stripHtml(r.title.rendered),
+            foto: getWPImage(r._embedded, r.featured_image_url)?.src ?? null,
+            texto: tEntity('suggestions.fromGroup', { grupo: stripHtml(grupoDeReferencia.title.rendered) }),
+        }))
+        : []
     const primaryGroupName = groups.length > 0 ? stripHtml(groups[0].title.rendered) : null
     const agencyName = agency ? stripHtml(agency.title.rendered) : null
     const latestChapter = hasStoryChapters ? storyChapters[storyChapters.length - 1] : null
@@ -287,7 +292,7 @@ export function ArtistDetailPage({
             }} />
 
 
-            <ReadingBarDoArtista slug={artist.slug} backHref={href('artists', undefined, locale)} backLabel={tEntity('breadcrumb.artists')} tagLabel={roleLabels[0]} title={name} pageUrl={artistUrl} pageAnchors={abasDaBarra.map(a => ({ href: a.href, label: a.quantos ? `${a.label} (${a.quantos})` : a.label }))} irmaos={irmaosDoGrupo} caminho={[{ href: href('home', undefined, locale), label: tEntity('breadcrumb.home') }, { href: href('artists', undefined, locale), label: tEntity('breadcrumb.artists') }, ...(groups[0] ? [{ href: href('group', { slug: groups[0].slug }, locale), label: primaryGroupName ?? '' }] : [])]} />
+            <ReadingBarDoArtista slug={artist.slug} conexoes={conexoes} backHref={href('artists', undefined, locale)} backLabel={tEntity('breadcrumb.artists')} tagLabel={roleLabels[0]} title={name} pageUrl={artistUrl} pageAnchors={abasDaBarra.map(a => ({ href: a.href, label: a.quantos ? `${a.label} (${a.quantos})` : a.label }))} caminho={[{ href: href('home', undefined, locale), label: tEntity('breadcrumb.home') }, { href: href('artists', undefined, locale), label: tEntity('breadcrumb.artists') }, ...(groups[0] ? [{ href: href('group', { slug: groups[0].slug }, locale), label: primaryGroupName ?? '' }] : [])]} />
 
             <RegistrarVisita item={{ slug: artist.slug, nome: name, foto: image?.src ?? null, papel: roleLabels[0] ?? null }} />
             <div hidden data-variante="artista-c" />

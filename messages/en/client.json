@@ -7,10 +7,12 @@
     "trocar": "Switch page",
     "outrosDoGrupo": "Other members of {grupo}",
     "verTodos": "See all · {secao}",
-    "daLista": "{lista} · {n} of {total}",
-    "anterior": "Previous",
-    "proximo": "Next",
-    "proximoArtista": "Next artist: {nome}"
+    "proximoArtista": "Next artist: {nome}",
+    "voceVeioDe": "You came from · {lista}",
+    "verLista": "See list",
+    "proximoNaLista": "Next in the list",
+    "anteriorNaLista": "Previous in the list",
+    "tambem": "Also worth a look"
   },
   "common": {
     "close": "Close",

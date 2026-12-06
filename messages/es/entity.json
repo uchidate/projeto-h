@@ -640,5 +640,8 @@
     "featuredTitle": "Platos que tienes que conocer",
     "featuredDidYouKnow": "¿Sabías que?",
     "featuredSee": "Ver el plato"
+  },
+  "suggestions": {
+    "fromGroup": "Del grupo {grupo}"
   }
 }
