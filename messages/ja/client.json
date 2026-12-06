@@ -6,7 +6,11 @@
     "back": "{label}に戻る",
     "trocar": "ページを切り替え",
     "outrosDoGrupo": "{grupo}のほかのメンバー",
-    "verTodos": "すべて見る · {secao}"
+    "verTodos": "すべて見る · {secao}",
+    "daLista": "{lista} · {n}/{total}",
+    "anterior": "前へ",
+    "proximo": "次へ",
+    "proximoArtista": "次のアーティスト: {nome}"
   },
   "common": {
     "close": "閉じる",

@@ -6,7 +6,11 @@
     "back": "Volver a {label}",
     "trocar": "Cambiar de página",
     "outrosDoGrupo": "Otros integrantes de {grupo}",
-    "verTodos": "Ver todos · {secao}"
+    "verTodos": "Ver todos · {secao}",
+    "daLista": "{lista} · {n} de {total}",
+    "anterior": "Anterior",
+    "proximo": "Siguiente",
+    "proximoArtista": "Siguiente artista: {nome}"
   },
   "common": {
     "close": "Cerrar",
