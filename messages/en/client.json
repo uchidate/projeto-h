@@ -3,7 +3,10 @@
     "jumpToSection": "Jump to section",
     "shared": "Link copied",
     "share": "Share page",
-    "back": "Back to {label}"
+    "back": "Back to {label}",
+    "trocar": "Switch page",
+    "outrosDoGrupo": "Other members of {grupo}",
+    "verTodos": "See all · {secao}"
   },
   "common": {
     "close": "Close",

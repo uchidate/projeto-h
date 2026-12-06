@@ -3,7 +3,10 @@
     "jumpToSection": "Ir para seção",
     "shared": "Link compartilhado",
     "share": "Compartilhar página",
-    "back": "Voltar para {label}"
+    "back": "Voltar para {label}",
+    "trocar": "Trocar de página",
+    "outrosDoGrupo": "Outros integrantes de {grupo}",
+    "verTodos": "Ver todos · {secao}"
   },
   "common": {
     "close": "Fechar",
