@@ -16,7 +16,7 @@ interface Passo { href: string; label: string }
 interface Irmaos { grupo: string; itens: Passo[] }
 
 /** Quem sugerir na faixa de uma ficha e por quê: `texto` é o motivo, `motivo` serve para medir o clique. */
-export interface SugestaoDaFaixa { href: string; nome: string; foto: string | null; texto: string; motivo: string }
+export interface SugestaoDaFaixa { href: string; nome: string; foto: string | null; texto: string; motivo: string; papel?: string | null }
 export interface Sugestoes {
     /** Lista de onde a pessoa veio, quando veio de uma. */
     origem?: { rotulo: string; href: string } | null
@@ -61,6 +61,8 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
     const [activeAnchor, setActiveAnchor] = useState<string>('')
     const [shared, setShared] = useState(false)
     const [painel, setPainel] = useState(false)
+    const destaque = sugestoes?.itens.find(i => i.href === sugestoes.proximo?.href) ?? sugestoes?.itens[0]
+    const carrossel = (sugestoes?.itens ?? []).filter(i => i !== destaque && i.motivo === 'conexao')
     const temPainel = fixa && ((!!irmaos && irmaos.itens.length > 0) || !!sugestoes?.itens.length)
     const navRef = useRef<HTMLDivElement>(null)
     const barraRef = useRef<HTMLDivElement>(null)
@@ -375,25 +377,35 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                 <>
                     <button type="button" tabIndex={-1} aria-label={tc('common.close')} onClick={() => setPainel(false)} className="pointer-events-auto fixed inset-0 -z-10 cursor-default bg-black/40" />
                     <div className="pointer-events-auto absolute inset-x-0 top-full max-h-[60vh] overflow-y-auto rounded-b-2xl border-b border-border bg-background p-4 shadow-xl">
-                        {sugestoes && sugestoes.itens.length > 0 && (
-                            <div className="mb-3 border-b border-border pb-3">
-                                {sugestoes.origem && (
-                                    <p className="mb-2 flex flex-wrap items-baseline justify-between gap-x-3 font-mono text-[11px] font-black uppercase tracking-widest text-muted">
-                                        <span>{t('voceVeioDe', { lista: sugestoes.origem.rotulo })}</span>
-                                        <Link href={sugestoes.origem.href} className="font-bold normal-case tracking-normal underline underline-offset-2">{t('verLista')} →</Link>
-                                    </p>
+                        {sugestoes && destaque && (
+                            <div className="mb-4">
+                                <p className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-black uppercase tracking-[0.14em] text-muted">
+                                    <span className="min-w-0 truncate">{sugestoes.origem ? `${t('proximoNaLista')} · ${sugestoes.origem.rotulo}` : destaque.texto}</span>
+                                    {sugestoes.origem && <Link href={sugestoes.origem.href} className="shrink-0 font-sans text-[12px] font-semibold normal-case tracking-normal text-foreground underline underline-offset-2">{t('verLista')} →</Link>}
+                                </p>
+                                <Link href={destaque.href} data-motivo={destaque.motivo} className="group mt-2.5 flex items-center gap-3.5 rounded-2xl border border-accent/30 bg-accent/10 p-3 transition-colors hover:border-accent">
+                                    {destaque.foto ? <Image src={destaque.foto} alt="" width={64} height={64} className="shrink-0 rounded-full object-cover object-top ring-2 ring-background" style={{ width: 64, height: 64 }} /> : <span aria-hidden className="h-16 w-16 shrink-0 rounded-full bg-surface ring-2 ring-background" />}
+                                    <span className="min-w-0">
+                                        <span className="block truncate font-[family-name:var(--font-playfair)] text-[20px] font-semibold leading-tight">{destaque.nome}</span>
+                                        {destaque.papel && <span className="mt-0.5 block truncate text-[12.5px] text-muted">{destaque.papel}</span>}
+                                    </span>
+                                    <span aria-hidden className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-a11y text-white transition-transform group-hover:translate-x-0.5"><ChevronRight size={18} /></span>
+                                </Link>
+                                {carrossel.length > 0 && (
+                                    <>
+                                        <p className="mt-4 font-mono text-[10.5px] font-black uppercase tracking-[0.14em] text-muted">{sugestoes.origem ? carrossel[0].texto : t('tambem')}</p>
+                                        <ul className="-mx-4 mt-2.5 flex gap-3.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
+                                            {carrossel.map(v => (
+                                                <li key={v.href} className="w-[64px] shrink-0">
+                                                    <Link href={v.href} data-motivo={v.motivo} className="block text-center">
+                                                        {v.foto ? <Image src={v.foto} alt="" width={56} height={56} className="mx-auto rounded-full object-cover object-top ring-2 ring-background outline outline-1 outline-border" style={{ width: 56, height: 56 }} /> : <span aria-hidden className="mx-auto block h-14 w-14 rounded-full bg-surface" />}
+                                                        <span className="mt-1.5 block text-[11.5px] font-semibold leading-tight [overflow-wrap:anywhere] line-clamp-2">{v.nome}</span>
+                                                    </Link>
+                                                </li>
+                                            ))}
+                                        </ul>
+                                    </>
                                 )}
-                                <ul className="flex flex-col gap-1.5">
-                                    {sugestoes.itens.map(v => (
-                                        <li key={v.href}>
-                                            <Link href={v.href} data-motivo={v.motivo} className="touch-target flex min-w-0 items-center gap-3 rounded-lg border border-border p-2 hover:border-accent">
-                                                {v.foto ? <Image src={v.foto} alt="" width={40} height={40} className="shrink-0 rounded-full object-cover object-top" style={{ width: 40, height: 40 }} /> : <span aria-hidden className="h-10 w-10 shrink-0 rounded-full bg-surface" />}
-                                                <span className="min-w-0"><span className="block truncate text-[14px] font-semibold">{v.nome}</span><span className="block truncate text-[12px] text-muted">{v.texto}</span></span>
-                                                <ChevronRight size={16} className="ml-auto shrink-0 text-muted" />
-                                            </Link>
-                                        </li>
-                                    ))}
-                                </ul>
                             </div>
                         )}
                         {irmaos && irmaos.itens.length > 0 && (

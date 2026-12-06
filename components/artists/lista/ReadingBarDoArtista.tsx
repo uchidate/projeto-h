@@ -23,7 +23,8 @@ export function ReadingBarDoArtista({ slug, conexoes, ...barra }: { slug: string
             atual: slug, conexoes, vizinhos: v, vistos,
             textoProximo: () => t('proximoNaLista'),
             textoAnterior: () => t('anteriorNaLista'),
-        }).map(s => ({ href: `/artists/${s.slug}`, nome: s.nome, foto: s.foto, texto: s.texto, motivo: s.motivo }))
+            max: 9,
+        }).map(s => ({ href: `/artists/${s.slug}`, nome: s.nome, foto: s.foto, papel: s.papel, texto: s.texto, motivo: s.motivo }))
         return {
             origem: v ? { rotulo: v.rotulo, href: v.href } : null,
             proximo: v?.proximo ? { href: `/artists/${v.proximo.slug}`, nome: v.proximo.nome } : null,

@@ -7,6 +7,8 @@ export interface Sugestao {
     foto: string | null
     /** Frase factual curta ("Do grupo BTS", "Próximo em Em alta"). */
     texto: string
+    /** Quem é, quando se sabe ("Cantora"). */
+    papel?: string | null
     /** Para medir o clique por motivo (Umami). */
     motivo: 'conexao' | 'lista'
 }
@@ -31,8 +33,8 @@ interface Entrada {
  */
 export function escolherSugestoes({ atual, conexoes, vizinhos, vistos, textoProximo, textoAnterior, max = 4 }: Entrada): Sugestao[] {
     const con = (c: Conexao): Sugestao => ({ ...c, motivo: 'conexao' })
-    const lista = (i: { slug: string; nome: string; foto: string | null } | null | undefined, texto: string): Sugestao[] =>
-        i ? [{ slug: i.slug, nome: i.nome, foto: i.foto, texto, motivo: 'lista' }] : []
+    const lista = (i: { slug: string; nome: string; foto: string | null; papel?: string | null } | null | undefined, texto: string): Sugestao[] =>
+        i ? [{ slug: i.slug, nome: i.nome, foto: i.foto, papel: i.papel ?? null, texto, motivo: 'lista' }] : []
     const novas = conexoes.filter(c => c.slug !== atual && !vistos.has(c.slug))
     const velhas = conexoes.filter(c => c.slug !== atual && vistos.has(c.slug))
     const ordem: Sugestao[] = [

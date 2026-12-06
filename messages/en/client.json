@@ -11,7 +11,8 @@
     "voceVeioDe": "You came from · {lista}",
     "verLista": "See list",
     "proximoNaLista": "Next in the list",
-    "anteriorNaLista": "Previous in the list"
+    "anteriorNaLista": "Previous in the list",
+    "tambem": "Also worth a look"
   },
   "common": {
     "close": "Close",
