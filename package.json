@@ -102,7 +102,8 @@
     },
     "@tailwindcss/typography": {
       "postcss-selector-parser": "7.1.7"
-    }
+    },
+    "cross-spawn": "^7.1.0"
   },
   "allowScripts": {
     "@sentry/cli@2.58.6": true,
