@@ -102,9 +102,6 @@ export function ArtistDetailPage({
 
     // Os relacionados vêm dos integrantes do grupo quando há grupo (ArtistRoute); sem grupo são de outro critério.
     const grupoDeReferencia = groups.find(g => g.acf?.active !== false) ?? groups[0]
-    const irmaosDoGrupo = grupoDeReferencia
-        ? { grupo: stripHtml(grupoDeReferencia.title.rendered), itens: relatedArtists.filter(r => r.id !== artist.id).map(r => ({ href: href('artist', { slug: r.slug }, locale), label: stripHtml(r.title.rendered) })) }
-        : undefined
     const conexoes = grupoDeReferencia
         ? relatedArtists.filter(r => r.id !== artist.id).map(r => ({
             slug: r.slug,
