@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 import { useEffect, useState, useCallback, useRef } from 'react'
 import type { ReactNode } from 'react'
 import Link from '@/components/i18n/LocalizedLink'
+import { useDestinoDoVoltar } from '@/components/navegacao/useDestinoDoVoltar'
 import { Check, ChevronLeft, Share2 } from 'lucide-react'
 import { CompartilharBotao } from '@/components/ui/CompartilharBotao'
 import { BarraAncorada } from '@/components/ui/BarraAncorada'
@@ -28,6 +29,7 @@ interface Props {
 export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular }: Props) {
     const tc = useTranslations('client')
     const t = useTranslations('client.readingBar')
+    const { rotulo: rotuloDoVoltar, aoClicar: aoVoltar } = useDestinoDoVoltar(backLabel)
     const [progress, setProgress] = useState(0)
     const [visible, setVisible] = useState(false)
     const [activeAnchor, setActiveAnchor] = useState<string>('')
@@ -161,16 +163,21 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
 
             {/* Mobile/tablet: contexto, seção e compartilhamento em uma faixa. */}
             <div className="page-wrap flex touch-target w-full min-w-0 items-center gap-2 lg:hidden">
+                {/* O "‹" diz para onde leva: a página de onde a pessoa veio (volta ao ponto exato, com
+                    rolagem e filtros), ou a lista da seção quando ela chegou direto, por busca ou link. */}
                 <Link
                     href={backHref}
-                    // Sem seletor de seção, o título ocupa a faixa e o compartilhar fica no canto direito;
-                    // com seletor, o título encolhe e o seletor toma o espaço do meio.
-                    className={`touch-target flex min-w-0 items-center gap-1 text-[13px] font-bold text-foreground transition-colors hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent ${guiaCelular ? 'shrink-0' : hasAnchors ? 'max-w-[40%] shrink-0' : 'flex-1'}`}
-                    aria-label={tc('readingBar.back', { label: backLabel })}
+                    onClick={aoVoltar}
+                    className={`touch-target flex min-w-0 items-center gap-1 text-[13px] font-bold text-foreground transition-colors hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent ${guiaCelular ? 'shrink-0' : 'max-w-[40%] shrink-0'}`}
+                    aria-label={tc('readingBar.back', { label: rotuloDoVoltar })}
                 >
                     <ChevronLeft className="shrink-0" size={16} />
-                    {!guiaCelular && <span className="min-w-0 truncate">{title}</span>}
+                    {!guiaCelular && <span className="min-w-0 truncate">{rotuloDoVoltar}</span>}
                 </Link>
+
+                {!guiaCelular && !hasAnchors && (
+                    <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-muted">{title}</span>
+                )}
 
                 {guiaCelular}
 
@@ -202,10 +209,11 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
             <div className="page-wrap hidden touch-target w-full min-w-0 items-center gap-3 lg:flex">
                 <Link
                     href={backHref}
+                    onClick={aoVoltar}
                     className="touch-target flex shrink-0 items-center gap-1 font-mono text-[11px] font-bold text-muted transition-colors hover:text-foreground"
                 >
                     <ChevronLeft size={13} />
-                    <span className="hidden sm:inline">{backLabel}</span>
+                    <span className="hidden max-w-[16rem] truncate sm:inline">{rotuloDoVoltar}</span>
                 </Link>
 
                 {tagLabel && (

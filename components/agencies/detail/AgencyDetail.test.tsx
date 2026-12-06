@@ -10,7 +10,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest'
 import type { WPAgency, WPArtist, WPGroup } from '@/lib/wordpress/types'
 
 const notFound = vi.fn(() => { throw new Error('NEXT_NOT_FOUND') })
-vi.mock('next/navigation', () => ({ notFound }))
+vi.mock('next/navigation', () => ({ notFound, usePathname: () => '/pt/agencies/x' }))
 
 // Textos em português vindos de messages/pt: o servidor usa getTranslations, os componentes useTranslations.
 vi.mock('next-intl/server', async () => {
