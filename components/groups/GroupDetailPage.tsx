@@ -16,7 +16,6 @@ import { GroupHero } from '@/components/groups/GroupHero'
 import { rotuloDaPosicao } from '@/lib/constants/rotulo-posicao'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
 import { ReadingBar } from '@/components/ui/ReadingBar'
-import { AbasDaFicha } from '@/components/artists/AbasDaFicha'
 import type { Aba } from '@/lib/artists/abas'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizFacts } from '@/components/ui/QuizFacts'
@@ -214,7 +213,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
             ` }} />
             <ProfileProseStyles scope="group-bio" accent={accent} />
 
-            <ReadingBar backHref={href('groups', undefined, locale)} backLabel={tEntity('breadcrumb.groups')} tagLabel={generation ?? undefined} tagColor={accent} title={name} pageUrl={groupUrl} pageAnchors={anchorsC.map(a => ({ href: a.href, label: a.quantos ? `${a.label} (${a.quantos})` : a.label }))} guiaCelular={<AbasDaFicha abas={anchorsC} titulo={name} />} />
+            <ReadingBar backHref={href('groups', undefined, locale)} backLabel={tEntity('breadcrumb.groups')} tagLabel={generation ?? undefined} tagColor={accent} title={name} pageUrl={groupUrl} pageAnchors={anchorsC.map(a => ({ href: a.href, label: a.quantos ? `${a.label} (${a.quantos})` : a.label }))} caminho={[{ href: href('home', undefined, locale), label: tEntity('breadcrumb.home') }, { href: href('groups', undefined, locale), label: tEntity('breadcrumb.groups') }]} />
 
             <GroupHero
                 groupId={group.id}

@@ -102,7 +102,7 @@ function ProductionDetailPageConteudo({ production, cast = [], related = [], rel
             }} />
     )
     const readingBar = (
-        <ReadingBar backHref={href('productions', undefined, locale)} backLabel={tEntity('breadcrumb.productions')} tagLabel={genres[0]?.name} title={title} pageUrl={productionUrl} pageAnchors={navLinks} />
+        <ReadingBar backHref={href('productions', undefined, locale)} backLabel={tEntity('breadcrumb.productions')} tagLabel={genres[0]?.name} title={title} pageUrl={productionUrl} pageAnchors={navLinks} caminho={[{ href: href('home', undefined, locale), label: tEntity('breadcrumb.home') }, { href: href('productions', undefined, locale), label: tEntity('breadcrumb.productions') }]} />
     )
 
     return (

@@ -3,7 +3,6 @@ import { abrePelasObras, lancamentosDe } from '@/lib/artists/emMusica'
 import { temLinhaUnica } from '@/lib/artists/linhaUnica'
 import { obrasNaTela } from '@/lib/artists/naTela'
 import { nomesDasAbas } from '@/lib/artists/nomes-das-abas'
-import { AbasDaFicha } from '@/components/artists/AbasDaFicha'
 import Link from '@/components/i18n/LocalizedLink'
 import { useLocale, useTranslations } from 'next-intl'
 import { href } from '@/lib/i18n/routes'
@@ -282,7 +281,7 @@ export function ArtistDetailPage({
             }} />
 
 
-            <ReadingBar backHref={href('artists', undefined, locale)} backLabel={tEntity('breadcrumb.artists')} tagLabel={roleLabels[0]} title={name} pageUrl={artistUrl} pageAnchors={abasDaBarra.map(a => ({ href: a.href, label: a.quantos ? `${a.label} (${a.quantos})` : a.label }))} guiaCelular={<AbasDaFicha abas={abasDaBarra} titulo={name} />} />
+            <ReadingBar backHref={href('artists', undefined, locale)} backLabel={tEntity('breadcrumb.artists')} tagLabel={roleLabels[0]} title={name} pageUrl={artistUrl} pageAnchors={abasDaBarra.map(a => ({ href: a.href, label: a.quantos ? `${a.label} (${a.quantos})` : a.label }))} caminho={[{ href: href('home', undefined, locale), label: tEntity('breadcrumb.home') }, { href: href('artists', undefined, locale), label: tEntity('breadcrumb.artists') }, ...(groups[0] ? [{ href: href('group', { slug: groups[0].slug }, locale), label: primaryGroupName ?? '' }] : [])]} />
 
             <RegistrarVisita item={{ slug: artist.slug, nome: name, foto: image?.src ?? null, papel: roleLabels[0] ?? null }} />
             <ListaBarra slug={artist.slug} idiomas={idiomas} />
