@@ -10,6 +10,7 @@ import { CompartilharBotao } from '@/components/ui/CompartilharBotao'
 import { BarraAncorada } from '@/components/ui/BarraAncorada'
 
 interface Anchor { href: string; label: string }
+interface Passo { href: string; label: string }
 
 interface Props {
     backHref: string
@@ -24,14 +25,23 @@ interface Props {
     actions?: ReactNode
     /** Celular: ocupa o lugar do título na barra (guia de leitura dos artigos). */
     guiaCelular?: ReactNode
+    /**
+     * "Onde estou" (fichas): a barra fica sempre à vista, com o caminho até a página (Início › Seção ›
+     * … › nome) e as seções em abas. `caminho` traz os degraus acima da página, sem ela.
+     */
+    caminho?: Passo[]
 }
 
-export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular }: Props) {
+/** Altura reservada no fluxo enquanto a barra fixa ainda não mediu a si mesma (evita salto de layout). */
+const ALTURA_INICIAL = 'var(--reading-bar-h, 96px)'
+
+export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular, caminho }: Props) {
+    const fixa = !!caminho
     const tc = useTranslations('client')
     const t = useTranslations('client.readingBar')
     const { rotulo: rotuloDoVoltar, aoClicar: aoVoltar } = useDestinoDoVoltar(backLabel)
     const [progress, setProgress] = useState(0)
-    const [visible, setVisible] = useState(false)
+    const [visible, setVisible] = useState(fixa)
     const [activeAnchor, setActiveAnchor] = useState<string>('')
     const [shared, setShared] = useState(false)
     const navRef = useRef<HTMLDivElement>(null)
@@ -41,8 +51,8 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
         const el = document.documentElement
         const total = el.scrollHeight - el.clientHeight
         setProgress(total > 0 ? Math.min(100, (el.scrollTop / total) * 100) : 0)
-        setVisible(el.scrollTop > scrollThreshold)
-    }, [scrollThreshold])
+        setVisible(fixa || el.scrollTop > scrollThreshold)
+    }, [scrollThreshold, fixa])
 
     useEffect(() => {
         window.addEventListener('scroll', onScroll, { passive: true })
@@ -79,9 +89,29 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
         }
     }, [visible])
 
+    // Fichas: a seção atual é a última cujo topo já passou da linha de leitura. Mais firme que observar
+    // interseção, que deixa a aba vazia nos vãos entre seções e depois de um salto de rolagem.
+    useEffect(() => {
+        if (!fixa || pageAnchors.length === 0) return
+        let quadro = 0
+        const medir = () => {
+            quadro = 0
+            let achada = ''
+            for (const a of pageAnchors) {
+                const el = document.getElementById(a.href.slice(1))
+                if (el && el.getBoundingClientRect().top <= 180) achada = a.href
+            }
+            setActiveAnchor(achada)
+        }
+        const aoRolar = () => { if (!quadro) quadro = requestAnimationFrame(medir) }
+        medir()
+        window.addEventListener('scroll', aoRolar, { passive: true })
+        return () => { window.removeEventListener('scroll', aoRolar); if (quadro) cancelAnimationFrame(quadro) }
+    }, [fixa, pageAnchors])
+
     // Track active section via IntersectionObserver
     useEffect(() => {
-        if (pageAnchors.length === 0) return
+        if (fixa || pageAnchors.length === 0) return
         const ids = pageAnchors.map(a => a.href.replace('#', ''))
         const elements = ids.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[]
         if (elements.length === 0) return
@@ -101,13 +131,13 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
         )
         elements.forEach(el => observer.observe(el))
         return () => observer.disconnect()
-    }, [pageAnchors])
+    }, [fixa, pageAnchors])
 
     // Scroll active anchor into view in the nav bar
     useEffect(() => {
         if (!activeAnchor || !navRef.current) return
         const btn = navRef.current.querySelector(`[data-anchor="${activeAnchor}"]`) as HTMLElement | null
-        if (btn) btn.scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' })
+        if (btn) btn.scrollIntoView?.({ behavior: 'smooth', block: 'nearest', inline: 'center' })
     }, [activeAnchor])
 
     const hasAnchors = pageAnchors.length > 0
@@ -130,7 +160,22 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
         } catch { /* cancelamento ou clipboard indisponível: mantém a barra estável */ }
     }
 
+    const trilha = caminho && (
+        <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
+            <ol className="flex min-w-0 items-center gap-1 text-[12.5px] text-muted">
+                {caminho.map((p, i) => (
+                    <li key={p.href} className={`flex shrink-0 items-center gap-1 ${i === 0 ? 'max-sm:hidden' : 'max-w-[34%]'}`}>
+                        <Link href={p.href} className="truncate hover:text-foreground">{p.label}</Link>
+                        <span aria-hidden className="text-border">›</span>
+                    </li>
+                ))}
+                <li aria-current="page" className="min-w-0 flex-1 truncate font-bold text-foreground">{title}</li>
+            </ol>
+        </nav>
+    )
+
     return (
+        <>
         <BarraAncorada
             posicao="fixed"
             z={320}
@@ -162,7 +207,7 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
             </div>
 
             {/* Mobile/tablet: contexto, seção e compartilhamento em uma faixa. */}
-            <div className="page-wrap flex touch-target w-full min-w-0 items-center gap-2 lg:hidden">
+            <div className={`page-wrap flex touch-target w-full min-w-0 items-center gap-2 ${fixa ? '' : 'lg:hidden'}`}>
                 {/* O "‹" diz para onde leva: a página de onde a pessoa veio (volta ao ponto exato, com
                     rolagem e filtros), ou a lista da seção quando ela chegou direto, por busca ou link. */}
                 <Link
@@ -172,16 +217,18 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
                     aria-label={tc('readingBar.back', { label: rotuloDoVoltar })}
                 >
                     <ChevronLeft className="shrink-0" size={16} />
-                    {!guiaCelular && <span className="min-w-0 truncate">{rotuloDoVoltar}</span>}
+                    {!guiaCelular && !fixa && <span className="min-w-0 truncate">{rotuloDoVoltar}</span>}
                 </Link>
 
-                {!guiaCelular && !hasAnchors && (
+                {trilha}
+
+                {!trilha && !guiaCelular && !hasAnchors && (
                     <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-muted">{title}</span>
                 )}
 
                 {guiaCelular}
 
-                {hasAnchors && !guiaCelular && (
+                {hasAnchors && !guiaCelular && !fixa && (
                     <label className="min-w-0 flex-1">
                         <span className="sr-only">{t('jumpToSection')}</span>
                         <select
@@ -206,7 +253,7 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
             </div>
 
             {/* Desktop · linha 1: back + título + share */}
-            <div className="page-wrap hidden touch-target w-full min-w-0 items-center gap-3 lg:flex">
+            <div className={`page-wrap hidden touch-target w-full min-w-0 items-center gap-3 ${fixa ? '' : 'lg:flex'}`}>
                 <Link
                     href={backHref}
                     onClick={aoVoltar}
@@ -253,7 +300,7 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
             {hasAnchors && (
                 <div
                     ref={navRef}
-                    className="hidden items-center gap-1 overflow-x-auto border-t border-border/40 px-[max(1rem,calc((100vw-1200px)/2))] py-1 scrollbar-none lg:flex"
+                    className={`items-center gap-1 overflow-x-auto border-t border-border/40 px-[max(1rem,calc((100vw-1200px)/2))] scrollbar-none ${fixa ? 'flex py-0.5' : 'hidden py-1 lg:flex'}`}
                 >
                     {pageAnchors.map(anchor => {
                         const isActive = activeAnchor === anchor.href
@@ -278,5 +325,7 @@ export function ReadingBar({ backHref, backLabel, tagLabel, tagColor, tagHref, t
             )}
         </div>
         </BarraAncorada>
+        {fixa && <div aria-hidden style={{ height: ALTURA_INICIAL }} />}
+        </>
     )
 }

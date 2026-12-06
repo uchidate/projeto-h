@@ -45,6 +45,7 @@ export default async function AgencyDetailPage({ params }: { params: Params }) {
     const view = await carregarAgencia(slug, locale)
     if (!view) notFound()
     const ui = await getTranslations({ locale, namespace: 'entity.agency.ui' })
+    const bc = await getTranslations({ locale, namespace: 'entity.breadcrumb' })
     // Blog, loja e quiz existem só em português: fora dele a ficha não os mostra.
     const soPt = locale === DEFAULT_LOCALE
 
@@ -82,6 +83,7 @@ export default async function AgencyDetailPage({ params }: { params: Params }) {
                 title={name}
                 pageUrl={pageUrl}
                 pageAnchors={navLinks}
+                caminho={[{ href: href('home', undefined, locale), label: bc('home') }, { href: href('agencies', undefined, locale), label: ui('back') }]}
             />
 
             <AgencyHero view={view} />
