@@ -2,6 +2,7 @@ import { forwardRef, type ComponentProps } from 'react'
 import NextLink from 'next/link'
 import { useLocale } from 'next-intl'
 import type { Locale } from '@/lib/i18n/config'
+import { IndicadorDeToque } from '@/components/navegacao/IndicadorDeToque'
 import { localizarCaminho } from '@/lib/i18n/localizar-caminho'
 
 /**
@@ -12,7 +13,12 @@ import { localizarCaminho } from '@/lib/i18n/localizar-caminho'
  */
 const LocalizedLink = forwardRef<HTMLAnchorElement, ComponentProps<typeof NextLink>>(function LocalizedLink({ href, ...props }, ref) {
     const locale = useLocale() as Locale
-    return <NextLink ref={ref} href={typeof href === 'string' ? localizarCaminho(href, locale) : href} {...props} />
+    return (
+        <NextLink ref={ref} href={typeof href === 'string' ? localizarCaminho(href, locale) : href} {...props}>
+            {props.children}
+            <IndicadorDeToque />
+        </NextLink>
+    )
 })
 
 export default LocalizedLink

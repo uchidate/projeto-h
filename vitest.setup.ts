@@ -48,3 +48,8 @@ vi.mock('next-intl', async () => {
         NextIntlClientProvider: ({ children }: { children: React.ReactNode }) => children,
     }
 })
+
+// O indicador de toque usa `useLinkStatus`, que só existe dentro do `<Link>` real
+// do Next. Muitos testes trocam `next/link` por uma âncora simples; sem isto
+// todos quebrariam por um export ausente. O indicador tem teste próprio.
+vi.mock('@/components/navegacao/IndicadorDeToque', () => ({ IndicadorDeToque: () => null }))
