@@ -1277,5 +1277,8 @@
     "remover": "Remove {nome}",
     "mais": "Show {n} more",
     "menos": "Show less"
+  },
+  "leiaMais": {
+    "botao": "Read more"
   }
 }

@@ -1277,5 +1277,8 @@
     "remover": "Remover {nome}",
     "mais": "Ver mais {n}",
     "menos": "Mostrar menos"
+  },
+  "leiaMais": {
+    "botao": "Leia mais"
   }
 }

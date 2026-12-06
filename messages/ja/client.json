@@ -1277,5 +1277,8 @@
     "remover": "{nome}を削除",
     "mais": "他{n}件を表示",
     "menos": "閉じる"
+  },
+  "leiaMais": {
+    "botao": "続きを読む"
   }
 }
