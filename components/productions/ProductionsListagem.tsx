@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { EM_ALTA_QTD, PRODUCOES_POR_PAGINA } from '@/lib/constants/em-alta'
 import { metadataDeListagem, paginaDe, paginaInvalida, urlDaListagem } from '@/lib/listagem'
 import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
 import { notFound } from 'next/navigation'
@@ -49,7 +50,7 @@ export async function metadataProductionsListagem({ searchParams, locale = DEFAU
 
     const { totalPages } = hubSlug
         ? { totalPages: 1 }
-        : await getProductions({ page, perPage: 24, genre: sp.genre, platform: sp.platform, type: parseProductionType(sp.type), search: sp.search, excludeAdult: true, ...(emPt ? {} : { locale }) })
+        : await getProductions({ page, perPage: PRODUCOES_POR_PAGINA, genre: sp.genre, platform: sp.platform, type: parseProductionType(sp.type), search: sp.search, excludeAdult: true, ...(emPt ? {} : { locale }) })
     const hasFacets = Boolean(sp.search || sp.genre || sp.platform || sp.type || sp.order)
 
     return metadataDeListagem({
@@ -74,7 +75,7 @@ export async function ProductionsListagem({ searchParams, locale = DEFAULT_LOCAL
         getProductions({
             ...idioma,
             page,
-            perPage: 24,
+            perPage: PRODUCOES_POR_PAGINA,
             genre: sp.genre,
             platform: sp.platform,
             type,
@@ -109,7 +110,7 @@ export async function ProductionsListagem({ searchParams, locale = DEFAULT_LOCAL
         const topGeneros = [...genres].sort((a, b) => b.count - a.count).slice(0, 6)
         const fotos = await Promise.all(topGeneros.map(g => getProductions({ ...idioma, genre: g.slug, perPage: 12, excludeAdult: true }).then(r => (emPt ? r.items : r.items.filter(p => hasLocale(p, locale)).map(p => localizeEntity(p, locale, 'production')))).catch(() => [])))
         // Cada pôster aparece uma vez só nas faixas de gênero (e nunca os que já estão em "Em alta"), senão Drama e Comédia mostram os mesmos.
-        const usados = new Set(productionsResult.items.slice(0, 16).map(p => p.id))
+        const usados = new Set(productionsResult.items.slice(0, EM_ALTA_QTD).map(p => p.id))
         generosTop = topGeneros.map((g, i) => {
             const escolhidos = fotos[i].filter(p => !usados.has(p.id)).slice(0, 3)
             escolhidos.forEach(p => usados.add(p.id))
@@ -133,7 +134,7 @@ export async function ProductionsListagem({ searchParams, locale = DEFAULT_LOCAL
             currentType={type}
             currentOrder={sp.order ?? 'trending'}
             search={sp.search}
-            emAlta={inicio ? productionsResult.items.slice(0, 16) : []}
+            emAlta={inicio ? productionsResult.items.slice(0, EM_ALTA_QTD) : []}
             plataformasTop={plataformasTop}
             generosTop={generosTop}
             shopProducts={shopProducts}

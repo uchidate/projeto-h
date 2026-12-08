@@ -24,7 +24,7 @@ import { SITE_URL, SITE_NAME } from '@/lib/constants/site'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { GENERATIONS, getGeneration } from '@/lib/constants/generations'
 import { temRecurso } from '@/lib/i18n/recursos'
-import { estaEmAlta } from '@/lib/constants/em-alta'
+import { estaEmAlta, EM_ALTA_QTD } from '@/lib/constants/em-alta'
 
 const TEXTOS_CARTAO = {
     pt: { ended: 'encerrado', hot: 'em alta', since: (y: number | string) => `desde ${y}` },
@@ -308,8 +308,8 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
             {inicio && emAlta.length > 0 && (
                 <section className="page-wrap pt-4 sm:pt-8" data-bloco="lista-em-alta">
                     <h2 className={H2}>{t('trending')}</h2>
-                    <ul className="-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-4 sm:overflow-visible sm:px-0 lg:grid-cols-8 lg:gap-4">
-                        {emAlta.slice(0, 16).map((g, i) => {
+                    <ul className="-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0 lg:grid-cols-10 lg:gap-4">
+                        {emAlta.slice(0, EM_ALTA_QTD).map((g, i) => {
                             const foto = getWPImage(g._embedded, g.featured_image_url)
                             const nome = stripHtml(g.title.rendered)
                             const acf = g.acf ?? {}

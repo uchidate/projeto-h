@@ -17,7 +17,7 @@ import { href } from '@/lib/i18n/routes'
 import { hasLocale, localizeEntity } from '@/lib/i18n/entity-translation'
 import { TEXTOS_ANIVERSARIO_PT, type TextosAniversario } from '@/lib/artists/aniversarios'
 import { metadataDeListagem, paginaDe, paginaInvalida, urlDaListagem } from '@/lib/listagem'
-import { maisNoticiadas } from '@/lib/constants/em-alta'
+import { maisNoticiadas, EM_ALTA_QTD } from '@/lib/constants/em-alta'
 import type { WPArtist } from '@/lib/wordpress/types'
 
 export type SearchParams = Promise<{ search?: string; page?: string; role?: string; affiliation?: string; letter?: string; sortBy?: string; group?: string }>
@@ -109,8 +109,7 @@ export async function ArtistsListagem({ searchParams, locale = DEFAULT_LOCALE }:
     // Até 2026-11-21 eram os seis primeiros por relevância, que é a ordem da grade, não o que o título diz.
     // O coletor de notícias busca os ~120 artistas mais relevantes (ARTIST_NEWS_MAX_ARTISTS no ops), então só
     // eles têm o campo: duas páginas de 60 por relevância cobrem o universo. Sem ninguém acima do mínimo, a faixa some.
-    // 16 cards compactos (2 fileiras de 8 no desktop); eram 6 até 2026-11-25.
-    const EM_ALTA_QTD = 16
+    // Até EM_ALTA_QTD cards compactos (2 fileiras de 10 no desktop).
     let emAlta: WPArtist[] = []
     if (unfiltered && page === 1 && sortBy === 'trending') {
         const paginas = await Promise.all([1, 2].map(p => getArtists({ ...idioma, orderby: 'relevance', order: 'desc', perPage: 60, page: p })

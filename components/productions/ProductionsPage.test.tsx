@@ -79,15 +79,15 @@ describe('ProductionsPage — início sem filtro', () => {
         expect(container.querySelector('[data-anuncio="productions_leaderboard"]')).not.toBeNull()
     })
 
-    it('"Em alta" mostra no máximo 16 com a posição e a grade segue dali, sem repetir', async () => {
+    it('"Em alta" mostra no máximo 20 com a posição e a grade segue dali, sem repetir', async () => {
         const lista = prods(30)
         const { container } = await montar({ productions: lista, emAlta: lista.slice(0, 20) })
         const alta = bloco(container, 'lista-em-alta')!
-        expect(ids(alta, '[data-card]')).toHaveLength(16)
+        expect(ids(alta, '[data-card]')).toHaveLength(20)
         expect([...alta.querySelectorAll('li')].map((li) => li.getAttribute('data-posicao')).slice(0, 2)).toEqual(['1', '2'])
         expect(alta.textContent).toContain('01')
         const grade = ids(bloco(container, 'lista-todas')!, '[data-card]')
-        expect(grade).toEqual(lista.slice(16).map((p) => p.id))
+        expect(grade).toEqual(lista.slice(20).map((p) => p.id))
     })
 
     it('sem "Em alta" a grade mostra tudo', async () => {
@@ -143,7 +143,7 @@ describe('ProductionsPage — onde as faixas somem', () => {
         for (const s of ['[data-continue]', '[data-quiz]', '[data-loja]', '[data-anuncio="productions_leaderboard"]']) expect(container.querySelector(s)).toBeNull()
     })
 
-    it('com filtro a grade não perde os 16 primeiros e os 2 primeiros ganham prioridade', async () => {
+    it('com filtro a grade não perde os 20 primeiros e os 2 primeiros ganham prioridade', async () => {
         const lista = prods(20)
         const { container } = await montar({ productions: lista, emAlta: lista, currentType: 'drama' })
         const cards = [...container.querySelectorAll('[data-bloco="listagem-producoes"] [data-card]')]
@@ -234,7 +234,7 @@ describe('ProductionsPage — links', () => {
         const { container } = await montar({ productions: prods(24), total: 60, totalPages: 3, currentPage: 1 })
         const mais = [...container.querySelectorAll('a')].find((a) => a.textContent?.startsWith('seeMore'))!
         expect(mais.getAttribute('href')).toBe('/productions?page=2')
-        expect(mais.textContent).toBe('seeMore~{"count":36}')
+        expect(mais.textContent).toBe('seeMore~{"count":28}')
     })
 
     it('na última página não há "ver mais"', async () => {
