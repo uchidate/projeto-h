@@ -63,8 +63,8 @@ beforeEach(() => {
     getSingleGenreHubSlug.mockReturnValue(undefined)
 })
 
-// A consulta principal é a de 24 por página (as faixas de gênero usam 12).
-const consultaPrincipal = () => getProductions.mock.calls.map(([o]) => o).find((o) => o.perPage === 24)
+// A consulta principal é a de 32 por página (as faixas de gênero usam 12).
+const consultaPrincipal = () => getProductions.mock.calls.map(([o]) => o).find((o) => o.perPage === 32)
 
 describe('ProductionsListagem — consulta', () => {
     it('ordenação: recentes = data decrescente; A–Z = título crescente; o resto = relevância', async () => {
@@ -122,11 +122,11 @@ describe('ProductionsListagem — faixas da página inicial', () => {
         { slug: 'raro', name: 'Raro', count: 1 },
     ]
 
-    it('Em alta = as 16 primeiras; plataformas = as 6 maiores', async () => {
-        getProductions.mockResolvedValue(lista(Array.from({ length: 20 }, () => producao())))
+    it('Em alta = as 20 primeiras; plataformas = as 6 maiores', async () => {
+        getProductions.mockResolvedValue(lista(Array.from({ length: 24 }, () => producao())))
         getProductionPlatforms.mockResolvedValue(Array.from({ length: 8 }, (_, i) => ({ slug: `p${i}`, name: `P${i}`, count: i })))
         const p = await propsDa()
-        expect(p.emAlta).toHaveLength(16)
+        expect(p.emAlta).toHaveLength(20)
         expect(p.plataformasTop.map((x) => x.slug)).toEqual(['p7', 'p6', 'p5', 'p4', 'p3', 'p2'])
     })
 
@@ -135,7 +135,7 @@ describe('ProductionsListagem — faixas da página inicial', () => {
         const [a, b, c, d, e] = [producao(), producao(), producao(), producao(), producao()]
         getProductionGenres.mockResolvedValue(generos)
         getProductions.mockImplementation(async (o) => {
-            if (o.perPage === 24) return lista(emAlta)
+            if (o.perPage === 32) return lista(emAlta)
             if (o.genre === 'drama') return lista([emAlta[0], a, b, c])
             if (o.genre === 'comedia') return lista([b, c, d, e])
             return lista([])
@@ -150,14 +150,14 @@ describe('ProductionsListagem — faixas da página inicial', () => {
 
     it('gênero com menos de 2 pôsteres livres some da faixa', async () => {
         getProductionGenres.mockResolvedValue(generos)
-        getProductions.mockImplementation(async (o) => (o.perPage === 24 ? lista([producao()]) : lista([producao()])))
+        getProductions.mockImplementation(async (o) => (o.perPage === 32 ? lista([producao()]) : lista([producao()])))
         expect((await propsDa()).generosTop).toEqual([])
     })
 
     it('falha na busca de um gênero não derruba a lista', async () => {
         getProductionGenres.mockResolvedValue(generos)
         getProductions.mockImplementation(async (o) => {
-            if (o.perPage === 24) return lista([producao()])
+            if (o.perPage === 32) return lista([producao()])
             throw new Error('WP')
         })
         const p = await propsDa()

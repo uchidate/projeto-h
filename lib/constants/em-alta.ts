@@ -13,3 +13,9 @@ export function maisNoticiadas<T extends { acf?: { noticias_14d?: number | null 
     const n = (x: T) => (Array.isArray(x.acf) ? 0 : (x.acf?.noticias_14d ?? 0))
     return itens.filter(x => estaEmAlta(n(x))).sort((a, b) => n(b) - n(a)).slice(0, limite)
 }
+
+/** Itens na faixa "Em alta agora" das listagens de artistas, grupos e produções. */
+export const EM_ALTA_QTD = 20
+
+/** Página de produções: sobra uma grade cheia (12) depois da faixa na primeira. */
+export const PRODUCOES_POR_PAGINA = 32

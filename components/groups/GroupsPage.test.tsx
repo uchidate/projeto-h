@@ -156,12 +156,12 @@ describe('GroupsPage: início x filtrado', () => {
 })
 
 describe('GroupsPage: em alta, gerações e debuts', () => {
-    it('em alta numera a partir de 01, limita a 16 e tira os repetidos da grade', async () => {
-        const emAlta = lista(20, 100)
+    it('em alta numera a partir de 01, limita a 20 e tira os repetidos da grade', async () => {
+        const emAlta = lista(24, 100)
         const groups = [...lista(2, 1), emAlta[0], emAlta[1]]
         const { container } = await montar({ emAlta, groups, total: 4 })
         const sec = bloco(container, 'lista-em-alta')!
-        expect(sec.querySelectorAll('li')).toHaveLength(16)
+        expect(sec.querySelectorAll('li')).toHaveLength(20)
         expect(sec.querySelector('a')!.getAttribute('data-posicao')).toBe('1')
         expect(sec.textContent).toContain('01')
         const todos = hrefs(bloco(container, 'lista-todos'))

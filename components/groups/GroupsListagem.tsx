@@ -20,7 +20,7 @@ import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
 import { hasLocale, localizeEntity } from '@/lib/i18n/entity-translation'
 import type { WPGroup } from '@/lib/wordpress/types'
-import { maisNoticiadas } from '@/lib/constants/em-alta'
+import { maisNoticiadas, EM_ALTA_QTD } from '@/lib/constants/em-alta'
 
 export type SearchParams = Promise<{ search?: string; page?: string; type?: string; active?: string; letter?: string; generation?: string; order?: string }>
 
@@ -128,7 +128,7 @@ export async function GroupsListagem({ searchParams, locale = DEFAULT_LOCALE }: 
         // "Em alta" = mais matérias nos últimos 14 dias na coleta de notícias (noticias_14d, mínimo do selo).
         // Até 2026-11-21 eram os seis primeiros por relevância, que é a ordem da grade, não o que o título diz.
         // Sem grupo acima do mínimo, a faixa não aparece.
-        emAlta = maisNoticiadas(todosNoIdioma, 16)
+        emAlta = maisNoticiadas(todosNoIdioma, EM_ALTA_QTD)
         geracoes = GENERATIONS.filter(g => g.slug !== '1').map(g => ({
             slug: g.slug, label: g.label,
             fotos: todosNoIdioma.filter(x => getGeneration(getYear(x.acf?.debut_date))?.slug === g.slug && x.featured_image_url).slice(0, 4),
