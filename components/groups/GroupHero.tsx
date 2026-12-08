@@ -15,6 +15,7 @@ import { toRgba } from '@/lib/theme/color'
 interface GroupHeroImage {
     src: string
     alt: string
+    credit?: string
 }
 
 interface GroupHeroAcf {
@@ -66,6 +67,7 @@ export function GroupHero({ groupId, name, image, acf, accent, agencyName, agenc
                     )}
                     <div className="absolute inset-0 bg-linear-to-t from-featured/35 via-transparent to-transparent md:bg-linear-to-r md:from-transparent md:via-transparent md:to-featured/20" />
                     <GroupGrainOverlay opacity={0.04} />
+                    {image?.credit && <p className="absolute right-2 top-2 max-w-[90%] bg-featured/70 px-1.5 py-0.5 font-mono text-[10px] leading-snug text-featured-fg/80">{image.credit}</p>}
                     <p className="absolute bottom-4 left-5 max-md:hidden font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-featured-fg/75 md:bottom-6 md:left-8">
                         {t('groupProfileTag')}
                     </p>
