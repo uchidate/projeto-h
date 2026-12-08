@@ -34,7 +34,7 @@ import { ArtistAtalhos } from '@/components/artists/ArtistAtalhos'
 interface Props {
     artist: WPArtist
     name: string
-    image: { src: string; alt?: string } | null
+    image: { src: string; alt?: string; credit?: string } | null
     roleLabels: string[]
     groups: WPGroup[]
     agency?: WPAgency
@@ -585,6 +585,7 @@ export function ArtistFichaC({
                         </aside>
                     )}
                 </div>
+                {image?.credit && <p className={`${COL} pb-2 font-mono text-[10px] leading-snug text-muted/70`}>{image.credit}</p>}
             </header>
 
             {/* Abas */}

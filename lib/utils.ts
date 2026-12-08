@@ -120,14 +120,17 @@ export function normalizeWPImageHost(url: string): string {
 
 /** Extrai imagem destacada — usa featured_image_url direto (preferencial) ou _embedded como fallback */
 export function getWPImage(
-    embedded: { 'wp:featuredmedia'?: Array<{ source_url: string; alt_text?: string }> } | undefined,
+    embedded: { 'wp:featuredmedia'?: Array<{ source_url: string; alt_text?: string; caption?: { rendered?: string } }> } | undefined,
     featuredImageUrl?: string | null,
     altText?: string,
-): { src: string; alt: string } | null {
-    if (featuredImageUrl) return { src: featuredImageUrl, alt: altText ?? '' }
+): { src: string; alt: string; credit?: string } | null {
     const media = embedded?.['wp:featuredmedia']?.[0]
+    // A legenda da mídia é o crédito da foto: licença CC BY exige que ele apareça.
+    const credit = stripHtml(media?.caption?.rendered ?? '').trim()
+    const extra = credit ? { credit } : {}
+    if (featuredImageUrl) return { src: featuredImageUrl, alt: altText ?? '', ...extra }
     if (!media?.source_url) return null
-    return { src: media.source_url, alt: media.alt_text ?? '' }
+    return { src: media.source_url, alt: media.alt_text ?? '', ...extra }
 }
 
 /** Extrai termos (categorias/tags) do _embedded */
