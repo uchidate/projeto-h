@@ -1,7 +1,7 @@
 name: Relatar um problema
 description: Reporte um comportamento inesperado no site.
 title: "[Bug]: "
-labels: [bug]
+labels: [bug, triagem]
 body:
   - type: markdown
     attributes:
