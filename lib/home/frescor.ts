@@ -42,3 +42,6 @@ export function escolherCapas(posts: WPPost[], capaFixadaId: number | undefined,
         .sort((a, b) => new Date(b.date).getTime() - new Date(a.date).getTime())
     return [capa, ...outras.slice(0, Math.max(0, max - 1))]
 }
+
+/** Matérias no carrossel da capa. */
+export const CAPAS_NO_CARROSSEL = 8

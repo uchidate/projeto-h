@@ -6,7 +6,7 @@ const m = vi.hoisted(() => ({ capas: vi.fn(), editorias: vi.fn() }))
 
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (k: string) => k }))
 vi.mock('@/lib/config/ads', () => ({ ADSENSE: { slots: { leaderboard: '1', inline: '2' } } }))
-vi.mock('@/lib/home/frescor', () => ({ escolherCapas: m.capas }))
+vi.mock('@/lib/home/frescor', () => ({ escolherCapas: m.capas, CAPAS_NO_CARROSSEL: 8 }))
 vi.mock('@/lib/home/editorias', () => ({ montarEditorias: m.editorias }))
 vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: function Anuncio() { return null } }))
 vi.mock('@/components/home/HomeQuizBanner', () => ({ HomeQuizBanner: function Quiz() { return null } }))

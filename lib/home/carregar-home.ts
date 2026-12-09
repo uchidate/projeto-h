@@ -9,7 +9,7 @@ import { hojeEmBrasilia, mesesParaBuscar, montarAniversarios, type AniversariosH
 import { carregarPrateleirasEditorias, POR_COLUNA, type PrateleirasEditorias } from '@/lib/home/editorias-loja'
 import { semProdutoRepetido } from '@/lib/home/produtos-unicos'
 import { extrairCapaAlbum, type CapaAlbum } from '@/lib/home/capa-album'
-import { escolherCapas } from '@/lib/home/frescor'
+import { escolherCapas, CAPAS_NO_CARROSSEL } from '@/lib/home/frescor'
 import { carregarExplore } from '@/lib/home/explore'
 import { carregarTemas } from '@/lib/home/temas'
 import { carregarGuiasPorTema, carregarPassos } from '@/lib/home/guias'
@@ -40,7 +40,7 @@ export async function carregarHome({ comercio, locale = SOURCE_LOCALE }: { comer
         // A composição acima da dobra usa no máximo 19 posts (carrossel de até 4 + 6
         // destaques + 4 longreads + 8 recentes). Buscar 24 transferia cinco
         // registros completos do WordPress/RSC sem qualquer uso visual.
-        getPosts({ perPage: 22, includeContent: false, ...(emPt ? {} : { lang: locale }) }),
+        getPosts({ perPage: 26, includeContent: false, ...(emPt ? {} : { lang: locale }) }),
         emPt && curatedIds.length
             ? getPosts({ perPage: curatedIds.length, includeIds: curatedIds })
             : Promise.resolve({ items: [], total: 0, totalPages: 0 }),
@@ -80,7 +80,7 @@ export async function carregarHome({ comercio, locale = SOURCE_LOCALE }: { comer
     // Capa de álbum: a ficha e as faixas saem do texto da matéria, que a listagem não traz; busca só as da capa.
     const capasAlbum: Record<number, CapaAlbum> = {}
     if (comercio || !emPt) {
-        const idsCapa = escolherCapas(posts, siteSettings.home.heroPostId, 4, new Date(), new Set(siteSettings.home.highlightPostIds)).map(post => post.id)
+        const idsCapa = escolherCapas(posts, siteSettings.home.heroPostId, CAPAS_NO_CARROSSEL, new Date(), new Set(siteSettings.home.highlightPostIds)).map(post => post.id)
         const comTexto = idsCapa.length ? await getPosts({ includeIds: idsCapa, perPage: idsCapa.length }).catch(() => null) : null
         for (const post of comTexto?.items ?? []) {
             const capa = extrairCapaAlbum(post.content?.rendered)
