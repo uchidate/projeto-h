@@ -1,0 +1,6 @@
+# Deploy, automation, and security-sensitive repository configuration.
+/.github/workflows/ @uchidate
+/.github/actions/ @uchidate
+/.github/dependabot.yml @uchidate
+/.gitleaks.toml @uchidate
+/SECURITY.md @uchidate
