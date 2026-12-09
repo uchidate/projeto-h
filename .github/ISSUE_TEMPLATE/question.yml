@@ -1,0 +1,21 @@
+name: Fazer uma pergunta
+description: Tire uma dúvida sobre o projeto ou o conteúdo do site.
+title: "[Pergunta]: "
+labels: [question, triagem]
+body:
+  - type: markdown
+    attributes:
+      value: Não inclua senhas, tokens ou dados pessoais.
+  - type: textarea
+    id: pergunta
+    attributes:
+      label: Qual é a sua dúvida?
+    validations:
+      required: true
+  - type: textarea
+    id: contexto
+    attributes:
+      label: Contexto adicional
+      description: Opcional — inclua a página ou o recurso relacionado.
+    validations:
+      required: false

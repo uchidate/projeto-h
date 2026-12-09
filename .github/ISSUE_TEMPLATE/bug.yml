@@ -1,0 +1,39 @@
+name: Relatar um problema
+description: Reporte um comportamento inesperado no site.
+title: "[Bug]: "
+labels: [bug, triagem]
+body:
+  - type: markdown
+    attributes:
+      value: Antes de enviar, não inclua senhas, tokens ou dados pessoais.
+  - type: textarea
+    id: resumo
+    attributes:
+      label: O que aconteceu?
+      description: Descreva o problema de forma objetiva.
+    validations:
+      required: true
+  - type: textarea
+    id: reproduzir
+    attributes:
+      label: Como reproduzir?
+      description: Informe os passos e, se possível, a URL da página.
+      placeholder: |
+        1. Acesse ...
+        2. Clique em ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: textarea
+    id: esperado
+    attributes:
+      label: O que esperava que acontecesse?
+    validations:
+      required: true
+  - type: input
+    id: ambiente
+    attributes:
+      label: Navegador e dispositivo
+      description: Exemplo, Chrome no Android ou Safari no iPhone.
+    validations:
+      required: false

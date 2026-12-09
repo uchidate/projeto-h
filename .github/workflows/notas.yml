@@ -33,6 +33,9 @@ concurrency:
   group: notas-do-acervo
   cancel-in-progress: false
 
+permissions:
+  contents: read
+
 jobs:
   notas:
     runs-on: ubuntu-latest

@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Reportar vulnerabilidade de segurança
+    url: https://github.com/uchidate/projeto-h/blob/main/SECURITY.md
+    about: Use o canal privado descrito na política de segurança; não publique detalhes em uma issue.

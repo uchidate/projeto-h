@@ -1,0 +1,29 @@
+name: Sugerir uma melhoria
+description: Sugira uma melhoria ou funcionalidade para o site.
+title: "[Melhoria]: "
+labels: [enhancement, triagem]
+body:
+  - type: markdown
+    attributes:
+      value: Não inclua senhas, tokens ou dados pessoais.
+  - type: textarea
+    id: problema
+    attributes:
+      label: Que necessidade ou problema isso resolve?
+      description: Explique quem se beneficiaria e em qual situação.
+    validations:
+      required: true
+  - type: textarea
+    id: proposta
+    attributes:
+      label: Qual é a sua sugestão?
+      description: Descreva o resultado que gostaria de ver.
+    validations:
+      required: true
+  - type: textarea
+    id: alternativas
+    attributes:
+      label: Alternativas consideradas
+      description: Opcional — outras soluções que você imaginou.
+    validations:
+      required: false
