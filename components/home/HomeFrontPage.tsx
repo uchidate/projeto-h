@@ -8,7 +8,7 @@ import { ADSENSE } from '@/lib/config/ads'
 import { HomeCapitulo } from '@/components/home/HomeCapitulo'
 import { AbasCelular } from '@/components/home/AbasCelular'
 import { HomeHero } from '@/components/home/HomeHero'
-import { escolherCapas } from '@/lib/home/frescor'
+import { escolherCapas, CAPAS_NO_CARROSSEL } from '@/lib/home/frescor'
 import { montarEditorias, type PostsPorEditoria } from '@/lib/home/editorias'
 import { HomeLoja } from '@/components/home/HomeLoja'
 import { HomeExplore } from '@/components/home/HomeExplore'
@@ -78,7 +78,7 @@ export async function HomeFrontPage({ locale = DEFAULT_LOCALE, posts, production
     const assuntos = soPt
         ? homeSettings.hubs
         : guiasPorTema.map(g => ({ label: g.titulo, href: rota('guide', { slug: g.slug }, locale), hangul: '', detail: '', color: g.cor }))
-    const heroPosts = escolherCapas(posts, homeSettings.heroPostId, 4, new Date(), new Set(homeSettings.highlightPostIds))
+    const heroPosts = escolherCapas(posts, homeSettings.heroPostId, CAPAS_NO_CARROSSEL, new Date(), new Set(homeSettings.highlightPostIds))
     const heroIds = new Set(heroPosts.map(post => post.id))
     const withoutHero = posts.filter(post => !heroIds.has(post.id))
     const selectedHighlights = homeSettings.highlightPostIds
