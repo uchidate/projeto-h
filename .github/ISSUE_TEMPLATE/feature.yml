@@ -3,6 +3,9 @@ description: Sugira uma melhoria ou funcionalidade para o site.
 title: "[Melhoria]: "
 labels: [enhancement, triagem]
 body:
+  - type: markdown
+    attributes:
+      value: Não inclua senhas, tokens ou dados pessoais.
   - type: textarea
     id: problema
     attributes:

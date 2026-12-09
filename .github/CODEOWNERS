@@ -2,6 +2,7 @@
 /.github/workflows/ @uchidate
 /.github/actions/ @uchidate
 /.github/ISSUE_TEMPLATE/ @uchidate
+/.github/TRIAGEM.md @uchidate
 /.github/dependabot.yml @uchidate
 /.gitleaks.toml @uchidate
 /SECURITY.md @uchidate
