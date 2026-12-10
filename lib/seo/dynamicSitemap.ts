@@ -1,4 +1,5 @@
 import { getMapaDeGuias } from '@/lib/guias/i18n'
+import { listarEspeciais } from '@/lib/movimento/receitas'
 import { SITE_URL } from '@/lib/constants/site'
 import { buildParams, wpFetchWithTotal } from '@/lib/wordpress/client'
 import { WP_CACHE_TAGS } from '@/lib/wordpress/cache'
@@ -208,7 +209,7 @@ export function alternatesDaPaginaFixa(path: string): Record<string, string> | u
 }
 
 async function fetchPages(): Promise<SitemapEntry[]> {
-    const guias = await getMapaDeGuias()
+    const [guias, especiais] = await Promise.all([getMapaDeGuias(), listarEspeciais()])
     const hubs = guias.hubs
     // Só guia com tradução em dia: a desatualizada mostra o português e fica fora do índice.
     const guiasTraduzidos = localizedSitemapLocales().flatMap((locale) =>
@@ -228,6 +229,8 @@ async function fetchPages(): Promise<SitemapEntry[]> {
         }),
         // Guias traduzidos não têm shard próprio: entram aqui, com as versões recíprocas do guia.
         ...guiasTraduzidos,
+        // Especiais por assunto são publicados sem deploy: a lista vem do índice deles.
+        ...especiais.filter(e => e.tipo === 'tema').map(e => ({ loc: `${SITE_URL}/especiais/${e.slug}` })),
     ]
 }
 

@@ -1,21 +1,58 @@
 import { describe, expect, it } from 'vitest'
-import { ordemDeCarga, paginaEmMovimento, slugsEmMovimento, usaRecorte } from './paginas'
+import { lerIndice, lerPagina, ordemDeCarga, usaRecorte, type PaginaEmMovimento } from './paginas'
+
+const trecho = { de: 0.1, ate: 0.2 }
+const valida: PaginaEmMovimento = {
+    tipo: 'artist', slug: 'alguem', nome: 'Alguém', palavra: 'ALGUÉM', imagens: 'https://exemplo.com/alguem',
+    quadros: { total: 2, centros: [0.5, 0.5], cortes: [] },
+    palcos: [{ ...trecho, cores: ['#000', '#fff'], palavra: 'X' }],
+    legendas: [{ ...trecho, olho: '2020', titulo: 'Estreia' }],
+    creditos: [{ texto: 'Vídeo', fonte: 'https://exemplo.com/v', licenca: 'CC BY 3.0', licencaUrl: 'https://exemplo.com/l' }],
+}
 
 describe('páginas em movimento', () => {
-    it('só existe para quem está no registro', () => {
-        expect(paginaEmMovimento('kim-ji-won')?.nome).toBe('Kim Ji-won')
-        expect(paginaEmMovimento('outra-pessoa')).toBeNull()
-        expect(paginaEmMovimento('toString')).toBeNull()
+    it('aceita uma receita completa', () => {
+        expect(lerPagina(valida)).toEqual(valida)
     })
 
-    it.each(slugsEmMovimento())('%s: dados dos quadros e tempos coerentes', slug => {
-        const p = paginaEmMovimento(slug)!
-        expect(p.quadros.centros).toHaveLength(p.quadros.total)
-        expect(p.credito.licenca).toMatch(/^CC BY/)
-        for (const trecho of [...p.legendas, ...p.palcos]) {
-            expect(trecho.de).toBeLessThan(trecho.ate)
-            expect(trecho.ate).toBeLessThanOrEqual(1)
-        }
+    it.each([
+        ['vazia', null],
+        ['sem crédito', { ...valida, creditos: [] }],
+        ['quadros incoerentes', { ...valida, quadros: { total: 3, centros: [0.5], cortes: [] } }],
+        ['tempo invertido', { ...valida, legendas: [{ de: 0.5, ate: 0.4, titulo: 'x' }] }],
+        ['link que não é https', { ...valida, creditos: [{ ...valida.creditos[0], fonte: 'javascript:alert(1)' }] }],
+        ['grupo sem trechos', { ...valida, tipo: 'group' }],
+    ])('recusa receita %s', (_, dado) => {
+        expect(lerPagina(dado)).toBeNull()
+    })
+
+    const tema = {
+        tipo: 'tema', slug: 'assunto', nome: 'Um assunto', creditos: [],
+        blocos: [{ tipo: 'texto', titulo: 'O que houve', paragrafos: ['Um fato.'] }, { tipo: 'anuncio' }],
+        fontes: [{ texto: 'Fonte', url: 'https://exemplo.com/f' }],
+    }
+
+    it('aceita tema sem vídeo, e com vídeo quando há quadros e crédito', () => {
+        expect(lerPagina(tema)).toEqual(tema)
+        const comVideo = { ...valida, ...tema, creditos: valida.creditos, blocos: [{ tipo: 'video', de: 0, ate: 1 }] }
+        expect(lerPagina(comVideo)).toEqual(comVideo)
+    })
+
+    it.each([
+        ['sem fonte', { ...tema, fontes: [] }],
+        ['sem blocos', { ...tema, blocos: [] }],
+        ['com link para fora no texto', { ...tema, blocos: [{ tipo: 'texto', titulo: 'a', paragrafos: ['b'], links: [{ texto: 'c', href: '//outro.com' }] }] }],
+        ['com bloco desconhecido', { ...tema, blocos: [{ tipo: 'html' }] }],
+        ['com frase sem fonte', { ...tema, blocos: [{ tipo: 'frase', texto: 'a', autor: 'b' }] }],
+        ['com vídeo sem quadros', { ...tema, blocos: [{ tipo: 'video', de: 0, ate: 1 }] }],
+    ])('recusa tema %s', (_, dado) => {
+        expect(lerPagina(dado)).toBeNull()
+    })
+
+    it('do índice, fica só o que está completo', () => {
+        const bom = { tipo: 'group', slug: 'x', nome: 'X', capa: 'https://exemplo.com/c.webp' }
+        expect(lerIndice([bom, { slug: 'y' }, null])).toEqual([bom])
+        expect(lerIndice('erro')).toEqual([])
     })
 
     it('baixa recorte só na abertura e nos palcos', () => {

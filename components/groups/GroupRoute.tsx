@@ -1,4 +1,5 @@
 import { SITE_NAME } from '@/lib/constants/site'
+import { especialDe } from '@/lib/movimento/receitas'
 import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -153,13 +154,15 @@ export async function GroupRoute({ slug, locale }: { slug: string; locale: Local
         { name: groupName, url: groupUrl },
     ])
 
+    const especial = locale === DEFAULT_LOCALE ? await especialDe('group', slug) : null
+
     return (
         <>
             <WpEditSetter postId={group.id} postType="group" />
             {emFallback && <AvisoSemTraducao locale={locale} hrefOriginal={href('group', { slug }, DEFAULT_LOCALE)} />}
             <RastreioDeRolagem caminho={href('group', { slug }, locale)} />
             <JsonLd data={breadcrumbSchema} />
-            <GroupDetailPage group={group} members={members} relatedPosts={locale === DEFAULT_LOCALE ? relatedPosts : []} agency={agency} organizationContext={organizationContext} relatedGroups={relatedGroups} discography={discography} soloReleases={soloReleases} relatedHubs={relatedHubs} shopProducts={shopProductsFicha} shopFallback={semProdutoProprio} companyMentions={companyMentions} />
+            <GroupDetailPage especial={especial} group={group} members={members} relatedPosts={locale === DEFAULT_LOCALE ? relatedPosts : []} agency={agency} organizationContext={organizationContext} relatedGroups={relatedGroups} discography={discography} soloReleases={soloReleases} relatedHubs={relatedHubs} shopProducts={shopProductsFicha} shopFallback={semProdutoProprio} companyMentions={companyMentions} />
             {languageLinks.length > 0 && <LanguageSwitcher availableIn={tSwitcher('availableIn')} dismissLabel={tSwitcher('dismiss')} links={languageLinks} />}
         </>
     )

@@ -1,11 +1,12 @@
 import type { Metadata } from 'next'
 import Link from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
-import { paginaEmMovimento } from '@/lib/movimento/paginas'
+import { buscarPagina } from '@/lib/movimento/receitas'
+import { Creditos } from './Creditos'
 import { FilmeNaRolagem } from './FilmeNaRolagem'
 
-export function metadataDoMovimento(slug: string): Metadata {
-    const pagina = paginaEmMovimento(slug)
+export async function metadataDoMovimento(slug: string): Promise<Metadata> {
+    const pagina = await buscarPagina('artist', slug)
     if (!pagina) return {}
     return {
         title: `${pagina.nome} em movimento`,
@@ -16,8 +17,8 @@ export function metadataDoMovimento(slug: string): Metadata {
     }
 }
 
-export function PaginaMovimento({ slug }: { slug: string }) {
-    const pagina = paginaEmMovimento(slug)
+export async function PaginaMovimento({ slug }: { slug: string }) {
+    const pagina = await buscarPagina('artist', slug)
     if (!pagina) notFound()
     return (
         <>
@@ -28,11 +29,7 @@ export function PaginaMovimento({ slug }: { slug: string }) {
                     className="touch-target inline-flex h-12 items-center rounded-full bg-accent px-7 text-[15px] font-extrabold text-[#0d0b0f] hover:opacity-90">
                     Ver a ficha de {pagina.nome}
                 </Link>
-                <p className="max-w-[520px] text-[12px] leading-relaxed text-muted">
-                    <a href={pagina.credito.fonte} target="_blank" rel="noopener noreferrer" className="underline">{pagina.credito.texto}</a>
-                    {', licença '}
-                    <a href={pagina.credito.licencaUrl} target="_blank" rel="noopener noreferrer" className="underline">{pagina.credito.licenca}</a>.
-                </p>
+                <Creditos creditos={pagina.creditos} />
             </div>
         </>
     )

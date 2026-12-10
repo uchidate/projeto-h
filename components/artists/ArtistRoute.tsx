@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server'
+import { especialDe } from '@/lib/movimento/receitas'
 import { comTituloNoIdioma } from '@/lib/i18n/titulo-no-idioma'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -163,6 +164,7 @@ export async function ArtistRoute({ slug, locale }: { slug: string; locale: Loca
         : (locale === DEFAULT_LOCALE ? await comDescobertas(ordenarPrateleira(shopProducts, `artista:${slug}`), `artista:${slug}`) : [])
 
     const relatedHubs = getHubsForArtist(artist)
+    const especial = locale === DEFAULT_LOCALE ? await especialDe('artist', slug) : null
     const companyMentions = locale === DEFAULT_LOCALE
         ? await getMencoesNoAcervo(name, 3, { excluirCpt: 'artist', excluirSlug: slug, tipos: ['company'] })
         : []
@@ -174,6 +176,7 @@ export async function ArtistRoute({ slug, locale }: { slug: string; locale: Loca
         <RastreioDeRolagem caminho={href('artist', { slug }, locale)} />
         <ArtistDetailPage
             artist={artist}
+            especial={especial}
             productions={comTituloNoIdioma(productions, 'production', locale)}
             groups={groups}
             relatedPosts={locale === DEFAULT_LOCALE ? relatedPosts : []}

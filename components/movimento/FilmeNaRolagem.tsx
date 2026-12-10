@@ -2,7 +2,7 @@
 
 import { Anton } from 'next/font/google'
 import { useEffect, useRef, useState } from 'react'
-import { ordemDeCarga, usaRecorte, type PaginaEmMovimento, type Trecho } from '@/lib/movimento/paginas'
+import { ordemDeCarga, usaRecorte, type Filme, type Trecho } from '@/lib/movimento/paginas'
 
 const anton = Anton({ weight: '400', subsets: ['latin'], display: 'swap' })
 
@@ -10,7 +10,7 @@ const limitar = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const suave = (v: number) => { const x = limitar(v); return x * x * (3 - 2 * x) }
 
 /** Canvas preso à tela: a posição da rolagem escolhe o quadro, com inércia, e a pessoa fica na frente do nome. */
-export function FilmeNaRolagem({ pagina, trecho }: { pagina: PaginaEmMovimento; trecho?: Trecho }) {
+export function FilmeNaRolagem({ pagina, trecho }: { pagina: Filme; trecho?: Trecho }) {
     const de = trecho?.de ?? 0
     const ate = trecho?.ate ?? 1
     const secao = useRef<HTMLElement>(null)

@@ -28,6 +28,7 @@ import { toRgba } from '@/lib/theme/color'
 import { ProfileProseStyles } from '@/components/profiles/ProfileProseStyles'
 import { GroupFichaC } from '@/components/groups/GroupFichaC'
 import { ChamadaEmMovimento } from '@/components/movimento/ChamadaEmMovimento'
+import type { ItemDoIndice } from '@/lib/movimento/paginas'
 import { ProximosShows } from '@/components/agenda/ProximosShows'
 import { isInterstitial } from '@/components/profiles/ProfileSection'
 import { RegistrarVisita } from '@/components/artists/lista/RegistrarVisita'
@@ -38,6 +39,8 @@ import type { MencaoAcervo } from '@/lib/wordpress/mentions'
 import { MencionadoAcervo } from '@/components/companies/MencionadoAcervo'
 
 interface Props {
+    /** Página em movimento deste grupo, se houver. */
+    especial?: ItemDoIndice | null
     group: WPGroup
     members?: WPArtist[]
     relatedPosts?: WPPost[]
@@ -54,7 +57,7 @@ interface Props {
     companyMentions?: MencaoAcervo[]
 }
 
-export function GroupDetailPage({ group, members = [], relatedPosts = [], agency, organizationContext, relatedGroups = [], discography = [], soloReleases = {}, relatedHubs = [], shopProducts = [], shopFallback = false, companyMentions = [] }: Props) {
+export function GroupDetailPage({ group, members = [], relatedPosts = [], agency, organizationContext, relatedGroups = [], discography = [], soloReleases = {}, relatedHubs = [], shopProducts = [], shopFallback = false, companyMentions = [], especial }: Props) {
     const t = useTranslations('profile')
     const tEntity = useTranslations('entity')
     const tC = useTranslations('profile.groupC')
@@ -231,7 +234,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
                 yearsActive={yearsActive}
                 totalMembers={activeCount > 0 ? activeCount : members.length}
                 temClipes={model.videoList.length > 0}
-                chamada={<ChamadaEmMovimento slug={group.slug} grupo />}
+                chamada={<ChamadaEmMovimento item={especial} />}
                 rostos={activeMembers.map(m => ({
                     slug: m.slug, nome: stripHtml(m.title?.rendered ?? ''),
                     foto: getWPImage(m._embedded, m.featured_image_url)?.src,
