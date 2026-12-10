@@ -76,6 +76,14 @@ describe('páginas em movimento', () => {
         expect(lerPagina({ ...comVideo, blocos: [{ ...teste, perguntas: [{ texto: 'y', opcoes: [{ rotulo: 'z', vale: 'b' }] }] }] })).toBeNull()
     })
 
+    it('no palco, só aceita clipe com identificador do YouTube', () => {
+        const comVideo = { ...valida, ...tema, creditos: valida.creditos }
+        const palco = { tipo: 'palco', grupo: 'EXO', quadro: 1, texto: 'x', href: '/groups/exo', musicas: [{ titulo: 'Growl', ano: '2013', youtube: 'I3dezFzsNss' }] }
+        expect(lerPagina({ ...comVideo, blocos: [palco] })).not.toBeNull()
+        expect(lerPagina({ ...comVideo, blocos: [{ ...palco, musicas: [{ ...palco.musicas[0], youtube: 'https://x' }] }] })).toBeNull()
+        expect(lerPagina({ ...comVideo, blocos: [{ ...palco, href: 'https://fora.com' }] })).toBeNull()
+    })
+
     it('do índice, fica só o que está completo', () => {
         const bom = { tipo: 'group', slug: 'x', nome: 'X', capa: 'https://exemplo.com/c.webp' }
         expect(lerIndice([bom, { slug: 'y' }, null])).toEqual([bom])

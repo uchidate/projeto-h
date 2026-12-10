@@ -12,6 +12,7 @@ import { CapaDosCapitulos, fotoDoQuadro } from './CapaDosCapitulos'
 import { Creditos } from './Creditos'
 import { CartaoDorama, Humor, Maratona } from './Doramas'
 import { FilmeNaRolagem } from './FilmeNaRolagem'
+import { Palco } from './Palco'
 
 const KICKER = 'font-mono text-[11px] font-black uppercase tracking-[0.14em] text-accent'
 
@@ -59,6 +60,8 @@ function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { blo
             return <Mosaico titulo={bloco.titulo} fotos={bloco.quadros.map(q => fotoDoQuadro(pagina, q))} />
         case 'teste':
             return <Teste titulo={bloco.titulo} perguntas={bloco.perguntas} resultados={bloco.resultados.map(r => ({ ...r, foto: fotoDoQuadro(pagina, r.quadro), dorama: doramas.get(r.slug)?.titulo }))} />
+        case 'palco':
+            return <Palco grupo={bloco.grupo} texto={bloco.texto} href={bloco.href} musicas={bloco.musicas} foto={fotoDoQuadro(pagina, bloco.quadro)} />
         case 'anuncio':
             return <Anuncio posicao={`movimento_tema_${posicao}`} />
         case 'faixa':
