@@ -2,7 +2,7 @@
 
 import { Anton } from 'next/font/google'
 import { useEffect, useRef, useState } from 'react'
-import { ordemDeCarga, usaRecorte, type PaginaEmMovimento } from '@/lib/movimento/paginas'
+import { ordemDeCarga, usaRecorte, type PaginaEmMovimento, type Trecho } from '@/lib/movimento/paginas'
 
 const anton = Anton({ weight: '400', subsets: ['latin'], display: 'swap' })
 
@@ -10,7 +10,9 @@ const limitar = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const suave = (v: number) => { const x = limitar(v); return x * x * (3 - 2 * x) }
 
 /** Canvas preso à tela: a posição da rolagem escolhe o quadro, com inércia, e a pessoa fica na frente do nome. */
-export function FilmeNaRolagem({ pagina }: { pagina: PaginaEmMovimento }) {
+export function FilmeNaRolagem({ pagina, trecho }: { pagina: PaginaEmMovimento; trecho?: Trecho }) {
+    const de = trecho?.de ?? 0
+    const ate = trecho?.ate ?? 1
     const secao = useRef<HTMLElement>(null)
     const tela = useRef<HTMLCanvasElement>(null)
     const barra = useRef<HTMLDivElement>(null)
@@ -31,7 +33,7 @@ export function FilmeNaRolagem({ pagina }: { pagina: PaginaEmMovimento }) {
         const fotos: (HTMLImageElement | undefined)[] = []
         const recortes: (HTMLImageElement | undefined)[] = []
         let vivo = true
-        let atual = 0
+        let atual = de
         let parado = true
         let pedido = 0
 
@@ -157,13 +159,14 @@ export function FilmeNaRolagem({ pagina }: { pagina: PaginaEmMovimento }) {
                 el.style.opacity = String(v)
                 el.style.transform = `translateY(${(1 - v) * 40}px)`
             })
-            if (dica.current) dica.current.style.opacity = p > 0.02 ? '0' : '.8'
-            if (barra.current) barra.current.style.transform = `scaleX(${p})`
+            if (dica.current) dica.current.style.opacity = p > de + 0.02 ? '0' : '.8'
+            if (barra.current) barra.current.style.transform = `scaleX(${limitar((p - de) / (ate - de))})`
         }
 
+        // Progresso no filme inteiro: o bloco cobre só o intervalo [de, ate] dele.
         const alvo = () => {
             const r = secao.current!.getBoundingClientRect()
-            return limitar(-r.top / (r.height - canvas.clientHeight))
+            return de + (ate - de) * limitar(-r.top / (r.height - canvas.clientHeight))
         }
         const quadro = () => {
             pedido = 0
@@ -184,7 +187,11 @@ export function FilmeNaRolagem({ pagina }: { pagina: PaginaEmMovimento }) {
             acordar()
         }
 
-        const { inicial, resto } = ordemDeCarga(total, window.innerWidth >= 900 && !economia)
+        const primeiro = Math.floor(de * (total - 1))
+        const ultimo = Math.min(total - 1, Math.ceil(ate * (total - 1)))
+        const ordem = ordemDeCarga(ultimo - primeiro + 1, window.innerWidth >= 900 && !economia)
+        const inicial = ordem.inicial.map(i => i + primeiro)
+        const resto = ordem.resto.map(i => i + primeiro)
         let feitos = 0
         const baixarFila = async (fila: number[], aCada: () => void) => {
             await Promise.all(Array.from({ length: 6 }, async () => {
@@ -203,24 +210,33 @@ export function FilmeNaRolagem({ pagina }: { pagina: PaginaEmMovimento }) {
             redimensionar()
             await baixarFila(resto, acordar)
         }
-        void iniciar()
+        // Só baixa quando o bloco está chegando na tela.
+        const perto = new IntersectionObserver(entradas => {
+            if (!entradas.some(e => e.isIntersecting)) return
+            perto.disconnect()
+            void iniciar()
+        }, { rootMargin: '150% 0px' })
+        perto.observe(secao.current!)
 
         window.addEventListener('scroll', acordar, { passive: true })
         window.addEventListener('resize', redimensionar)
         return () => {
             vivo = false
+            perto.disconnect()
             cancelAnimationFrame(pedido)
             window.removeEventListener('scroll', acordar)
             window.removeEventListener('resize', redimensionar)
         }
-    }, [pagina])
+    }, [pagina, de, ate])
 
     return (
-        <section ref={secao} data-bloco="movimento-filme" data-pronto={pronto} className="relative h-[1300vh] bg-[#0b0908] text-white">
-            <div className="sticky top-0 z-[60] h-svh overflow-hidden">
+        // Num trecho, o vídeo é um bloco dentro da página (com margem e cantos); sozinho, ocupa a tela toda.
+        <section ref={secao} data-bloco="movimento-filme" data-pronto={pronto} style={{ height: `${Math.max(220, (ate - de) * 1300)}vh` }}
+            className={trecho ? 'page-wrap relative text-white' : 'relative bg-[#0b0908] text-white'}>
+            <div className={trecho ? 'sticky top-[7svh] h-[86svh] overflow-hidden rounded-2xl bg-[#0b0908] shadow-xl' : 'sticky top-0 z-[60] h-svh overflow-hidden'}>
                 <canvas ref={tela} role="img" aria-label={`Ensaio em vídeo de ${pagina.nome}, controlado pela rolagem`} className="absolute inset-0 h-full w-full" />
                 <div ref={barra} aria-hidden className="absolute left-0 top-0 h-[3px] w-full origin-left scale-x-0 bg-[#ffb27a]" />
-                {pagina.legendas.map((l, n) => (
+                {pagina.legendas.map((l, n) => (l.de >= de - 0.001 && l.de < ate &&
                     <div key={l.titulo} ref={el => { legendas.current[n] = el }}
                         className="pointer-events-none absolute bottom-[9vh] left-[7vw] right-[7vw] max-w-[520px] opacity-0 [text-shadow:0_2px_24px_rgba(0,0,0,.75)]">
                         <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.3em] text-[#ffd9a8]">{l.olho}</p>

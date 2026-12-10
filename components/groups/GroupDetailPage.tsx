@@ -27,6 +27,7 @@ import type { EntityOrganizationContext } from '@/lib/agencies/network'
 import { toRgba } from '@/lib/theme/color'
 import { ProfileProseStyles } from '@/components/profiles/ProfileProseStyles'
 import { GroupFichaC } from '@/components/groups/GroupFichaC'
+import { ChamadaEmMovimento } from '@/components/movimento/ChamadaEmMovimento'
 import { ProximosShows } from '@/components/agenda/ProximosShows'
 import { isInterstitial } from '@/components/profiles/ProfileSection'
 import { RegistrarVisita } from '@/components/artists/lista/RegistrarVisita'
@@ -230,6 +231,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
                 yearsActive={yearsActive}
                 totalMembers={activeCount > 0 ? activeCount : members.length}
                 temClipes={model.videoList.length > 0}
+                chamada={<ChamadaEmMovimento slug={group.slug} grupo />}
                 rostos={activeMembers.map(m => ({
                     slug: m.slug, nome: stripHtml(m.title?.rendered ?? ''),
                     foto: getWPImage(m._embedded, m.featured_image_url)?.src,

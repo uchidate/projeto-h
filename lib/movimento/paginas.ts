@@ -1,3 +1,4 @@
+import blackpink from './blackpink.json'
 import kimJiWon from './kim-ji-won.json'
 
 /**
@@ -18,7 +19,55 @@ export interface PaginaEmMovimento {
     /** Momentos em que o cenário vira cor e só a pessoa fica. */
     palcos: { de: number; ate: number; cores: [string, string]; palavra: string }[]
     legendas: { de: number; ate: number; olho: string; titulo: string; texto?: string }[]
-    credito: { texto: string; fonte: string; licenca: string; licencaUrl: string }
+    credito: Credito
+    /** Quadro usado como miniatura no cartão da ficha (padrão: o primeiro). */
+    capa?: number
+    /** Grupo: o filme é cortado em trechos, intercalados com o conteúdo da ficha. */
+    trechos?: Record<'chegada' | 'integrantes' | 'juntas' | 'palco', Trecho>
+    outrosCreditos?: Credito[]
+}
+
+export interface Credito { texto: string; fonte: string; licenca: string; licencaUrl: string }
+export interface Trecho { de: number; ate: number }
+
+/** Grupos usam outra rota (`/groups/<slug>/movimento`), com o conteúdo da ficha em volta dos vídeos. */
+export const GRUPOS_EM_MOVIMENTO: Record<string, PaginaEmMovimento> = {
+    blackpink: {
+        slug: 'blackpink',
+        nome: 'BLACKPINK',
+        palavra: 'BLACKPINK',
+        imagens: 'https://www.hallyuhub.com.br/wp-content/uploads/movimento/blackpink',
+        capa: 252,
+        quadros: blackpink,
+        palcos: [
+            { de: 0.302, ate: 0.348, cores: ['#ff9fc4', '#b0155a'], palavra: 'JISOO' },
+            { de: 0.426, ate: 0.47, cores: ['#c9b6ff', '#2c1a63'], palavra: 'JENNIE' },
+            { de: 0.537, ate: 0.58, cores: ['#ffd9a8', '#9c3d2b'], palavra: 'ROSÉ' },
+            { de: 0.648, ate: 0.688, cores: ['#8fe0d2', '#0d4a52'], palavra: 'LISA' },
+            { de: 0.742, ate: 0.775, cores: ['#ff7ab0', '#14060d'], palavra: 'BLACKPINK' },
+        ],
+        legendas: [
+            { de: 0.085, ate: 0.15, olho: '8 de agosto de 2016', titulo: 'Quatro garotas estreiam com Square One' },
+            { de: 0.17, ate: 0.29, olho: 'Antes disso, anos como trainees', titulo: '“Estrear, estrear, estrear.”', texto: '“Era a única coisa na nossa cabeça.” Lisa' },
+            { de: 0.355, ate: 0.42, olho: 'Jisoo', titulo: '“Tínhamos os mesmos problemas.”', texto: '“Então era melhor conversar entre nós.”' },
+            { de: 0.475, ate: 0.53, olho: 'Jennie', titulo: '“É parte da minha família.”', texto: '“Não dá para negar a sua família.”' },
+            { de: 0.585, ate: 0.64, olho: 'Rosé', titulo: '“Só nós, comendo com quem a gente ama.”', texto: 'Sobre o que faz as quatro se sentirem pessoas comuns.' },
+            { de: 0.692, ate: 0.73, olho: 'Lisa', titulo: '“O hip-hop está no meu sangue.”' },
+            { de: 0.782, ate: 0.85, olho: '2022–2023 · Born Pink World Tour', titulo: '1,8 milhão de ingressos', texto: 'Em 66 shows, um recorde para um grupo vocal.' },
+            { de: 0.872, ate: 0.995, olho: '2026', titulo: '100 milhões de inscritos', texto: 'A primeira artista musical a chegar lá no YouTube.' },
+        ],
+        trechos: {
+            chegada: { de: 0, ate: 0.296 },
+            integrantes: { de: 0.296, ate: 0.73 },
+            juntas: { de: 0.73, ate: 0.852 },
+            palco: { de: 0.852, ate: 1 },
+        },
+        credito: { texto: 'Vídeo de NEWSEN no Golden Disc Awards 2019', fonte: 'https://commons.wikimedia.org/wiki/File:190106_-NEWSEN-_%EB%B8%94%EB%9E%99%ED%95%91%ED%81%AC(BLACKPINK),_%EC%88%98%EC%A4%8D%EC%9D%80_%EB%A7%8E%EC%9D%80_%EC%86%8C%EB%85%80%EC%A7%80%EB%A7%8C_%EB%8F%8B%EB%B3%B4%EC%9D%B4%EB%8A%94_%EC%95%84%EB%A6%84%EB%8B%A4%EC%9A%B4_%EB%AF%B8%EB%AA%A8_(Glden_Disc_Awards_2019)_(11).webm', licenca: 'CC BY 3.0', licencaUrl: 'https://creativecommons.org/licenses/by/3.0/' },
+        outrosCreditos: [
+            { texto: 'Vídeo de Marie Claire Korea', fonte: 'https://commons.wikimedia.org/wiki/File:(Marie_Claire_Korea)_-%EB%A7%88%EB%A6%AC25%EC%A3%BC%EB%85%84_%EC%8A%A4%ED%83%80%EB%93%A4%EC%9D%98_%EC%B6%95%ED%95%98_%EB%A6%B4%EB%A0%88%EC%9D%B4_-_%EB%B8%94%EB%9E%99%ED%95%91%ED%81%AC.webm', licenca: 'CC BY 3.0', licencaUrl: 'https://creativecommons.org/licenses/by/3.0/' },
+            { texto: 'Vídeo do show no Kyocera Dome', fonte: 'https://commons.wikimedia.org/wiki/File:BLACKPINK_IN_KYOCERA_DOME_OSAKA.webm', licenca: 'CC BY-SA 3.0', licencaUrl: 'https://creativecommons.org/licenses/by-sa/3.0/' },
+        ],
+    },
 }
 
 const PAGINAS: Record<string, PaginaEmMovimento> = {
