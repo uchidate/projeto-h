@@ -23,6 +23,11 @@ export async function especialDe(tipo: TipoDePagina, slug: string): Promise<Item
     return (await listarEspeciais()).find(i => i.tipo === tipo && i.slug === slug) ?? null
 }
 
+/** Especiais por assunto em que esta pessoa ou este dorama aparece: é o que liga a ficha a eles. */
+export async function especiaisCom(campo: 'artistas' | 'doramas', slug: string): Promise<ItemDoIndice[]> {
+    return (await listarEspeciais()).filter(i => i.tipo === 'tema' && Array.isArray(i[campo]) && i[campo]!.includes(slug))
+}
+
 export async function buscarPagina(tipo: TipoDePagina, slug: string): Promise<PaginaEmMovimento | null> {
     // O índice vale como lista de permitidos: nada de montar caminho com o que veio na URL.
     if (!(await especialDe(tipo, slug))) return null

@@ -69,6 +69,7 @@ interface Props {
     idiomas?: IdiomasDaPagina
     /** Página em movimento deste artista, se houver. */
     especial?: ItemDoIndice | null
+    temas?: ItemDoIndice[]
 }
 
 
@@ -91,6 +92,7 @@ export function ArtistDetailPage({
     companyMentions = [],
     idiomas,
     especial,
+    temas,
 }: Props) {
     const t = useTranslations('profile')
     const tEntity = useTranslations('entity')
@@ -302,6 +304,7 @@ export function ArtistDetailPage({
             <div hidden data-variante="artista-c" />
             <ArtistFichaC
                 especial={especial}
+                temas={temas}
                 artist={artist} name={name} image={image} roleLabels={roleLabels}
                 groups={groups} agency={agency} productions={productions} relatedPosts={relatedPosts}
                 relatedArtists={relatedArtists} discography={discography} discografiaDoGrupo={discografiaDoGrupo} model={model} magra={magra}

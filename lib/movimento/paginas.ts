@@ -18,6 +18,11 @@ export interface Trecho { de: number; ate: number }
 /** Abertura de um capítulo: quem aparece no vídeo, já no primeiro quadro. `retrato` é o quadro usado na capa. */
 export interface Capitulo { nome: string; chamada: string; obra: string; retrato: number }
 
+export interface Carta { quadro: number; frente: string; titulo: string; texto: string }
+export interface Pergunta { texto: string; opcoes: { rotulo: string; vale: string }[] }
+/** `chave` é o que as opções somam; `slug` é o dorama que o resultado indica. */
+export interface Resultado { chave: string; quadro: number; nome: string; texto: string; slug: string }
+
 export type Bloco =
     /** `cheio`: o vídeo toma a tela toda, em vez de ficar num quadro dentro da página. */
     | ({ tipo: 'video'; cheio?: boolean; capitulo?: Capitulo } & Trecho)
@@ -32,6 +37,10 @@ export type Bloco =
     | { tipo: 'dorama'; slug: string; olho: string; titulo: string; texto: string; artista?: string }
     | { tipo: 'humor'; titulo: string; opcoes: { emoji: string; rotulo: string; porque: string; slug: string }[] }
     | { tipo: 'maratona'; titulo: string; doramas: string[] }
+    /** Fotos do próprio vídeo (`quadro` é o número dele): cartas que viram, colunas em paralaxe e o teste "qual é o seu". */
+    | { tipo: 'cartas'; titulo: string; itens: Carta[] }
+    | { tipo: 'mosaico'; titulo?: string; quadros: number[] }
+    | { tipo: 'teste'; titulo: string; perguntas: Pergunta[]; resultados: Resultado[] }
 
 /** O que o componente de vídeo precisa. */
 export interface Filme {
@@ -63,7 +72,7 @@ export interface PaginaEmMovimento extends Filme {
 }
 
 /** O que o cartão de chamada precisa saber, sem baixar a receita inteira. */
-export interface ItemDoIndice { tipo: TipoDePagina; slug: string; nome: string; capa: string }
+export interface ItemDoIndice { tipo: TipoDePagina; slug: string; nome: string; capa: string; artistas?: string[]; doramas?: string[] }
 
 const ehTexto = (v: unknown): v is string => typeof v === 'string' && v.length > 0
 const ehHttps = (v: unknown) => ehTexto(v) && v.startsWith('https://')
@@ -79,9 +88,17 @@ const ehInternos = (v: unknown) => !v || ehLista<{ texto: string; href: string }
 
 const ehCapitulo = (c: Capitulo) => [c.nome, c.chamada, c.obra].every(ehTexto) && Number.isInteger(c.retrato) && c.retrato > 0
 
+const ehQuadro = (v: unknown) => Number.isInteger(v) && (v as number) > 0
+
+function ehTeste(perguntas: Pergunta[], resultados: Resultado[]): boolean {
+    if (!ehLista<Resultado>(resultados, r => [r.chave, r.nome, r.texto].every(ehTexto) && ehSlug(r.slug) && ehQuadro(r.quadro))) return false
+    const chaves = new Set(resultados.map(r => r.chave))
+    return ehLista<Pergunta>(perguntas, p => ehTexto(p.texto) && ehLista<{ rotulo: string; vale: string }>(p.opcoes, o => ehTexto(o.rotulo) && chaves.has(o.vale)))
+}
+
 /** Os doramas que os blocos citam, para o servidor buscar de uma vez. */
 export function doramasDaPagina(blocos: Bloco[]): string[] {
-    return [...new Set(blocos.flatMap(b => b.tipo === 'dorama' ? [b.slug] : b.tipo === 'humor' ? b.opcoes.map(o => o.slug) : b.tipo === 'maratona' ? b.doramas : []))]
+    return [...new Set(blocos.flatMap(b => b.tipo === 'dorama' ? [b.slug] : b.tipo === 'humor' ? b.opcoes.map(o => o.slug) : b.tipo === 'maratona' ? b.doramas : b.tipo === 'teste' ? b.resultados.map(r => r.slug) : []))]
 }
 
 function ehBloco(b: Bloco): boolean {
@@ -96,6 +113,9 @@ function ehBloco(b: Bloco): boolean {
         case 'frase': return ehTexto(b.texto) && ehTexto(b.autor) && ehHttps(b.fonte)
         case 'imagem': return ehHttps(b.url) && ehTexto(b.legenda) && ehTexto(b.credito) && (!b.fonte || ehHttps(b.fonte))
         case 'faixa': return ehLista<string>(b.palavras, ehTexto)
+        case 'cartas': return ehTexto(b.titulo) && ehLista<Carta>(b.itens, c => ehQuadro(c.quadro) && [c.frente, c.titulo, c.texto].every(ehTexto))
+        case 'mosaico': return ehLista<number>(b.quadros, ehQuadro)
+        case 'teste': return ehTexto(b.titulo) && ehTeste(b.perguntas, b.resultados)
         case 'anuncio': return true
         default: return false
     }
@@ -120,7 +140,7 @@ export function lerPagina(dado: unknown): PaginaEmMovimento | null {
     if (p.tipo !== 'tema') return null
     // Tema pode não ter vídeo, mas nunca fica sem fonte.
     if (!ehLista<Bloco>(p.blocos, ehBloco) || !ehLista<{ texto: string; url: string }>(p.fontes, f => ehTexto(f.texto) && ehHttps(f.url))) return null
-    return p.blocos!.some(b => b.tipo === 'video') && !temFilme(p) ? null : p
+    return p.blocos!.some(b => ['video', 'cartas', 'mosaico', 'teste'].includes(b.tipo)) && !temFilme(p) ? null : p
 }
 
 export function lerIndice(dado: unknown): ItemDoIndice[] {

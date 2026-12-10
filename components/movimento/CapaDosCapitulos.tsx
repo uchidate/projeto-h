@@ -3,7 +3,12 @@ import type { Capitulo, Filme } from '@/lib/movimento/paginas'
 
 // Quadro deitado (16:9) dentro de um cartão em pé (4:5): só 45% da largura aparece, e ela segue a pessoa.
 const VISIVEL = (4 / 5) / (16 / 9)
-const enquadrar = (centro = 0.5) => `${Math.round(Math.min(1, Math.max(0, (centro - VISIVEL / 2) / (1 - VISIVEL))) * 100)}% 30%`
+export const enquadrar = (centro = 0.5) => `${Math.round(Math.min(1, Math.max(0, (centro - VISIVEL / 2) / (1 - VISIVEL))) * 100)}% 30%`
+
+export const fotoDoQuadro = (pagina: Filme, quadro: number) => ({
+    src: `${pagina.imagens}/q/${String(quadro).padStart(4, '0')}.webp`,
+    posicao: enquadrar(pagina.quadros.centros[quadro - 1]),
+})
 
 /** Os rostos do especial logo na entrada: cada um leva ao seu capítulo. */
 export function CapaDosCapitulos({ capitulos, pagina }: { capitulos: (Capitulo & { numero: number })[]; pagina: Filme }) {

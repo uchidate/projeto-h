@@ -37,6 +37,7 @@ import { AtribuicaoJustWatch } from '@/components/productions/AtribuicaoJustWatc
 import type { ShowsByPlatform } from '@/lib/tmdb/streaming'
 
 interface Props {
+    especiais?: React.ReactNode
     production: WPProduction
     model: ProductionProfileModel
     productionUrl: string
@@ -70,7 +71,7 @@ const ANCORA = 'scroll-mt-(--scroll-anchor-offset,134px)'
  * elenco e outro depois das recomendações. O rodapé de página (`production_end_leaderboard`,
  * 27% de preenchimento) e o `production_discovery` da estrutura anterior saem.
  */
-export function ProductionPageB({ production, model, productionUrl, cast, related, relatedPosts, relatedHubs, categoryMap, faqItems, disponibilidade = null, avaliacao = null, episodios = [], shopProducts = [], shopMotivos = {}, foodsInProduction = [], emAlta = {} }: Props) {
+export function ProductionPageB({ production, model, productionUrl, cast, related, relatedPosts, relatedHubs, categoryMap, faqItems, disponibilidade = null, avaliacao = null, episodios = [], shopProducts = [], shopMotivos = {}, foodsInProduction = [], emAlta = {}, especiais }: Props) {
     const t = useTranslations('profile')
     const locale = useLocale()
     const {
@@ -110,6 +111,7 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                         slug: a.slug, nome: stripHtml(a.title.rendered), papel: castRoles.get(a.slug),
                         foto: getWPImage(a._embedded, a.featured_image_url)?.src,
                     }))} />
+                {especiais}
                 {platforms.length === 0 && <OndeAssistirForaDoBrasil disponibilidade={disponibilidade} className="mt-6" />}
                 {/* Primeiro anúncio logo depois do resumo, para aparecer na primeira rolagem (dono, 2026-12-04). */}
                 {ADSENSE.slots.inline && (
