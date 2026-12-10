@@ -2,9 +2,7 @@ import type { Metadata } from 'next'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import Link from '@/components/i18n/LocalizedLink'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
-import { ADSENSE } from '@/lib/config/ads'
-import { GRUPOS_EM_MOVIMENTO } from '@/lib/movimento/paginas'
+import { buscarPagina } from '@/lib/movimento/receitas'
 import { firstSentence } from '@/lib/seo/firstSentence'
 import { getWPImage, stripHtml } from '@/lib/utils'
 import { getArtistsByIds } from '@/lib/wordpress/artists'
@@ -12,7 +10,9 @@ import { getMusicReleases } from '@/lib/wordpress/music'
 import { getPosts } from '@/lib/wordpress/posts'
 import { getGroupBySlug } from '@/lib/wordpress/groups'
 import type { WPGroup } from '@/lib/wordpress/types'
+import { Anuncio } from './Anuncio'
 import { CarrosselNaRolagem, Contador, FaixaGigante, LinhaQuePreenche, Revelar, TextoQueAcende } from './Animacoes'
+import { Creditos } from './Creditos'
 import { FilmeNaRolagem } from './FilmeNaRolagem'
 
 type Capitulo = NonNullable<NonNullable<WPGroup['acf']>['story_chapters']>[number]
@@ -20,8 +20,8 @@ type Capitulo = NonNullable<NonNullable<WPGroup['acf']>['story_chapters']>[numbe
 const COLUNA = 'page-wrap'
 const KICKER = 'font-mono text-[11px] font-black uppercase tracking-[0.14em] text-muted'
 
-export function metadataDoGrupoEmMovimento(slug: string): Metadata {
-    const pagina = GRUPOS_EM_MOVIMENTO[slug]
+export async function metadataDoGrupoEmMovimento(slug: string): Promise<Metadata> {
+    const pagina = await buscarPagina('group', slug)
     if (!pagina) return {}
     return {
         title: `${pagina.nome} em movimento`,
@@ -29,18 +29,6 @@ export function metadataDoGrupoEmMovimento(slug: string): Metadata {
         robots: { index: false, follow: true },
         alternates: { canonical: `/groups/${slug}/movimento` },
     }
-}
-
-function Anuncio({ posicao }: { posicao: string }) {
-    const slot = ADSENSE.slots.inline
-    return (
-        <div className={`${COLUNA} py-6`}>
-            {/* Fora da produção o Google não entrega anúncio: a caixa mostra onde ele entra. */}
-            {process.env.NODE_ENV !== 'production'
-                ? <div className="flex h-[250px] items-center justify-center rounded-lg border-2 border-dashed border-border font-mono text-[12px] uppercase tracking-[0.2em] text-muted">Anúncio</div>
-                : slot && <AdSlotInline slot={slot} layout="content" analyticsPlacement={posicao} />}
-        </div>
-    )
 }
 
 function Titulo({ olho, children }: { olho: string; children: React.ReactNode }) {
@@ -87,7 +75,7 @@ function Capitulos({ itens }: { itens: Capitulo[] }) {
 }
 
 export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
-    const pagina = GRUPOS_EM_MOVIMENTO[slug]
+    const pagina = await buscarPagina('group', slug)
     const grupo = pagina ? await getGroupBySlug(slug) : null
     if (!pagina?.trechos || !grupo) notFound()
     const [integrantes, lancamentos, { items: noticias }] = await Promise.all([
@@ -104,7 +92,6 @@ export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
     const significado = grupo.acf?.name_meaning
     const fandom = grupo.acf?.fandom_name
     const discos = lancamentos.filter(l => l.cover_url).slice(0, 14)
-    const creditos = [pagina.credito, ...(pagina.outrosCreditos ?? [])]
     const { chegada, integrantes: closes, juntas, palco } = pagina.trechos
 
     return (
@@ -129,10 +116,12 @@ export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
             <FaixaGigante palavras={[pagina.nome, ...(fandom ? [fandom] : [])]} />
             {significado && (
                 <section className="overflow-hidden">
-                    <div className="grid grid-cols-2 text-center text-[13vw] font-black uppercase leading-none tracking-[-0.04em] sm:text-[110px]">
-                        <Revelar de="esquerda" className="bg-[#0b0908] py-10 text-white">Black</Revelar>
-                        <Revelar de="direita" className="bg-accent py-10 text-[#0b0908]">Pink</Revelar>
-                    </div>
+                    {pagina.divisa && (
+                        <div className="grid grid-cols-2 text-center text-[13vw] font-black uppercase leading-none tracking-[-0.04em] sm:text-[110px]">
+                            <Revelar de="esquerda" className="bg-[#0b0908] py-10 text-white">{pagina.divisa[0]}</Revelar>
+                            <Revelar de="direita" className="bg-accent py-10 text-[#0b0908]">{pagina.divisa[1]}</Revelar>
+                        </div>
+                    )}
                     <div className={`${COLUNA} py-12 sm:py-20`}>
                         <p className={`${KICKER} text-center !text-accent`}>O que o nome quer dizer</p>
                         <TextoQueAcende texto={significado} className="mx-auto mt-5 max-w-[860px] text-center font-serif text-[26px] leading-snug sm:text-[40px]" />
@@ -145,7 +134,7 @@ export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
             <FilmeNaRolagem pagina={pagina} trecho={closes} />
             {integrantes.length > 0 && (
                 <section className={`${COLUNA} py-12 sm:py-20`}>
-                    <Titulo olho="Quem é quem">As integrantes</Titulo>
+                    <Titulo olho="Quem é quem">Integrantes</Titulo>
                     <ul className="mt-8 grid grid-cols-2 gap-3 pb-8 md:grid-cols-4">
                         {integrantes.map((a, i) => {
                             const foto = getWPImage(undefined, a.featured_image_url)
@@ -208,7 +197,7 @@ export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
             <FilmeNaRolagem pagina={pagina} trecho={palco} />
             {maisNumeros.length > 0 && (
                 <section className={`${COLUNA} py-14 sm:py-24`}>
-                    <Titulo olho={fandom ? `Para as ${fandom}s` : 'Em números'}>Recordes que ficaram</Titulo>
+                    <Titulo olho={fandom ? `Para o fandom ${fandom}` : 'Em números'}>Recordes que ficaram</Titulo>
                     <dl className="mt-10 space-y-12">
                         {maisNumeros.map((n, i) => (
                             <Revelar key={n.label} de={i % 2 ? 'direita' : 'esquerda'} className={i % 2 ? 'text-right' : ''}>
@@ -248,16 +237,7 @@ export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
                     className="touch-target inline-flex h-12 items-center rounded-full bg-accent px-7 text-[15px] font-extrabold text-[#0d0b0f] hover:opacity-90">
                     Ver a ficha completa do {pagina.nome}
                 </Link>
-                <ul className="max-w-[640px] space-y-1 text-[12px] leading-relaxed text-muted">
-                    {creditos.map(c => (
-                        <li key={c.fonte}>
-                            <a href={c.fonte} target="_blank" rel="noopener noreferrer" className="underline">{c.texto}</a>
-                            {', '}
-                            <a href={c.licencaUrl} target="_blank" rel="noopener noreferrer" className="underline">{c.licenca}</a>
-                        </li>
-                    ))}
-                    <li>Frases nos vídeos: <a href="https://www.rollingstone.com/music/music-features/blackpink-lisa-jennie-rose-jisoo-new-music-1354784/" target="_blank" rel="noopener noreferrer" className="underline">Rolling Stone, 2022</a>, tradução do inglês.</li>
-                </ul>
+                <Creditos creditos={pagina.creditos} frases={pagina.frases} />
             </footer>
         </article>
     )

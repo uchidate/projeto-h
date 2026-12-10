@@ -24,6 +24,7 @@ import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizFacts } from '@/components/ui/QuizFacts'
 import { buildArtistProfileModel } from '@/lib/profiles/artistProfile'
 import { ArtistFichaC } from '@/components/artists/ArtistFichaC'
+import type { ItemDoIndice } from '@/lib/movimento/paginas'
 import { ReadingBarDoArtista } from '@/components/artists/lista/ReadingBarDoArtista'
 import { ListaProxima, type IdiomasDaPagina } from '@/components/artists/lista/ListaNavegacao'
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher'
@@ -66,6 +67,8 @@ interface Props {
     companyMentions?: MencaoAcervo[]
     /** Versões em outros idiomas: entram na barra da lista, na mesma linha, no desktop. */
     idiomas?: IdiomasDaPagina
+    /** Página em movimento deste artista, se houver. */
+    especial?: ItemDoIndice | null
 }
 
 
@@ -87,6 +90,7 @@ export function ArtistDetailPage({
     shopFallbackTipo = 'merch',
     companyMentions = [],
     idiomas,
+    especial,
 }: Props) {
     const t = useTranslations('profile')
     const tEntity = useTranslations('entity')
@@ -297,6 +301,7 @@ export function ArtistDetailPage({
             <RegistrarVisita item={{ slug: artist.slug, nome: name, foto: image?.src ?? null, papel: roleLabels[0] ?? null }} />
             <div hidden data-variante="artista-c" />
             <ArtistFichaC
+                especial={especial}
                 artist={artist} name={name} image={image} roleLabels={roleLabels}
                 groups={groups} agency={agency} productions={productions} relatedPosts={relatedPosts}
                 relatedArtists={relatedArtists} discography={discography} discografiaDoGrupo={discografiaDoGrupo} model={model} magra={magra}

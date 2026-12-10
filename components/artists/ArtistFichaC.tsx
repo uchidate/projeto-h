@@ -31,8 +31,11 @@ import { grafiasAlternativas } from '@/lib/seo/grafias'
 import { MarcosFaixa, temMarcosSuficientes, type Marco } from '@/components/artists/MarcosFaixa'
 import { ArtistAtalhos } from '@/components/artists/ArtistAtalhos'
 import { ChamadaEmMovimento } from '@/components/movimento/ChamadaEmMovimento'
+import type { ItemDoIndice } from '@/lib/movimento/paginas'
 
 interface Props {
+    /** Página em movimento deste artista, para o cartão no topo. */
+    especial?: ItemDoIndice | null
     artist: WPArtist
     name: string
     image: { src: string; alt?: string; credit?: string } | null
@@ -112,7 +115,7 @@ function fasesDe<T>(itens: T[]): T[][] {
  */
 export function ArtistFichaC({
     artist, name, image, roleLabels, groups, agency, productions, relatedPosts, relatedArtists, discography,
-    model, magra, nodes, resto, titulos, quiz, lojaMeio, lojaLateral, lojaPremios, discografiaDoGrupo = [],
+    model, magra, nodes, resto, titulos, quiz, lojaMeio, lojaLateral, lojaPremios, discografiaDoGrupo = [], especial,
 }: Props) {
     const accent = ROSA
     const locale = useLocale()
@@ -512,7 +515,7 @@ export function ArtistFichaC({
                             })()}
                             <ContentStateButton objectId={artist.id} objectType="artist" label={t('follow')} activeLabel={tp('ui.following')} variant="outline" compactMobile />
                         </div>
-                        <ChamadaEmMovimento slug={artist.slug} />
+                        <ChamadaEmMovimento item={especial} />
                         {/* Celular e tablet: o aside "Em destaque" só existe a partir de xl; aqui vai um cartão compacto logo abaixo dos botões. */}
                         {comPoster.length > 1 && (
                             <div data-bloco="ficha-artista-capas" className="mt-5 sm:hidden">
