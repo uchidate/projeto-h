@@ -40,6 +40,8 @@ interface Props {
     totalMembers?: number
     /** Há clipe na ficha: só então aparece o botão que leva até ele (celular). */
     temClipes?: boolean
+    /** Convite para um especial do grupo, logo abaixo dos botões. */
+    chamada?: React.ReactNode
     /** Todos os integrantes ativos: no celular esta faixa é a única lista deles. */
     rostos?: Array<{ slug: string; nome: string; foto?: string; posicao?: string }>
 }
@@ -50,7 +52,7 @@ interface Props {
  * a capa ganha sua própria caixa quadrada — sem corte artificial — e as informações vivem
  * num painel ao lado, não mais sobrepostas à foto.
  */
-export function GroupHero({ groupId, name, image, acf, accent, agencyName, agencySlug, generation, disbandYear, debutYear, yearsActive, totalMembers, temClipes = false, rostos = [] }: Props) {
+export function GroupHero({ groupId, name, image, acf, accent, agencyName, agencySlug, generation, disbandYear, debutYear, yearsActive, totalMembers, chamada, temClipes = false, rostos = [] }: Props) {
     const t = useTranslations('profile.ui')
     const labels = labelsFor(useLocale())
     const metaLabelClass = 'font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-featured-muted'
@@ -135,6 +137,7 @@ export function GroupHero({ groupId, name, image, acf, accent, agencyName, agenc
                         />
                         <ReportButton targetType="group" targetId={groupId} variant="dark" />
                     </div>
+                    {chamada && <div className="max-md:order-2">{chamada}</div>}
 
                     <dl className="relative mt-4 grid grid-cols-3 gap-4 border-t border-featured-border pt-3 max-md:order-1 md:mt-7 md:pt-5">
                         {debutYear && <div><dt className={metaLabelClass}>{t('debut')}</dt><dd className={metaValueClass}>{debutYear}</dd></div>}

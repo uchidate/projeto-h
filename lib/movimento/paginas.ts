@@ -20,6 +20,8 @@ export interface PaginaEmMovimento {
     palcos: { de: number; ate: number; cores: [string, string]; palavra: string }[]
     legendas: { de: number; ate: number; olho: string; titulo: string; texto?: string }[]
     credito: Credito
+    /** Quadro usado como miniatura no cartão da ficha (padrão: o primeiro). */
+    capa?: number
     /** Grupo: o filme é cortado em trechos, intercalados com o conteúdo da ficha. */
     trechos?: Record<'chegada' | 'integrantes' | 'juntas' | 'palco', Trecho>
     outrosCreditos?: Credito[]
@@ -34,8 +36,8 @@ export const GRUPOS_EM_MOVIMENTO: Record<string, PaginaEmMovimento> = {
         slug: 'blackpink',
         nome: 'BLACKPINK',
         palavra: 'BLACKPINK',
-        // PRÉVIA: imagens servidas da máquina local; enviar ao WordPress antes de publicar.
-        imagens: 'http://127.0.0.1:3200/blackpink/site',
+        imagens: 'https://www.hallyuhub.com.br/wp-content/uploads/movimento/blackpink',
+        capa: 252,
         quadros: blackpink,
         palcos: [
             { de: 0.302, ate: 0.348, cores: ['#ff9fc4', '#b0155a'], palavra: 'JISOO' },
