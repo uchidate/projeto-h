@@ -2,11 +2,14 @@
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from '@/components/i18n/LocalizedLink'
-import type { Bloco, PaginaEmMovimento } from '@/lib/movimento/paginas'
+import { doramasDaPagina, type Bloco, type Capitulo, type PaginaEmMovimento } from '@/lib/movimento/paginas'
+import { buscarDoramas, buscarVinculos, type Dorama, type Vinculos } from '@/lib/movimento/doramas'
 import { buscarPagina, especialDe } from '@/lib/movimento/receitas'
 import { Contador, FaixaGigante, LinhaQuePreenche, Revelar, TextoQueAcende } from './Animacoes'
 import { Anuncio } from './Anuncio'
+import { CapaDosCapitulos } from './CapaDosCapitulos'
 import { Creditos } from './Creditos'
+import { CartaoDorama, Humor, Maratona } from './Doramas'
 import { FilmeNaRolagem } from './FilmeNaRolagem'
 
 const KICKER = 'font-mono text-[11px] font-black uppercase tracking-[0.14em] text-accent'
@@ -25,10 +28,30 @@ export async function metadataDoTema(slug: string): Promise<Metadata> {
     }
 }
 
-function Desenhar({ bloco, pagina, posicao }: { bloco: Bloco; pagina: PaginaEmMovimento; posicao: number }) {
+type CapituloNumerado = Capitulo & { numero: number; total: number }
+
+function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { bloco: Bloco; pagina: PaginaEmMovimento; posicao: number; doramas: Map<string, Dorama>; vinculos: Map<string, Vinculos | null>; capitulo?: CapituloNumerado }) {
     switch (bloco.tipo) {
+        case 'dorama': {
+            const dorama = doramas.get(bloco.slug)
+            return dorama ? <CartaoDorama dorama={dorama} olho={bloco.olho} titulo={bloco.titulo} texto={bloco.texto} vinculos={vinculos.get(bloco.slug)} /> : null
+        }
+        case 'humor': {
+            const opcoes = bloco.opcoes.flatMap(o => { const dorama = doramas.get(o.slug); return dorama ? [{ ...o, dorama }] : [] })
+            return opcoes.length ? <Humor titulo={bloco.titulo} opcoes={opcoes} /> : null
+        }
+        case 'maratona': {
+            const lista = bloco.doramas.flatMap(s => doramas.get(s) ?? [])
+            return lista.length ? <Maratona titulo={bloco.titulo} doramas={lista} /> : null
+        }
         case 'video':
-            return <FilmeNaRolagem pagina={pagina} trecho={{ de: bloco.de, ate: bloco.ate }} />
+            if (!capitulo) return <FilmeNaRolagem pagina={pagina} trecho={{ de: bloco.de, ate: bloco.ate }} cheio={bloco.cheio} />
+            return (
+                <>
+                    <div id={`cap-${capitulo.numero}`}><FilmeNaRolagem pagina={pagina} trecho={{ de: bloco.de, ate: bloco.ate }} cheio={bloco.cheio} capitulo={capitulo} /></div>
+                    <span id={`cap-${capitulo.numero}-fim`} className="block scroll-mt-20" />
+                </>
+            )
         case 'anuncio':
             return <Anuncio posicao={`movimento_tema_${posicao}`} />
         case 'faixa':
@@ -116,14 +139,22 @@ function Desenhar({ bloco, pagina, posicao }: { bloco: Bloco; pagina: PaginaEmMo
 export async function PaginaTema({ slug }: { slug: string }) {
     const pagina = await buscarPagina('tema', slug)
     if (!pagina?.blocos) notFound()
+    const [doramas, vinculos] = await Promise.all([
+        buscarDoramas(doramasDaPagina(pagina.blocos)),
+        Promise.all(pagina.blocos.flatMap(b => b.tipo === 'dorama' && b.artista ? [buscarVinculos(b.artista, b.slug).then(v => [b.slug, v] as const)] : []))
+            .then(pares => new Map(pares)),
+    ])
+    const comCapitulo = pagina.blocos.flatMap(b => b.tipo === 'video' && b.capitulo ? [{ bloco: b, capitulo: b.capitulo }] : [])
+    const capitulos = new Map<Bloco, CapituloNumerado>(comCapitulo.map((c, i) => [c.bloco, { ...c.capitulo, numero: i + 1, total: comCapitulo.length }]))
     return (
         <article>
-            <header className="page-wrap py-10 sm:py-16">
-                <p className={KICKER}>Especial</p>
-                <h1 className="mt-2 max-w-[18ch] font-serif text-[46px] font-bold leading-[1.02] sm:text-[88px]">{pagina.nome}<span className="text-accent">.</span></h1>
-                {pagina.resumo && <p className="mt-4 max-w-[720px] text-[18px] leading-8 text-foreground-subtle">{pagina.resumo}</p>}
+            <header className="page-wrap py-7 sm:py-14">
+                <p className={KICKER}>Especial{capitulos.size > 0 && ` · ${capitulos.size} capítulos`}</p>
+                <h1 className="mt-2 max-w-[18ch] font-serif text-[40px] font-bold leading-[1.02] sm:text-[80px]">{pagina.nome}<span className="text-accent">.</span></h1>
+                {pagina.resumo && <p className="mt-3 max-w-[720px] text-[17px] leading-7 text-foreground-subtle sm:text-[19px] sm:leading-8">{pagina.resumo}</p>}
+                {capitulos.size > 0 && <CapaDosCapitulos capitulos={[...capitulos.values()]} pagina={pagina} />}
             </header>
-            {pagina.blocos.map((bloco, i) => <Desenhar key={`${bloco.tipo}-${i}`} bloco={bloco} pagina={pagina} posicao={i} />)}
+            {pagina.blocos.map((bloco, i) => <Desenhar key={`${bloco.tipo}-${i}`} bloco={bloco} pagina={pagina} posicao={i} doramas={doramas} vinculos={vinculos} capitulo={capitulos.get(bloco)} />)}
             <footer className="page-wrap flex flex-col gap-5 border-t border-border py-10">
                 <div>
                     <p className={KICKER}>Fontes</p>

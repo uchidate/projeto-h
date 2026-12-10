@@ -2,7 +2,7 @@
 
 import { Anton } from 'next/font/google'
 import { useEffect, useRef, useState } from 'react'
-import { ordemDeCarga, usaRecorte, type Filme, type Trecho } from '@/lib/movimento/paginas'
+import { ordemDeCarga, usaRecorte, type Capitulo, type Filme, type Trecho } from '@/lib/movimento/paginas'
 
 const anton = Anton({ weight: '400', subsets: ['latin'], display: 'swap' })
 
@@ -10,13 +10,17 @@ const limitar = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const suave = (v: number) => { const x = limitar(v); return x * x * (3 - 2 * x) }
 
 /** Canvas preso à tela: a posição da rolagem escolhe o quadro, com inércia, e a pessoa fica na frente do nome. */
-export function FilmeNaRolagem({ pagina, trecho }: { pagina: Filme; trecho?: Trecho }) {
+export function FilmeNaRolagem({ pagina, trecho, cheio, capitulo }: { pagina: Filme; trecho?: Trecho; cheio?: boolean; capitulo?: Capitulo & { numero: number; total: number } }) {
+    // Num trecho o vídeo é um quadro dentro da página (com margem e cantos), a não ser que peça a tela toda.
+    const emQuadro = !!trecho && !cheio
+    const emCapitulo = !!capitulo
     const de = trecho?.de ?? 0
     const ate = trecho?.ate ?? 1
     const secao = useRef<HTMLElement>(null)
     const tela = useRef<HTMLCanvasElement>(null)
     const barra = useRef<HTMLDivElement>(null)
     const dica = useRef<HTMLParagraphElement>(null)
+    const nome = useRef<HTMLDivElement>(null)
     const legendas = useRef<(HTMLDivElement | null)[]>([])
     const [carregado, setCarregado] = useState(0)
     const [pronto, setPronto] = useState(false)
@@ -69,6 +73,9 @@ export function FilmeNaRolagem({ pagina, trecho }: { pagina: Filme; trecho?: Tre
             return [limitar(W / 2 - w * centros[i], Math.min(0, W - w), 0), (H - h) * 0.35, w, h]
         }
 
+        // O nome do capítulo está na tela desde o primeiro quadro e sai quando a rolagem anda.
+        const naAbertura = (p: number) => emCapitulo ? 1 - suave(((p - de) / (ate - de) - 0.07) / 0.06) : 0
+
         const pintar = (p: number) => {
             const { width: W, height: H } = canvas
             const emPe = H > W
@@ -87,7 +94,7 @@ export function FilmeNaRolagem({ pagina, trecho }: { pagina: Filme; trecho?: Tre
 
             const palco = pagina.palcos.find(s => p > s.de - 0.02 && p < s.ate + 0.02)
             const f = palco ? suave((p - (palco.de - 0.02)) / 0.025) * (1 - suave((p - (palco.ate - 0.005)) / 0.025)) : 0
-            const abertura = 1 - suave((p - 0.05) / 0.05)
+            const abertura = emCapitulo ? 0 : 1 - suave((p - 0.05) / 0.05)
 
             g.fillStyle = '#0b0908'
             g.fillRect(0, 0, W, H)
@@ -125,7 +132,8 @@ export function FilmeNaRolagem({ pagina, trecho }: { pagina: Filme; trecho?: Tre
                 const palavra = noPalco ? palco.palavra : pagina.palavra
                 const andou = noPalco ? (p - palco.de) / (palco.ate - palco.de) : p / 0.1
                 g.save()
-                g.globalAlpha = forca
+                // Enquanto o nome do capítulo está na tela, o gigante espera: senão aparece duas vezes.
+                g.globalAlpha = forca * (1 - naAbertura(p))
                 g.font = `${emPe ? H * 0.27 : H * 0.46}px ${anton.style.fontFamily}, Impact, sans-serif`
                 g.textBaseline = 'middle'
                 const largura = g.measureText(palavra).width
@@ -159,6 +167,7 @@ export function FilmeNaRolagem({ pagina, trecho }: { pagina: Filme; trecho?: Tre
                 el.style.opacity = String(v)
                 el.style.transform = `translateY(${(1 - v) * 40}px)`
             })
+            if (nome.current) nome.current.style.opacity = String(naAbertura(p))
             if (dica.current) dica.current.style.opacity = p > de + 0.02 ? '0' : '.8'
             if (barra.current) barra.current.style.transform = `scaleX(${limitar((p - de) / (ate - de))})`
         }
@@ -187,8 +196,9 @@ export function FilmeNaRolagem({ pagina, trecho }: { pagina: Filme; trecho?: Tre
             acordar()
         }
 
-        const primeiro = Math.floor(de * (total - 1))
-        const ultimo = Math.min(total - 1, Math.ceil(ate * (total - 1)))
+        // O quadro do corte é do trecho que começa nele: senão um capítulo abre com a pessoa do anterior.
+        const primeiro = Math.round(de * (total - 1))
+        const ultimo = ate >= 1 ? total - 1 : Math.round(ate * (total - 1)) - 1
         const ordem = ordemDeCarga(ultimo - primeiro + 1, window.innerWidth >= 900 && !economia)
         const inicial = ordem.inicial.map(i => i + primeiro)
         const resto = ordem.resto.map(i => i + primeiro)
@@ -227,15 +237,40 @@ export function FilmeNaRolagem({ pagina, trecho }: { pagina: Filme; trecho?: Tre
             window.removeEventListener('scroll', acordar)
             window.removeEventListener('resize', redimensionar)
         }
-    }, [pagina, de, ate])
+    }, [pagina, de, ate, emCapitulo])
 
     return (
-        // Num trecho, o vídeo é um bloco dentro da página (com margem e cantos); sozinho, ocupa a tela toda.
-        <section ref={secao} data-bloco="movimento-filme" data-pronto={pronto} style={{ height: `${Math.max(220, (ate - de) * 1300)}vh` }}
-            className={trecho ? 'page-wrap relative text-white' : 'relative bg-[#0b0908] text-white'}>
-            <div className={trecho ? 'sticky top-[7svh] h-[86svh] overflow-hidden rounded-2xl bg-[#0b0908] shadow-xl' : 'sticky top-0 z-[60] h-svh overflow-hidden'}>
+        // Em tela cheia a rolagem é mais longa: o vídeo é o conteúdo, não um intervalo no texto.
+        <section ref={secao} data-bloco="movimento-filme" data-pronto={pronto} style={{ height: `${cheio ? Math.max(280, (ate - de) * 2000) : Math.max(220, (ate - de) * 1300)}vh` }}
+            className={emQuadro ? 'page-wrap relative text-white' : 'relative bg-[#0b0908] text-white'}>
+            <div className={emQuadro ? 'sticky top-[7svh] h-[86svh] overflow-hidden rounded-2xl bg-[#0b0908] shadow-xl' : 'sticky top-0 z-[60] h-svh overflow-hidden'}>
                 <canvas ref={tela} role="img" aria-label={`Ensaio em vídeo de ${pagina.nome}, controlado pela rolagem`} className="absolute inset-0 h-full w-full" />
-                <div ref={barra} aria-hidden className="absolute left-0 top-0 h-[3px] w-full origin-left scale-x-0 bg-[#ffb27a]" />
+                {!capitulo && <div ref={barra} aria-hidden className="absolute left-0 top-0 h-[3px] w-full origin-left scale-x-0 bg-[#ffb27a]" />}
+                {capitulo && (
+                    <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/60 to-transparent px-4 pb-10 pt-3">
+                        <div aria-hidden className="flex gap-1">
+                            {Array.from({ length: capitulo.total }, (_, k) => (
+                                <span key={k} className="block h-[3px] flex-1 overflow-hidden rounded-full bg-white/30">
+                                    {k < capitulo.numero - 1 && <span className="block h-full bg-white" />}
+                                    {k === capitulo.numero - 1 && <span ref={barra} className="block h-full w-full origin-left scale-x-0 bg-white" />}
+                                </span>
+                            ))}
+                        </div>
+                        <div className="mt-2.5 flex items-center justify-between gap-3">
+                            <p className="truncate text-[13px] font-bold [text-shadow:0_1px_8px_rgba(0,0,0,.6)]">{capitulo.numero} de {capitulo.total} · {capitulo.nome}</p>
+                            <a href={`#cap-${capitulo.numero}-fim`} className="shrink-0 rounded-full bg-black/45 px-3.5 py-1.5 text-[12px] font-bold text-white backdrop-blur">Pular vídeo ↓</a>
+                        </div>
+                    </div>
+                )}
+                {capitulo && (
+                    <div ref={nome} className="pointer-events-none absolute bottom-[9vh] left-[7vw] right-[7vw] [text-shadow:0_2px_24px_rgba(0,0,0,.75)]">
+                        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ffd9a8]">{capitulo.obra}</p>
+                        <h2 className={`${anton.className} mt-2 text-[clamp(60px,18vw,128px)] uppercase leading-[0.95] text-white`}>
+                            {capitulo.nome.split(' ').map((parte, k) => <span key={k} className="block whitespace-nowrap">{parte} </span>)}
+                        </h2>
+                        <p className="mt-3 font-serif text-[clamp(19px,4.6vw,28px)] italic leading-snug">{capitulo.chamada}</p>
+                    </div>
+                )}
                 {pagina.legendas.map((l, n) => (l.de >= de - 0.001 && l.de < ate &&
                     <div key={l.titulo} ref={el => { legendas.current[n] = el }}
                         className="pointer-events-none absolute bottom-[9vh] left-[7vw] right-[7vw] max-w-[520px] opacity-0 [text-shadow:0_2px_24px_rgba(0,0,0,.75)]">
