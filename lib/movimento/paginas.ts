@@ -41,6 +41,8 @@ export type Bloco =
     | { tipo: 'cartas'; titulo: string; itens: Carta[] }
     | { tipo: 'mosaico'; titulo?: string; quadros: number[] }
     | { tipo: 'teste'; titulo: string; perguntas: Pergunta[]; resultados: Resultado[] }
+    /** O lado cantor: nome do grupo em destaque, foto do vídeo e os clipes oficiais no YouTube. */
+    | { tipo: 'palco'; grupo: string; quadro: number; texto: string; href?: string; musicas: { titulo: string; ano: string; de?: string; youtube: string }[] }
 
 /** O que o componente de vídeo precisa. */
 export interface Filme {
@@ -116,6 +118,8 @@ function ehBloco(b: Bloco): boolean {
         case 'cartas': return ehTexto(b.titulo) && ehLista<Carta>(b.itens, c => ehQuadro(c.quadro) && [c.frente, c.titulo, c.texto].every(ehTexto))
         case 'mosaico': return ehLista<number>(b.quadros, ehQuadro)
         case 'teste': return ehTexto(b.titulo) && ehTeste(b.perguntas, b.resultados)
+        case 'palco': return ehTexto(b.grupo) && ehTexto(b.texto) && ehQuadro(b.quadro) && (!b.href || /^\/[a-z]/.test(b.href))
+            && ehLista<{ titulo: string; ano: string; youtube: string }>(b.musicas, m => ehTexto(m.titulo) && ehTexto(m.ano) && /^[\w-]{11}$/.test(m.youtube))
         case 'anuncio': return true
         default: return false
     }
@@ -140,7 +144,7 @@ export function lerPagina(dado: unknown): PaginaEmMovimento | null {
     if (p.tipo !== 'tema') return null
     // Tema pode não ter vídeo, mas nunca fica sem fonte.
     if (!ehLista<Bloco>(p.blocos, ehBloco) || !ehLista<{ texto: string; url: string }>(p.fontes, f => ehTexto(f.texto) && ehHttps(f.url))) return null
-    return p.blocos!.some(b => ['video', 'cartas', 'mosaico', 'teste'].includes(b.tipo)) && !temFilme(p) ? null : p
+    return p.blocos!.some(b => ['video', 'cartas', 'mosaico', 'teste', 'palco'].includes(b.tipo)) && !temFilme(p) ? null : p
 }
 
 export function lerIndice(dado: unknown): ItemDoIndice[] {
