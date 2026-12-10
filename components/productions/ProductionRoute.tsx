@@ -1,3 +1,5 @@
+import { ChamadasDeEspecial } from '@/components/movimento/ChamadasDeEspecial'
+import { especiaisCom } from '@/lib/movimento/receitas'
 import { SITE_NAME } from '@/lib/constants/site'
 import { comTituloNoIdioma } from '@/lib/i18n/titulo-no-idioma'
 import { getTranslations } from 'next-intl/server'
@@ -169,13 +171,15 @@ export async function ProductionRoute({ slug, locale }: { slug: string; locale: 
         { name: title, url },
     ])
 
+    const temas = locale === DEFAULT_LOCALE ? await especiaisCom('doramas', slug) : []
+
     return (
         <>
             <WpEditSetter postId={production.id} postType="production" />
             {emFallback && <AvisoSemTraducao locale={locale} hrefOriginal={href('production', { slug }, DEFAULT_LOCALE)} />}
             <RastreioDeRolagem caminho={href('production', { slug }, locale)} />
             <JsonLd data={breadcrumbSchema} />
-            <ProductionDetailPage production={production} disponibilidade={disponibilidade} avaliacao={avaliacao} episodios={episodios} cast={cast} related={comTituloNoIdioma(related, 'production', locale)} relatedPosts={locale === DEFAULT_LOCALE ? relatedPosts : []} relatedHubs={relatedHubs} categoryMap={categoryMap} shopProducts={shopProducts} shopMotivos={prateleira.motivos} foodsInProduction={foodsInProduction} emAlta={emAlta} />
+            <ProductionDetailPage especiais={<ChamadasDeEspecial itens={temas} quem={title} />} production={production} disponibilidade={disponibilidade} avaliacao={avaliacao} episodios={episodios} cast={cast} related={comTituloNoIdioma(related, 'production', locale)} relatedPosts={locale === DEFAULT_LOCALE ? relatedPosts : []} relatedHubs={relatedHubs} categoryMap={categoryMap} shopProducts={shopProducts} shopMotivos={prateleira.motivos} foodsInProduction={foodsInProduction} emAlta={emAlta} />
             {languageLinks.length > 0 && <LanguageSwitcher availableIn={tSwitcher('availableIn')} dismissLabel={tSwitcher('dismiss')} links={languageLinks} />}
         </>
     )

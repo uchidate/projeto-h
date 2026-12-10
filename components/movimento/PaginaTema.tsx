@@ -7,7 +7,8 @@ import { buscarDoramas, buscarVinculos, type Dorama, type Vinculos } from '@/lib
 import { buscarPagina, especialDe } from '@/lib/movimento/receitas'
 import { Contador, FaixaGigante, LinhaQuePreenche, Revelar, TextoQueAcende } from './Animacoes'
 import { Anuncio } from './Anuncio'
-import { CapaDosCapitulos } from './CapaDosCapitulos'
+import { Cartas, Mosaico, Teste } from './Brincadeiras'
+import { CapaDosCapitulos, fotoDoQuadro } from './CapaDosCapitulos'
 import { Creditos } from './Creditos'
 import { CartaoDorama, Humor, Maratona } from './Doramas'
 import { FilmeNaRolagem } from './FilmeNaRolagem'
@@ -52,6 +53,12 @@ function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { blo
                     <span id={`cap-${capitulo.numero}-fim`} className="block scroll-mt-20" />
                 </>
             )
+        case 'cartas':
+            return <Cartas titulo={bloco.titulo} itens={bloco.itens.map(c => ({ ...c, foto: fotoDoQuadro(pagina, c.quadro) }))} />
+        case 'mosaico':
+            return <Mosaico titulo={bloco.titulo} fotos={bloco.quadros.map(q => fotoDoQuadro(pagina, q))} />
+        case 'teste':
+            return <Teste titulo={bloco.titulo} perguntas={bloco.perguntas} resultados={bloco.resultados.map(r => ({ ...r, foto: fotoDoQuadro(pagina, r.quadro), dorama: doramas.get(r.slug)?.titulo }))} />
         case 'anuncio':
             return <Anuncio posicao={`movimento_tema_${posicao}`} />
         case 'faixa':

@@ -68,6 +68,14 @@ describe('páginas em movimento', () => {
         expect(lerPagina({ ...comVideo, blocos: [{ ...video, capitulo: { ...capitulo, retrato: 0 } }] })).toBeNull()
     })
 
+    it('no teste, toda opção precisa levar a um resultado que existe', () => {
+        const comVideo = { ...valida, ...tema, creditos: valida.creditos }
+        const teste = { tipo: 'teste' as const, titulo: 'x', perguntas: [{ texto: 'y', opcoes: [{ rotulo: 'z', vale: 'a' }] }], resultados: [{ chave: 'a', quadro: 1, nome: 'A', texto: 't', slug: 'goblin' }] }
+        expect(lerPagina({ ...comVideo, blocos: [teste] })).not.toBeNull()
+        expect(doramasDaPagina([teste])).toEqual(['goblin'])
+        expect(lerPagina({ ...comVideo, blocos: [{ ...teste, perguntas: [{ texto: 'y', opcoes: [{ rotulo: 'z', vale: 'b' }] }] }] })).toBeNull()
+    })
+
     it('do índice, fica só o que está completo', () => {
         const bom = { tipo: 'group', slug: 'x', nome: 'X', capa: 'https://exemplo.com/c.webp' }
         expect(lerIndice([bom, { slug: 'y' }, null])).toEqual([bom])

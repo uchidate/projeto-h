@@ -46,6 +46,8 @@ type Props = {
     cultureGuides?: BestOfList[]
     // Pergunta do dia (streamada em Suspense pela página): entra depois dos populares, junto do quiz.
     pergunta?: ReactNode
+    /** Faixa dos especiais, logo depois da capa (só em português). */
+    especiais?: ReactNode
     categoryMap?: Record<number, { name: string; slug: string }>
     produtosMaisVendidos?: StoreProduct[]
     postsEditorias?: PostsPorEditoria
@@ -60,7 +62,7 @@ type Props = {
     locale?: Locale
 }
 
-export async function HomeFrontPage({ locale = DEFAULT_LOCALE, posts, productions, artists, trendingGroups = [], homeSettings, cultureGuides = [], pergunta, categoryMap, produtosMaisVendidos = [], postsEditorias = {}, aniversarios, guiasPorTema = [], temas = null, explore = [], prateleirasEditorias = {}, capasAlbum = {}, producoesEmAlta = [], hoje }: Props) {
+export async function HomeFrontPage({ locale = DEFAULT_LOCALE, posts, productions, artists, trendingGroups = [], homeSettings, cultureGuides = [], pergunta, especiais, categoryMap, produtosMaisVendidos = [], postsEditorias = {}, aniversarios, guiasPorTema = [], temas = null, explore = [], prateleirasEditorias = {}, capasAlbum = {}, producoesEmAlta = [], hoje }: Props) {
     const t = await getTranslations({ locale, namespace: 'home.pagina' })
     // Blocos que só existem em português (conteúdo e comércio brasileiros): hubs editoriais
     // do WP, loja (BRL/afiliado) e quiz. Ver docs/I18N-V2.md.
@@ -115,6 +117,7 @@ export async function HomeFrontPage({ locale = DEFAULT_LOCALE, posts, production
                         <AdSlotInline slot={ADSENSE.slots.leaderboard} layout="topo" analyticsPlacement="home_hero_leaderboard" />
                     </div>
                 )}
+                {especiais}
                 <div data-bloco="home-seguindo" className="contents"><HomeSeguindo /></div>
                 {/* Notícia antes do perene: as editorias vêm logo depois da capa, e os guias depois delas. */}
                 {temEditorias && <HomeCapitulo n={proximo()} chave="editoria" cor="#6d3fc0" locale={locale} />}

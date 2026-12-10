@@ -11,6 +11,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { OrganizationSchema } from '@/components/seo/OrganizationSchema'
 import { IS_BUILD } from '@/lib/wordpress/config'
 import { carregarHome } from '@/lib/home/carregar-home'
+import { FaixaDeEspeciais } from '@/components/movimento/FaixaDeEspeciais'
 
 // (O `revalidate` de 600 s mora em app/[locale]/page.tsx.)
 // 10 minutos em vez de 60 s: publicar dispara revalidação sob demanda pelo
@@ -76,6 +77,7 @@ export default async function HomePage() {
                 homeSettings={siteSettings.home}
                 cultureGuides={siteSettings.cultureGuides}
                 pergunta={<Suspense fallback={null}><PerguntaDoDiaServer /></Suspense>}
+                especiais={<Suspense fallback={null}><FaixaDeEspeciais /></Suspense>}
                 categoryMap={categoryMap}
                 produtosMaisVendidos={produtosMaisVendidos}
                 postsEditorias={postsEditorias}
