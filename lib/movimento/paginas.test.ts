@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { lerIndice, lerPagina, ordemDeCarga, usaRecorte, type PaginaEmMovimento } from './paginas'
+import { doramasDaPagina, lerIndice, lerPagina, ordemDeCarga, usaRecorte, type PaginaEmMovimento } from './paginas'
 
 const trecho = { de: 0.1, ate: 0.2 }
 const valida: PaginaEmMovimento = {
@@ -47,6 +47,17 @@ describe('páginas em movimento', () => {
         ['com vídeo sem quadros', { ...tema, blocos: [{ tipo: 'video', de: 0, ate: 1 }] }],
     ])('recusa tema %s', (_, dado) => {
         expect(lerPagina(dado)).toBeNull()
+    })
+
+    it('aceita os blocos de dorama e junta os doramas citados sem repetir', () => {
+        const blocos = [
+            { tipo: 'dorama' as const, slug: 'goblin', olho: 'a', titulo: 'b', texto: 'c' },
+            { tipo: 'humor' as const, titulo: 'x', opcoes: [{ emoji: '😭', rotulo: 'Chorar', porque: 'y', slug: 'herdeiros' }] },
+            { tipo: 'maratona' as const, titulo: 'x', doramas: ['goblin', 'herdeiros'] },
+        ]
+        expect(lerPagina({ ...tema, blocos })).not.toBeNull()
+        expect(doramasDaPagina(blocos)).toEqual(['goblin', 'herdeiros'])
+        expect(lerPagina({ ...tema, blocos: [{ ...blocos[0], slug: '../x' }] })).toBeNull()
     })
 
     it('do índice, fica só o que está completo', () => {

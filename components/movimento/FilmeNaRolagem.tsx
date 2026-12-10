@@ -10,7 +10,9 @@ const limitar = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const suave = (v: number) => { const x = limitar(v); return x * x * (3 - 2 * x) }
 
 /** Canvas preso à tela: a posição da rolagem escolhe o quadro, com inércia, e a pessoa fica na frente do nome. */
-export function FilmeNaRolagem({ pagina, trecho }: { pagina: Filme; trecho?: Trecho }) {
+export function FilmeNaRolagem({ pagina, trecho, cheio }: { pagina: Filme; trecho?: Trecho; cheio?: boolean }) {
+    // Num trecho o vídeo é um quadro dentro da página (com margem e cantos), a não ser que peça a tela toda.
+    const emQuadro = !!trecho && !cheio
     const de = trecho?.de ?? 0
     const ate = trecho?.ate ?? 1
     const secao = useRef<HTMLElement>(null)
@@ -230,10 +232,10 @@ export function FilmeNaRolagem({ pagina, trecho }: { pagina: Filme; trecho?: Tre
     }, [pagina, de, ate])
 
     return (
-        // Num trecho, o vídeo é um bloco dentro da página (com margem e cantos); sozinho, ocupa a tela toda.
-        <section ref={secao} data-bloco="movimento-filme" data-pronto={pronto} style={{ height: `${Math.max(220, (ate - de) * 1300)}vh` }}
-            className={trecho ? 'page-wrap relative text-white' : 'relative bg-[#0b0908] text-white'}>
-            <div className={trecho ? 'sticky top-[7svh] h-[86svh] overflow-hidden rounded-2xl bg-[#0b0908] shadow-xl' : 'sticky top-0 z-[60] h-svh overflow-hidden'}>
+        // Em tela cheia a rolagem é mais longa: o vídeo é o conteúdo, não um intervalo no texto.
+        <section ref={secao} data-bloco="movimento-filme" data-pronto={pronto} style={{ height: `${cheio ? Math.max(300, (ate - de) * 2600) : Math.max(220, (ate - de) * 1300)}vh` }}
+            className={emQuadro ? 'page-wrap relative text-white' : 'relative bg-[#0b0908] text-white'}>
+            <div className={emQuadro ? 'sticky top-[7svh] h-[86svh] overflow-hidden rounded-2xl bg-[#0b0908] shadow-xl' : 'sticky top-0 z-[60] h-svh overflow-hidden'}>
                 <canvas ref={tela} role="img" aria-label={`Ensaio em vídeo de ${pagina.nome}, controlado pela rolagem`} className="absolute inset-0 h-full w-full" />
                 <div ref={barra} aria-hidden className="absolute left-0 top-0 h-[3px] w-full origin-left scale-x-0 bg-[#ffb27a]" />
                 {pagina.legendas.map((l, n) => (l.de >= de - 0.001 && l.de < ate &&
