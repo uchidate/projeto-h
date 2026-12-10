@@ -30,6 +30,7 @@ import { obrasNaTela, temCarreiraNaTela } from '@/lib/artists/naTela'
 import { grafiasAlternativas } from '@/lib/seo/grafias'
 import { MarcosFaixa, temMarcosSuficientes, type Marco } from '@/components/artists/MarcosFaixa'
 import { ArtistAtalhos } from '@/components/artists/ArtistAtalhos'
+import { ChamadaEmMovimento } from '@/components/movimento/ChamadaEmMovimento'
 
 interface Props {
     artist: WPArtist
@@ -511,6 +512,7 @@ export function ArtistFichaC({
                             })()}
                             <ContentStateButton objectId={artist.id} objectType="artist" label={t('follow')} activeLabel={tp('ui.following')} variant="outline" compactMobile />
                         </div>
+                        <ChamadaEmMovimento slug={artist.slug} />
                         {/* Celular e tablet: o aside "Em destaque" só existe a partir de xl; aqui vai um cartão compacto logo abaixo dos botões. */}
                         {comPoster.length > 1 && (
                             <div data-bloco="ficha-artista-capas" className="mt-5 sm:hidden">
