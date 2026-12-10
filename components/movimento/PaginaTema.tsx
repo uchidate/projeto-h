@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-img-element -- imagem de qualquer origem com licença, já dimensionada por quem publica */
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import Link from '@/components/i18n/LocalizedLink'
 import type { Bloco, PaginaEmMovimento } from '@/lib/movimento/paginas'
 import { buscarPagina } from '@/lib/movimento/receitas'
 import { Contador, FaixaGigante, LinhaQuePreenche, Revelar, TextoQueAcende } from './Animacoes'
@@ -40,6 +41,11 @@ function Desenhar({ bloco, pagina, posicao }: { bloco: Bloco; pagina: PaginaEmMo
                         {bloco.paragrafos.map((t, i) => (
                             <Revelar key={t} atraso={i * 100}><p className="mt-4 text-[17px] leading-8 text-foreground-subtle sm:text-[19px]">{t}</p></Revelar>
                         ))}
+                        {bloco.links && (
+                            <ul className="mt-6 flex flex-wrap gap-2">
+                                {bloco.links.map(l => <li key={l.href}><Link href={l.href} className="inline-block rounded-full border border-border px-4 py-2 text-[14px] font-bold hover:border-accent hover:text-accent">{l.texto} →</Link></li>)}
+                            </ul>
+                        )}
                     </div>
                 </section>
             )
@@ -95,7 +101,9 @@ function Desenhar({ bloco, pagina, posicao }: { bloco: Bloco; pagina: PaginaEmMo
                 <figure className="page-wrap py-8">
                     <Revelar>
                         <img src={bloco.url} alt={bloco.legenda} loading="lazy" className="mx-auto max-h-[80svh] w-auto rounded-2xl" />
-                        <figcaption className="mt-3 text-center text-[13px] text-muted">{bloco.legenda} · {bloco.credito}</figcaption>
+                        <figcaption className="mt-3 text-center text-[13px] text-muted">
+                            {bloco.legenda} · {bloco.fonte ? <a href={bloco.fonte} target="_blank" rel="noopener noreferrer" className="underline">{bloco.credito}</a> : bloco.credito}
+                        </figcaption>
                     </Revelar>
                 </figure>
             )

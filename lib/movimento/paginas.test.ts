@@ -41,6 +41,7 @@ describe('páginas em movimento', () => {
     it.each([
         ['sem fonte', { ...tema, fontes: [] }],
         ['sem blocos', { ...tema, blocos: [] }],
+        ['com link para fora no texto', { ...tema, blocos: [{ tipo: 'texto', titulo: 'a', paragrafos: ['b'], links: [{ texto: 'c', href: '//outro.com' }] }] }],
         ['com bloco desconhecido', { ...tema, blocos: [{ tipo: 'html' }] }],
         ['com frase sem fonte', { ...tema, blocos: [{ tipo: 'frase', texto: 'a', autor: 'b' }] }],
         ['com vídeo sem quadros', { ...tema, blocos: [{ tipo: 'video', de: 0, ate: 1 }] }],

@@ -17,11 +17,11 @@ export interface Trecho { de: number; ate: number }
 
 export type Bloco =
     | ({ tipo: 'video' } & Trecho)
-    | { tipo: 'texto'; olho?: string; titulo: string; paragrafos: string[] }
+    | { tipo: 'texto'; olho?: string; titulo: string; paragrafos: string[]; links?: { texto: string; href: string }[] }
     | { tipo: 'linha'; itens: { periodo: string; titulo: string; texto: string }[] }
     | { tipo: 'numeros'; titulo?: string; itens: { valor: string; label: string }[] }
     | { tipo: 'frase'; texto: string; autor: string; fonte: string }
-    | { tipo: 'imagem'; url: string; legenda: string; credito: string }
+    | { tipo: 'imagem'; url: string; legenda: string; credito: string; fonte?: string }
     | { tipo: 'faixa'; palavras: string[] }
     | { tipo: 'anuncio' }
 
@@ -68,11 +68,12 @@ const ehTrecho = (v: unknown): boolean => {
 function ehBloco(b: Bloco): boolean {
     switch (b.tipo) {
         case 'video': return ehTrecho(b)
-        case 'texto': return ehTexto(b.titulo) && ehLista<string>(b.paragrafos, ehTexto)
+        // Link do texto é sempre para dentro do site: o de fora vai em `fontes`.
+        case 'texto': return ehTexto(b.titulo) && ehLista<string>(b.paragrafos, ehTexto) && (!b.links || ehLista<{ texto: string; href: string }>(b.links, l => ehTexto(l.texto) && /^\/[a-z]/.test(l.href)))
         case 'linha': return ehLista<{ periodo: string; titulo: string; texto: string }>(b.itens, i => [i.periodo, i.titulo, i.texto].every(ehTexto))
         case 'numeros': return ehLista<{ valor: string; label: string }>(b.itens, i => ehTexto(i.valor) && ehTexto(i.label))
         case 'frase': return ehTexto(b.texto) && ehTexto(b.autor) && ehHttps(b.fonte)
-        case 'imagem': return ehHttps(b.url) && ehTexto(b.legenda) && ehTexto(b.credito)
+        case 'imagem': return ehHttps(b.url) && ehTexto(b.legenda) && ehTexto(b.credito) && (!b.fonte || ehHttps(b.fonte))
         case 'faixa': return ehLista<string>(b.palavras, ehTexto)
         case 'anuncio': return true
         default: return false
