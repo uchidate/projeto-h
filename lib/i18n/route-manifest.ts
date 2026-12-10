@@ -36,6 +36,7 @@ export const MANIFESTO_DE_ROTAS: Record<string, RotaDoManifesto> = {
     '/comidas/[slug]': { tipo: 'detalhe', estado: 'parcial', falta: 'interface traduzida; conteúdo vindo do WordPress sem tradução abre em português com aviso e noindex (amostra de produção em 2026-11-06 sem português visível; medir com npm run i18n:vazamento)' },
     '/fandoms/[slug]': { tipo: 'detalhe', estado: 'parcial', falta: 'interface traduzida; conteúdo vindo do WordPress sem tradução abre em português com aviso e noindex (amostra de produção em 2026-11-06 sem português visível; medir com npm run i18n:vazamento)' },
     '/positions/[position]': { tipo: 'detalhe', ...pronta },
+    '/groups/[slug]/movimento': { tipo: 'detalhe', estado: 'somentePt', motivo: 'especial visual com legendas escritas à mão em português, para poucos grupos' },
     '/artists/[slug]/movimento': { tipo: 'detalhe', estado: 'somentePt', motivo: 'especial visual com legendas escritas à mão em português, para poucos artistas' },
     '/loja/artista/[slug]': { tipo: 'detalhe', estado: 'somentePt', motivo: 'catálogo de lojas brasileiras com preço em reais e link de afiliado; sem sentido para leitor de outro país (a ficha em EN já esconde a vitrine)' },
     '/loja/grupo/[slug]': { tipo: 'detalhe', estado: 'somentePt', motivo: 'catálogo de lojas brasileiras com preço em reais e link de afiliado; sem sentido para leitor de outro país (a ficha em EN já esconde a vitrine)' },
