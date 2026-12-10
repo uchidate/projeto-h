@@ -38,6 +38,8 @@ interface Props {
     magra: boolean
     /** Blocos originais já renderizados, por id. */
     nodes: Record<string, ReactNode>
+    /** Próximos shows do grupo, antes dos integrantes. */
+    agenda?: ReactNode
     /** Mini-quiz da entidade, antes da música. */
     quiz?: ReactNode
     /** Produtos na coluna lateral da seção "Quem é" (desktop). */
@@ -61,7 +63,7 @@ function Anuncio({ placement, layout = 'content' }: { placement: string; layout?
  * Corpo da página de grupo na proposta "Página de grupo": integrantes primeiro, depois música, carreira,
  * sobre, fandom e leitura. O que a proposta não mostra fica recolhido no mesmo HTML.
  */
-export function GroupFichaC({ group, model, activeMembers, formerMembers, formerSemFicha, memberPositions, relatedGroups, relatedPosts, discography, soloReleases, agencyName, generation, magra, nodes, resto , quiz, lojaLateral }: Props) {
+export function GroupFichaC({ group, model, activeMembers, formerMembers, formerSemFicha, memberPositions, relatedGroups, relatedPosts, discography, soloReleases, agencyName, generation, magra, nodes, resto , quiz, lojaLateral, agenda }: Props) {
     const t = useTranslations('profile.groupC')
     const labels = labelsFor(useLocale())
     const tPos = useTranslations('client.positionsPage')
@@ -143,6 +145,8 @@ export function GroupFichaC({ group, model, activeMembers, formerMembers, former
 
             {/* Primeiro anúncio logo depois do topo, para aparecer na primeira rolagem (dono, 2026-12-04). */}
             {!semAnuncio && <Anuncio placement="group_topo" />}
+
+            {agenda}
 
             {/* Integrantes */}
             {activeMembers.length > 0 && (
