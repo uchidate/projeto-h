@@ -60,6 +60,14 @@ describe('páginas em movimento', () => {
         expect(lerPagina({ ...tema, blocos: [{ ...blocos[0], slug: '../x' }] })).toBeNull()
     })
 
+    it('aceita a abertura de capítulo no vídeo, completa', () => {
+        const capitulo = { nome: 'X', chamada: 'y', obra: '2016 · Z', retrato: 3 }
+        const video = { tipo: 'video' as const, de: 0, ate: 0.5, capitulo }
+        const comVideo = { ...valida, ...tema, creditos: valida.creditos }
+        expect(lerPagina({ ...comVideo, blocos: [video] })).not.toBeNull()
+        expect(lerPagina({ ...comVideo, blocos: [{ ...video, capitulo: { ...capitulo, retrato: 0 } }] })).toBeNull()
+    })
+
     it('do índice, fica só o que está completo', () => {
         const bom = { tipo: 'group', slug: 'x', nome: 'X', capa: 'https://exemplo.com/c.webp' }
         expect(lerIndice([bom, { slug: 'y' }, null])).toEqual([bom])

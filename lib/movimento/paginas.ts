@@ -15,9 +15,12 @@ export type TipoDePagina = 'artist' | 'group' | 'tema'
 export interface Credito { texto: string; fonte: string; licenca: string; licencaUrl: string }
 export interface Trecho { de: number; ate: number }
 
+/** Abertura de um capítulo: quem aparece no vídeo, já no primeiro quadro. `retrato` é o quadro usado na capa. */
+export interface Capitulo { nome: string; chamada: string; obra: string; retrato: number }
+
 export type Bloco =
     /** `cheio`: o vídeo toma a tela toda, em vez de ficar num quadro dentro da página. */
-    | ({ tipo: 'video'; cheio?: boolean } & Trecho)
+    | ({ tipo: 'video'; cheio?: boolean; capitulo?: Capitulo } & Trecho)
     | { tipo: 'texto'; olho?: string; titulo: string; paragrafos: string[]; links?: { texto: string; href: string }[] }
     | { tipo: 'linha'; itens: { periodo: string; titulo: string; texto: string }[] }
     | { tipo: 'numeros'; titulo?: string; itens: { valor: string; label: string }[] }
@@ -74,6 +77,8 @@ const ehSlug = (v: unknown) => ehTexto(v) && /^[a-z0-9-]+$/.test(v)
 // Link de bloco é sempre para dentro do site: o de fora vai em `fontes`.
 const ehInternos = (v: unknown) => !v || ehLista<{ texto: string; href: string }>(v, l => ehTexto(l.texto) && /^\/[a-z]/.test(l.href))
 
+const ehCapitulo = (c: Capitulo) => [c.nome, c.chamada, c.obra].every(ehTexto) && Number.isInteger(c.retrato) && c.retrato > 0
+
 /** Os doramas que os blocos citam, para o servidor buscar de uma vez. */
 export function doramasDaPagina(blocos: Bloco[]): string[] {
     return [...new Set(blocos.flatMap(b => b.tipo === 'dorama' ? [b.slug] : b.tipo === 'humor' ? b.opcoes.map(o => o.slug) : b.tipo === 'maratona' ? b.doramas : []))]
@@ -81,7 +86,7 @@ export function doramasDaPagina(blocos: Bloco[]): string[] {
 
 function ehBloco(b: Bloco): boolean {
     switch (b.tipo) {
-        case 'video': return ehTrecho(b)
+        case 'video': return ehTrecho(b) && (!b.capitulo || ehCapitulo(b.capitulo))
         case 'texto': return ehTexto(b.titulo) && ehLista<string>(b.paragrafos, ehTexto) && ehInternos(b.links)
         case 'dorama': return ehSlug(b.slug) && [b.olho, b.titulo, b.texto].every(ehTexto) && (!b.artista || ehSlug(b.artista))
         case 'humor': return ehTexto(b.titulo) && ehLista<{ emoji: string; rotulo: string; porque: string; slug: string }>(b.opcoes, o => [o.emoji, o.rotulo, o.porque].every(ehTexto) && ehSlug(o.slug))
