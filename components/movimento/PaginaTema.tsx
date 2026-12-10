@@ -3,7 +3,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from '@/components/i18n/LocalizedLink'
 import type { Bloco, PaginaEmMovimento } from '@/lib/movimento/paginas'
-import { buscarPagina } from '@/lib/movimento/receitas'
+import { buscarPagina, especialDe } from '@/lib/movimento/receitas'
 import { Contador, FaixaGigante, LinhaQuePreenche, Revelar, TextoQueAcende } from './Animacoes'
 import { Anuncio } from './Anuncio'
 import { Creditos } from './Creditos'
@@ -12,13 +12,16 @@ import { FilmeNaRolagem } from './FilmeNaRolagem'
 const KICKER = 'font-mono text-[11px] font-black uppercase tracking-[0.14em] text-accent'
 
 export async function metadataDoTema(slug: string): Promise<Metadata> {
-    const pagina = await buscarPagina('tema', slug)
-    if (!pagina) return {}
+    const [pagina, item] = await Promise.all([buscarPagina('tema', slug), especialDe('tema', slug)])
+    if (!pagina || !item) return {}
+    const url = `/especiais/${slug}`
+    // Especial por assunto é conteúdo próprio, com fontes: entra no Google (as páginas "em movimento" de ficha, não).
     return {
         title: pagina.nome,
         description: pagina.resumo,
-        robots: { index: false, follow: true },
-        alternates: { canonical: `/especiais/${slug}` },
+        alternates: { canonical: url },
+        openGraph: { type: 'article', title: pagina.nome, description: pagina.resumo, url, images: [item.capa] },
+        twitter: { card: 'summary_large_image', title: pagina.nome, description: pagina.resumo, images: [item.capa] },
     }
 }
 
