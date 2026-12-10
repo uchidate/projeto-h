@@ -27,6 +27,7 @@ import type { EntityOrganizationContext } from '@/lib/agencies/network'
 import { toRgba } from '@/lib/theme/color'
 import { ProfileProseStyles } from '@/components/profiles/ProfileProseStyles'
 import { GroupFichaC } from '@/components/groups/GroupFichaC'
+import { ProximosShows } from '@/components/agenda/ProximosShows'
 import { isInterstitial } from '@/components/profiles/ProfileSection'
 import { RegistrarVisita } from '@/components/artists/lista/RegistrarVisita'
 import { LojaDestaque } from '@/components/ui/LojaDestaque'
@@ -237,6 +238,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
             />
 
             <GroupFichaC
+                agenda={locale === 'pt' ? <ProximosShows grupoId={group.id} /> : undefined}
                 group={group} model={model} activeMembers={activeMembers} formerMembers={formerMembers} formerSemFicha={formerSemFicha} memberPositions={memberPositions}
                 relatedGroups={relatedGroups} relatedPosts={relatedPosts} discography={discography} soloReleases={soloReleases}
                 agencyName={agencyName} generation={generation} magra={magra}
