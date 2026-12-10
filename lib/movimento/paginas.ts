@@ -42,7 +42,7 @@ export type Bloco =
     | { tipo: 'mosaico'; titulo?: string; quadros: number[] }
     | { tipo: 'teste'; titulo: string; perguntas: Pergunta[]; resultados: Resultado[] }
     /** O lado cantor: nome do grupo em destaque, foto do vídeo e os clipes oficiais no YouTube. */
-    | { tipo: 'palco'; grupo: string; quadro: number; texto: string; href?: string; musicas: { titulo: string; ano: string; de?: string; youtube: string }[] }
+    | { tipo: 'palco'; olho?: string; grupo: string; quadro: number; texto: string; href?: string; musicas: { titulo: string; ano: string; de?: string; youtube: string }[] }
 
 /** O que o componente de vídeo precisa. */
 export interface Filme {

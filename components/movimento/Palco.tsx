@@ -14,7 +14,7 @@ const capaDoClipe = (id: string) => `https://i.ytimg.com/vi/${id}/hqdefault.jpg`
  * O lado cantor de quem o especial mostra: o nome do grupo em letras gigantes, a pessoa na
  * frente e os sucessos tocando ali mesmo. O YouTube só carrega depois do toque.
  */
-export function Palco({ grupo, texto, foto, href, musicas }: { grupo: string; texto: string; foto: { src: string; posicao: string }; href?: string; musicas: Musica[] }) {
+export function Palco({ olho = 'No palco', grupo, texto, foto, href, musicas }: { olho?: string; grupo: string; texto: string; foto: { src: string; posicao: string }; href?: string; musicas: Musica[] }) {
     const [escolhida, setEscolhida] = useState(0)
     const [tocando, setTocando] = useState(false)
     const atual = musicas[escolhida]
@@ -22,9 +22,9 @@ export function Palco({ grupo, texto, foto, href, musicas }: { grupo: string; te
     // O nome ocupa a largura toda, seja "IU" ou "GIRL'S DAY".
     const corpo = `min(${Math.round(125 / Math.max(grupo.length, 3))}vw, 190px)`
     return (
-        <section data-bloco="movimento-palco" aria-label={`No palco: ${grupo}`} className="overflow-hidden bg-[#0b0908] py-12 text-white sm:py-20">
+        <section data-bloco="movimento-palco" aria-label={`${olho}: ${grupo}`} className="overflow-hidden bg-[#0b0908] py-12 text-white sm:py-20">
             <div className="page-wrap">
-                <p className="text-center font-mono text-[11px] font-black uppercase tracking-[0.2em] text-[#ff9dbd]">No palco</p>
+                <p className="text-center font-mono text-[11px] font-black uppercase tracking-[0.2em] text-[#ff9dbd]">{olho}</p>
                 <Revelar>
                     <p aria-hidden="true" style={{ fontSize: corpo }} className="mt-3 whitespace-nowrap bg-gradient-to-b from-white to-[#ff5a8c] bg-clip-text text-center font-black uppercase leading-[0.9] tracking-[-0.04em] text-transparent">{grupo}</p>
                 </Revelar>

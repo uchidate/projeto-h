@@ -61,7 +61,7 @@ function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { blo
         case 'teste':
             return <Teste titulo={bloco.titulo} perguntas={bloco.perguntas} resultados={bloco.resultados.map(r => ({ ...r, foto: fotoDoQuadro(pagina, r.quadro), dorama: doramas.get(r.slug)?.titulo }))} />
         case 'palco':
-            return <Palco grupo={bloco.grupo} texto={bloco.texto} href={bloco.href} musicas={bloco.musicas} foto={fotoDoQuadro(pagina, bloco.quadro)} />
+            return <Palco olho={bloco.olho} grupo={bloco.grupo} texto={bloco.texto} href={bloco.href} musicas={bloco.musicas} foto={fotoDoQuadro(pagina, bloco.quadro)} />
         case 'anuncio':
             return <Anuncio posicao={`movimento_tema_${posicao}`} />
         case 'faixa':
