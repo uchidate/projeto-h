@@ -225,6 +225,31 @@ describe('lib/wordpress/client', () => {
             })
         })
 
+        describe('limite de concorrência com o site no ar', () => {
+            it('segura a rajada no teto e atende todos os pedidos', async () => {
+                delete process.env.NEXT_PHASE
+                process.env.WP_RUNTIME_FETCH_CONCURRENCY = '3'
+                vi.resetModules()
+                let ativas = 0
+                let pico = 0
+                fetchMock.mockImplementation(async () => {
+                    ativas += 1
+                    pico = Math.max(pico, ativas)
+                    await new Promise((resolve) => setTimeout(resolve, 5))
+                    ativas -= 1
+                    return { ok: true, json: async () => [] }
+                })
+                const { wpFetch } = await import('./client')
+
+                await Promise.all(Array.from({ length: 10 }, () => wpFetch('/wp/v2/production')))
+
+                expect(pico).toBe(3)
+                expect(fetchMock).toHaveBeenCalledTimes(10)
+                delete process.env.WP_RUNTIME_FETCH_CONCURRENCY
+                vi.resetModules()
+            })
+        })
+
         // ── Piso de fetch-cache durante o build ──────────────────────────
         //
         // Quatro casos, e dois deles existem para provar que NADA muda: o piso

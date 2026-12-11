@@ -115,12 +115,21 @@ function positiveConcurrency(value: string | undefined, fallback: number): numbe
  *
  * O Next gera páginas em vários workers, e cada página pode fazer mais de um
  * fetch. Sem este segundo limite, a concorrência de páginas vira uma rajada de
- * requisições PHP no mesmo servidor que também executa o build. O limite é
- * aplicado apenas durante o build; a navegação pública não é serializada.
+ * requisições PHP no mesmo servidor que também executa o build.
  */
 export const WP_BUILD_FETCH_CONCURRENCY = positiveConcurrency(
     process.env.WP_BUILD_FETCH_CONCURRENCY,
     2,
+)
+
+/**
+ * Teto com o site no ar. Com o cache frio (logo depois do deploy) ou com robôs varrendo o site, o Next
+ * abria mais de cem processos PHP de uma vez num servidor de 4 CPUs (carga 87 em 2026-12-10). O que passa
+ * do teto espera na fila do Node; só pedido que não está no cache chega ao PHP.
+ */
+export const WP_RUNTIME_FETCH_CONCURRENCY = positiveConcurrency(
+    process.env.WP_RUNTIME_FETCH_CONCURRENCY,
+    12,
 )
 
 const TTL_PADRAO_S = 21_600
