@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- imagem de qualquer origem com licença, já dimensionada por quem publica */
+import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import Link from '@/components/i18n/LocalizedLink'
@@ -7,6 +8,7 @@ import { buscarDoramas, buscarVinculos, type Dorama, type Vinculos } from '@/lib
 import { buscarPagina, especialDe } from '@/lib/movimento/receitas'
 import { Contador, FaixaGigante, LinhaQuePreenche, Revelar, TextoQueAcende } from './Animacoes'
 import { Anuncio } from './Anuncio'
+import { LojaDoEspecial } from './LojaDoEspecial'
 import { Cartas, Mosaico, Teste } from './Brincadeiras'
 import { CapaDosCapitulos, fotoDoQuadro } from './CapaDosCapitulos'
 import { Creditos } from './Creditos'
@@ -156,6 +158,12 @@ export async function PaginaTema({ slug }: { slug: string }) {
     ])
     const comCapitulo = pagina.blocos.flatMap(b => b.tipo === 'video' && b.capitulo ? [{ bloco: b, capitulo: b.capitulo }] : [])
     const capitulos = new Map<Bloco, CapituloNumerado>(comCapitulo.map((c, i) => [c.bloco, { ...c.capitulo, numero: i + 1, total: comCapitulo.length }]))
+    // Loja em dois pontos: logo depois do primeiro anúncio (meio da leitura) e no fim, antes das fontes.
+    const meio = pagina.blocos.findIndex(b => b.tipo === 'anuncio')
+    const series = doramasDaPagina(pagina.blocos).flatMap(s => { const d = doramas.get(s); return d ? [{ slug: s, titulo: d.titulo }] : [] })
+    const loja = (i: number) => series[i] && (
+        <div className="page-wrap py-4"><LojaDoEspecial dorama={series[i].titulo} contexto={`especial:${slug}:${series[i].slug}`} /></div>
+    )
     return (
         <article>
             <header className="page-wrap py-7 sm:py-14">
@@ -164,7 +172,13 @@ export async function PaginaTema({ slug }: { slug: string }) {
                 {pagina.resumo && <p className="mt-3 max-w-[720px] text-[17px] leading-7 text-foreground-subtle sm:text-[19px] sm:leading-8">{pagina.resumo}</p>}
                 {capitulos.size > 0 && <CapaDosCapitulos capitulos={[...capitulos.values()]} pagina={pagina} />}
             </header>
-            {pagina.blocos.map((bloco, i) => <Desenhar key={`${bloco.tipo}-${i}`} bloco={bloco} pagina={pagina} posicao={i} doramas={doramas} vinculos={vinculos} capitulo={capitulos.get(bloco)} />)}
+            {pagina.blocos.map((bloco, i) => (
+                <Fragment key={`${bloco.tipo}-${i}`}>
+                    <Desenhar bloco={bloco} pagina={pagina} posicao={i} doramas={doramas} vinculos={vinculos} capitulo={capitulos.get(bloco)} />
+                    {i === meio && loja(0)}
+                </Fragment>
+            ))}
+            {loja(series.length > 1 ? 1 : 0)}
             <footer className="page-wrap flex flex-col gap-5 border-t border-border py-10">
                 <div>
                     <p className={KICKER}>Fontes</p>
