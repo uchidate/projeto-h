@@ -5,6 +5,7 @@ import {
     EM_BUILD_DE_PRODUCAO,
     WP_BUILD_FETCH_TTL_S,
     WP_BUILD_FETCH_CONCURRENCY,
+    WP_RUNTIME_FETCH_CONCURRENCY,
 } from './config'
 
 type FetchOptions = {
@@ -105,7 +106,7 @@ function ehTransitorio(status: number | null): boolean {
 
 const dormir = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
 
-class BuildFetchLimiter {
+class FetchLimiter {
     private active = 0
     private readonly waiting: Array<() => void> = []
 
@@ -126,7 +127,7 @@ class BuildFetchLimiter {
     }
 }
 
-const buildFetchLimiter = new BuildFetchLimiter(WP_BUILD_FETCH_CONCURRENCY)
+const limitadorWp = new FetchLimiter(EM_BUILD_DE_PRODUCAO ? WP_BUILD_FETCH_CONCURRENCY : WP_RUNTIME_FETCH_CONCURRENCY)
 
 async function fetchWordPress(path: string, opts: FetchOptions): Promise<Response | null> {
     const url = `${WP_API_URL}${path}`
@@ -144,9 +145,7 @@ async function fetchWordPress(path: string, opts: FetchOptions): Promise<Respons
                 headers: { Accept: 'application/json' },
                 signal: AbortSignal.timeout(WP_FETCH_TIMEOUT_MS),
             })
-            const response = EM_BUILD_DE_PRODUCAO
-                ? await buildFetchLimiter.run(buscar)
-                : await buscar()
+            const response = await limitadorWp.run(buscar)
 
             if (response.ok) return response
             status = response.status
