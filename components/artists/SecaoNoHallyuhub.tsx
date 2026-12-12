@@ -38,6 +38,8 @@ export function SecaoNoHallyuhub({ secao, nome }: { secao: SecaoNoHallyuhub; nom
     const como = t('as')
     const fim = t('end')
     const videos: LinkDaSecao[] = secao.videos
+    const gruposAtuais = secao.grupos.filter((g) => !g.ex)
+    const gruposEx = secao.grupos.filter((g) => g.ex)
 
     return (
         <section className="oc-secao-hallyuhub mt-10 profile-prose prose max-w-none prose-a:text-accent prose-a:no-underline dark:prose-invert" aria-label={t('title', { name: nome })}>
@@ -53,8 +55,11 @@ export function SecaoNoHallyuhub({ secao, nome }: { secao: SecaoNoHallyuhub; nom
                     <p>{lista(resto.map((o) => <Obra key={o.slug} o={o} como={como} />), locale)}{fim}</p>
                 </details>
             )}
-            {secao.grupos.length > 0 && (
-                <p>{t('alsoMember')} {lista(secao.grupos.map((g) => <Link key={g.slug} href={`/groups/${g.slug}`}>{g.nome}</Link>), locale)}{fim}</p>
+            {gruposAtuais.length > 0 && (
+                <p>{t('alsoMember')} {lista(gruposAtuais.map((g) => <Link key={g.slug} href={`/groups/${g.slug}`}>{g.nome}</Link>), locale)}{fim}</p>
+            )}
+            {gruposEx.length > 0 && (
+                <p>{t('alsoFormer')} {lista(gruposEx.map((g) => <Link key={g.slug} href={`/groups/${g.slug}`}>{g.nome}</Link>), locale)}{fim}</p>
             )}
             {secao.agencia && <p>{t('agency')} <Link href={`/agencies/${secao.agencia.slug}`}>{secao.agencia.nome}</Link>{fim}</p>}
             {videos.length > 0 && (
