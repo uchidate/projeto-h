@@ -48,9 +48,18 @@ export function grupoDissolvido(grupo: EntidadeMin, hoje: Date = new Date()): bo
     return !Number.isNaN(data.getTime()) && data.getTime() <= hoje.getTime()
 }
 
-/** O artista saiu do grupo? Ou o grupo lista o artista entre os ex-integrantes ("slug" ou "slug|Nome"), ou o grupo foi dissolvido. */
+/**
+ * Grupo inativo: `active` = 0. As seções gravadas antes do site desenhá-las seguiam esta regra: em 143 fichas, os 55 grupos
+ * inativos aparecem como "foi integrante" e nenhum como "é integrante".
+ */
+export function grupoInativo(grupo: EntidadeMin): boolean {
+    const ativo = (grupo.acf as { active?: unknown } | null | undefined)?.active
+    return ativo === '0' || ativo === 0 || ativo === false
+}
+
+/** O artista saiu do grupo? Ou o grupo lista o artista entre os ex-integrantes ("slug" ou "slug|Nome"), ou o grupo foi dissolvido ou está inativo. */
 export function saiuDoGrupo(grupo: EntidadeMin, artistSlug: string): boolean {
-    if (grupoDissolvido(grupo)) return true
+    if (grupoDissolvido(grupo) || grupoInativo(grupo)) return true
     const alvo = artistSlug.trim().toLowerCase()
     const lista = (grupo.acf as { former_member_slugs?: string[] | null } | null | undefined)?.former_member_slugs ?? []
     return lista.some((e) => String(e).split('|')[0].trim().toLowerCase() === alvo)
