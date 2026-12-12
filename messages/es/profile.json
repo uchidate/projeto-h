@@ -469,7 +469,21 @@
     "listen": "Escuchar",
     "read": "Leer",
     "understand": "Entender la carrera",
-    "understandDetail": "{count, plural, one {# capítulo, en pocos minutos} other {# capítulos, en pocos minutos}}"
+    "understandDetail": "{count, plural, one {# capítulo, en pocos minutos} other {# capítulos, en pocos minutos}}",
+    "secao": {
+      "title": "{name} en HallyuHub",
+      "cast": "Aparece en el elenco de",
+      "as": "como",
+      "alsoMember": "También integra",
+      "agency": "Agencia:",
+      "videos": "Videos:",
+      "instagram": "Perfil oficial en",
+      "instagramNome": "Instagram",
+      "wikipedia": "Más información en",
+      "wikipediaNome": "Wikipedia (en inglés)",
+      "end": ".",
+      "seeMore": "{count, plural, one {Ver # obra más} other {Ver # obras más}}"
+    }
   },
   "groupC": {
     "mapBack": "← Volver",

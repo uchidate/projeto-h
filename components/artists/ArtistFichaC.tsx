@@ -9,6 +9,8 @@ import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ContentStateButton } from '@/components/features/ContentStateButton'
 import { CollapsibleProse } from '@/components/profiles/CollapsibleProse'
 import { highlightProse } from '@/lib/profiles/highlightProse'
+import { SecaoNoHallyuhub } from '@/components/artists/SecaoNoHallyuhub'
+import { conteudoTemSecaoGravada, montarSecaoNoHallyuhub, secaoTemConteudo } from '@/lib/profiles/secaoNoHallyuhub'
 import { formatDate, getWPImage, stripHtml } from '@/lib/utils'
 import { intlLocale } from '@/lib/i18n/format'
 import { localizePlace } from '@/lib/i18n/place'
@@ -129,6 +131,10 @@ export function ArtistFichaC({
     const nomeGrupo = grupo ? stripHtml(grupo.title?.rendered ?? '') : null
     const nomeAgencia = agency ? stripHtml(agency.title?.rendered ?? '') : null
     const { storyChapters, awards, keyMetrics, careerStatement, contentBefore, contentAfter } = model
+    // Seção "No HallyuHub" desenhada dos dados, só quando o conteúdo gravado NÃO a traz (migração ficha a ficha; ver ops docs/decisoes/0001).
+    const secaoCalculada = conteudoTemSecaoGravada(`${contentBefore} ${contentAfter}`)
+        ? null
+        : montarSecaoNoHallyuhub({ artistSlug: artist.slug, productions, groups, agency, acf, tituloDe: (p) => stripHtml((p as WPProduction).title?.rendered ?? '') || p.slug })
     const semAnuncio = magra
 
     const videos = model.videoList
@@ -628,6 +634,7 @@ export function ArtistFichaC({
                                     <div className="profile-prose prose prose-lg max-w-none prose-a:text-accent dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentAfter, name) }} />
                                 </CollapsibleProse>
                             )}
+                            {secaoCalculada && secaoTemConteudo(secaoCalculada) && <SecaoNoHallyuhub secao={secaoCalculada} nome={name} />}
                         </div>
                         <div className="flex min-w-0 flex-col gap-8 self-start">
                             {fatos.length > 0 && (
