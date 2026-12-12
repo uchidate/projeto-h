@@ -40,8 +40,17 @@ const anoDe = (p: ProducaoMin): number | null => {
     return Number.isFinite(n) && n > 0 ? n : null
 }
 
-/** O grupo lista o artista entre os ex-integrantes? A entrada é "slug" ou "slug|Nome" (parseFormerMembers). */
+/** Grupo dissolvido: `disbandment_date` ("YYYYMMDD" ou "YYYY-MM-DD") já passou. Em grupo dissolvido todo integrante "foi integrante". */
+export function grupoDissolvido(grupo: EntidadeMin, hoje: Date = new Date()): boolean {
+    const bruto = String((grupo.acf as { disbandment_date?: string | null } | null | undefined)?.disbandment_date ?? '').replace(/\D/g, '')
+    if (bruto.length < 8) return false
+    const data = new Date(`${bruto.slice(0, 4)}-${bruto.slice(4, 6)}-${bruto.slice(6, 8)}T00:00:00Z`)
+    return !Number.isNaN(data.getTime()) && data.getTime() <= hoje.getTime()
+}
+
+/** O artista saiu do grupo? Ou o grupo lista o artista entre os ex-integrantes ("slug" ou "slug|Nome"), ou o grupo foi dissolvido. */
 export function saiuDoGrupo(grupo: EntidadeMin, artistSlug: string): boolean {
+    if (grupoDissolvido(grupo)) return true
     const alvo = artistSlug.trim().toLowerCase()
     const lista = (grupo.acf as { former_member_slugs?: string[] | null } | null | undefined)?.former_member_slugs ?? []
     return lista.some((e) => String(e).split('|')[0].trim().toLowerCase() === alvo)
