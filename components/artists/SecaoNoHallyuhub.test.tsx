@@ -50,6 +50,19 @@ describe('SecaoNoHallyuhub', () => {
         expect(dentro).toContain('Ver mais 4 obras')
     })
 
+    it('ex-integrante: "Também foi integrante de", e grupo atual segue "Também é integrante de"', () => {
+        estado.locale = 'pt'
+        const s2 = montarSecaoNoHallyuhub({
+            artistSlug: 'wooyoung', productions: producoes,
+            groups: [{ slug: 'ateez', title: { rendered: 'ATEEZ' } }, { slug: 'antigo', title: { rendered: 'ANTIGO' }, acf: { former_member_slugs: ['wooyoung|Wooyoung'] } }],
+            tituloDe: (p) => p.slug,
+        })
+        const saida = renderToStaticMarkup(<SecaoNoHallyuhub secao={s2} nome="Wooyoung" />)
+        expect(saida).toMatch(/Também foi integrante de[^<]*<a[^>]*\/groups\/antigo/)
+        expect(saida).not.toMatch(/Também é integrante de[^<]*<a[^>]*\/groups\/antigo/)
+        expect(saida).toContain('/groups/ateez')
+    })
+
     it('liga grupo, agência, vídeo, Instagram e Wikipédia, sem frase de gênero', () => {
         const saida = html('pt')
         expect(saida).toContain('/groups/ateez')

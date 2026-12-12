@@ -19,7 +19,8 @@ export type LinkDaSecao = { url: string; titulo: string }
 
 export type SecaoNoHallyuhub = {
     obras: ObraDaSecao[]
-    grupos: Array<{ slug: string; nome: string }>
+    /** `ex`: o artista saiu do grupo (o grupo o lista em `former_member_slugs`): a frase é "foi integrante", não "é". */
+    grupos: Array<{ slug: string; nome: string; ex: boolean }>
     agencia: { slug: string; nome: string } | null
     instagram: string | null
     wikipedia: string | null
@@ -27,7 +28,7 @@ export type SecaoNoHallyuhub = {
 }
 
 type ProducaoMin = { slug: string; acf?: { year?: number | string | null } | null; production_cast?: Array<{ slug: string; role?: string }> | null }
-type EntidadeMin = { slug: string; title?: { rendered?: string } | null }
+type EntidadeMin = { slug: string; title?: { rendered?: string } | null; acf?: object | null }
 
 /** O conteúdo gravado ainda traz a seção? Então ela segue como está e o componente não se desenha (sem duplicar). */
 export function conteudoTemSecaoGravada(html: string | null | undefined): boolean {
@@ -37,6 +38,13 @@ export function conteudoTemSecaoGravada(html: string | null | undefined): boolea
 const anoDe = (p: ProducaoMin): number | null => {
     const n = Number(p.acf?.year)
     return Number.isFinite(n) && n > 0 ? n : null
+}
+
+/** O grupo lista o artista entre os ex-integrantes? A entrada é "slug" ou "slug|Nome" (parseFormerMembers). */
+export function saiuDoGrupo(grupo: EntidadeMin, artistSlug: string): boolean {
+    const alvo = artistSlug.trim().toLowerCase()
+    const lista = (grupo.acf as { former_member_slugs?: string[] | null } | null | undefined)?.former_member_slugs ?? []
+    return lista.some((e) => String(e).split('|')[0].trim().toLowerCase() === alvo)
 }
 
 const urlHttp = (v: unknown): string | null => (typeof v === 'string' && /^https?:\/\//i.test(v.trim()) ? v.trim() : null)
@@ -71,7 +79,7 @@ export function montarSecaoNoHallyuhub({ artistSlug, productions, groups, agency
         .map((v) => ({ url: v.url, titulo: v.titulo || v.url }))
     return {
         obras,
-        grupos: groups.map((g) => ({ slug: g.slug, nome: stripHtml(g.title?.rendered ?? '') || g.slug })),
+        grupos: groups.map((g) => ({ slug: g.slug, nome: stripHtml(g.title?.rendered ?? '') || g.slug, ex: saiuDoGrupo(g, artistSlug) })),
         agencia: agency ? { slug: agency.slug, nome: stripHtml(agency.title?.rendered ?? '') || agency.slug } : null,
         instagram: urlHttp(a.instagram),
         wikipedia: wikipediaDe(a.wikipedia_title),

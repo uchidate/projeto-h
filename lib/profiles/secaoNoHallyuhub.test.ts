@@ -29,9 +29,18 @@ describe('montarSecaoNoHallyuhub', () => {
         expect(s.obras[2].papel).toBe('Self')
     })
 
+    it('marca ex-integrante quando o grupo lista o artista em former_member_slugs ("slug|Nome" ou "slug")', () => {
+        const g = (ex: string[]) => ({ slug: 'g', title: { rendered: 'G' }, acf: { former_member_slugs: ex } })
+        const ex = (lista: string[]) => montarSecaoNoHallyuhub({ ...base, artistSlug: 'wooyoung', groups: [g(lista)] }).grupos[0].ex
+        expect(ex(['wooyoung|Wooyoung'])).toBe(true)
+        expect(ex(['Wooyoung'])).toBe(true)
+        expect(ex(['outro|Outro'])).toBe(false)
+        expect(ex([])).toBe(false)
+    })
+
     it('traz grupos, agência, Instagram, Wikipédia e só vídeos com URL http(s)', () => {
         const s = montarSecaoNoHallyuhub(base)
-        expect(s.grupos).toEqual([{ slug: 'ateez', nome: 'ATEEZ' }])
+        expect(s.grupos).toEqual([{ slug: 'ateez', nome: 'ATEEZ', ex: false }])
         expect(s.agencia).toEqual({ slug: 'kq', nome: 'KQ Entertainment' })
         expect(s.instagram).toBe('https://www.instagram.com/x')
         expect(s.wikipedia).toBe('https://en.wikipedia.org/wiki/Jung_Wooyoung')
