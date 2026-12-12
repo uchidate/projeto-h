@@ -38,6 +38,16 @@ describe('montarSecaoNoHallyuhub', () => {
         expect(ex([])).toBe(false)
     })
 
+    it('grupo dissolvido (disbandment_date passada): todo integrante "foi integrante"; data futura ou ausente, não', () => {
+        const g = (d?: string) => ({ slug: 'g', title: { rendered: 'G' }, acf: d ? { disbandment_date: d } : {} })
+        const ex = (d?: string) => montarSecaoNoHallyuhub({ ...base, groups: [g(d)] }).grupos[0].ex
+        expect(ex('20170104')).toBe(true)
+        expect(ex('2021-05-22')).toBe(true)
+        expect(ex('20990101')).toBe(false)
+        expect(ex('')).toBe(false)
+        expect(ex(undefined)).toBe(false)
+    })
+
     it('traz grupos, agência, Instagram, Wikipédia e só vídeos com URL http(s)', () => {
         const s = montarSecaoNoHallyuhub(base)
         expect(s.grupos).toEqual([{ slug: 'ateez', nome: 'ATEEZ', ex: false }])
