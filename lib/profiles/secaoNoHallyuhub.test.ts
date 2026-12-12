@@ -48,6 +48,18 @@ describe('montarSecaoNoHallyuhub', () => {
         expect(ex(undefined)).toBe(false)
     })
 
+    it('grupo inativo (active = 0) também é "foi integrante"; ativo, não', () => {
+        const g = (a?: unknown) => ({ slug: 'g', title: { rendered: 'G' }, acf: a === undefined ? {} : { active: a } })
+        const ex = (a?: unknown) => montarSecaoNoHallyuhub({ ...base, groups: [g(a)] }).grupos[0].ex
+        expect(ex('0')).toBe(true)
+        expect(ex(0)).toBe(true)
+        expect(ex('1')).toBe(false)
+        expect(ex(false)).toBe(true)
+        expect(ex(true)).toBe(false)
+        expect(ex(1)).toBe(false)
+        expect(ex(undefined)).toBe(false)
+    })
+
     it('traz grupos, agência, Instagram, Wikipédia e só vídeos com URL http(s)', () => {
         const s = montarSecaoNoHallyuhub(base)
         expect(s.grupos).toEqual([{ slug: 'ateez', nome: 'ATEEZ', ex: false }])
