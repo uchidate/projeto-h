@@ -1,0 +1,32 @@
+# Mescla sozinho o PR do Dependabot do grupo `desenvolvimento` (devDependencies, minor e patch) quando TODOS os checks
+# obrigatórios passam: o `--auto` espera por eles, nunca mescla com check falho ou pendente.
+#
+# Fora de propósito: o grupo `producao-menor` (dependência de runtime) e qualquer major. Merge na main publica em
+# produção, e o bump de dependência não passa pelo staging (ver comentário do job `fumaca` em producao.yml); o que
+# vai ao ar sem uma pessoa ver precisa ser só ferramenta de desenvolvimento, coberta por lint, tipos e testes.
+name: Dependabot automático
+
+on: pull_request
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  mesclar:
+    name: Mesclar desenvolvimento (minor e patch)
+    if: ${{ github.actor == 'dependabot[bot]' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - id: meta
+        uses: dependabot/fetch-metadata@v2
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+
+      - name: Ativar mesclagem automática (squash)
+        if: ${{ steps.meta.outputs.dependency-group == 'desenvolvimento' && steps.meta.outputs.update-type != 'version-update:semver-major' }}
+        env:
+          URL_DO_PR: ${{ github.event.pull_request.html_url }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh pr merge --auto --squash "$URL_DO_PR"
