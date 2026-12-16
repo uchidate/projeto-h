@@ -53,9 +53,18 @@ describe('respostaOndeAssistir', () => {
     })
 })
 
-describe('piloto', () => {
-    it('só as duas fichas de maior tráfego, até ampliar', () => {
-        expect(usaPadraoOndeAssistir('a-batalha-dos-destinos')).toBe(true)
-        expect(usaPadraoOndeAssistir('qualquer-outra')).toBe(false)
+describe('ondas', () => {
+    it('onda 1: só as duas de maior tráfego', () => {
+        expect(usaPadraoOndeAssistir('a-batalha-dos-destinos', 1)).toBe(true)
+        expect(usaPadraoOndeAssistir('mask', 1)).toBe(false)
+        expect(usaPadraoOndeAssistir('qualquer-outra', 1)).toBe(false)
+    })
+    it('onda 2 soma as oito seguintes; onda 3 libera o catálogo', () => {
+        expect(usaPadraoOndeAssistir('mask', 2)).toBe(true)
+        expect(usaPadraoOndeAssistir('qualquer-outra', 2)).toBe(false)
+        expect(usaPadraoOndeAssistir('qualquer-outra', 3)).toBe(true)
+    })
+    it('o repositório sai na onda 1', () => {
+        expect(usaPadraoOndeAssistir('mask')).toBe(false)
     })
 })
