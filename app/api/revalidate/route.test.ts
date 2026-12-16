@@ -175,14 +175,14 @@ describe('POST /api/revalidate', () => {
         it('submete a URL pública do conteúdo alterado', async () => {
             await POST(makeRequest({ type: 'artist', slug: 'nayeon' }))
             await vi.waitFor(() => expect(submitMock).toHaveBeenCalled())
-            expect(submitMock).toHaveBeenCalledWith(['https://www.example.com/artists/nayeon'])
+            expect(submitMock).toHaveBeenCalledWith(['https://www.example.com/pt/artists/nayeon'])
         })
 
         it('inclui a URL em inglês quando a tradução está publicada', async () => {
             traducoesMock.mockResolvedValueOnce([{ translations: { en: {} } }])
             await POST(makeRequest({ type: 'artist', slug: 'nayeon' }))
             await vi.waitFor(() => expect(submitMock).toHaveBeenCalled())
-            expect(submitMock).toHaveBeenCalledWith(['https://www.example.com/artists/nayeon', 'https://www.example.com/en/artists/nayeon'])
+            expect(submitMock).toHaveBeenCalledWith(['https://www.example.com/pt/artists/nayeon', 'https://www.example.com/en/artists/nayeon'])
         })
 
         it('não submete quando o tipo não tem página pública', async () => {
