@@ -69,6 +69,12 @@ describe('buildProductionMetadata', () => {
         expect(m.robots).toBeUndefined()
     })
 
+    it('com plataforma conhecida usa o padrão "onde assistir", por cima do título manual e sem a marca', async () => {
+        getProductionBySlug.mockResolvedValue(obra({ meta: { rank_math_title: 'Manual' }, acf: { type: 'drama', platforms: ['netflix'] } }))
+        const m = await buildProductionMetadata('crash-landing-on-you', PT)
+        expect(JSON.stringify(m.title)).toContain('production.seo.title')
+    })
+
     it('sem Rank Math monta o título com o tipo da obra e usa o resumo como descrição', async () => {
         getProductionBySlug.mockResolvedValue(obra({ acf: { type: 'movie' } }))
         const m = await buildProductionMetadata('crash-landing-on-you', PT)

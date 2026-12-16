@@ -60,14 +60,17 @@ export async function buildProductionMetadata(slug: string, locale: Locale): Pro
             : 'production.type.drama',
     )
     // Título manual do Rank Math tem prioridade; fallback mantém nome + intenção de busca.
-    const experimento = usaPadraoOndeAssistir(slug)
+    // Título manual do Rank Math tem prioridade; fallback mantém nome + intenção de busca.
     let title = (production.meta?.rank_math_title as string | undefined) || t('production.metaTitle', { title: productionTitle, type: productionType })
     let description = (production.meta?.rank_math_description as string | undefined)
         || metaDescription(stripHtml(production.excerpt.rendered))
-    // Experimento "onde assistir" (lib/seo/productionOndeAssistir.ts): título e descrição a partir de campos estruturados.
+    // Título e descrição "onde assistir" (lib/seo/productionOndeAssistir.ts), a partir de campos estruturados.
+    // Ficha sem disponibilidade no Brasil nem plataforma no catálogo fica com o título comum: não promete o que não responde.
+    const disponibilidade = usaPadraoOndeAssistir(slug) ? await getDisponibilidade(found.acf?.tmdb_id, found.acf?.type) : null
+    const experimento = usaPadraoOndeAssistir(slug)
+        && (disponibilidade?.brasil !== undefined || (found.acf?.platforms?.length ?? 0) > 0)
     if (experimento) {
         const fmt: Fmt = (key, vars) => t(`production.seo.${key}` as Parameters<typeof t>[0], vars)
-        const disponibilidade = await getDisponibilidade(found.acf?.tmdb_id, found.acf?.type)
         const castSlugs = (found.production_cast ?? []).map(c => c.slug).slice(0, 3)
         const elenco = castSlugs.length > 0
             ? (await getArtists({ slug: castSlugs.join(','), perPage: castSlugs.length })).items.map(a => stripHtml(a.title.rendered))

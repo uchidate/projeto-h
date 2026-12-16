@@ -25,7 +25,8 @@ export const ONDA_2 = new Set([
     'mignon', 'mask', 'the-genius', 'shark-the-storm',
     'olhos-angelicais', 'luck-key', 'love-in-disguise', 'our-beautiful-summer',
 ])
-export const ONDA_ATUAL: 1 | 2 | 3 = 1
+// 16/12/2026: o dono decidiu ir direto ao catálogo, sem esperar a leitura do piloto (comparação só com novembro).
+export const ONDA_ATUAL: 1 | 2 | 3 = 3
 
 export function usaPadraoOndeAssistir(slug: string, onda: 1 | 2 | 3 = ONDA_ATUAL): boolean {
     if (onda >= 3) return true
