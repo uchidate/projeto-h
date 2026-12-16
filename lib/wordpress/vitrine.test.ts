@@ -18,7 +18,8 @@ vi.mock('@/lib/wordpress/store', async importar => ({
     getStoreProductsByIds: mocks.porIds,
 }))
 // O ranking real lê um arquivo de cliques do deploy; aqui a ordem precisa ser previsível.
-vi.mock('@/lib/wordpress/store-ranking', () => ({
+vi.mock('@/lib/wordpress/store-ranking', async importar => ({
+    produtoCabeNaPagina: (await importar<typeof import('./store-ranking')>()).produtoCabeNaPagina,
     ordenarPrateleira: mocks.ordenar,
     candidatosDescoberta: mocks.descobertas,
 }))
@@ -92,7 +93,7 @@ describe('comDescobertas', () => {
         const lista = [produto(1, 'Um')]
         mocks.descobertas.mockReturnValue([produto(2, 'Dois')])
         expect(ids(await comDescobertas(lista, 'ctx'))).toEqual([1, 2])
-        expect(mocks.descobertas).toHaveBeenCalledWith(lista, [], 'ctx')
+        expect(mocks.descobertas).toHaveBeenCalledWith(lista, [], 'ctx', 6, undefined)
     })
 
     it('não busca o catálogo para lista vazia', async () => {
@@ -122,6 +123,24 @@ describe('getVitrineGeral', () => {
         expect(ids(await getVitrineGeral('artista:fallback', 4, undefined, 'artista:a'))).toEqual(a)
         const outras = await Promise.all(['b', 'c', 'd', 'e', 'f'].map(s => getVitrineGeral('artista:fallback', 4, undefined, `artista:${s}`)))
         expect(outras.some(l => ids(l).join() !== a.join())).toBe(true)
+    })
+})
+
+describe('getVitrineGeral com dono da página', () => {
+    it('não traz produto ligado a outro grupo, e repassa o dono às descobertas', async () => {
+        const alheio = Array.from({ length: 4 }, (_, i) => produto(100 + i, `Alheio ${i}`, { related_group: 2 }))
+        const livres = Array.from({ length: 6 }, (_, i) => produto(i + 1, `Livre ${i}`, { category: `c${i}` }))
+        mocks.destaques.mockResolvedValue([...alheio, ...livres])
+        const dono = { grupos: [1] }
+        const faixa = await getVitrineGeral('grupo:fallback', 8, 'merch', 'grupo:nmixx', dono)
+        expect(ids(faixa).every(id => id < 100)).toBe(true)
+        expect(mocks.descobertas).toHaveBeenCalledWith(expect.anything(), [], 'grupo:fallback', 6, dono)
+    })
+
+    it('com menos de 3 itens livres mantém a lista original em vez de esvaziar a faixa', async () => {
+        mocks.destaques.mockResolvedValue([produto(100, 'Alheio', { related_group: 2 }), produto(1, 'Livre')])
+        const faixa = await getVitrineGeral('grupo:fallback', 8, 'merch', 'grupo:x', { grupos: [1] })
+        expect(ids(faixa).sort()).toEqual([1, 100])
     })
 })
 

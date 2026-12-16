@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { candidatosDescoberta, ordenarCategorias, ordenarPrateleira } from './store-ranking'
+import { candidatosDescoberta, ordenarCategorias, ordenarPrateleira, produtoCabeNaPagina } from './store-ranking'
 import type { StoreProduct } from './store'
 
 const produto = (id: number): StoreProduct => ({
@@ -77,5 +77,30 @@ describe('candidatosDescoberta', () => {
         const b = candidatosDescoberta(prateleira, catalogo, 'artigo:b').map(p => p.id)
         expect(a1).toEqual(a2)
         expect(a1).not.toEqual(b)
+    })
+})
+
+describe('produto de outro artista ou grupo fora da página', () => {
+    const com = (id: number, extra: Partial<StoreProduct['acf']> = {}) => ({ ...produto(id), acf: { ...produto(id).acf, ...extra } })
+
+    it('produto sem dono cabe em qualquer página; com dono, só na do próprio dono', () => {
+        const dono = { artistas: [7], grupos: [1] }
+        expect(produtoCabeNaPagina(com(950001), dono)).toBe(true)
+        expect(produtoCabeNaPagina(com(950002, { related_group: 1 }), dono)).toBe(true)
+        expect(produtoCabeNaPagina(com(950003, { related_artist: 7 }), dono)).toBe(true)
+        expect(produtoCabeNaPagina(com(950004, { related_group: 2 }), dono)).toBe(false)
+        expect(produtoCabeNaPagina(com(950005, { related_artist: 8 }), dono)).toBe(false)
+    })
+
+    it('descoberta não traz produto de outro grupo para a ficha', () => {
+        const catalogo = [
+            ...Array.from({ length: 6 }, (_, i) => com(960000 + i, { category: 'photocard', related_group: 2 })),
+            ...Array.from({ length: 3 }, (_, i) => com(961000 + i, { category: 'photocard', related_group: 1 })),
+            com(962000, { category: 'photocard' }),
+        ]
+        const r = candidatosDescoberta([], catalogo, 'grupo:x', 6, { grupos: [1] })
+        expect(r.map(p => p.id).sort()).toEqual([961000, 961001, 961002, 962000])
+        // Sem `dono` o comportamento antigo segue valendo.
+        expect(candidatosDescoberta([], catalogo, 'grupo:x', 6)).toHaveLength(6)
     })
 })

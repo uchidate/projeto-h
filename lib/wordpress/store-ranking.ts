@@ -108,17 +108,32 @@ function hashEstavel(texto: string): number {
     return h >>> 0
 }
 
+/** Artistas e grupos que "são" a página: produto ligado a outro artista/grupo não entra na vitrine dela. */
+export interface DonoDaPagina {
+    artistas?: number[]
+    grupos?: number[]
+}
+
+/** Produto sem dono (comida, beleza, genérico) cabe em qualquer página; com dono, só na página do próprio dono. */
+export function produtoCabeNaPagina(produto: StoreProduct, dono: DonoDaPagina): boolean {
+    const g = produto.acf.related_group
+    const a = produto.acf.related_artist
+    if (!g && !a) return true
+    return (!!g && !!dono.grupos?.includes(g)) || (!!a && !!dono.artistas?.includes(a))
+}
+
 /**
  * Candidatos ao slot de descoberta: produtos do catálogo que o ranking nunca leu, visíveis e completos
  * (preço, imagem, link), de preferência nas categorias da própria prateleira e fora dela. A ordem é um
  * embaralhamento estável por contexto, então páginas diferentes exploram partes diferentes do catálogo.
  * Devolve cópias marcadas com `descoberta: true`, para a prateleira separá-las do pool ordenado.
  */
-export function candidatosDescoberta(prateleira: StoreProduct[], catalogo: StoreProduct[], contexto: string, max = 6): StoreProduct[] {
+export function candidatosDescoberta(prateleira: StoreProduct[], catalogo: StoreProduct[], contexto: string, max = 6, dono?: DonoDaPagina): StoreProduct[] {
     const naPrateleira = new Set(prateleira.map(p => p.id))
     const categorias = new Set(prateleira.map(p => p.acf.category).filter((c): c is string => !!c))
     const elegiveis = catalogo.filter(p =>
-        !naPrateleira.has(p.id) && !p.acf.is_hidden && p.acf.affiliate_url && p.acf.price && p.acf.image_url && semLeitura(p))
+        !naPrateleira.has(p.id) && !p.acf.is_hidden && p.acf.affiliate_url && p.acf.price && p.acf.image_url && semLeitura(p)
+        && (!dono || produtoCabeNaPagina(p, dono)))
     const daCategoria = (p: StoreProduct) => (p.acf.category && categorias.has(p.acf.category) ? 0 : 1)
     return elegiveis
         .map(p => ({ p, grupo: daCategoria(p), h: hashEstavel(`${contexto}:${p.id}`) }))
