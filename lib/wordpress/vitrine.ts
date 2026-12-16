@@ -106,7 +106,9 @@ export async function getPrateleiraDaObra(
     for (let i = 0; porArtista.some(l => i < l.length); i++) {
         for (const lista of porArtista) if (i < lista.length) elenco.push(lista[i])
     }
-    const petiscos = ordenarPrateleira(validos.filter(p => (CATEGORIAS_MARATONA as readonly string[]).includes(p.acf.category ?? '')), contexto)
+    // Petisco de um grupo (Pepero Stray Kids numa série sem ninguém dele no elenco) não serve de reserva.
+    const petiscos = ordenarPrateleira(validos.filter(p => (CATEGORIAS_MARATONA as readonly string[]).includes(p.acf.category ?? '')
+        && produtoCabeNaPagina(p, { artistas: artistIds })), contexto)
     return montarPrateleiraDaObra({
         naObra: [...daComida, ...comTitulo],
         elenco: ordenarPrateleira(elenco, contexto),

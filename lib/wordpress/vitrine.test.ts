@@ -203,6 +203,17 @@ describe('getPrateleiraDaObra', () => {
         expect(ids(r.produtos)).toEqual([11, 21, 31, 41, 12, 22])
     })
 
+    it('não completa a maratona com petisco de grupo ou de artista fora do elenco', async () => {
+        mocks.todos.mockResolvedValue([
+            produto(1, 'Pepero do grupo', { category: 'snacks', related_group: 49 }),
+            produto(2, 'Lámen do artista', { category: 'alimenta', related_artist: 99 }),
+            produto(3, 'Lámen apimentado', { category: 'alimenta' }),
+        ])
+        mocks.porArtista.mockResolvedValue([])
+        const r = await getPrateleiraDaObra({ tituloObra: 'Obra qualquer', artistIds: [10], comidas: [], contexto: 'obra' })
+        expect(ids(r.produtos)).toEqual([3])
+    })
+
     it('põe o produto da comida da ficha como visto na obra', async () => {
         mocks.todos.mockResolvedValue([produto(1, 'Pasta Gochujang', { category: 'alimenta' })])
         const r = await getPrateleiraDaObra({ tituloObra: 'Obra qualquer', artistIds: [], comidas: ['Gochujang'], contexto: 'obra' })
