@@ -4,7 +4,7 @@ import { metaDescription } from '@/lib/seo/metaDescription'
  * Título e descrição das fichas de produção com a intenção "onde assistir".
  *
  * EXPERIMENTO (um por vez, ver docs do item da fila "Título e descrição das fichas com onde assistir"):
- * - Hipótese: o título com "onde assistir, elenco e sinopse" e a descrição com a resposta para o Brasil
+ * - Hipótese: o título (sem a marca) com "onde assistir, elenco e sinopse" e a descrição com a resposta para o Brasil
  *   sobem o CTR das fichas, sem perder posição.
  * - Início: data do deploy desta mudança (registrar no item da fila). Leituras: 7 dias, 28 dias e a
  *   revisão mensal (~dia 10), no Search Console, comparando com novembro/2026.
@@ -24,9 +24,12 @@ export function usaPadraoOndeAssistir(slug: string): boolean {
 /** Formata uma mensagem do namespace `entity.production.seo` (injetado: puro e testável). */
 export type Fmt = (key: string, vars?: Record<string, string | number>) => string
 
-/** Limite do `<title>` inteiro (com " | HallyuHub") antes de o Google cortar. */
-const TITULO_MAX = 70
-const SUFIXO = ' | HallyuHub'
+/**
+ * Limite do `<title>` antes de o Google cortar (~60 caracteres visíveis; 65 aguenta nomes de obra sem perder
+ * "onde assistir"). O título das fichas do experimento sai SEM " | HallyuHub" (decisão do dono, 16/12/2026):
+ * a marca custava 12 caracteres e obrigava a cortar "sinopse". Registrar isso na leitura do experimento.
+ */
+const TITULO_MAX = 65
 
 /** Do mais completo ao mais curto: o primeiro que cabe vence; nenhum cabendo, o mais curto. */
 export function tituloOndeAssistir(titulo: string, ano: string | number | undefined, fmt: Fmt): string {
@@ -36,7 +39,7 @@ export function tituloOndeAssistir(titulo: string, ano: string | number | undefi
         const s = fmt(k, vars)
         return ano ? s : semAno(s)
     })
-    return variantes.find(v => (v + SUFIXO).length <= TITULO_MAX) ?? variantes[variantes.length - 1]
+    return variantes.find(v => v.length <= TITULO_MAX) ?? variantes[variantes.length - 1]
 }
 
 export interface DadosDescricao {

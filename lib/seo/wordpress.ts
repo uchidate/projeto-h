@@ -21,6 +21,8 @@ type WordPressMetadataInput = {
     ogLocale?: string
     /** Página que existe só pela interface (sem tradução): fora do índice, links seguidos. */
     noindex?: boolean
+    /** Título sai sem o sufixo global " | HallyuHub" (experimento de título das fichas de produção). */
+    semMarca?: boolean
 }
 
 /** Combina SEO editorial do WordPress com fallbacks consistentes do frontend. */
@@ -35,6 +37,7 @@ export function buildWordPressMetadata({
     languages,
     ogLocale,
     noindex,
+    semMarca,
 }: WordPressMetadataInput): Metadata {
     const resolvedTitle = seo?.title || title
     const resolvedDescription = seo?.description || description
@@ -68,7 +71,7 @@ export function buildWordPressMetadata({
         // truthy pulava o template `%s | site` do layout, mesmo quando
         // o título editorial não incluía a marca — a maioria das páginas com
         // título customizado no Rank Math ficava sem o nome do site no <title>.)
-        title: titleAlreadyIncludesSiteName(resolvedTitle)
+        title: semMarca || titleAlreadyIncludesSiteName(resolvedTitle)
             ? { absolute: resolvedTitle }
             : resolvedTitle,
         description: resolvedDescription,

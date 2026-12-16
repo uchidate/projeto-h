@@ -13,8 +13,11 @@ describe('tituloOndeAssistir', () => {
     it('usa o padrão completo quando cabe', () => {
         expect(tituloOndeAssistir('Drama X', 2025, fmt)).toBe('Drama X (2025): onde assistir, elenco e sinopse')
     })
-    it('encurta para caber em ~70 caracteres com a marca, mantendo "onde assistir"', () => {
-        expect(tituloOndeAssistir('A Batalha dos Destinos', 2026, fmt)).toBe('A Batalha dos Destinos (2026): onde assistir e elenco')
+    it('sem a marca, o padrão completo cabe em obras de nome médio', () => {
+        expect(tituloOndeAssistir('A Batalha dos Destinos', 2026, fmt)).toBe('A Batalha dos Destinos (2026): onde assistir, elenco e sinopse')
+    })
+    it('encurta para caber em 65 caracteres, mantendo "onde assistir"', () => {
+        expect(tituloOndeAssistir('Um Nome De Obra Bem Comprido', 2025, fmt)).toBe('Um Nome De Obra Bem Comprido (2025): onde assistir e elenco')
     })
     it('nome muito longo: fica o mais curto, ainda com "onde assistir"', () => {
         expect(tituloOndeAssistir('O Retorno de um Gangster no Ensino Médio', 2024, fmt)).toBe('O Retorno de um Gangster no Ensino Médio (2024): onde assistir')
