@@ -112,12 +112,9 @@ describe('ProductionRoute', () => {
         expect(m.cenas).not.toHaveBeenCalled()
     })
 
-    it('só consulta onde assistir quando o catálogo não tem plataforma', async () => {
-        expect((await renderizar()).detalhe.disponibilidade).toEqual({ onde: 'tmdb' })
-        m.disponibilidade.mockClear()
+    it('consulta onde assistir mesmo com plataforma no catálogo (a ficha responde pelo Brasil)', async () => {
         m.producao.mockResolvedValue(obra({ acf: { platforms: ['netflix'] } }))
-        expect((await renderizar()).detalhe.disponibilidade).toBeNull()
-        expect(m.disponibilidade).not.toHaveBeenCalled()
+        expect((await renderizar()).detalhe.disponibilidade).toEqual({ onde: 'tmdb' })
     })
 
     it('em português mostra loja e artigos relacionados, sem aviso', async () => {

@@ -65,6 +65,6 @@ describe('ondas', () => {
         expect(usaPadraoOndeAssistir('qualquer-outra', 3)).toBe(true)
     })
     it('o repositório sai na onda 1', () => {
-        expect(usaPadraoOndeAssistir('mask')).toBe(false)
+        expect(usaPadraoOndeAssistir('mask')).toBe(true)
     })
 })
