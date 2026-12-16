@@ -46,18 +46,23 @@ export async function metadataProductionsListagem({ searchParams, locale = DEFAU
     // não competir com a página editorial mais rica pela mesma intenção de busca.
     const isPureGenreFilter = sp.genre && !sp.platform && !sp.type && (!sp.page || sp.page === '1')
     const hubSlug = emPt && isPureGenreFilter ? getSingleGenreHubSlug(sp.genre!) : undefined
-    const url = hubSlug ? `${SITE_URL}/guias/${hubSlug}` : buildProductionsUrl(sp, locale)
-
-    const { totalPages } = hubSlug
-        ? { totalPages: 1 }
-        : await getProductions({ page, perPage: PRODUCOES_POR_PAGINA, genre: sp.genre, platform: sp.platform, type: parseProductionType(sp.type), search: sp.search, excludeAdult: true, ...(emPt ? {} : { locale }) })
+    // Qualquer filtro, ordem, busca ou página além da 1 sai do índice (noindex,follow) e aponta a
+    // canônica para a listagem limpa, sem prev/next. Fica indexável só /productions; o gênero puro
+    // com guia equivalente mantém a canônica no guia. As produções entram pelo sitemap das fichas.
     const hasFacets = Boolean(sp.search || sp.genre || sp.platform || sp.type || sp.order)
+    const fora = hasFacets || page > 1
+    const limpa = buildProductionsUrl({}, locale)
+    const url = hubSlug ? `${SITE_URL}/guias/${hubSlug}` : fora ? limpa : buildProductionsUrl(sp, locale)
+
+    const { totalPages } = hubSlug || fora
+        ? { totalPages: 1 }
+        : await getProductions({ page, perPage: 24, genre: sp.genre, platform: sp.platform, type: parseProductionType(sp.type), search: sp.search, excludeAdult: true, ...(emPt ? {} : { locale }) })
 
     return metadataDeListagem({
         titulo: t('metaTitle'),
         descricao: t('metaDescription'),
-        url, page, totalPages, temFiltro: hasFacets,
-        paginacaoAtiva: !hubSlug,
+        url, page, totalPages, temFiltro: fora,
+        paginacaoAtiva: !hubSlug && !fora,
         urlDaPagina: (p) => buildProductionsUrl({ ...sp, page: String(p) }, locale),
         idiomas: () => defaultCatalogLanguages('productions', locale),
     })

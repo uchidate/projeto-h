@@ -225,10 +225,8 @@ describe('metadataProductionsListagem', () => {
     it('gênero combinado com plataforma ou página 2 não vai para o guia', async () => {
         getSingleGenreHubSlug.mockReturnValue('melhores-doramas-de-romance')
         for (const p of [{ genre: 'romance', platform: 'netflix' }, { genre: 'romance', type: 'drama' }, { genre: 'romance', page: '2' }]) {
-            getProductions.mockClear()
             const m = await meta(p)
             expect(String(m.alternates?.canonical), JSON.stringify(p)).not.toContain('/guias/')
-            expect(getProductions).toHaveBeenCalled()
         }
     })
 
@@ -239,12 +237,20 @@ describe('metadataProductionsListagem', () => {
         expect(String(m.alternates?.canonical)).not.toContain('/guias/')
     })
 
-    it('página 2 leva prev e next e canônica com page=2', async () => {
+    it('página 2, tipo, plataforma e ordem: noindex,follow, canônica limpa e sem prev/next', async () => {
         getProductions.mockResolvedValue(lista([producao()], 3))
-        const m = await meta({ page: '2' })
-        const { prev, next } = m.alternates as { prev?: string; next?: string }
-        expect(String(m.alternates?.canonical)).toContain('page=2')
-        expect(String(next)).toContain('page=3')
-        expect(prev).toBeDefined()
+        for (const p of [{ page: '2' }, { type: 'drama' }, { platform: 'netflix', page: '2' }, { order: 'az' }, { genre: 'romance', platform: 'netflix' }]) {
+            const m = await meta(p)
+            expect(m.robots, JSON.stringify(p)).toMatchObject({ index: false, follow: true })
+            expect(String(m.alternates?.canonical), JSON.stringify(p)).toMatch(/\/productions$/)
+            expect((m.alternates as { prev?: string; next?: string }).prev).toBeUndefined()
+            expect((m.alternates as { prev?: string; next?: string }).next).toBeUndefined()
+        }
+    })
+
+    it('em outro idioma a canônica limpa fica no idioma', async () => {
+        if (!OUTRO) return
+        const m = await meta({ type: 'drama', page: '2' }, OUTRO)
+        expect(String(m.alternates?.canonical)).toMatch(new RegExp(`/${OUTRO}/productions$`))
     })
 })
