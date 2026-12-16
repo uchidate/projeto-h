@@ -71,6 +71,16 @@ export function indiceEmLimiteDeSecao(
     return desejado
 }
 
+/**
+ * EXPERIMENTO (início = data do deploy do PR; um de cada vez): onde cai a faixa "Sobre o que você leu"
+ * (`artigo-loja-meio`) no corpo do artigo. Antes: ~70% do texto (blocos) e 75% (texto em segmentos). Agora ~30%.
+ * Hipótese: 49% dos leitores passam de 25% da página e só 3% chegam ao fim, então a faixa vista mais cedo recebe
+ * mais visualizações. Linha de base (Umami, 28 dias até 16/12/2026, `click_context` `blog:<slug>:meio`):
+ * 255 `vitrine_view` e 0 `product_click`. Métrica: `vitrine_view` e `product_click` desse contexto, por artigo,
+ * 7 e 28 dias depois; leitura do texto (rolagem e tempo) não pode piorar. Reverter: voltar a 0,7 e 0,75.
+ */
+export const POSICAO_LOJA_MEIO = 0.3
+
 export function buildArticleModel(todos: WPArticleBlock[]): ArticleModel {
     const indiceCredito = todos.findIndex(b => b.name === 'core/paragraph' && CREDITO_CAPA.test(stripHtml(b.html)))
     const creditoCapaHtml = indiceCredito >= 0 ? todos[indiceCredito].html.match(/<p[^>]*>([\s\S]*?)<\/p>/i)?.[1]?.trim() : undefined
