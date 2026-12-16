@@ -19,8 +19,9 @@ describe('buildLocalizedIndexNowUrls com inglês ativo', () => {
 describe('buildPurgeUrls com inglês ativo', () => {
     it('expurga a versão em inglês mesmo sem tradução publicada (a ficha de fallback é servida)', () => {
         expect(buildPurgeUrls('artist', 'yoona')).toEqual([
-            'https://www.example.com/artists/yoona',
+            'https://www.example.com/pt/artists/yoona',
             'https://www.example.com/en/artists/yoona',
+            'https://www.example.com/pt/artists',
             'https://www.example.com/en/artists',
         ])
     })
@@ -31,6 +32,6 @@ describe('buildPurgeUrls com inglês ativo', () => {
     })
 
     it('tipos sem versão em outro idioma expurgam só a original', () => {
-        expect(buildPurgeUrls('post', 'guia-do-kpop')).toEqual(['https://www.example.com/blog/guia-do-kpop'])
+        expect(buildPurgeUrls('post', 'guia-do-kpop')).toEqual(['https://www.example.com/pt/blog/guia-do-kpop'])
     })
 })

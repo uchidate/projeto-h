@@ -44,10 +44,10 @@ describe('getIndexNowKey', () => {
 
 describe('buildIndexNowUrl', () => {
     it('monta a URL pública de cada tipo com página própria', () => {
-        expect(buildIndexNowUrl('artist', 'nayeon')).toBe('https://www.example.com/artists/nayeon')
-        expect(buildIndexNowUrl('post', 'meu-post')).toBe('https://www.example.com/blog/meu-post')
-        expect(buildIndexNowUrl('food', 'kimchi')).toBe('https://www.example.com/comidas/kimchi')
-        expect(buildIndexNowUrl('company', 'hybe')).toBe('https://www.example.com/empresas/hybe')
+        expect(buildIndexNowUrl('artist', 'nayeon')).toBe('https://www.example.com/pt/artists/nayeon')
+        expect(buildIndexNowUrl('post', 'meu-post')).toBe('https://www.example.com/pt/blog/meu-post')
+        expect(buildIndexNowUrl('food', 'kimchi')).toBe('https://www.example.com/pt/comidas/kimchi')
+        expect(buildIndexNowUrl('company', 'hybe')).toBe('https://www.example.com/pt/empresas/hybe')
     })
 
     // music_release não tem página própria; submeter ensinaria o buscador a 404.
@@ -64,7 +64,7 @@ describe('buildIndexNowUrl', () => {
 
 describe('isSubmittableUrl', () => {
     it('aceita apenas https do host canônico', () => {
-        expect(isSubmittableUrl('https://www.example.com/artists/iu')).toBe(true)
+        expect(isSubmittableUrl('https://www.example.com/pt/artists/iu')).toBe(true)
     })
 
     it('recusa outro host, http, credenciais e fragmento', () => {
@@ -84,9 +84,9 @@ describe('isSubmittableUrl', () => {
 describe('submitToIndexNow', () => {
     it('envia o corpo no formato da especificação', async () => {
         const fetchImpl = vi.fn(ok)
-        const r = await submitToIndexNow(['https://www.example.com/artists/iu'], { fetchImpl, env })
+        const r = await submitToIndexNow(['https://www.example.com/pt/artists/iu'], { fetchImpl, env })
 
-        expect(r).toEqual({ ok: true, submitted: ['https://www.example.com/artists/iu'], status: 200 })
+        expect(r).toEqual({ ok: true, submitted: ['https://www.example.com/pt/artists/iu'], status: 200 })
         const [url, init] = fetchImpl.mock.calls[0] as unknown as [string, RequestInit]
         expect(url).toBe(INDEXNOW_ENDPOINT)
         expect(init.method).toBe('POST')
@@ -94,7 +94,7 @@ describe('submitToIndexNow', () => {
             host: 'www.example.com',
             key: CHAVE,
             keyLocation: indexNowKeyLocation(CHAVE),
-            urlList: ['https://www.example.com/artists/iu'],
+            urlList: ['https://www.example.com/pt/artists/iu'],
         })
     })
 
@@ -108,11 +108,11 @@ describe('submitToIndexNow', () => {
     it('descarta URLs de outro host antes de enviar', async () => {
         const fetchImpl = vi.fn(ok)
         await submitToIndexNow(
-            ['https://exemplo.com/invasor', 'https://www.example.com/artists/iu'],
+            ['https://exemplo.com/invasor', 'https://www.example.com/pt/artists/iu'],
             { fetchImpl, env },
         )
         expect(corpoDa(fetchImpl).urlList)
-            .toEqual(['https://www.example.com/artists/iu'])
+            .toEqual(['https://www.example.com/pt/artists/iu'])
     })
 
     it('não chama a rede quando nenhuma URL sobrevive à validação', async () => {
@@ -126,7 +126,7 @@ describe('submitToIndexNow', () => {
     // rajada é justamente o que o 429 do protocolo pune.
     it('deduplica a mesma URL dentro da janela', async () => {
         const fetchImpl = vi.fn(ok)
-        const url = 'https://www.example.com/artists/iu'
+        const url = 'https://www.example.com/pt/artists/iu'
         await submitToIndexNow([url], { fetchImpl, env })
         const segunda = await submitToIndexNow([url], { fetchImpl, env })
 
@@ -136,7 +136,7 @@ describe('submitToIndexNow', () => {
 
     it('reenvia depois de a janela expirar', async () => {
         const fetchImpl = vi.fn(ok)
-        const url = 'https://www.example.com/artists/iu'
+        const url = 'https://www.example.com/pt/artists/iu'
         await submitToIndexNow([url], { fetchImpl, env, now: () => 0 })
         await submitToIndexNow([url], { fetchImpl, env, now: () => 11 * 60 * 1000 })
         expect(fetchImpl).toHaveBeenCalledTimes(2)
@@ -144,7 +144,7 @@ describe('submitToIndexNow', () => {
 
     it('force ignora a deduplicação', async () => {
         const fetchImpl = vi.fn(ok)
-        const url = 'https://www.example.com/artists/iu'
+        const url = 'https://www.example.com/pt/artists/iu'
         await submitToIndexNow([url], { fetchImpl, env })
         await submitToIndexNow([url], { fetchImpl, env, force: true })
         expect(fetchImpl).toHaveBeenCalledTimes(2)
@@ -152,14 +152,14 @@ describe('submitToIndexNow', () => {
 
     it('remove duplicatas dentro do mesmo lote', async () => {
         const fetchImpl = vi.fn(ok)
-        const url = 'https://www.example.com/artists/iu'
+        const url = 'https://www.example.com/pt/artists/iu'
         await submitToIndexNow([url, url, url], { fetchImpl, env })
         expect(corpoDa(fetchImpl).urlList).toEqual([url])
     })
 
     it('corta o lote no teto configurado', async () => {
         const fetchImpl = vi.fn(ok)
-        const urls = Array.from({ length: INDEXNOW_MAX_URLS + 25 }, (_, i) => `https://www.example.com/blog/p-${i}`)
+        const urls = Array.from({ length: INDEXNOW_MAX_URLS + 25 }, (_, i) => `https://www.example.com/pt/blog/p-${i}`)
         await submitToIndexNow(urls, { fetchImpl, env })
         expect(corpoDa(fetchImpl).urlList)
             .toHaveLength(INDEXNOW_MAX_URLS)
@@ -167,7 +167,7 @@ describe('submitToIndexNow', () => {
 
     it('devolve o status em erro HTTP, sem lançar', async () => {
         const fetchImpl = vi.fn(() => Promise.resolve(new Response('', { status: 429 })))
-        const r = await submitToIndexNow(['https://www.example.com/artists/iu'], { fetchImpl, env })
+        const r = await submitToIndexNow(['https://www.example.com/pt/artists/iu'], { fetchImpl, env })
         expect(r).toEqual({ ok: false, reason: 'http-error', status: 429 })
     })
 
@@ -175,7 +175,7 @@ describe('submitToIndexNow', () => {
     // poder ser reenviada.
     it('não marca como enviada quando o endpoint recusa', async () => {
         const falha = vi.fn(() => Promise.resolve(new Response('', { status: 403 })))
-        const url = 'https://www.example.com/artists/iu'
+        const url = 'https://www.example.com/pt/artists/iu'
         await submitToIndexNow([url], { fetchImpl: falha, env })
         expect(dedupeSize()).toBe(0)
 
@@ -185,7 +185,7 @@ describe('submitToIndexNow', () => {
 
     it('converte falha de rede em resultado, sem lançar', async () => {
         const fetchImpl = vi.fn(() => Promise.reject(new Error('timeout')))
-        const r = await submitToIndexNow(['https://www.example.com/artists/iu'], { fetchImpl, env })
+        const r = await submitToIndexNow(['https://www.example.com/pt/artists/iu'], { fetchImpl, env })
         expect(r).toEqual({ ok: false, reason: 'network-error', detail: 'timeout' })
     })
 })

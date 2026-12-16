@@ -16,6 +16,7 @@
  *    e reenviar a mesma URL em rajada é exatamente o que o 429 pune.
  */
 import { SITE_URL } from '@/lib/constants/site'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import type { WPPostType } from '@/lib/wordpress/cache'
 import { ACTIVE_LOCALES, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { ENTIDADES_TRADUZIVEIS, caminhoDaFicha, TIPOS_PUBLICOS, type TipoTraduzivel } from '@/lib/i18n/entidades-traduziveis'
@@ -94,7 +95,7 @@ export function buildPurgeUrls(type: WPPostType, slug: string): string[] {
     if (!base) return []
     const listagem = LISTAGEM_DO_TIPO[type as keyof typeof LISTAGEM_DO_TIPO]
     const listagens = listagem
-        ? ACTIVE_LOCALES.filter((locale) => locale !== DEFAULT_LOCALE).map((locale) => `${SITE_URL}${href(listagem, undefined, locale)}`)
+        ? ACTIVE_LOCALES.map((locale) => `${SITE_URL}${href(listagem, undefined, locale)}`)
         : []
     return [base, ...buildLocalizedIndexNowUrls(type, slug, ACTIVE_LOCALES), ...listagens]
 }
@@ -126,7 +127,8 @@ export function buildIndexNowUrl(type: WPPostType, slug: string): string | null 
     // Slug do WP é sempre um segmento simples; barra ou '..' aqui significa
     // payload adulterado, não conteúdo real.
     if (!limpo || limpo.includes('/') || limpo.includes('..') || limpo !== encodeURIComponent(limpo)) return null
-    return `${SITE_URL}/${base}/${limpo}`
+    // Endereço público do português (`/pt/...`): o antigo (`/artists/x`) só redireciona e não deve ir ao IndexNow nem à borda.
+    return urlPublica(`/${base}/${limpo}`)
 }
 
 /** Aceita apenas URLs https do host canônico, sem porta, usuário ou fragmento. */
