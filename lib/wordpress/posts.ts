@@ -1,4 +1,5 @@
 import { wpBuscarOpcional, wpFetchWithTotal, buildParams, wpFetchPorSlug } from './client'
+import { WP_API_NAMESPACE } from '@/lib/constants/identidade.mjs'
 import { getWPItemTag, WP_CACHE_TAGS } from './cache'
 import type { WPPost, WPTerm } from './types'
 
@@ -170,10 +171,31 @@ export function filtrarPostsQueCitam<T extends { title: { rendered: string }; ex
     return posts.filter(p => semAcento(`${p.title.rendered} ${p.excerpt?.rendered ?? ''}`).includes(alvo))
 }
 
+/**
+ * Matérias do blog em português cujo título ou resumo citam o nome, lidas do índice do WordPress
+ * (`/mencoes-posts`, de `hh.mjs indice-mencoes`). Evita `search=` no WP, que varre o texto de todos
+ * os posts (1 a 9 s). `null` = índice ausente ou nome fora dele: quem chama volta à busca.
+ */
+async function idsDePostsDoIndice(nome: string): Promise<number[] | null> {
+    const r = await wpBuscarOpcional<{ indexado?: boolean; ids?: number[] }>(
+        `/${WP_API_NAMESPACE}/mencoes-posts${buildParams({ nome })}`,
+        { revalidate: 21600 },
+    ).catch(() => null)
+    return r && r.indexado === true && Array.isArray(r.ids) ? r.ids : null
+}
+
+/** `getPosts` por nome: usa o índice quando o nome está nele e cai na busca de texto quando não está. */
+export async function getPostsCitando(nome: string, query: Omit<PostsQuery, 'search' | 'includeIds'> = {}) {
+    const ids = await idsDePostsDoIndice(nome)
+    if (ids === null) return getPosts({ ...query, search: nome })
+    if (ids.length === 0) return { items: [] as WPPost[], total: 0, totalPages: 0 }
+    return getPosts({ ...query, includeIds: ids.slice(0, query.perPage ?? 12), orderby: 'date', order: 'desc' })
+}
+
 /** Matérias do blog que citam o nome (ficha de comida ou empresa). Falha de rede não derruba a ficha. */
 export async function getPostsQueCitam(nome: string, limit = 3) {
     try {
-        const { items } = await getPosts({ search: nome, perPage: 12, includeContent: false })
+        const { items } = await getPostsCitando(nome, { perPage: 12, includeContent: false })
         return filtrarPostsQueCitam(items, nome).slice(0, limit)
     } catch {
         return []

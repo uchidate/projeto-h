@@ -7,7 +7,7 @@ import { intlLocale } from '@/lib/i18n/format'
 import { getAgencies, getAgencyBySlug } from '@/lib/wordpress/agencies'
 import { getArtists } from '@/lib/wordpress/artists'
 import { getGroups } from '@/lib/wordpress/groups'
-import { getPosts } from '@/lib/wordpress/posts'
+import { getPostsCitando } from '@/lib/wordpress/posts'
 import { SITE_URL } from '@/lib/constants/site'
 import { getWPImage, stripHtml } from '@/lib/utils'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
@@ -86,7 +86,7 @@ export async function carregarAgencia(slug: string, locale: Locale = DEFAULT_LOC
     const [artistsResult, groupsResult, postsResult] = await Promise.allSettled([
         getArtists({ perPage: 100, orderby: 'date', order: 'desc', ...networkQuery }),
         getGroups({ perPage: 100, orderby: 'date', order: 'desc', ...networkQuery }),
-        getPosts({ perPage: 4, orderby: 'date', order: 'desc', search: name, includeContent: false }),
+        getPostsCitando(name, { perPage: 4, orderby: 'date', order: 'desc', includeContent: false }),
     ])
 
     const rawArtists = artistsResult.status === 'fulfilled' ? artistsResult.value.items : []

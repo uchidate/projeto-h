@@ -8,7 +8,7 @@ const m = vi.hoisted(() => ({
 vi.mock('@/lib/wordpress/agencies', () => ({ getAgencyBySlug: m.getAgencyBySlug, getAgencies: m.getAgencies }))
 vi.mock('@/lib/wordpress/artists', () => ({ getArtists: m.getArtists }))
 vi.mock('@/lib/wordpress/groups', () => ({ getGroups: m.getGroups }))
-vi.mock('@/lib/wordpress/posts', () => ({ getPosts: m.getPosts }))
+vi.mock('@/lib/wordpress/posts', () => ({ getPostsCitando: m.getPosts }))
 vi.mock('@/lib/wordpress/store', () => ({ getStoreProductsByGroupId: m.produtos }))
 vi.mock('@/lib/wordpress/store-ranking', () => ({ ordenarPrateleira: (itens: unknown[]) => itens }))
 vi.mock('@/lib/agencies/preview', () => ({
