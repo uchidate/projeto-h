@@ -119,7 +119,8 @@ jobs:
     # Se gates foi pulado (push/main), publica direto.
     # Se gates rodou (workflow_dispatch), exige sucesso.
     if: ${{ always() && (github.event_name != 'workflow_dispatch' || needs.gates.result == 'success') }}
-    timeout-minutes: 40
+    # 35 min do build no GitHub + ate ~25 min de promocao com o servidor sob steal alto.
+    timeout-minutes: 70
     steps:
       # fetch-depth: 0 porque o semantic-release precisa do historico inteiro
       # de tags para calcular a proxima versao.
@@ -292,7 +293,12 @@ jobs:
         id: montagem
         if: steps.local_build.outputs.github == 'sim'
         continue-on-error: true
-        timeout-minutes: 15
+        # 15 min bastava com o WP sem aperto (build de 7 a 9 min). Em 2026-12-16, com 63% de
+        # steal no VPS (Hostinger), o WP respondeu ~3x mais devagar: o build estourou aos 15 min
+        # em 865/1106 paginas, caiu no build do servidor (mais lento ainda) e o job morreu aos 40.
+        # Quatro deploys seguidos foram cancelados assim. Cancelar o build cedo so troca um
+        # build lento por outro pior; melhor dar folga.
+        timeout-minutes: 35
         uses: ./.github/actions/montar-imagem
         with:
           wordpress-url: ${{ vars.WORDPRESS_API_URL }}
