@@ -154,7 +154,7 @@ describe('buildGuiaMetadata', () => {
     })
 
     it('hreflang só quando há versões traduzidas', async () => {
-        expect((await meta()).alternates).not.toHaveProperty('languages')
+        expect(Object.keys((await meta()).alternates?.languages ?? {})).toEqual(['pt-BR', 'pt', 'x-default'])
         vi.mocked(getMapaDeGuias).mockResolvedValue({ alternativas: () => ({ en: '/en/guides/x' }) } as never)
         expect((await meta()).alternates?.languages).toEqual({ en: '/en/guides/x' })
     })

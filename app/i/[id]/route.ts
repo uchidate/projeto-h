@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { SITE_URL } from '@/lib/constants/site'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { redirecionarSecao, SEM_INDEXAR } from '@/lib/redes/linkCurto'
 import { WordPressIndisponivelError } from '@/lib/wordpress/client'
 import { getPostSlugById } from '@/lib/wordpress/posts'
@@ -26,7 +26,7 @@ export async function GET(_request: Request, context: { params: Promise<{ id: st
     }
     if (!slug) return new NextResponse(null, { status: 404, headers: SEM_INDEXAR })
 
-    const destino = `${SITE_URL}/pt/blog/${slug}?utm_source=instagram&utm_medium=social&utm_campaign=${slug}`
+    const destino = urlPublica(`/blog/${slug}?utm_source=instagram&utm_medium=social&utm_campaign=${slug}`)
     return NextResponse.redirect(destino, {
         status: 302,
         headers: { ...SEM_INDEXAR, 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' },

@@ -1,10 +1,10 @@
 import type { Metadata } from 'next'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { EM_ALTA_QTD, PRODUCOES_POR_PAGINA } from '@/lib/constants/em-alta'
 import { metadataDeListagem, paginaDe, paginaInvalida, urlDaListagem } from '@/lib/listagem'
 import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
 import { notFound } from 'next/navigation'
 import { getProductions, getProductionGenres, getProductionPlatforms } from '@/lib/wordpress/productions'
-import { SITE_URL } from '@/lib/constants/site'
 import { getSingleGenreHubSlug } from '@/lib/guias/hub-lookup'
 import { ProductionsPage } from '@/components/productions/ProductionsPage'
 import { getFeaturedStoreProducts } from '@/lib/wordpress/store'
@@ -52,7 +52,7 @@ export async function metadataProductionsListagem({ searchParams, locale = DEFAU
     const hasFacets = Boolean(sp.search || sp.genre || sp.platform || sp.type || sp.order)
     const fora = hasFacets || page > 1
     const limpa = buildProductionsUrl({}, locale)
-    const url = hubSlug ? `${SITE_URL}/pt/guias/${hubSlug}` : fora ? limpa : buildProductionsUrl(sp, locale)
+    const url = hubSlug ? urlPublica(`/guias/${hubSlug}`) : fora ? limpa : buildProductionsUrl(sp, locale)
 
     const { totalPages } = hubSlug || fora
         ? { totalPages: 1 }

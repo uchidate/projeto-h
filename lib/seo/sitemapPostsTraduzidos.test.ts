@@ -28,6 +28,7 @@ describe('sitemap de posts traduzidos', () => {
         expect(entradas[1].alternates).toEqual({
             'pt-BR': `${SITE_URL}/pt/blog/meu-post`,
             en: `${SITE_URL}/en/blog/meu-post`,
+            pt: `${SITE_URL}/pt/blog/meu-post`,
             'x-default': `${SITE_URL}/pt/blog/meu-post`,
         })
         expect(entradas[1].lastmod).toBe('2026-10-05')

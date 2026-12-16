@@ -1,4 +1,5 @@
 import { getMapaDeGuias } from '@/lib/guias/i18n'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { destinoEmPt } from '@/lib/i18n/endereco-pt.mjs'
 import { listarEspeciais } from '@/lib/movimento/receitas'
 import { SITE_URL } from '@/lib/constants/site'
@@ -9,7 +10,7 @@ import { href, type RouteName } from '@/lib/i18n/routes'
 import { hreflangDe } from '@/lib/i18n/alternates'
 import { indexableLocales } from '@/lib/i18n/entity-translation'
 import { buildPostAlternates } from '@/lib/blog/translations'
-import { ACTIVE_LOCALES, DEFAULT_LOCALE, LOCALE_META, isActiveLocale, type Locale } from '@/lib/i18n/config'
+import { ACTIVE_LOCALES, DEFAULT_LOCALE, isActiveLocale, type Locale } from '@/lib/i18n/config'
 import { SHARDS_TRADUZIVEIS, caminhoDaFicha, caminhoDaListagem, tipoDoShard } from '@/lib/i18n/entidades-traduziveis'
 
 const SITEMAP_SHARDS = [
@@ -160,7 +161,8 @@ async function fetchCollection(shard: SitemapShard, locale?: Locale): Promise<Si
 
     if (!locale) {
         return entries.map((entry) => {
-            const loc = `${SITE_URL}/${collection.publicBase}/${entry.slug}`
+            const caminho = `/${collection.publicBase}/${entry.slug}`
+            const loc = `${SITE_URL}${destinoEmPt(caminho) ?? caminho}`
             if (shard === POSTS_SHARD) {
                 // Em posts o `translations` da REST é { idioma: slug }, não { idioma: { stale } }.
                 const { languages } = buildPostAlternates(entry.translations as unknown as Record<string, string> | null, DEFAULT_LOCALE, entry.slug)
@@ -226,12 +228,12 @@ async function fetchPages(): Promise<SitemapEntry[]> {
         }),
         ...hubs.map((hub) => {
             const alternates = guias.alternativas(hub.slug)
-            return { loc: `${SITE_URL}/pt/guias/${hub.slug}`, ...(alternates ? { alternates } : {}) }
+            return { loc: urlPublica(`/guias/${hub.slug}`), ...(alternates ? { alternates } : {}) }
         }),
         // Guias traduzidos não têm shard próprio: entram aqui, com as versões recíprocas do guia.
         ...guiasTraduzidos,
         // Especiais por assunto são publicados sem deploy: a lista vem do índice deles.
-        ...especiais.filter(e => e.tipo === 'tema').map(e => ({ loc: `${SITE_URL}/pt/especiais/${e.slug}` })),
+        ...especiais.filter(e => e.tipo === 'tema').map(e => ({ loc: urlPublica(`/especiais/${e.slug}`) })),
     ]
 }
 
@@ -269,9 +271,8 @@ export async function getLocalizedSitemapEntries(shard: LocalizedShard, locale: 
     if (shard === POSTS_SHARD) {
         const posts = await fetchTranslatedPosts(locale)
         if (posts.length === 0) return []
-        const pt = `${SITE_URL}/pt/blog`
         const listing = `${SITE_URL}${href('blog', undefined, locale)}`
-        return [{ loc: listing, alternates: { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: pt, [LOCALE_META[locale].htmlLang]: listing, 'x-default': pt } }, ...posts]
+        return [{ loc: listing, alternates: hreflangDe(ACTIVE_LOCALES, (l) => `${SITE_URL}${href('blog', undefined, l)}`) }, ...posts]
     }
     const items = await fetchCollection(shard, locale)
     // A home do idioma entra no primeiro shard do idioma, para nao repetir a
@@ -281,16 +282,15 @@ export async function getLocalizedSitemapEntries(shard: LocalizedShard, locale: 
         LOCALIZED_SHARDS.slice(1).map((outro) => fetchCollection(outro, locale)),
     )).some((lista) => lista.length > 0))
     const home = ehPrimeiro && idiomaTemFichas
-        ? [{ loc: `${SITE_URL}/${locale}`, alternates: { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: `${SITE_URL}/`, [LOCALE_META[locale].htmlLang]: `${SITE_URL}/${locale}`, 'x-default': `${SITE_URL}/` } }]
+        ? [{ loc: `${SITE_URL}/${locale}`, alternates: hreflangDe(ACTIVE_LOCALES, (l) => (l === DEFAULT_LOCALE ? `${SITE_URL}/` : `${SITE_URL}/${l}`)) }]
         : []
     if (items.length === 0) return home
     // A listagem do idioma só existe (e só é indexável) quando há fichas.
     const tipo = tipoDoShard(shard)!
-    const pt = `${SITE_URL}${caminhoDaListagem(tipo, DEFAULT_LOCALE)}`
     const listing = `${SITE_URL}${caminhoDaListagem(tipo, locale)}`
     return [
         ...home,
-        { loc: listing, alternates: { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: pt, [LOCALE_META[locale].htmlLang]: listing, 'x-default': pt } },
+        { loc: listing, alternates: hreflangDe(ACTIVE_LOCALES, (l) => `${SITE_URL}${caminhoDaListagem(tipo, l)}`) },
         ...items,
     ]
 }
@@ -299,7 +299,7 @@ export async function getLocalizedSitemapEntries(shard: LocalizedShard, locale: 
 async function fetchFandoms(): Promise<SitemapEntry[]> {
     const fandoms = await getAllFandoms()
     if (fandoms.length === 0) throw new Error('Sitemap fandoms retornou vazio')
-    return fandoms.map((f) => ({ loc: `${SITE_URL}/pt/fandoms/${f.slug}` }))
+    return fandoms.map((f) => ({ loc: urlPublica(`/fandoms/${f.slug}`) }))
 }
 
 export async function getSitemapEntries(shard: SitemapShard): Promise<SitemapEntry[]> {

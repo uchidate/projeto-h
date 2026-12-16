@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { comPt } from '@/lib/i18n/alternates'
 import { Fragment } from 'react'
 import { FAIXAS, TRILHA } from '@/lib/movimento/trilha'
 import { Anuncio } from './Anuncio'
@@ -6,11 +7,11 @@ import { LojaDoEspecial } from './LojaDoEspecial'
 import { Trilha } from './Trilha'
 
 export function metadataDaTrilha(): Metadata {
-    const url = `/especiais/${TRILHA.slug}`
+    const url = `/pt/especiais/${TRILHA.slug}`
     return {
         title: TRILHA.nome,
         description: TRILHA.resumo,
-        alternates: { canonical: url },
+        alternates: comPt({ canonical: url }),
         openGraph: { type: 'article', title: TRILHA.nome, description: TRILHA.resumo, url, images: [TRILHA.capa] },
         twitter: { card: 'summary_large_image', title: TRILHA.nome, description: TRILHA.resumo, images: [TRILHA.capa] },
     }

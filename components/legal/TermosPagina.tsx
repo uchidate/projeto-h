@@ -1,9 +1,11 @@
 import type { Metadata } from 'next'
-import { SITE_NAME, SITE_URL, compartilhamento } from '@/lib/constants/site'
+import { urlPublica } from '@/lib/i18n/url-publica'
+import { comPt } from '@/lib/i18n/alternates'
+import { SITE_NAME, compartilhamento } from '@/lib/constants/site'
 
 export const metadata: Metadata = {
     title: 'Termos de Uso',
-    alternates: { canonical: `${SITE_URL}/pt/termos` },
+    alternates: comPt({ canonical: urlPublica('/termos') }),
     ...compartilhamento({ titulo: 'Termos de Uso', caminho: '/termos' }),
 }
 

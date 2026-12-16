@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- imagem de qualquer origem com licença, já dimensionada por quem publica */
+import { comPt } from '@/lib/i18n/alternates'
 import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
@@ -21,12 +22,12 @@ const KICKER = 'font-mono text-[11px] font-black uppercase tracking-[0.14em] tex
 export async function metadataDoTema(slug: string): Promise<Metadata> {
     const [pagina, item] = await Promise.all([buscarPagina('tema', slug), especialDe('tema', slug)])
     if (!pagina || !item) return {}
-    const url = `/especiais/${slug}`
+    const url = `/pt/especiais/${slug}`
     // Especial por assunto é conteúdo próprio, com fontes: entra no Google (as páginas "em movimento" de ficha, não).
     return {
         title: pagina.nome,
         description: pagina.resumo,
-        alternates: { canonical: url },
+        alternates: comPt({ canonical: url }),
         openGraph: { type: 'article', title: pagina.nome, description: pagina.resumo, url, images: [item.capa] },
         twitter: { card: 'summary_large_image', title: pagina.nome, description: pagina.resumo, images: [item.capa] },
     }

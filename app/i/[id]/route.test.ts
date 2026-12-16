@@ -49,7 +49,7 @@ describe('GET /i/[id] (link curto das redes)', () => {
     it('seção do site sozinha (/i/loja) redireciona com a origem Instagram, sem consultar o WordPress', async () => {
         const res = await chamar('loja')
         expect(res.status).toBe(302)
-        expect(new URL(res.headers.get('location')!).pathname).toBe('/loja')
+        expect(new URL(res.headers.get('location')!).pathname).toBe('/pt/loja')
         expect(getPostSlugById).not.toHaveBeenCalled()
     })
 })

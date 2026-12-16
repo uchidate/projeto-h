@@ -125,6 +125,11 @@ describe('buildAlternates', () => {
     it('emits only a self canonical when there is one version', () => {
         expect(buildAlternates('artist', { slug: 'yoona' }, 'pt', ['pt'])).toEqual({
             canonical: 'https://www.example.com/pt/artists/yoona',
+            languages: {
+                'pt-BR': 'https://www.example.com/pt/artists/yoona',
+                pt: 'https://www.example.com/pt/artists/yoona',
+                'x-default': 'https://www.example.com/pt/artists/yoona',
+            },
         })
     })
 
@@ -136,6 +141,7 @@ describe('buildAlternates', () => {
         expect(pt.languages).toEqual({
             'pt-BR': 'https://www.example.com/pt/artists/yoona',
             en: 'https://www.example.com/en/artists/yoona',
+            pt: 'https://www.example.com/pt/artists/yoona',
             'x-default': 'https://www.example.com/pt/artists/yoona',
         })
     })

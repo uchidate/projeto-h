@@ -1,4 +1,6 @@
 import { intlLocale } from '@/lib/i18n/format'
+import { urlPublica } from '@/lib/i18n/url-publica'
+import { comPt } from '@/lib/i18n/alternates'
 import type { Metadata } from 'next'
 import { ShoppingBag } from 'lucide-react'
 import { getGroupsByIds } from '@/lib/wordpress/groups'
@@ -10,7 +12,7 @@ import { contarOfertasEQuedas, filtrarLoja, montarHref, type ChaveFiltroLoja, ty
 import { StoreCard } from '@/components/ui/StoreCard'
 import { getProductLinksMap } from '@/lib/wordpress/productLinks'
 import { VitrineVista } from '@/components/ui/VitrineVista'
-import { SITE_URL, SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
+import { SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
 import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
 
 /** Por categoria na /loja sem filtro: os mais clicados primeiro; o resto fica em "Ver todos" (a página chegava a ~31 mil px no celular). */
@@ -36,9 +38,9 @@ const filtro = (ativo: boolean) => `flex shrink-0 items-center justify-between g
 export const metadataLoja: Metadata = {
     title: 'Loja K-Pop',
     description: `Produtos K-Pop, K-Beauty e K-Drama selecionados pelo ${SITE_NAME}: álbuns, lightsticks, photocards, skincare coreana e muito mais.`,
-    alternates: { canonical: `${SITE_URL}/pt/loja` },
+    alternates: comPt({ canonical: urlPublica('/loja') }),
     openGraph: {
-        ...baseOG(`${SITE_URL}/pt/loja`),
+        ...baseOG(urlPublica('/loja')),
         title: `Loja K-Pop — ${SITE_NAME}`,
         description: 'Produtos de K-Pop, K-Beauty e K-Drama. Comprar pelo nosso link apoia o site sem custo extra.',
     },

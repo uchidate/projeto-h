@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { comPt } from '@/lib/i18n/alternates'
 import { SITE_URL, baseOG, baseTwitter } from '@/lib/constants/site'
 import { href, type RouteName } from './routes'
 import type { Locale } from './config'
@@ -21,7 +22,7 @@ export function metadataDaRota({ locale, rota, params, titulo, descricao, consul
     return {
         title: titulo,
         ...(descricao ? { description: descricao } : {}),
-        alternates: { canonical: url },
+        alternates: comPt({ canonical: url }),
         openGraph: baseOG(url),
         twitter: baseTwitter(),
         ...(robots ? { robots } : {}),

@@ -1,4 +1,5 @@
 import Link from '@/components/i18n/LocalizedLink'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { notFound } from 'next/navigation'
 import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
@@ -120,7 +121,7 @@ export async function buildLocalizedGuidesIndexMetadata(locale: Locale): Promise
         description: t('description'),
         alternates: {
             canonical: url,
-            languages: mapa.alternativasDoIndice() ?? { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: `${SITE_URL}/pt/guias`, [LOCALE_META[locale].htmlLang]: url, 'x-default': `${SITE_URL}/pt/guias` },
+            languages: mapa.alternativasDoIndice() ?? { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: urlPublica('/guias'), [LOCALE_META[locale].htmlLang]: url, 'x-default': urlPublica('/guias') },
         },
         robots: { index: mapa.traduzidos(locale).length > 0, follow: true },
     }

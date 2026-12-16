@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import { urlPublica } from '@/lib/i18n/url-publica'
+import { comPt } from '@/lib/i18n/alternates'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Users } from 'lucide-react'
 import { getGroups } from '@/lib/wordpress/groups'
 import type { GroupsQuery } from '@/lib/wordpress/groups'
-import { SITE_URL, buildOgImageUrl } from '@/lib/constants/site'
+import { buildOgImageUrl } from '@/lib/constants/site'
 import { stripHtml, getWPImage, getYear } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/JsonLd'
 
@@ -90,12 +92,12 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
     const tipoConfig = TIPO_CONFIGS[slug]
     if (tipoConfig) {
-        const url = `${SITE_URL}/pt/groups/${slug}`
+        const url = urlPublica(`/groups/${slug}`)
         const ogImage = buildOgImageUrl({ title: tipoConfig.labelPlural, subtitle: tipoConfig.metaDesc, type: 'group' })
         return {
             title: tipoConfig.labelPlural,
             description: tipoConfig.metaDesc,
-            alternates: { canonical: url },
+            alternates: comPt({ canonical: url }),
             openGraph: {
                 title: tipoConfig.labelPlural,
                 description: tipoConfig.metaDesc,
@@ -124,7 +126,7 @@ export default async function GroupPage({ params }: { params: Params }) {
     const tipoConfig = TIPO_CONFIGS[slug]
     if (tipoConfig) {
         const { items: groups } = await getGroups(tipoConfig.query)
-        const pageUrl = `${SITE_URL}/pt/groups/${slug}`
+        const pageUrl = urlPublica(`/groups/${slug}`)
 
         return (
             <>

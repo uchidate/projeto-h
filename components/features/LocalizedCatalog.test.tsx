@@ -42,6 +42,7 @@ describe('LocalizedCatalog', () => {
         expect(await defaultCatalogLanguages('artists')).toEqual({
             'pt-BR': 'https://www.example.com/pt/artists',
             en: 'https://www.example.com/en/artists',
+            pt: 'https://www.example.com/pt/artists',
             'x-default': 'https://www.example.com/pt/artists',
         })
     })

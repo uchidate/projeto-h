@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
+import { urlPublica } from '@/lib/i18n/url-publica'
+import { comPt } from '@/lib/i18n/alternates'
 import { notFound } from 'next/navigation'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { getCompaniesByChaebolGroup, getAllCompaniesRaw, rotuloDoSetor, emojiDoSetor } from '@/lib/wordpress/companies'
 import { getVitrineVinculada } from '@/lib/wordpress/vitrine'
-import { SITE_URL, baseOG, baseTwitter } from '@/lib/constants/site'
+import { baseOG, baseTwitter } from '@/lib/constants/site'
 import { stripHtml, slugify } from '@/lib/utils'
 import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
@@ -26,14 +28,14 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const result = await getCompaniesByChaebolGroup(slug)
     if (!result) return {}
 
-    const url = `${SITE_URL}/pt/empresas/grupo/${slug}`
+    const url = urlPublica(`/empresas/grupo/${slug}`)
     const title = `${result.groupName} — todas as empresas do grupo`
     const description = `Conheça todas as empresas do ${result.groupName}: ${result.companies.map(c => stripHtml(c.title.rendered)).join(', ')}.`
 
     return {
         title,
         description,
-        alternates: { canonical: url },
+        alternates: comPt({ canonical: url }),
         openGraph: baseOG(url),
         twitter: baseTwitter(),
     }
@@ -51,9 +53,9 @@ export default async function ChaebolGroupPage({ params }: { params: Params }) {
         ? await getVitrineVinculada(linkedProductIds, keywords, `empresas-grupo:${slug}`, { limit: 12 })
         : []
 
-    const url = `${SITE_URL}/pt/empresas/grupo/${slug}`
+    const url = urlPublica(`/empresas/grupo/${slug}`)
     const breadcrumbSchema = buildBreadcrumbSchema([
-        { name: 'Empresas', url: `${SITE_URL}/pt/empresas` },
+        { name: 'Empresas', url: urlPublica('/empresas') },
         { name: groupName, url },
     ])
 

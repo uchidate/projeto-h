@@ -11,7 +11,7 @@ describe('versoesDoPost', () => {
 describe('buildPostAlternates', () => {
     it('sem outra versão, só canonical', () => {
         const r = buildPostAlternates({}, 'pt', 'meu-post')
-        expect(r.languages).toBeUndefined()
+        expect(Object.keys(r.languages ?? {})).toEqual(['pt-BR', 'pt', 'x-default'])
         expect(r.canonical).toMatch(/\/blog\/meu-post$/)
     })
     it('versão EN: canonical e hreflang usam o slug do original em todos os idiomas', () => {

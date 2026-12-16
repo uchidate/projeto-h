@@ -1,4 +1,5 @@
 import { storageKey } from '@/lib/constants/identidade.mjs'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { htmlLang } from '@/lib/i18n/format'
 import type { Locale } from '@/lib/i18n/config'
 import { NextIntlClientProvider } from 'next-intl'
@@ -201,7 +202,7 @@ export async function SiteShell({ locale, children }: { locale: Locale; children
                             '@type': 'SearchAction',
                             target: {
                                 '@type': 'EntryPoint',
-                                urlTemplate: `${SITE_URL}/pt/search?q={search_term_string}`,
+                                urlTemplate: urlPublica('/search?q={search_term_string}'),
                             },
                             'query-input': 'required name=search_term_string',
                         },

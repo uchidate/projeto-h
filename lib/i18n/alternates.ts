@@ -20,7 +20,11 @@ type HrefArgs<R extends RouteName> = Parameters<typeof href<R>>[1]
 export function hreflangDe(locales: readonly Locale[], urlDe: (locale: Locale) => string): Record<string, string> {
     const languages: Record<string, string> = {}
     for (const locale of locales) languages[LOCALE_META[locale].htmlLang] = urlDe(locale)
-    if (locales.includes(DEFAULT_LOCALE)) languages['x-default'] = urlDe(DEFAULT_LOCALE)
+    if (locales.includes(DEFAULT_LOCALE)) {
+        // `pt` sem região: diz ao buscador que a página vale para quem lê português fora do Brasil, não só `pt-BR`.
+        languages.pt = urlDe(DEFAULT_LOCALE)
+        languages['x-default'] = urlDe(DEFAULT_LOCALE)
+    }
     return languages
 }
 
@@ -33,6 +37,15 @@ export async function idiomasComConteudo(
     return marcados.filter((locale): locale is Locale => locale !== null)
 }
 
+/**
+ * Página que só existe em português também se declara: `pt-BR`, `pt` e `x-default` apontando para ela mesma.
+ * Quem já traz `languages` (há outras versões) ou não é endereço `/pt` passa como veio.
+ */
+export function comPt<T extends { canonical: string; languages?: Record<string, string> }>(alternates: T): T {
+    if (alternates.languages || !/^(https?:\/\/[^/]+)?\/pt(\/|$)/.test(alternates.canonical)) return alternates
+    return { ...alternates, languages: hreflangDe([DEFAULT_LOCALE], () => alternates.canonical) }
+}
+
 export function buildAlternates<R extends RouteName>(
     route: R,
     params: HrefArgs<R>,
@@ -42,7 +55,7 @@ export function buildAlternates<R extends RouteName>(
     const url = (target: Locale) =>
         `${SITE_URL}${(href as (r: RouteName, p: unknown, l: Locale) => string)(route, params, target)}`
     const canonical = url(locale)
-    if (locales.length < 2) return { canonical }
+    if (locales.length < 2) return comPt({ canonical })
 
     return { canonical, languages: hreflangDe(locales, url) }
 }

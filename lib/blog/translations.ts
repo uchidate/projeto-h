@@ -1,5 +1,6 @@
+import { comPt, hreflangDe } from '@/lib/i18n/alternates'
 import { SITE_URL } from '@/lib/constants/site'
-import { DEFAULT_LOCALE, SOURCE_LOCALE, LOCALE_META, isActiveLocale, type Locale } from '@/lib/i18n/config'
+import { SOURCE_LOCALE, isActiveLocale, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
 import type { WPPost } from '@/lib/wordpress/types'
 
@@ -36,11 +37,8 @@ export function buildPostAlternates(
     const url = (locale: Locale) => `${SITE_URL}${href('post', { slug }, locale)}`
     const canonical = url(current)
     const locales = Object.keys(versoes) as Locale[]
-    if (locales.length < 2) return { canonical }
-    const languages: Record<string, string> = {}
-    for (const locale of locales) languages[LOCALE_META[locale].htmlLang] = url(locale)
-    if (versoes[DEFAULT_LOCALE]) languages['x-default'] = url(DEFAULT_LOCALE)
-    return { canonical, languages }
+    if (locales.length < 2) return comPt({ canonical })
+    return { canonical, languages: hreflangDe(locales, url) }
 }
 
 /**

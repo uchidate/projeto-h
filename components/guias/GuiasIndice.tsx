@@ -1,4 +1,6 @@
 import { getTranslations } from 'next-intl/server'
+import { urlPublica } from '@/lib/i18n/url-publica'
+import { comPt } from '@/lib/i18n/alternates'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
 import { Fragment } from 'react'
@@ -14,7 +16,7 @@ import { getMapaDeGuias, type MapaDeGuias } from '@/lib/guias/i18n'
 import { postsTraduzidosPorSlugPt } from '@/lib/cultura/guias-traduzidos'
 import { carregarGuiasPorTema, carregarPassos } from '@/lib/home/guias'
 import { getSiteSettings } from '@/lib/wordpress/site-settings'
-import { SITE_URL, compartilhamento } from '@/lib/constants/site'
+import { compartilhamento } from '@/lib/constants/site'
 import { PageBreadcrumb as BreadcrumbSchemaLd } from '@/components/seo/PageBreadcrumb'
 
 export async function buildGuiasMetadata(): Promise<Metadata> {
@@ -22,7 +24,7 @@ export async function buildGuiasMetadata(): Promise<Metadata> {
     return {
         title: 'Guias de K-Drama, K-Pop e Cinema Coreano',
         description: 'Explore guias editoriais sobre produções, artistas e grupos do entretenimento coreano. Doramas por gênero, plataforma, artistas por agência e muito mais.',
-        alternates: { canonical: `${SITE_URL}/pt/guias`, languages: mapa.alternativasDoIndice() ?? { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: `${SITE_URL}/pt/guias` } },
+        alternates: comPt({ canonical: urlPublica('/guias'), languages: mapa.alternativasDoIndice() ?? { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: urlPublica('/guias') } }),
         ...compartilhamento({
             titulo: 'Guias de K-Drama, K-Pop e Cinema Coreano',
             descricao: 'Doramas por gênero e plataforma, artistas por agência e muito mais.',

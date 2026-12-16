@@ -44,8 +44,8 @@ describe('coleção em português', () => {
     it('monta uma URL por ficha, com a data da última alteração', async () => {
         wp.responder = () => pagina([{ slug: 'kimchi', date: '2026-01-01T10:00:00', modified: '2026-02-03T10:00:00' }, { slug: 'sem-data' }])
         expect(await getSitemapEntries('foods')).toEqual([
-            { loc: `${SITE_URL}/comidas/kimchi`, lastmod: '2026-02-03' },
-            { loc: `${SITE_URL}/comidas/sem-data`, lastmod: undefined },
+            { loc: `${SITE_URL}/pt/comidas/kimchi`, lastmod: '2026-02-03' },
+            { loc: `${SITE_URL}/pt/comidas/sem-data`, lastmod: undefined },
         ])
     })
 
@@ -68,7 +68,7 @@ describe('coleção em português', () => {
         wp.responder = () => pagina([{ slug: 'meu-post', translations: { pt: 'meu-post', en: 'my-post' } }, { slug: 'so-pt' }])
         const [com, sem] = await getSitemapEntries('posts')
         expect(com.alternates?.en).toBe(`${SITE_URL}/en/blog/meu-post`)
-        expect(sem.alternates).toBeUndefined()
+        expect(Object.keys(sem.alternates ?? {})).toEqual(['pt-BR', 'pt', 'x-default'])
     })
 })
 

@@ -1,4 +1,5 @@
 import Link from '@/components/i18n/LocalizedLink'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { SITE_NAME } from '@/lib/constants/site'
 import { BotaoTorcida } from '@/components/fandoms/EspacoDoFa'
 import { contorno, tinta } from '@/lib/fandoms/cor'
@@ -7,7 +8,6 @@ import { chaveDia } from '@/lib/quiz/dia'
 import type { Fandom } from '@/lib/wordpress/fandoms'
 import type { WPArtist } from '@/lib/wordpress/types'
 import { getWPImage, getYear, stripHtml } from '@/lib/utils'
-import { SITE_URL } from '@/lib/constants/site'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
@@ -89,7 +89,7 @@ export function FandomDetailPage({ fandom, artists, outras, shopProducts = [] }:
     const { name, color, lightstick, groups } = fandom
     const accent = color ?? SITE_ACCENT
     const ink = tinta(accent)
-    const fandomUrl = `${SITE_URL}/pt/fandoms/${fandom.slug}`
+    const fandomUrl = urlPublica(`/fandoms/${fandom.slug}`)
 
     const nomesGrupos = groups.map(g => stripHtml(g.title.rendered))
     const estreias = groups.map(g => getYear(g.acf?.debut_date)).filter((a): a is number => !!a)

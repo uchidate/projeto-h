@@ -1,4 +1,5 @@
 import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import type { Metadata } from 'next'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
@@ -7,7 +8,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { getCompanies, COMPANY_INDUSTRY_LABELS, COMPANY_INDUSTRY_EMOJI, rotuloDoSetor, emojiDoSetor } from '@/lib/wordpress/companies'
 import { buildVitrineMatcher } from '@/lib/wordpress/vitrine'
 import type { CompanyIndustry } from '@/lib/wordpress/types'
-import { SITE_URL, baseOG, baseTwitter } from '@/lib/constants/site'
+import { baseOG, baseTwitter } from '@/lib/constants/site'
 import { stripHtml } from '@/lib/utils'
 import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
 
@@ -15,7 +16,7 @@ import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
 type SearchParams = Promise<{ search?: string; page?: string; industry?: string; chaebol?: string }>
 
 export async function generateMetadata(): Promise<Metadata> {
-    const url = `${SITE_URL}/pt/empresas`
+    const url = urlPublica('/empresas')
     const languages = await defaultCatalogLanguages('companies')
     return {
         title: 'Empresas Sul-Coreanas — Samsung, Hyundai, Kakao e muito mais',

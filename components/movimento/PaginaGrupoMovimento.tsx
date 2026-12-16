@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { comPt } from '@/lib/i18n/alternates'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
 import Link from '@/components/i18n/LocalizedLink'
@@ -27,7 +28,7 @@ export async function metadataDoGrupoEmMovimento(slug: string): Promise<Metadata
         title: `${pagina.nome} em movimento`,
         description: `A trajetória do ${pagina.nome} em vídeos que andam com a sua rolagem.`,
         robots: { index: false, follow: true },
-        alternates: { canonical: `/pt/groups/${slug}/movimento` },
+        alternates: comPt({ canonical: `/pt/groups/${slug}/movimento` }),
     }
 }
 

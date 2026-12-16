@@ -68,7 +68,7 @@ describe('sitemapResponse', () => {
 
     it('alternates da ficha repetem o conjunto completo e ignoram tradução velha', () => {
         const alt = alternatesDaFicha('company', { slug: 'x', translations: { en: { stale: false }, es: { stale: true } } })
-        expect(Object.keys(alt ?? {})).toEqual(['pt-BR', 'en', 'x-default'])
+        expect(Object.keys(alt ?? {})).toEqual(['pt-BR', 'en', 'pt', 'x-default'])
         expect(alternatesDaFicha('company', { slug: 'x', translations: null })).toBeUndefined()
     })
 
@@ -76,7 +76,7 @@ describe('sitemapResponse', () => {
         const translations = { en: { stale: false }, es: null, fr: { stale: false } }
         const alt = alternatesDaFicha('artist', { slug: 'iu', translations })
         const htmlLangs = availableLocales({ translations }).map((l) => LOCALE_META[l].htmlLang)
-        expect(Object.keys(alt ?? {}).filter((k) => k !== 'x-default')).toEqual(htmlLangs)
+        expect(Object.keys(alt ?? {}).filter((k) => k !== 'x-default' && k !== 'pt')).toEqual(htmlLangs)
     })
 
     it('ficha de artista fina (noindex na página) sai do hreflang e do sitemap do idioma', () => {
@@ -84,7 +84,7 @@ describe('sitemapResponse', () => {
         const longa = 'b'.repeat(400)
         const translations = { en: { stale: false, content: fina }, es: { stale: false, content: longa } }
         expect(indexableLocales({ translations }, 'artist')).toEqual(['pt', 'es'])
-        expect(Object.keys(alternatesDaFicha('artist', { slug: 'x', translations }) ?? {})).toEqual(['pt-BR', 'es', 'x-default'])
+        expect(Object.keys(alternatesDaFicha('artist', { slug: 'x', translations }) ?? {})).toEqual(['pt-BR', 'es', 'pt', 'x-default'])
         // produção segue a mesma regra do artista
         expect(indexableLocales({ translations }, 'production')).toEqual(['pt', 'es'])
         // outros tipos seguem a regra de availableLocales
@@ -118,7 +118,7 @@ describe('sitemapResponse', () => {
 it('páginas fixas repetem o hreflang que a própria página declara', () => {
     expect(alternatesDaPaginaFixa('about')).toMatchObject({ 'pt-BR': expect.stringMatching(/\/about$/), en: expect.stringMatching(/\/en\/about$/), ja: expect.stringMatching(/\/ja\/about$/) })
     expect(alternatesDaPaginaFixa('')?.['x-default']).toMatch(/[^/]$/)
-    expect(Object.keys(alternatesDaPaginaFixa('quiz/k-pop')!).sort()).toEqual(['en', 'ja', 'pt-BR', 'x-default'])
+    expect(Object.keys(alternatesDaPaginaFixa('quiz/k-pop')!).sort()).toEqual(['en', 'ja', 'pt', 'pt-BR', 'x-default'])
     expect(alternatesDaPaginaFixa('loja')).toBeUndefined()
     expect(alternatesDaPaginaFixa('groups/boy-groups')).toBeUndefined()
 })

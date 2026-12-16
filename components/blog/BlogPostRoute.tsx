@@ -1,6 +1,9 @@
+import { DEFAULT_LOCALE } from '@/lib/i18n/config'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { SITE_NAME } from '@/lib/constants/site'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
+import { localizarLinksEm } from '@/lib/i18n/localizar-caminho'
 import { getPostBySlug, getPosts, getRelatedPosts } from '@/lib/wordpress/posts'
 import { getStoreProducts, getStoreProductsByGroupId, getStoreProductsByArtistId, type StoreProduct } from '@/lib/wordpress/store'
 import { escolherPorTema } from '@/lib/wordpress/store-contexto'
@@ -71,7 +74,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const description = (post.meta?.rank_math_description as string | undefined)
         || metaDescription(post.acf?.subtitle?.trim() || stripHtml(post.excerpt.rendered))
     const image = getWPImage(post._embedded, post.featured_image_url, title)
-    const url = `${SITE_URL}/pt/blog/${slug}`
+    const url = urlPublica(`/blog/${slug}`)
 
     return buildWordPressMetadata({
         title,
@@ -101,12 +104,12 @@ export default async function PostPage({ params }: { params: Params }) {
     const shopProducts = loja.produtos.filter(p => !idsNoTexto.has(p.id))
 
     const title = stripHtml(post.title.rendered)
-    const url = `${SITE_URL}/pt/blog/${slug}`
+    const url = urlPublica(`/blog/${slug}`)
 
     const breadcrumbSchema = buildBreadcrumbSchema([
         { name: `${SITE_NAME}`, url: SITE_URL },
-        { name: 'Notícias', url: `${SITE_URL}/pt/blog` },
-        ...(cats[0] ? [{ name: cats[0].name, url: `${SITE_URL}/pt/blog?categoria=${cats[0].slug}` }] : []),
+        { name: 'Notícias', url: urlPublica('/blog') },
+        ...(cats[0] ? [{ name: cats[0].name, url: urlPublica(`/blog?categoria=${cats[0].slug}`) }] : []),
         { name: title, url },
     ])
 
@@ -118,7 +121,7 @@ export default async function PostPage({ params }: { params: Params }) {
                 tempo de atencao sem tornar o artigo inteiro um Client
                 Component, o que custaria desempenho e SEO. */}
             <RastreioDeLeitura slug={slug} caminho={`/blog/${slug}`} />
-            <BlogPostPage post={post} relatedPosts={relatedPosts} shopProducts={shopProducts} origemLoja={loja.origem} produtosNoTexto={produtosNoTexto} />
+            <BlogPostPage post={localizarLinksEm(post, DEFAULT_LOCALE)} relatedPosts={relatedPosts} shopProducts={shopProducts} origemLoja={loja.origem} produtosNoTexto={produtosNoTexto} />
         </>
     )
 }

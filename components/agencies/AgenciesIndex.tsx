@@ -1,4 +1,5 @@
 import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { Fragment } from 'react'
 import type { Metadata } from 'next'
@@ -8,7 +9,7 @@ import { Building2, Calendar, Music2, Star, ArrowUpDown, SlidersHorizontal } fro
 import { getAgencies } from '@/lib/wordpress/agencies'
 import { getArtists } from '@/lib/wordpress/artists'
 import { getAllGroups } from '@/lib/wordpress/groups'
-import { SITE_URL, compartilhamento } from '@/lib/constants/site'
+import { compartilhamento } from '@/lib/constants/site'
 import { getWPImage, stripHtml } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { agencyMark, optionalAccent, type CSSVariableProperties } from '@/lib/agencies/presentation'
@@ -38,7 +39,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     return {
         title: 'Agências K-Pop',
         description: AGENCY_DESCRIPTION,
-        alternates: { canonical: `${SITE_URL}/pt/agencies`, ...(languages ? { languages } : {}) },
+        alternates: { canonical: urlPublica('/agencies'), ...(languages ? { languages } : {}) },
         robots: hasFilters ? { index: false, follow: true } : undefined,
         ...compartilhamento({
             titulo: 'Agências K-Pop',
@@ -137,7 +138,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                 '@context': 'https://schema.org',
                 '@type': 'CollectionPage',
                 name: 'Agências K-Pop',
-                url: `${SITE_URL}/pt/agencies`,
+                url: urlPublica('/agencies'),
                 description: 'As principais agências de entretenimento coreanas.',
                 mainEntity: {
                     '@type': 'ItemList',
@@ -146,7 +147,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                         '@type': 'ListItem',
                         position: index + 1,
                         name: stripHtml(agency.title.rendered),
-                        url: `${SITE_URL}/pt/agencies/${agency.slug}`,
+                        url: urlPublica(`/agencies/${agency.slug}`),
                     })),
                 },
             }} />

@@ -1,4 +1,5 @@
 import { JsonLd } from '@/components/seo/JsonLd'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { buildOrganizationSchema } from '@/lib/seo/jsonld'
 import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '@/lib/constants/site'
 import { htmlLang } from '@/lib/i18n/format'
@@ -20,9 +21,9 @@ export function OrganizationSchema() {
                 '@type': 'NewsMediaOrganization',
                 '@id': `${SITE_URL}/#organization`,
                 inLanguage: htmlLang(),
-                publishingPrinciples: `${SITE_URL}/pt/editorial-standards`,
-                correctionsPolicy: `${SITE_URL}/pt/corrections`,
-                ethicsPolicy: `${SITE_URL}/pt/ethics`,
+                publishingPrinciples: urlPublica('/editorial-standards'),
+                correctionsPolicy: urlPublica('/corrections'),
+                ethicsPolicy: urlPublica('/ethics'),
             }}
         />
     )
