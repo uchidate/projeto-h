@@ -1,3 +1,4 @@
+import { WP_API_NAMESPACE } from '@/lib/constants/identidade.mjs'
 import { wpBuscarOpcional, buildParams } from './client'
 import { stripHtml } from '@/lib/utils'
 
@@ -44,6 +45,28 @@ async function buscarECitar(cpt: Cpt, nome: string, limite: number, excluirSlug?
  * à mesma vitrine da loja dos dois lados. `excluirCpt`/`excluirSlug` evitam que a
  * própria ficha chamadora apareça como "menção" de si mesma.
  */
+type RespostaIndice = { indexado?: boolean; itens?: { type: Cpt; slug: string; title: string; featured_image_url?: string | null }[] }
+
+/**
+ * Lê as menções do índice do WordPress (`/hallyuhub/v1/mencoes`, calculado numa varredura só por
+ * `hh.mjs indice-mencoes`). Evita 1 a 5 buscas `LIKE '%nome%'` por página, que varrem a tabela
+ * inteira (1 a 9 s cada) e saturavam o MySQL. `null` = índice ausente ou nome fora dele: quem
+ * chama volta à busca por texto, nunca trata a lacuna como "ninguém cita".
+ */
+async function mencoesDoIndice(nome: string, tipos: readonly Cpt[], limite: number, opts?: { excluirCpt?: Cpt; excluirSlug?: string }): Promise<MencaoAcervo[] | null> {
+    const resposta = await wpBuscarOpcional<RespostaIndice>(
+        `/${WP_API_NAMESPACE}/mencoes${buildParams({ nome, tipos: tipos.join(','), limite, excluir_cpt: opts?.excluirCpt, excluir_slug: opts?.excluirSlug })}`,
+        { revalidate: 21600 },
+    ).catch(() => null)
+    if (!resposta || resposta.indexado !== true || !Array.isArray(resposta.itens)) return null
+    return resposta.itens.map(item => ({
+        type: item.type,
+        href: `${HREF_BASE[item.type]}/${item.slug}`,
+        title: item.title,
+        image: item.featured_image_url,
+    }))
+}
+
 export async function getMencoesNoAcervo(
     nome: string,
     limitPorTipo = 3,
@@ -51,6 +74,8 @@ export async function getMencoesNoAcervo(
 ): Promise<MencaoAcervo[]> {
     if (nome.trim().length < 3) return []
     const tipos = opts?.tipos ?? CPT
+    const doIndice = await mencoesDoIndice(nome, tipos, limitPorTipo, opts)
+    if (doIndice) return doIndice
     try {
         const resultados = await Promise.all(
             tipos.map(cpt => buscarECitar(cpt, nome, limitPorTipo, opts?.excluirCpt === cpt ? opts.excluirSlug : undefined)),
