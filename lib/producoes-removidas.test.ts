@@ -11,6 +11,9 @@ describe('producaoFoiRemovida', () => {
 
     it('pega o que foi verificado como impróprio', () => {
         expect(producaoFoiRemovida('between-the-navel-and-knees')).toBe(true)
+        for (const slug of ['mignon', 'sex-plate-17', 'red-a-dangerous-seduction']) {
+            expect(producaoFoiRemovida(slug)).toBe(true)
+        }
     })
 
     it('não atinge produção viva', () => {

@@ -26,6 +26,10 @@ const PADRAO_LIXO_DE_IMPORTACAO = /^producao-\d+$/
  */
 const IMPROPRIAS = new Set<string>([
     'between-the-navel-and-knees',
+    // Despublicadas em 2026-12-10 por regra do dono (conteúdo pornográfico); ainda recebiam busca como 404.
+    'mignon',
+    'sex-plate-17',
+    'red-a-dangerous-seduction',
 ])
 
 export function producaoFoiRemovida(slug: string): boolean {
