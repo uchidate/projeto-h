@@ -1,3 +1,5 @@
+import lista from './producoes-removidas.lista.json'
+
 /**
  * Produções que não voltam ao catálogo — devolvem 410 Gone, não 404.
  *
@@ -19,18 +21,12 @@
 const PADRAO_LIXO_DE_IMPORTACAO = /^producao-\d+$/
 
 /**
- * Verificadas como impróprias para o site. Lista explícita de propósito: a
- * decisão é editorial e não deve ser inferida — o sinalizador `adult` do TMDB
- * devolve `false` até para filme erótico coreano reconhecido, então não serve
- * de critério automático.
+ * Despublicadas por decisão editorial (`_oc_despublicada` no WordPress, ex.: conteúdo impróprio). A lista é
+ * GERADA (`lib/producoes-removidas.lista.json`, pelo script `producoes-despublicadas.mjs` do ops) e conferida
+ * todo dia: produção despublicada fora dela vira alerta. Lista explícita de propósito: a decisão é editorial
+ * e não deve ser inferida — o sinalizador `adult` do TMDB devolve `false` até para filme erótico reconhecido.
  */
-const IMPROPRIAS = new Set<string>([
-    'between-the-navel-and-knees',
-    // Despublicadas em 2026-12-10 por regra do dono (conteúdo pornográfico); ainda recebiam busca como 404.
-    'mignon',
-    'sex-plate-17',
-    'red-a-dangerous-seduction',
-])
+const IMPROPRIAS = new Set<string>(lista.slugs)
 
 export function producaoFoiRemovida(slug: string): boolean {
     return IMPROPRIAS.has(slug) || PADRAO_LIXO_DE_IMPORTACAO.test(slug)
