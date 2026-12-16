@@ -1,4 +1,4 @@
-import { DEFAULT_LOCALE, LOCALES } from '@/lib/i18n/idiomas.mjs'
+import { LOCALES } from '@/lib/i18n/idiomas.mjs'
 
 /**
  * Tipo da página a partir do caminho.
@@ -25,7 +25,7 @@ const TIPOS: Array<[RegExp, string]> = [
 ]
 
 /** `/en/artists/x` é uma ficha de artista como `/artists/x`; o idioma continua no caminho do evento. */
-const PREFIXO_DE_IDIOMA = new RegExp(`^/(${LOCALES.filter(l => l !== DEFAULT_LOCALE).join('|')})(?=/|$)`)
+const PREFIXO_DE_IDIOMA = new RegExp(`^/(${LOCALES.join('|')})(?=/|$)`)
 
 export function tipoDePagina(caminho: string): string {
     const semIdioma = caminho.replace(PREFIXO_DE_IDIOMA, '') || '/'

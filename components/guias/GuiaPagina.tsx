@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { urlPublica } from '@/lib/i18n/url-publica'
+import { comPt } from '@/lib/i18n/alternates'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
 import { stripHtml } from '@/lib/utils'
@@ -34,7 +36,7 @@ export async function buildGuiaMetadata({ params }: { params: Promise<{ slug: st
     const { slug } = await params
     const hub = await getHub(slug)
     if (!hub) return {}
-    const url = `${SITE_URL}/guias/${slug}`
+    const url = urlPublica(`/guias/${slug}`)
     // Rank Math do CPT guia, quando preenchido; senão, o título e a descrição do guia.
     const titulo = hub.seoTitle || hub.title
     const descricao = hub.seoDescription || hub.description
@@ -42,7 +44,7 @@ export async function buildGuiaMetadata({ params }: { params: Promise<{ slug: st
         title: titulo,
         description: descricao,
         keywords: hub.keywords,
-        alternates: { canonical: url, ...(await alternativasTraduzidas(slug)) },
+        alternates: comPt({ canonical: url, ...(await alternativasTraduzidas(slug)) }),
         ...compartilhamento({ titulo, descricao, caminho: `/guias/${slug}` }),
     }
 }

@@ -45,7 +45,7 @@ describe('ProductionResumo', () => {
 
     it('mantém um caminho interno para navegar por plataforma', () => {
         render(<ProductionResumo {...base} />)
-        expect(screen.getByRole('link', { name: /summary.browseByPlatform/ }).getAttribute('href')).toBe('/productions')
+        expect(screen.getByRole('link', { name: /summary.browseByPlatform/ }).getAttribute('href')).toBe('/pt/productions')
     })
 
     it('no celular o cartão vem antes da sinopse (order-first), no desktop depois', () => {

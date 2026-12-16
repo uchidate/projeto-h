@@ -8,7 +8,7 @@ const assign = vi.fn()
 describe('NavegacaoDeListagem', () => {
     beforeEach(() => {
         assign.mockReset()
-        Object.defineProperty(window, 'location', { configurable: true, value: { origin: 'http://localhost:3000', assign, search: '', pathname: '/productions' } })
+        Object.defineProperty(window, 'location', { configurable: true, value: { origin: 'http://localhost:3000', assign, search: '', pathname: '/pt/productions' } })
     })
 
     function link(href: string, extra: Partial<HTMLAnchorElement> = {}) {
@@ -22,18 +22,18 @@ describe('NavegacaoDeListagem', () => {
     it('clique em link de listagem com filtro vira navegação completa e não chega ao handler do Link', () => {
         render(<NavegacaoDeListagem />)
         const doLink = vi.fn()
-        const a = link('/productions?genre=drama')
+        const a = link('/pt/productions?genre=drama')
         a.addEventListener('click', doLink)
         document.body.addEventListener('click', doLink)
         fireEvent.click(a)
-        expect(assign).toHaveBeenCalledWith('http://localhost:3000/productions?genre=drama')
+        expect(assign).toHaveBeenCalledWith('http://localhost:3000/pt/productions?genre=drama')
     })
 
     it('ignora link sem query, clique com modificador e nova aba', () => {
         render(<NavegacaoDeListagem />)
-        fireEvent.click(link('/productions'))
-        fireEvent.click(link('/productions?genre=drama'), { ctrlKey: true })
-        fireEvent.click(link('/productions?genre=drama', { target: '_blank' }))
+        fireEvent.click(link('/pt/productions'))
+        fireEvent.click(link('/pt/productions?genre=drama'), { ctrlKey: true })
+        fireEvent.click(link('/pt/productions?genre=drama', { target: '_blank' }))
         expect(assign).not.toHaveBeenCalled()
     })
 
@@ -42,7 +42,7 @@ describe('NavegacaoDeListagem', () => {
         const scrollTo = vi.fn()
         window.scrollTo = scrollTo as unknown as typeof window.scrollTo
         const { unmount } = render(<NavegacaoDeListagem />)
-        fireEvent.click(link('/productions?page=2'))
+        fireEvent.click(link('/pt/productions?page=2'))
         unmount()
         render(<NavegacaoDeListagem />)
         expect(scrollTo).toHaveBeenCalledWith(0, 640)

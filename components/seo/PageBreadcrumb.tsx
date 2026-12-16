@@ -1,4 +1,5 @@
 import { JsonLd } from '@/components/seo/JsonLd'
+import { destinoEmPt } from '@/lib/i18n/endereco-pt.mjs'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
 import { SITE_NAME, SITE_URL } from '@/lib/constants/site'
 
@@ -11,7 +12,7 @@ export function PageBreadcrumb({ items }: { items: Crumb[] }) {
         <JsonLd
             data={buildBreadcrumbSchema([
                 { name: SITE_NAME, url: SITE_URL },
-                ...items.map(i => ({ name: i.name, url: `${SITE_URL}${i.path}` })),
+                ...items.map(i => ({ name: i.name, url: `${SITE_URL}${destinoEmPt(i.path) ?? i.path}` })),
             ])}
         />
     )

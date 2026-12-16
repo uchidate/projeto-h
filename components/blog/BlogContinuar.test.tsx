@@ -30,7 +30,7 @@ describe('BlogContinuar', () => {
     it('destaque sem entidade em comum cai para a categoria; cartões menores não repetem categoria', () => {
         const { container } = render(<BlogContinuar atual={atual} candidatos={[post(2, 'A'), post(3, 'B'), post(4, 'C')]} verMaisHref="/blog" />)
         expect(screen.getAllByText('Mais em K-Pop')).toHaveLength(1)
-        expect(container.querySelector('a[href="/blog/p-2"]')).not.toBeNull()
+        expect(container.querySelector('a[href="/pt/blog/p-2"]')).not.toBeNull()
     })
 
     it('grid dos cartões menores acompanha a quantidade (sem coluna vazia)', () => {

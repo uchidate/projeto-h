@@ -1,3 +1,4 @@
+import { destinoEmPt } from '@/lib/i18n/endereco-pt.mjs'
 import {
     SITE_NAME,
     SITE_URL,
@@ -89,7 +90,7 @@ export function compartilhamento(p: { titulo: string; descricao?: string; caminh
         openGraph: {
             siteName: SITE_NAME,
             type: 'website' as const,
-            url: `${SITE_URL}${p.caminho}`,
+            url: `${SITE_URL}${destinoEmPt(p.caminho) ?? p.caminho}`,
             title: p.titulo,
             ...(p.descricao && { description: p.descricao }),
             images: [{ url: imagem, width: 1200, height: 630 }],

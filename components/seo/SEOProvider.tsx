@@ -1,4 +1,5 @@
 'use client'
+import { semPrefixoPt } from '@/lib/i18n/endereco-pt.mjs'
 import { WP_API_NAMESPACE } from '@/lib/constants/identidade.mjs'
 
 import { usePathname } from 'next/navigation'
@@ -30,7 +31,7 @@ export function SEOProvider() {
     useEffect(() => {
         // Extract type and slug from pathname
         // /productions/the-heirs -> { type: 'production', slug: 'the-heirs' }
-        const parts = pathname.split('/').filter(Boolean)
+        const parts = semPrefixoPt(pathname).split('/').filter(Boolean)
 
         if (parts.length < 2) {
             // Home or list pages without detail

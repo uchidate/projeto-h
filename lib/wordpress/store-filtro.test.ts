@@ -117,17 +117,17 @@ describe('contarOfertasEQuedas', () => {
 
 describe('montarHref', () => {
     it('sem nenhum filtro e valor vazio volta para /loja', () => {
-        expect(montarHref({}, 'categoria', '')).toBe('/loja')
+        expect(montarHref({}, 'categoria', '')).toBe('/pt/loja')
     })
 
     it('liga um filtro', () => {
-        expect(montarHref({}, 'categoria', 'kbeauty')).toBe('/loja?categoria=kbeauty')
+        expect(montarHref({}, 'categoria', 'kbeauty')).toBe('/pt/loja?categoria=kbeauty')
     })
 
     it('troca o filtro da própria chave e preserva os outros e a busca', () => {
         const params = { categoria: 'kbeauty', loja: 'shopee', busca: 'máscara', ordem: 'menor' }
         const href = new URL(montarHref(params, 'categoria', 'lightstick'), 'https://x.test')
-        expect(href.pathname).toBe('/loja')
+        expect(href.pathname).toBe('/pt/loja')
         expect(Object.fromEntries(href.searchParams)).toEqual({
             categoria: 'lightstick', loja: 'shopee', busca: 'máscara', ordem: 'menor',
         })
@@ -145,10 +145,10 @@ describe('montarHref', () => {
     })
 
     it('a busca nunca sai, mesmo mexendo em outra chave', () => {
-        expect(montarHref({ busca: 'bts' }, 'ordem', 'maior')).toBe('/loja?busca=bts&ordem=maior')
+        expect(montarHref({ busca: 'bts' }, 'ordem', 'maior')).toBe('/pt/loja?busca=bts&ordem=maior')
     })
 
     it('codifica caracteres especiais da busca', () => {
-        expect(montarHref({ busca: 'k&b #1' }, 'loja', '')).toBe('/loja?busca=k%26b+%231')
+        expect(montarHref({ busca: 'k&b #1' }, 'loja', '')).toBe('/pt/loja?busca=k%26b+%231')
     })
 })

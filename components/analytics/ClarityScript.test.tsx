@@ -35,17 +35,17 @@ describe('ClarityScript', () => {
     it('não grava fora de produção, mesmo com aceite', () => {
         decidir('granted')
         ambiente.permitido = false
-        expect(montar('/blog').container.querySelector('script')).toBeNull()
+        expect(montar('/pt/blog').container.querySelector('script')).toBeNull()
     })
 
     it('não carrega sem decisão: dado pessoal exige aceite explícito', () => {
         decidir(null)
-        expect(montar('/blog').container.querySelector('script')).toBeNull()
+        expect(montar('/pt/blog').container.querySelector('script')).toBeNull()
     })
 
     it('não carrega para quem recusou', () => {
         decidir('denied')
-        expect(montar('/blog').container.querySelector('script')).toBeNull()
+        expect(montar('/pt/blog').container.querySelector('script')).toBeNull()
     })
 
     it('carrega com aceite e aponta para o projeto', () => {
@@ -61,7 +61,7 @@ describe('ClarityScript', () => {
 
     it('não grava nas telas de senha mesmo com aceite', () => {
         decidir('granted')
-        expect(montar('/entrar').container.querySelector('script')).toBeNull()
-        expect(montar('/cadastro/etapa-2').container.querySelector('script')).toBeNull()
+        expect(montar('/pt/entrar').container.querySelector('script')).toBeNull()
+        expect(montar('/pt/cadastro/etapa-2').container.querySelector('script')).toBeNull()
     })
 })

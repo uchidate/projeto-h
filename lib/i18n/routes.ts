@@ -86,6 +86,7 @@ export function href<R extends RouteName>(
         if (!value) throw new Error(`href('${route}'): parâmetro "${key}" ausente`)
         return encodeURIComponent(value)
     })
-    if (locale === DEFAULT_LOCALE) return path
+    // A home em português continua em `/`; todo o resto leva o prefixo do idioma, inclusive `/pt`.
+    if (locale === DEFAULT_LOCALE && path === '/') return path
     return path === '/' ? `/${locale}` : `/${locale}${path}`
 }

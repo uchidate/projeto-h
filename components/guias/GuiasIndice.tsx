@@ -1,4 +1,6 @@
 import { getTranslations } from 'next-intl/server'
+import { urlPublica } from '@/lib/i18n/url-publica'
+import { comPt } from '@/lib/i18n/alternates'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
 import { Fragment } from 'react'
@@ -14,7 +16,7 @@ import { getMapaDeGuias, type MapaDeGuias } from '@/lib/guias/i18n'
 import { postsTraduzidosPorSlugPt } from '@/lib/cultura/guias-traduzidos'
 import { carregarGuiasPorTema, carregarPassos } from '@/lib/home/guias'
 import { getSiteSettings } from '@/lib/wordpress/site-settings'
-import { SITE_URL, compartilhamento } from '@/lib/constants/site'
+import { compartilhamento } from '@/lib/constants/site'
 import { PageBreadcrumb as BreadcrumbSchemaLd } from '@/components/seo/PageBreadcrumb'
 
 export async function buildGuiasMetadata(): Promise<Metadata> {
@@ -22,7 +24,7 @@ export async function buildGuiasMetadata(): Promise<Metadata> {
     return {
         title: 'Guias de K-Drama, K-Pop e Cinema Coreano',
         description: 'Explore guias editoriais sobre produções, artistas e grupos do entretenimento coreano. Doramas por gênero, plataforma, artistas por agência e muito mais.',
-        alternates: { canonical: `${SITE_URL}/guias`, languages: mapa.alternativasDoIndice() ?? { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: `${SITE_URL}/guias` } },
+        alternates: comPt({ canonical: urlPublica('/guias'), languages: mapa.alternativasDoIndice() ?? { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: urlPublica('/guias') } }),
         ...compartilhamento({
             titulo: 'Guias de K-Drama, K-Pop e Cinema Coreano',
             descricao: 'Doramas por gênero e plataforma, artistas por agência e muito mais.',
@@ -167,7 +169,7 @@ export async function GuiasIndice({ kind, locale = DEFAULT_LOCALE }: { kind?: st
                                 </Link>
                             )
                         })}
-                        <Link href="/cultura-coreana-101" className="touch-target flex h-10 shrink-0 items-center border border-border-strong px-4 text-[14px] font-semibold text-foreground transition-colors hover:border-accent/60">{t('culture')} →</Link>
+                        <Link href="/pt/cultura-coreana-101" className="touch-target flex h-10 shrink-0 items-center border border-border-strong px-4 text-[14px] font-semibold text-foreground transition-colors hover:border-accent/60">{t('culture')} →</Link>
                     </nav>
                 </div>
                 <p className="mt-3 text-[13px] text-muted">

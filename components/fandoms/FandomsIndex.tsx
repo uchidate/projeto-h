@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
-import { buildAlternatesAtivos } from '@/lib/i18n/alternates'
+import { comPt, buildAlternatesAtivos } from '@/lib/i18n/alternates'
 import { href } from '@/lib/i18n/routes'
 import { getAllFandoms } from '@/lib/wordpress/fandoms'
 import { stripHtml } from '@/lib/utils'
@@ -19,7 +19,7 @@ export async function generateMetadata({ searchParams, locale = DEFAULT_LOCALE }
     return {
         title: t('metaTitle'),
         description: t('metaDescription'),
-        alternates: { canonical: url, ...(sp.search ? {} : { languages: buildAlternatesAtivos('fandoms', undefined, locale).languages }) },
+        alternates: comPt({ canonical: url, ...(sp.search ? {} : { languages: buildAlternatesAtivos('fandoms', undefined, locale).languages }) }),
         ...(sp.search ? { robots: { index: false, follow: true } } : {}),
         openGraph: baseOG(url),
         twitter: baseTwitter(),

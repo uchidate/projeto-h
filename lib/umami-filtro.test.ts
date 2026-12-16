@@ -4,7 +4,7 @@ import { rotaSemMedicao, umamiAntesDeEnviar } from './umami-filtro'
 
 describe('rotaSemMedicao', () => {
     it('pega as rotas de autenticação e o que vem abaixo delas', () => {
-        for (const r of ['/entrar', '/cadastro', '/cadastro/etapa-2', '/entrar/']) {
+        for (const r of ['/pt/entrar', '/pt/cadastro', '/pt/cadastro/etapa-2', '/pt/entrar/']) {
             expect(rotaSemMedicao(r)).toBe(true)
         }
     })
@@ -19,8 +19,8 @@ describe('rotaSemMedicao', () => {
 
 describe('umamiAntesDeEnviar', () => {
     it('descarta o que é das rotas excluídas, com URL completa ou só o caminho', () => {
-        expect(umamiAntesDeEnviar('event', { url: 'https://www.hallyuhub.com.br/entrar' })).toBeNull()
-        expect(umamiAntesDeEnviar('performance', { url: '/cadastro/etapa-2?ref=x' })).toBeNull()
+        expect(umamiAntesDeEnviar('event', { url: 'https://www.hallyuhub.com.br/pt/entrar' })).toBeNull()
+        expect(umamiAntesDeEnviar('performance', { url: '/pt/cadastro/etapa-2?ref=x' })).toBeNull()
     })
 
     beforeEach(() => window.localStorage.clear())

@@ -1,4 +1,5 @@
 'use client'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { Fragment } from 'react'
 import { SITE_NAME } from '@/lib/constants/site'
 
@@ -172,7 +173,7 @@ export function HubPageContent({
 
     const displayCount = productions?.length ?? artists?.length ?? groups?.length ?? 0
 
-    const canonical = `${siteUrl}/guias/${hub.slug}`
+    const canonical = urlPublica(`/guias/${hub.slug}`)
     // Guia de um artista: a ficha vem primeiro e o texto de apoio depois dela.
     const soloGuia = introDepois
     const introBloco = textoDoGuia(hub.intro).length > 0 && (
@@ -185,9 +186,9 @@ export function HubPageContent({
     const kindLabel = hub.kind === 'productions' ? 'produções' : hub.kind === 'artists' ? 'artistas' : 'grupos'
 
     const allItems = [
-        ...(productions ?? []).map(p => ({ id: p.id, name: p.title.rendered, url: `${siteUrl}/productions/${p.slug}` })),
-        ...(artists ?? []).map(a => ({ id: a.id, name: a.title.rendered, url: `${siteUrl}/artists/${a.slug}` })),
-        ...(groups ?? []).map(g => ({ id: g.id, name: g.title.rendered, url: `${siteUrl}/groups/${g.slug}` })),
+        ...(productions ?? []).map(p => ({ id: p.id, name: p.title.rendered, url: urlPublica(`/productions/${p.slug}`) })),
+        ...(artists ?? []).map(a => ({ id: a.id, name: a.title.rendered, url: urlPublica(`/artists/${a.slug}`) })),
+        ...(groups ?? []).map(g => ({ id: g.id, name: g.title.rendered, url: urlPublica(`/groups/${g.slug}`) })),
     ]
 
     return (
@@ -234,7 +235,7 @@ export function HubPageContent({
                 '@context': 'https://schema.org',
                 '@type': 'BreadcrumbList',
                 itemListElement: [
-                    { '@type': 'ListItem', position: 1, name: 'Guias', item: `${siteUrl}/guias` },
+                    { '@type': 'ListItem', position: 1, name: 'Guias', item: urlPublica('/guias') },
                     { '@type': 'ListItem', position: 2, name: hub.shortTitle, item: canonical },
                 ],
             }} />

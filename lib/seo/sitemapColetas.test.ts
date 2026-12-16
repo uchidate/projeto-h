@@ -44,8 +44,8 @@ describe('coleção em português', () => {
     it('monta uma URL por ficha, com a data da última alteração', async () => {
         wp.responder = () => pagina([{ slug: 'kimchi', date: '2026-01-01T10:00:00', modified: '2026-02-03T10:00:00' }, { slug: 'sem-data' }])
         expect(await getSitemapEntries('foods')).toEqual([
-            { loc: `${SITE_URL}/comidas/kimchi`, lastmod: '2026-02-03' },
-            { loc: `${SITE_URL}/comidas/sem-data`, lastmod: undefined },
+            { loc: `${SITE_URL}/pt/comidas/kimchi`, lastmod: '2026-02-03' },
+            { loc: `${SITE_URL}/pt/comidas/sem-data`, lastmod: undefined },
         ])
     })
 
@@ -68,7 +68,7 @@ describe('coleção em português', () => {
         wp.responder = () => pagina([{ slug: 'meu-post', translations: { pt: 'meu-post', en: 'my-post' } }, { slug: 'so-pt' }])
         const [com, sem] = await getSitemapEntries('posts')
         expect(com.alternates?.en).toBe(`${SITE_URL}/en/blog/meu-post`)
-        expect(sem.alternates).toBeUndefined()
+        expect(Object.keys(sem.alternates ?? {})).toEqual(['pt-BR', 'pt', 'x-default'])
     })
 })
 
@@ -77,9 +77,9 @@ describe('páginas fixas', () => {
         const entradas = await getSitemapEntries('pages')
         const locs = entradas.map((e) => e.loc)
         expect(locs).toContain(SITE_URL)
-        expect(locs).toContain(`${SITE_URL}/guias/kdrama`)
+        expect(locs).toContain(`${SITE_URL}/pt/guias/kdrama`)
         expect(locs.some((l) => l.startsWith(`${SITE_URL}/en/`) && l.endsWith('k-drama-guide'))).toBe(true)
-        expect(entradas.find((e) => e.loc === `${SITE_URL}/guias`)?.alternates).toBeUndefined()
+        expect(entradas.find((e) => e.loc === `${SITE_URL}/pt/guias`)?.alternates).toBeUndefined()
     })
 })
 

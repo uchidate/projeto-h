@@ -93,7 +93,7 @@ describe('LoginForm', () => {
         render(<LoginForm />)
         expect(screen.getByRole('link', { name: /criar conta/i })).toHaveAttribute(
             'href',
-            `/cadastro?callbackUrl=${encodeURIComponent('/dashboard')}`,
+            `/pt/cadastro?callbackUrl=${encodeURIComponent('/dashboard')}`,
         )
     })
 })

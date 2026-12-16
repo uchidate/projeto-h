@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { comPt } from '@/lib/i18n/alternates'
 import type { WPYoast } from '@/lib/wordpress/types'
 import { baseOG, baseTwitter } from '@/lib/constants/site'
 import { titleAlreadyIncludesSiteName } from '@/lib/seo/titles'
@@ -75,7 +76,7 @@ export function buildWordPressMetadata({
             ? { absolute: resolvedTitle }
             : resolvedTitle,
         description: resolvedDescription,
-        alternates: { canonical, ...(languages ? { languages } : {}) },
+        alternates: comPt({ canonical, ...(languages ? { languages } : {}) }),
         ...(noindex ? { robots: { index: false, follow: true } } : robots?.length ? { robots: { index: !robots.includes('noindex'), follow: !robots.includes('nofollow'), 'max-image-preview': 'large' as const, 'max-snippet': -1, 'max-video-preview': -1 } } : {}),
         openGraph: {
             ...baseOG(canonical),

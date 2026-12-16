@@ -70,7 +70,7 @@ describe('ReadingBar', () => {
     it('mostra o link de voltar com o label passado', () => {
         render(<ReadingBar {...baseProps} />)
         expect(screen.getAllByRole('link', { name: /blog/i })).toEqual(
-            expect.arrayContaining([expect.objectContaining({ href: expect.stringContaining('/blog') })]),
+            expect.arrayContaining([expect.objectContaining({ href: expect.stringContaining('/pt/blog') })]),
         )
     })
 
@@ -120,7 +120,7 @@ describe('ReadingBar', () => {
 
     it('mostra a tag (com link) quando tagLabel e tagHref são passados', () => {
         render(<ReadingBar {...baseProps} tagLabel="K-Pop" tagHref="/blog?category=k-pop" />)
-        expect(screen.getByRole('link', { name: 'K-Pop' })).toHaveAttribute('href', '/blog?category=k-pop')
+        expect(screen.getByRole('link', { name: 'K-Pop' })).toHaveAttribute('href', '/pt/blog?category=k-pop')
     })
 
     it('mostra a tag como texto simples (sem link) quando só tagLabel é passado', () => {

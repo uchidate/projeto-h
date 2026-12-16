@@ -74,7 +74,7 @@ describe('CadastroForm', () => {
         if (motivo === 'rede') mockedSignIn.mockRejectedValue(new TypeError('Failed to fetch'))
         else mockedSignIn.mockResolvedValue({ error: 'CredentialsSignin', ok: false, status: 401, url: null })
         await enviar()
-        expect(pushMock).toHaveBeenCalledWith(`/entrar?callbackUrl=${encodeURIComponent('/dashboard')}`)
+        expect(pushMock).toHaveBeenCalledWith(`/pt/entrar?callbackUrl=${encodeURIComponent('/dashboard')}`)
         expect(screen.queryByText('Erro ao criar conta.')).not.toBeInTheDocument()
     })
 })

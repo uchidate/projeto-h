@@ -13,16 +13,16 @@ describe('sitemap de fandoms', () => {
     it('lista uma URL por torcida', async () => {
         const entradas = await getSitemapEntries('fandoms')
         expect(entradas.map(e => e.loc)).toEqual([
-            `${SITE_URL}/fandoms/army`,
-            `${SITE_URL}/fandoms/blink`,
+            `${SITE_URL}/pt/fandoms/army`,
+            `${SITE_URL}/pt/fandoms/blink`,
         ])
         expect(() => buildUrlSet(entradas)).not.toThrow()
     })
 
     it('a listagem e o quiz entram nas páginas estáticas', async () => {
         const paginas = (await getSitemapEntries('pages')).map(e => e.loc)
-        expect(paginas).toContain(`${SITE_URL}/fandoms`)
-        expect(paginas).toContain(`${SITE_URL}/quiz`)
+        expect(paginas).toContain(`${SITE_URL}/pt/fandoms`)
+        expect(paginas).toContain(`${SITE_URL}/pt/quiz`)
     })
 
     it('sem torcidas não publica um sitemap vazio', async () => {

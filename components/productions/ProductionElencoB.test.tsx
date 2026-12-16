@@ -25,7 +25,7 @@ describe('ProductionElencoB', () => {
 
     it('cada nome leva à ficha do artista e o papel aparece, uma vez só', () => {
         render(<ProductionElencoB title="Gatilho" cast={[ator(1, 'Kim Nam-gil', 'kim-nam-gil')]} castRoles={new Map([['kim-nam-gil', 'Lee Do']])} />)
-        expect(screen.getByRole('link', { name: /Kim Nam-gil/ })).toHaveAttribute('href', '/artists/kim-nam-gil')
+        expect(screen.getByRole('link', { name: /Kim Nam-gil/ })).toHaveAttribute('href', '/pt/artists/kim-nam-gil')
         expect(screen.getAllByText('Lee Do')).toHaveLength(1)
     })
 

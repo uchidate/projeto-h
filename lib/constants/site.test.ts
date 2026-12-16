@@ -47,7 +47,7 @@ describe('compartilhamento', () => {
     it('monta og e twitter com a imagem gerada, título e URL da própria página', () => {
         const c = compartilhamento({ titulo: 'Guias', descricao: 'Desc', caminho: '/guias' })
         const imagem = buildOgImageUrl({ title: 'Guias', subtitle: 'Desc' })
-        expect(c.openGraph).toMatchObject({ url: `${SITE_URL}/guias`, title: 'Guias', description: 'Desc', images: [{ url: imagem, width: 1200, height: 630 }] })
+        expect(c.openGraph).toMatchObject({ url: `${SITE_URL}/pt/guias`, title: 'Guias', description: 'Desc', images: [{ url: imagem, width: 1200, height: 630 }] })
         expect(c.twitter).toMatchObject({ card: 'summary_large_image', images: [imagem] })
     })
     it('sem descrição não emite o campo', () => {

@@ -370,14 +370,14 @@ describe('ArtistDetailPage — dados estruturados e rodapé', () => {
         cleanup()
         const sem = montar()
         expect(sem.container.querySelector('[data-next-read]')).toBeNull()
-        expect([...sem.container.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(expect.arrayContaining(['/artists', '/groups']))
+        expect([...sem.container.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual(expect.arrayContaining(['/pt/artists', '/pt/groups']))
     })
 
     it('sempre fecha com quiz, "voltar ao topo" e a barra de leitura apontando para a lista', () => {
         const { container } = montar()
         expect(container.querySelector('[data-quiz]')).not.toBeNull()
         expect(container.querySelector('[data-scroll-top]')).not.toBeNull()
-        expect(m.reading!.backHref).toBe('/artists')
+        expect(m.reading!.backHref).toBe('/pt/artists')
     })
 })
 

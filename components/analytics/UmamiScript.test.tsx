@@ -39,7 +39,7 @@ describe('UmamiScript', () => {
 
     it('não monta fora de produção (staging/desenvolvimento)', () => {
         ambiente.permitido = false
-        expect(montar('/blog').container.querySelector('script')).toBeNull()
+        expect(montar('/pt/blog').container.querySelector('script')).toBeNull()
     })
 
     it('mantém o rastreamento automático ligado: sem data-auto-track="false"', () => {
@@ -62,7 +62,7 @@ describe('UmamiScript', () => {
     })
 
     it('não monta o script nas rotas excluídas', () => {
-        for (const r of ['/entrar', '/cadastro', '/cadastro/etapa-2']) {
+        for (const r of ['/pt/entrar', '/pt/cadastro', '/pt/cadastro/etapa-2']) {
             const { container, unmount } = montar(r)
             expect(container.querySelector('script')).toBeNull()
             unmount()

@@ -15,7 +15,7 @@ function pill(overrides: Partial<FilterPill> = {}): FilterPill {
 describe('CatalogFilterBar', () => {
     it('renderiza cada pill como um link com o href correto', () => {
         render(<CatalogFilterBar groups={[[pill({ label: 'Doramas', href: '/productions?type=drama' })]]} />)
-        expect(screen.getByRole('link', { name: 'Doramas' })).toHaveAttribute('href', '/productions?type=drama')
+        expect(screen.getByRole('link', { name: 'Doramas' })).toHaveAttribute('href', '/pt/productions?type=drama')
     })
 
     it('pill ativa com variant default usa bg-foreground (não accent)', () => {

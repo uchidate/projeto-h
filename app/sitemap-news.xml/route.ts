@@ -1,6 +1,7 @@
 import { wpFetch, buildParams } from '@/lib/wordpress/client'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { WP_CACHE_TAGS } from '@/lib/wordpress/cache'
-import { SITE_URL, SITE_NAME } from '@/lib/constants/site'
+import { SITE_NAME } from '@/lib/constants/site'
 import { removeTags } from '@/lib/utils'
 
 // Google News só considera artigos das últimas 48h; este sitemap precisa
@@ -46,7 +47,7 @@ export async function GET() {
     const urls = posts
         .map((post) => [
             '  <url>',
-            `    <loc>${SITE_URL}/blog/${escapeXml(post.slug)}</loc>`,
+            `    <loc>${urlPublica(`/blog/${escapeXml(post.slug)}`)}</loc>`,
             '    <news:news>',
             `      <news:publication><news:name>${escapeXml(SITE_NAME)}</news:name><news:language>pt</news:language></news:publication>`,
             `      <news:publication_date>${escapeXml(`${post.date_gmt}Z`)}</news:publication_date>`,

@@ -8,7 +8,7 @@ describe('GET /i/[...caminho] (link curto de fichas e seções)', () => {
         const res = await chamar(['artists', 'cha-eunwoo'])
         expect(res.status).toBe(302)
         const destino = new URL(res.headers.get('location')!)
-        expect(destino.pathname).toBe('/artists/cha-eunwoo')
+        expect(destino.pathname).toBe('/pt/artists/cha-eunwoo')
         expect(destino.searchParams.get('utm_source')).toBe('instagram')
         expect(destino.searchParams.get('utm_campaign')).toBe('artists/cha-eunwoo')
         expect(res.headers.get('x-robots-tag')).toContain('noindex')
@@ -16,7 +16,7 @@ describe('GET /i/[...caminho] (link curto de fichas e seções)', () => {
 
     it('seção: um trecho só', async () => {
         const res = await chamar(['loja'])
-        expect(new URL(res.headers.get('location')!).pathname).toBe('/loja')
+        expect(new URL(res.headers.get('location')!).pathname).toBe('/pt/loja')
     })
 
     it('recusa seção fora da lista, caminho longo e trecho estranho (sem redirecionador aberto)', async () => {

@@ -1,4 +1,5 @@
 import type { Metadata } from 'next'
+import { comPt } from '@/lib/i18n/alternates'
 import Link from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
 import { buscarPagina } from '@/lib/movimento/receitas'
@@ -13,7 +14,7 @@ export async function metadataDoMovimento(slug: string): Promise<Metadata> {
         description: `Role a página e veja o ensaio de ${pagina.nome} ganhar vida, com os momentos da carreira.`,
         // Experiência visual com pouco texto: quem deve aparecer na busca é a ficha.
         robots: { index: false, follow: true },
-        alternates: { canonical: `/artists/${slug}/movimento` },
+        alternates: comPt({ canonical: `/pt/artists/${slug}/movimento` }),
     }
 }
 

@@ -3,8 +3,10 @@ import { describe, expect, it } from 'vitest'
 import { localizarCaminho } from './localizar-caminho'
 
 describe('localizarCaminho', () => {
-    it('português passa intacto', () => {
-        expect(localizarCaminho('/artists/iu', 'pt')).toBe('/artists/iu')
+    it('português ganha /pt, inclusive loja; home, arquivo e API ficam', () => {
+        expect(localizarCaminho('/artists/iu', 'pt')).toBe('/pt/artists/iu')
+        expect(localizarCaminho('/loja/grupo/bts?x=1#a', 'pt')).toBe('/pt/loja/grupo/bts?x=1#a')
+        for (const c of ['/', '/api/home', '/feed.xml', '/pt/artists/iu', '/en/artists/iu']) expect(localizarCaminho(c, 'pt')).toBe(c)
     })
     it('prefixa rotas de mesmo caminho', () => {
         expect(localizarCaminho('/artists/iu', 'en')).toBe('/en/artists/iu')
@@ -33,7 +35,7 @@ describe('localizarHtml', () => {
     it('reescreve href interno e deixa externo, âncora e texto', () => {
         const h = '<a href="/artists/lisa">Lisa</a> <a href=\'/comidas/kimchi\'>k</a> <a href="https://x.com/a">x</a> <a href="#n">n</a> /artists/iu'
         expect(localizarHtml(h, 'en')).toBe('<a href="/en/artists/lisa">Lisa</a> <a href=\'/en/foods/kimchi\'>k</a> <a href="https://x.com/a">x</a> <a href="#n">n</a> /artists/iu')
-        expect(localizarHtml(h, 'pt')).toBe(h)
+        expect(localizarHtml(h, 'pt')).toBe('<a href="/pt/artists/lisa">Lisa</a> <a href=\'/pt/comidas/kimchi\'>k</a> <a href="https://x.com/a">x</a> <a href="#n">n</a> /artists/iu')
     })
     it('percorre objetos e listas', () => {
         expect(localizarLinksEm({ a: ['<a href="/groups/bts">b</a>', 3], b: null }, 'en')).toEqual({ a: ['<a href="/en/groups/bts">b</a>', 3], b: null })

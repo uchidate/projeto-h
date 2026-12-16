@@ -35,14 +35,14 @@ describe('UserMenu', () => {
         mockedUseSession.mockReturnValue({ data: null, status: 'unauthenticated' } as unknown as ReturnType<typeof useSession>)
         render(<UserMenu />)
         const link = screen.getByRole('link', { name: 'Entrar na sua conta' })
-        expect(link).toHaveAttribute('href', '/entrar?callbackUrl=%2Fartists%2Fjimin')
+        expect(link).toHaveAttribute('href', '/pt/entrar?callbackUrl=%2Fartists%2Fjimin')
     })
 
     it('sem sessão na home ("/"), não anexa callbackUrl (evita redirect circular óbvio)', () => {
         mockedUsePathname.mockReturnValue('/')
         mockedUseSession.mockReturnValue({ data: null, status: 'unauthenticated' } as unknown as ReturnType<typeof useSession>)
         render(<UserMenu />)
-        expect(screen.getByRole('link', { name: 'Entrar na sua conta' })).toHaveAttribute('href', '/entrar')
+        expect(screen.getByRole('link', { name: 'Entrar na sua conta' })).toHaveAttribute('href', '/pt/entrar')
     })
 
     it('autenticado sem foto, mostra a inicial do nome maiúscula', () => {

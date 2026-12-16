@@ -74,5 +74,5 @@ export function montarHref(params: ParamsLoja, chave: ChaveFiltroLoja, valor: st
     if (chave !== 'ordem' && params.ordem) ps.set('ordem', params.ordem)
     if (valor) ps.set(chave, valor)
     const qs = ps.toString()
-    return qs ? `/loja?${qs}` : '/loja'
+    return qs ? `/pt/loja?${qs}` : '/pt/loja'
 }

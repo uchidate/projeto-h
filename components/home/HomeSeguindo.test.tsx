@@ -49,8 +49,8 @@ describe('HomeSeguindo', () => {
         expect(fetch).toHaveBeenCalledWith('/api/home/seguindo?lang=pt', { credentials: 'same-origin' })
         expect(screen.getByText('aespa ✓')).toBeTruthy()
         expect(screen.getByText('IVE ✓')).toBeTruthy()
-        expect(screen.getByRole('link', { name: 'seguirMais' }).getAttribute('href')).toBe('/artists')
-        expect(screen.getByRole('link', { name: /Matéria 1/ }).getAttribute('href')).toBe('/blog/post-1')
+        expect(screen.getByRole('link', { name: 'seguirMais' }).getAttribute('href')).toBe('/pt/artists')
+        expect(screen.getByRole('link', { name: /Matéria 1/ }).getAttribute('href')).toBe('/pt/blog/post-1')
         expect(screen.getByText('client.homeSeguindo.sobre~{"nome":"aespa"}')).toBeTruthy()
     })
 

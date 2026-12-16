@@ -53,7 +53,7 @@ describe('MapaConexoes', () => {
     it('desenha o centro e um link por vínculo, com a obra no anel de fora', () => {
         montar()
         expect(screen.getByText('Centro')).toBeTruthy()
-        expect(screen.getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(nos.map(n => n.href))
+        expect(screen.getAllByRole('link').map(a => a.getAttribute('href'))).toEqual(nos.map(n => `/pt${n.href}`))
         // grupo e artista no anel de dentro (topo e base); a obra cai no vão, no anel de fora
         expect(no('Grupo A').style.top).toBe('24%')
         expect(no('Ana').style.top).toBe('76%')
@@ -68,7 +68,7 @@ describe('MapaConexoes', () => {
         expect(buscar.mock.calls[0][0]).toContain('/api/conexoes?tipo=artist&slug=ana')
         expect(trackRecirculacao).toHaveBeenCalledWith({ bloco: 'mapa-conexoes', posicao: 2, destino: '/artists/ana', origem: '/artists/centro' })
         const abrir = screen.getByRole('link', { name: 'Abrir Ana' })
-        expect(abrir.getAttribute('href')).toBe('/artists/ana')
+        expect(abrir.getAttribute('href')).toBe('/pt/artists/ana')
         fireEvent.click(abrir)
         expect(trackRecirculacao).toHaveBeenLastCalledWith({ bloco: 'mapa-conexoes-abrir', posicao: 1, destino: '/artists/ana', origem: '/artists/centro' })
         fireEvent.click(screen.getByRole('button', { name: 'Voltar' }))
@@ -93,7 +93,7 @@ describe('MapaConexoes', () => {
         preparar()
         montar()
         fireEvent.click(no('Ana'))
-        await waitFor(() => expect(push).toHaveBeenCalledWith('/artists/ana'))
+        await waitFor(() => expect(push).toHaveBeenCalledWith('/pt/artists/ana'))
         await waitFor(() => expect(mapa().getAttribute('aria-busy')).toBe('false'))
         expect(screen.getByText('Centro')).toBeTruthy()
     })

@@ -370,7 +370,7 @@ describe('GroupsPage: JSON-LD', () => {
         const { container } = await montar()
         const d = ld(container)
         expect(d['@type']).toBe('CollectionPage')
-        expect(d.url).toBe(`${SITE_URL}/groups`)
+        expect(d.url).toBe(`${SITE_URL}/pt/groups`)
         expect(d.name).toContain('schemaName')
     })
 

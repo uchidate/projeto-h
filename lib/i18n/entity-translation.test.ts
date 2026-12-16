@@ -124,7 +124,12 @@ describe('localizeEntity', () => {
 describe('buildAlternates', () => {
     it('emits only a self canonical when there is one version', () => {
         expect(buildAlternates('artist', { slug: 'yoona' }, 'pt', ['pt'])).toEqual({
-            canonical: 'https://www.example.com/artists/yoona',
+            canonical: 'https://www.example.com/pt/artists/yoona',
+            languages: {
+                'pt-BR': 'https://www.example.com/pt/artists/yoona',
+                pt: 'https://www.example.com/pt/artists/yoona',
+                'x-default': 'https://www.example.com/pt/artists/yoona',
+            },
         })
     })
 
@@ -134,9 +139,10 @@ describe('buildAlternates', () => {
         expect(en.canonical).toBe('https://www.example.com/en/artists/yoona')
         expect(en.languages).toEqual(pt.languages)
         expect(pt.languages).toEqual({
-            'pt-BR': 'https://www.example.com/artists/yoona',
+            'pt-BR': 'https://www.example.com/pt/artists/yoona',
             en: 'https://www.example.com/en/artists/yoona',
-            'x-default': 'https://www.example.com/artists/yoona',
+            pt: 'https://www.example.com/pt/artists/yoona',
+            'x-default': 'https://www.example.com/pt/artists/yoona',
         })
     })
 })

@@ -101,8 +101,16 @@ export function mergeText(base: unknown, overlay: unknown): unknown {
 }
 
 /** Devolve a ficha no idioma pedido. Em português, ou sem tradução, devolve a própria. */
+/** Os links escritos dentro do texto do WordPress (`href="/artists/..."`) ganham o `/pt`; sem link, a mesma entidade. */
+function comLinksEmPt<T extends TranslatableEntity>(entity: T): T {
+    const alvo = { content: entity.content, excerpt: entity.excerpt, acf: (entity as { acf?: unknown }).acf }
+    const novo = localizarLinksEm(alvo, DEFAULT_LOCALE)
+    if (JSON.stringify(novo) === JSON.stringify(alvo)) return entity
+    return { ...entity, ...Object.fromEntries(Object.entries(novo).filter(([, v]) => v !== undefined)) }
+}
+
 export function localizeEntity<T extends TranslatableEntity>(entity: T, locale: Locale, type: TranslatableType): T {
-    if (locale === DEFAULT_LOCALE) return entity
+    if (locale === DEFAULT_LOCALE) return comLinksEmPt(entity)
     const tr = entity.translations?.[locale]
     if (!tr || tr.stale) return entity
 

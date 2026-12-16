@@ -122,6 +122,6 @@ describe('PerfilClient', () => {
     it('com torcidas, mostra o cartão de cada uma linkando pra ficha dela', () => {
         const torcidas = [{ slug: 'army', nome: 'ARMY', cor: '#c6a852', grupo: 'BTS' }]
         render(<PerfilClient user={BASE_USER} stats={BASE_STATS} torcidas={torcidas} />)
-        expect(screen.getByRole('link', { name: /ARMY/ })).toHaveAttribute('href', '/fandoms/army')
+        expect(screen.getByRole('link', { name: /ARMY/ })).toHaveAttribute('href', '/pt/fandoms/army')
     })
 })

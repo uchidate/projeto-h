@@ -206,9 +206,9 @@ describe('LojaListagem', () => {
     it('os links de filtro preservam os outros filtros e o campo de busca', async () => {
         getStoreProducts.mockResolvedValue([produto({ category: 'kbeauty', store: 'amazon' }), produto({ category: 'lightstick', store: 'shopee' })])
         await montar({ categoria: 'kbeauty', loja: 'amazon', busca: 'produto', ordem: 'menor' })
-        expect(hrefDe('Todos')).toBe('/loja?loja=amazon&busca=produto&ordem=menor')
-        expect(hrefDe(/^Todas$/)).toBe('/loja?categoria=kbeauty&busca=produto&ordem=menor')
-        expect(hrefDe('Relevância')).toBe('/loja?categoria=kbeauty&loja=amazon&busca=produto')
+        expect(hrefDe('Todos')).toBe('/pt/loja?loja=amazon&busca=produto&ordem=menor')
+        expect(hrefDe(/^Todas$/)).toBe('/pt/loja?categoria=kbeauty&busca=produto&ordem=menor')
+        expect(hrefDe('Relevância')).toBe('/pt/loja?categoria=kbeauty&loja=amazon&busca=produto')
     })
 
     it('"Limpar" e os campos ocultos do formulário só existem com filtro ativo', async () => {
@@ -217,7 +217,7 @@ describe('LojaListagem', () => {
         expect(screen.queryByText('Limpar')).toBeNull()
         unmount()
         const filtrado = await montar({ categoria: 'kpop_album', ofertas: '1', ordem: 'menor' })
-        expect(screen.getByText('Limpar').getAttribute('href')).toBe('/loja')
+        expect(screen.getByText('Limpar').getAttribute('href')).toBe('/pt/loja')
         const ocultos = Array.from(filtrado.container.querySelectorAll('input[type="hidden"]')).map((i) => (i as HTMLInputElement).name)
         expect(ocultos).toEqual(['categoria', 'ofertas', 'ordem'])
         expect(container).toBeTruthy()
@@ -229,7 +229,7 @@ describe('LojaListagem', () => {
         const secao = document.getElementById('categoria-kpop_album') as HTMLElement
         expect(within(secao).getAllByTestId('card')).toHaveLength(12)
         const ver = within(secao).getByRole('link', { name: /Ver todos os 13 de Álbuns K-Pop/ })
-        expect(ver.getAttribute('href')).toBe('/loja?categoria=kpop_album')
+        expect(ver.getAttribute('href')).toBe('/pt/loja?categoria=kpop_album')
         expect(ver.className).not.toContain('sm:hidden')
     })
 

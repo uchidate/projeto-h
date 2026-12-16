@@ -1,5 +1,6 @@
 import { DEFAULT_LOCALE, type Locale } from './config'
 import { ROUTES, caminhoDe } from './routes'
+import { destinoEmPt } from './endereco-pt.mjs'
 
 type Rota = { pt: string; en: string }
 type Padrao = { regex: RegExp; rota: Rota; parametros: number }
@@ -28,7 +29,9 @@ const PADROES: Padrao[] = (Object.values(ROUTES) as Rota[])
  * ~120 links fixos mandavam quem lia em inglês para a página em português.
  */
 export function localizarCaminho(caminho: string, locale: Locale): string {
-    if (locale === DEFAULT_LOCALE || !caminho.startsWith('/') || caminho.startsWith('//')) return caminho
+    if (!caminho.startsWith('/') || caminho.startsWith('//')) return caminho
+    // Português: o caminho já está certo, só ganha o `/pt` (a mesma lista dos redirecionamentos).
+    if (locale === DEFAULT_LOCALE) return destinoEmPt(caminho) ?? caminho
     const corte = caminho.search(/[?#]/)
     const base = corte === -1 ? caminho : caminho.slice(0, corte)
     const resto = corte === -1 ? '' : caminho.slice(corte)
@@ -49,14 +52,13 @@ export function localizarCaminho(caminho: string, locale: Locale): string {
  * quem lê em inglês sai do idioma no primeiro clique.
  */
 export function localizarHtml(html: string, locale: Locale): string {
-    if (locale === DEFAULT_LOCALE || !html.includes('href=')) return html
+    if (!html.includes('href=')) return html
     return html.replace(/(\bhref=)(["'])(\/[^"']*)\2/g, (_, attr: string, aspas: string, caminho: string) =>
         `${attr}${aspas}${localizarCaminho(caminho, locale)}${aspas}`)
 }
 
 /** Aplica `localizarHtml` a toda string de um valor (objeto, lista ou texto); o resto passa intacto. */
 export function localizarLinksEm<T>(valor: T, locale: Locale): T {
-    if (locale === DEFAULT_LOCALE) return valor
     if (typeof valor === 'string') return localizarHtml(valor, locale) as T
     if (Array.isArray(valor)) return valor.map((v) => localizarLinksEm(v, locale)) as T
     if (valor && typeof valor === 'object') {

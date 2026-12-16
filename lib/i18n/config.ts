@@ -41,10 +41,10 @@ export function isActiveLocale(value: string): value is Locale {
     return isLocale(value) && ACTIVE_LOCALES.includes(value)
 }
 
-/** Separa o prefixo de idioma do caminho. PT não tem prefixo. */
+/** Separa o prefixo de idioma do caminho (`/pt/...`, `/en/...`). Sem prefixo é português. */
 export function splitLocale(pathname: string): { locale: Locale; path: string } {
     const match = pathname.match(/^\/([a-z]{2})(?=\/|$)(.*)$/)
-    if (match && match[1] !== DEFAULT_LOCALE && isLocale(match[1])) {
+    if (match && isLocale(match[1])) {
         return { locale: match[1], path: match[2] || '/' }
     }
     return { locale: DEFAULT_LOCALE, path: pathname }

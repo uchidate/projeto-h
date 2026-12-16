@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { urlPublica } from '@/lib/i18n/url-publica'
+import { comPt } from '@/lib/i18n/alternates'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
@@ -7,7 +9,7 @@ import { getArtistBySlug } from '@/lib/wordpress/artists'
 import { getStoreProductsByArtistId, getStoreProductsDaLoja } from '@/lib/wordpress/store'
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
 import { StoreCard } from '@/components/ui/StoreCard'
-import { SITE_URL, SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
+import { SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
 import { stripHtml, getWPImage } from '@/lib/utils'
 
 type Params = Promise<{ slug: string }>
@@ -17,11 +19,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const artist = await getArtistBySlug(slug)
     if (!artist) return {}
     const name = stripHtml(artist.title.rendered)
-    const url = `${SITE_URL}/loja/artista/${slug}`
+    const url = urlPublica(`/loja/artista/${slug}`)
     return {
         title: `Loja ${name}`,
         description: `Produtos relacionados a ${name} selecionados pelo ${SITE_NAME}: álbuns, photocards, lightsticks e mais.`,
-        alternates: { canonical: url },
+        alternates: comPt({ canonical: url }),
         openGraph: { ...baseOG(url), title: `Loja ${name} — ${SITE_NAME}` },
         twitter: { ...baseTwitter() },
     }

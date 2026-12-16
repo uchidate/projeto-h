@@ -1,10 +1,12 @@
 import type { Metadata } from 'next'
-import { SITE_NAME, SITE_URL, compartilhamento } from '@/lib/constants/site'
+import { urlPublica } from '@/lib/i18n/url-publica'
+import { comPt } from '@/lib/i18n/alternates'
+import { SITE_NAME, compartilhamento } from '@/lib/constants/site'
 import { ConsentPreferences } from '@/components/consent/ConsentPreferences'
 
 export const metadata: Metadata = {
     title: 'Política de Privacidade',
-    alternates: { canonical: `${SITE_URL}/privacidade` },
+    alternates: comPt({ canonical: urlPublica('/privacidade') }),
     ...compartilhamento({ titulo: 'Política de Privacidade', caminho: '/privacidade' }),
 }
 

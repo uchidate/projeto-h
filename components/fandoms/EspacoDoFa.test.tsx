@@ -44,7 +44,7 @@ describe('EspacoDoFa', () => {
         render(<EspacoDoFa cartoes={cartoes} />)
         await userEvent.click(screen.getAllByRole('button', { name: /Sou dessa/ })[0])
         await waitFor(() => expect(userApi.setContentState).toHaveBeenCalledWith(null, 'group', 47, 'following', 'following'))
-        expect(await screen.findByRole('link', { name: /Ver no seu perfil/ })).toHaveAttribute('href', '/perfil')
+        expect(await screen.findByRole('link', { name: /Ver no seu perfil/ })).toHaveAttribute('href', '/pt/perfil')
     })
 
     it('com conta, carrega os grupos já seguidos como torcidas escolhidas', async () => {

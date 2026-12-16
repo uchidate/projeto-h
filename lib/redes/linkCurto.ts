@@ -1,4 +1,5 @@
 import { NextResponse } from 'next/server'
+import { destinoEmPt } from '@/lib/i18n/endereco-pt.mjs'
 import { SITE_URL } from '@/lib/constants/site'
 
 export const SEM_INDEXAR = { 'X-Robots-Tag': 'noindex, nofollow' }
@@ -26,7 +27,8 @@ export function redirecionarSecao(trechosBrutos: string[]): NextResponse {
         return new NextResponse(null, { status: 404, headers: SEM_INDEXAR })
     }
     const rota = trechos.join('/')
-    const destino = `${SITE_URL}/${rota}?utm_source=instagram&utm_medium=social&utm_campaign=${encodeURIComponent(rota)}`
+    // A campanha continua sendo o caminho sem idioma (é o que o painel de redes mede); o destino leva `/pt`.
+    const destino = `${SITE_URL}${destinoEmPt(`/${rota}`) ?? `/${rota}`}?utm_source=instagram&utm_medium=social&utm_campaign=${encodeURIComponent(rota)}`
     return NextResponse.redirect(destino, {
         status: 302,
         headers: { ...SEM_INDEXAR, 'Cache-Control': 'public, s-maxage=3600, stale-while-revalidate=86400' },

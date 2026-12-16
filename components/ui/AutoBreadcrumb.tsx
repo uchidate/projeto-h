@@ -1,5 +1,6 @@
 'use client'
 
+import { semPrefixoPt } from '@/lib/i18n/endereco-pt.mjs'
 import { usePathname } from 'next/navigation'
 import { BreadcrumbTrail } from '@/components/ui/BreadcrumbTrail'
 
@@ -36,7 +37,7 @@ function labelFor(seg: string) {
 
 export function AutoBreadcrumb() {
     const pathname = usePathname()
-    const segments = pathname.split('/').filter(Boolean)
+    const segments = semPrefixoPt(pathname).split('/').filter(Boolean)
 
     if (segments.length === 0) return null
 

@@ -5,9 +5,9 @@ const ORIGEM = 'https://www.hallyuhub.com.br'
 
 describe('exigeNavegacaoCompleta', () => {
     it('listagem com filtro, paginação ou busca exige', () => {
-        expect(exigeNavegacaoCompleta('/productions?genre=drama', ORIGEM)).toBe(true)
-        expect(exigeNavegacaoCompleta('/blog?category=k-beauty', ORIGEM)).toBe(true)
-        expect(exigeNavegacaoCompleta('/artists?page=2', ORIGEM)).toBe(true)
+        expect(exigeNavegacaoCompleta('/pt/productions?genre=drama', ORIGEM)).toBe(true)
+        expect(exigeNavegacaoCompleta('/pt/blog?category=k-beauty', ORIGEM)).toBe(true)
+        expect(exigeNavegacaoCompleta('/pt/artists?page=2', ORIGEM)).toBe(true)
         expect(exigeNavegacaoCompleta(`${ORIGEM}/loja?categoria=lightstick`, ORIGEM)).toBe(true)
     })
 
@@ -22,11 +22,11 @@ describe('exigeNavegacaoCompleta', () => {
     })
 
     it('página de guia com paginação ou filtro exige, em todos os idiomas', () => {
-        expect(exigeNavegacaoCompleta('/guias/atores-coreanos?page=2', ORIGEM)).toBe(true)
+        expect(exigeNavegacaoCompleta('/pt/guias/atores-coreanos?page=2', ORIGEM)).toBe(true)
         expect(exigeNavegacaoCompleta('/en/guides/atores-coreanos?page=2', ORIGEM)).toBe(true)
         expect(exigeNavegacaoCompleta('/ja/guides/atores-coreanos?genre=drama', ORIGEM)).toBe(true)
         expect(exigeNavegacaoCompleta('/es/guides/atores-coreanos?page=2', ORIGEM)).toBe(true)
-        expect(exigeNavegacaoCompleta('/guias/atores-coreanos', ORIGEM)).toBe(false)
+        expect(exigeNavegacaoCompleta('/pt/guias/atores-coreanos', ORIGEM)).toBe(false)
     })
 
     it('toda rota migrada com desvio para /filtrado exige navegação completa, em todos os idiomas', async () => {
@@ -48,9 +48,9 @@ describe('exigeNavegacaoCompleta', () => {
     })
 
     it('listagem sem query, páginas de detalhe e outras rotas não exigem', () => {
-        expect(exigeNavegacaoCompleta('/productions', ORIGEM)).toBe(false)
-        expect(exigeNavegacaoCompleta('/productions/escandalo-e-intriga?x=1', ORIGEM)).toBe(false)
-        expect(exigeNavegacaoCompleta('/quiz?x=1', ORIGEM)).toBe(false)
+        expect(exigeNavegacaoCompleta('/pt/productions', ORIGEM)).toBe(false)
+        expect(exigeNavegacaoCompleta('/pt/productions/escandalo-e-intriga?x=1', ORIGEM)).toBe(false)
+        expect(exigeNavegacaoCompleta('/pt/quiz?x=1', ORIGEM)).toBe(false)
     })
 
     it('link externo nunca exige', () => {

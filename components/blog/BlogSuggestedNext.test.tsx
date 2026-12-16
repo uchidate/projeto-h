@@ -77,7 +77,7 @@ describe('BlogSuggestedNext', () => {
 
     it('linka pro /blog/{slug}', () => {
         render(<BlogSuggestedNext candidatos={[post()]} />)
-        expect(screen.getAllByRole('link')[0]).toHaveAttribute('href', '/blog/meu-post')
+        expect(screen.getAllByRole('link')[0]).toHaveAttribute('href', '/pt/blog/meu-post')
     })
 
     it('usa reading_time do ACF quando presente, ignorando o cálculo automático', () => {

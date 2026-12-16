@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { urlPublica } from '@/lib/i18n/url-publica'
+import { comPt } from '@/lib/i18n/alternates'
 import Link from '@/components/i18n/LocalizedLink'
 import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
 import { BlogGuiaCard } from '@/components/blog/BlogGuiaCard'
@@ -7,14 +9,14 @@ import { getPosts, getCategories } from '@/lib/wordpress/posts'
 import { getStoreProducts } from '@/lib/wordpress/store'
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
 import { produtosDaCategoria } from '@/lib/blog/categoriaLoja'
-import { SITE_URL, baseOG, baseTwitter } from '@/lib/constants/site'
+import { baseOG, baseTwitter } from '@/lib/constants/site'
 
-const URL_MERCH = `${SITE_URL}/merch`
+const URL_MERCH = urlPublica('/merch')
 
 export const metadata: Metadata = {
     title: 'Merch de K-pop: lightstick, photocard e álbum físico',
     description: 'Guias para colecionar K-pop: como escolher lightstick, guardar photocards, entender as versões do álbum físico e onde comprar no Brasil.',
-    alternates: { canonical: URL_MERCH },
+    alternates: comPt({ canonical: URL_MERCH }),
     openGraph: baseOG(URL_MERCH),
     twitter: baseTwitter(),
 }

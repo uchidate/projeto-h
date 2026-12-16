@@ -1,4 +1,5 @@
 import { intlLocale } from '@/lib/i18n/format'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import Image from 'next/image'
 import { BrandDot } from '@/components/ui/BrandDot'
 import Link from '@/components/i18n/LocalizedLink'
@@ -80,7 +81,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
     const coluna = ehColuna(tags)
     const mins = post.acf?.reading_time
         ?? readingTime(post.content?.rendered ?? '')
-    const postUrl = `${SITE_URL}/blog/${post.slug}`
+    const postUrl = urlPublica(`/blog/${post.slug}`)
     const wasUpdated = Boolean(post.modified) && post.modified.slice(0, 16) !== post.date.slice(0, 16)
     const cat = categories[0]
     const isNewsPost = categories.some(category => category.slug === 'noticias-k-pop')
@@ -203,7 +204,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                         ? [image.src, buildOgImageUrl({ title, subtitle: metaDescription(summary), image: image.src, type: 'post' })]
                         : undefined,
                     // A assinatura é nome editorial: para o buscador, o autor é o site.
-                    author: { type: 'Organization', name: SITE_NAME, url: `${SITE_URL}/about` },
+                    author: { type: 'Organization', name: SITE_NAME, url: urlPublica('/about') },
                     publisher: { name: SITE_NAME, url: SITE_URL },
                     articleSection,
                     keywords: tags.map(t => t.name),

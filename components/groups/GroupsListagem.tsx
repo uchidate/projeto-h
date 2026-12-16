@@ -1,11 +1,11 @@
 import type { Metadata } from 'next'
+import { urlPublica } from '@/lib/i18n/url-publica'
 import { metadataDeListagem, paginaDe, paginaInvalida, urlDaListagem } from '@/lib/listagem'
 import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
 import { exigirListagemComConteudo } from '@/lib/wordpress/client'
 import { notFound } from 'next/navigation'
 import { getGroups, getAllGroups } from '@/lib/wordpress/groups'
 import { wpFetch } from '@/lib/wordpress/client'
-import { SITE_URL } from '@/lib/constants/site'
 import { GroupsPage } from '@/components/groups/GroupsPage'
 import { GENERATIONS, getGenerationBySlug, getGeneration } from '@/lib/constants/generations'
 import { hojeEmSaoPaulo } from '@/lib/artists/aniversarios'
@@ -47,7 +47,7 @@ export async function metadataGroupsListagem({ searchParams, locale = DEFAULT_LO
     const t = await getTranslations({ locale, namespace: 'client.groupsLista' })
     const isPureTypeFilter = sp.type && !sp.active && !sp.letter && !sp.generation && !sp.order && (!sp.page || sp.page === '1')
     const staticSlug = emPt && isPureTypeFilter ? TYPE_TO_STATIC_SLUG[sp.type!] : undefined
-    const url = staticSlug ? `${SITE_URL}/groups/${staticSlug}` : buildGroupsUrl(sp, locale)
+    const url = staticSlug ? urlPublica(`/groups/${staticSlug}`) : buildGroupsUrl(sp, locale)
 
     const validTypes = ['girl_group', 'boy_group', 'co_ed', 'solo'] as const
     const type = validTypes.includes(sp.type as never) ? sp.type as typeof validTypes[number] : undefined

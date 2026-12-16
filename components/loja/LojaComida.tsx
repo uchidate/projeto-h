@@ -1,4 +1,6 @@
 import type { Metadata } from 'next'
+import { urlPublica } from '@/lib/i18n/url-publica'
+import { comPt } from '@/lib/i18n/alternates'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { notFound } from 'next/navigation'
@@ -6,7 +8,7 @@ import { ExternalLink, ShoppingBag } from 'lucide-react'
 import { getFoodBySlug } from '@/lib/wordpress/foods'
 import { getVitrineVinculada } from '@/lib/wordpress/vitrine'
 import { StoreCard } from '@/components/ui/StoreCard'
-import { SITE_URL, SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
+import { SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
 import { stripHtml, getWPImage } from '@/lib/utils'
 
 type Params = Promise<{ slug: string }>
@@ -16,11 +18,11 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const food = await getFoodBySlug(slug)
     if (!food) return {}
     const name = stripHtml(food.title.rendered)
-    const url = `${SITE_URL}/loja/comida/${slug}`
+    const url = urlPublica(`/loja/comida/${slug}`)
     return {
         title: `Loja ${name}`,
         description: `Produtos para provar ${name} em casa, selecionados pelo ${SITE_NAME}.`,
-        alternates: { canonical: url },
+        alternates: comPt({ canonical: url }),
         openGraph: { ...baseOG(url), title: `Loja ${name} — ${SITE_NAME}` },
         twitter: { ...baseTwitter() },
     }

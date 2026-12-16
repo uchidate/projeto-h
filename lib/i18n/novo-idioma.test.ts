@@ -66,7 +66,7 @@ describe('idioma novo (es) construído e desligado', () => {
 
     it('o português continua sendo o padrão, sem prefixo', () => {
         expect(DEFAULT_LOCALE).toBe('pt')
-        expect(href('artists')).toBe('/artists')
+        expect(href('artists')).toBe('/pt/artists')
     })
 })
 
