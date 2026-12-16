@@ -9,6 +9,7 @@ import { CompartilharFaixa } from '@/components/blog/CompartilharFaixa'
 import { IndiceDeFaixas, type FaixaDoIndice } from '@/components/blog/IndiceDeFaixas'
 import { stripHtml } from '@/lib/utils'
 import { EmbedsSobDemanda } from '@/components/blog/EmbedsSobDemanda'
+import { EmbedsSociais } from '@/components/blog/EmbedsSociais'
 import { adiarEmbedsSpotify } from '@/lib/blog/embedsSobDemanda'
 
 // Aceita o nome atual e o novo (`hallyuhub/product`) durante a troca de prefixo; o antigo sai na fase 4.
@@ -64,6 +65,7 @@ export function GutenbergArticleRenderer({ model, cardGrupo, sugestaoMeio, lojaM
     return (
         <div className={`prose dark:prose-invert max-w-none ${model.guiaDeProduto ? '' : 'sm:[&_p]:text-justify'}`} data-article-model-version={model.version}>
             <EmbedsSobDemanda />
+            <EmbedsSociais />
             {model.blocks.map((block) => (
                 <div
                     key={block.id}
