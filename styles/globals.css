@@ -2536,6 +2536,15 @@ ins.adsbygoogle[data-ad-status^="unfill"] { display: none !important; }
 .wp-article-content .oc-embed--legenda .oc-embed__frame { width: 100%; aspect-ratio: 16 / 9; border-radius: 0.5rem; overflow: hidden; background: var(--color-surface); }
 .wp-article-content .oc-embed--legenda iframe { height: 100%; }
 
+.wp-article-content figure.oc-social {
+  margin: 1.5rem auto 2rem;
+  max-width: 540px;
+  min-height: 120px;
+}
+.wp-article-content figure.oc-social blockquote { margin: 0; }
+.wp-article-content figure.oc-social iframe { max-width: 100% !important; margin: 0 auto !important; }
+.wp-article-content figure.oc-social figcaption { margin-top: 0.5rem; font-size: 0.8rem; opacity: 0.7; text-align: center; }
+
 .wp-article-content .oc-artist-card {
   margin: 2.5rem 0 1.5rem;
   padding: 1.25rem 1.4rem;
