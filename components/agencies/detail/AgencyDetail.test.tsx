@@ -91,7 +91,7 @@ const { getAgencyBySlug, getAgencies } = vi.hoisted(() => ({
 vi.mock('@/lib/wordpress/agencies', () => ({ getAgencyBySlug, getAgencies }))
 vi.mock('@/lib/wordpress/artists', () => ({ getArtists: vi.fn(async () => ({ items: [baseArtist], total: 1, totalPages: 1 })) }))
 vi.mock('@/lib/wordpress/groups', () => ({ getGroups: vi.fn(async () => ({ items: [baseGroup], total: 1, totalPages: 1 })) }))
-vi.mock('@/lib/wordpress/posts', () => ({ getPosts: vi.fn(async () => emptyPosts) }))
+vi.mock('@/lib/wordpress/posts', () => ({ getPostsCitando: vi.fn(async () => emptyPosts) }))
 
 describe('AgencyDetailPage', () => {
     beforeEach(() => {

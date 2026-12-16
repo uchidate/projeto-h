@@ -9,7 +9,7 @@ import { getProductionBySlug, getSmartRelatedProductions, getProductionGenres } 
 import { getFoodsFeaturedInProduction } from '@/lib/wordpress/foods'
 import { getArtists } from '@/lib/wordpress/artists'
 import { getPrateleiraDaObra } from '@/lib/wordpress/vitrine'
-import { getPosts, getCategories } from '@/lib/wordpress/posts'
+import { getPostsCitando, getCategories } from '@/lib/wordpress/posts'
 import { SITE_URL, buildOgImageUrl } from '@/lib/constants/site'
 import { stripHtml, getWPImage } from '@/lib/utils'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
@@ -150,7 +150,7 @@ export async function ProductionRoute({ slug, locale }: { slug: string; locale: 
             castSlugs,
             genres: [],
         }),
-        getPosts({ search: productionTitle, perPage: 4, orderby: 'date', includeContent: false }),
+        getPostsCitando(productionTitle, { perPage: 4, orderby: 'date', includeContent: false }),
         getCategories(),
         getProductionGenres(),
         getFoodsFeaturedInProduction(production.id),

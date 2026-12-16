@@ -16,7 +16,7 @@ vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('404') } }
 vi.mock('@/lib/wordpress/foods', () => ({ getFoodsFeaturedInProduction: m.comidas }))
 vi.mock('@/lib/wordpress/artists', () => ({ getArtists: m.artistas }))
 vi.mock('@/lib/wordpress/vitrine', () => ({ getPrateleiraDaObra: m.prateleira }))
-vi.mock('@/lib/wordpress/posts', () => ({ getPosts: m.posts, getCategories: m.categorias }))
+vi.mock('@/lib/wordpress/posts', () => ({ getPostsCitando: m.posts, getCategories: m.categorias }))
 vi.mock('@/lib/guias/hub-lookup', () => ({ getHubsForProduction: () => [] }))
 vi.mock('@/lib/tmdb/imagens', () => ({ getCenas: m.cenas }))
 vi.mock('@/lib/tmdb/episodios', () => ({ getEpisodios: async () => null }))
