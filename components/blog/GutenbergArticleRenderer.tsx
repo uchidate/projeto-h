@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
-import { indiceEmLimiteDeSecao, type ArticleModel } from '@/lib/blog/articleModel'
+import { indiceEmLimiteDeSecao, POSICAO_LOJA_MEIO, type ArticleModel } from '@/lib/blog/articleModel'
 import { ProdutosNoArtigo, type ProdutoDoTexto } from '@/components/blog/ProdutoNoArtigo'
 import { BLOCK_ALT_PREFIX } from '@/lib/constants/identidade.mjs'
 import type { StoreProduct } from '@/lib/wordpress/store'
@@ -39,9 +39,10 @@ export function GutenbergArticleRenderer({ model, cardGrupo, sugestaoMeio, lojaM
     const idMeio = sugestaoMeio && model.blocks.length >= 8
         ? model.blocks[indiceEmLimiteDeSecao(model.blocks, Math.max(2, Math.floor(model.blocks.length * 0.4)))]?.id
         : undefined
-    // Faixa de loja em ~70% do texto (artigo com 10+ blocos): longe da sugestão de leitura (40%) e dos anúncios.
+    // Faixa de loja em ~30% do texto (artigo com 10+ blocos), depois do card de perfis (2º bloco) e antes da
+    // sugestão de leitura (40%). Experimento de posição: ver POSICAO_LOJA_MEIO.
     const idLoja = lojaMeio && model.blocks.length >= 10
-        ? model.blocks[indiceEmLimiteDeSecao(model.blocks, Math.max(4, Math.floor(model.blocks.length * 0.7)), 6, /^(Refer[êe]ncias|References|Referencias)$/i)]?.id
+        ? model.blocks[indiceEmLimiteDeSecao(model.blocks, Math.max(4, Math.floor(model.blocks.length * POSICAO_LOJA_MEIO)), 6, /^(Refer[êe]ncias|References|Referencias)$/i)]?.id
         : undefined
     // Logo depois da abertura (2º bloco): 49% dos leitores passam de 25% da página e só 3% chegam ao fim.
     const primeiraQuebra = cardGrupo

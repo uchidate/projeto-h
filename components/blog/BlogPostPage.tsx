@@ -40,7 +40,7 @@ import { BlogMobileReadMore } from '@/components/blog/BlogMobileReadMore'
 import { BlogDaysUntil } from '@/components/blog/BlogDaysUntil'
 import { FOOD_CATEGORY_LABELS, FOOD_CATEGORY_EMOJI } from '@/lib/wordpress/foods'
 import { COMPANY_INDUSTRY_LABELS, COMPANY_INDUSTRY_EMOJI } from '@/lib/wordpress/companies'
-import { buildArticleModel } from '@/lib/blog/articleModel'
+import { buildArticleModel, POSICAO_LOJA_MEIO } from '@/lib/blog/articleModel'
 import { GutenbergArticleRenderer } from '@/components/blog/GutenbergArticleRenderer'
 import { toRgba } from '@/lib/agencies/presentation'
 import { ArticleSidebarAd } from '@/components/blog/ArticleSidebarAd'
@@ -405,7 +405,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                                         {contentSegments.map((segment, i) => (
                                             <div key={i}>
                                                 {i === 0 && cardGrupo}
-                                                {i === Math.max(2, Math.ceil(contentSegments.length * 0.75)) && contentSegments.length >= 4 && lojaMeio && <div className="my-8">{lojaMeio}</div>}
+                                                {i === Math.max(1, Math.floor(contentSegments.length * POSICAO_LOJA_MEIO)) && contentSegments.length >= 4 && lojaMeio && <div className="my-8">{lojaMeio}</div>}
                                                 {i > 0 && ADSENSE.slots.inline && <div className="my-8"><AdSlotInline slot={ADSENSE.slots.inline} layout="content" analyticsPlacement="article_body" /></div>}
                                                 <div className="prose dark:prose-invert max-w-none sm:[&_p]:text-justify" dangerouslySetInnerHTML={{ __html: segment }} />
                                             </div>

@@ -35,6 +35,27 @@ describe('GutenbergArticleRenderer', () => {
         expect(blocos[0].querySelector('[data-testid="card"]')).toBeNull()
     })
 
+    describe('faixa de loja no meio do texto', () => {
+        const artigo = (secoes: number) => buildArticleModel(Array.from({ length: secoes }, (_, i) => [
+            block('core/heading', `<h2 class="wp-block-heading">Seção ${i}</h2>`),
+            block('core/paragraph', `<p>Texto da seção ${i}.</p>`),
+        ]).flat())
+
+        it('entra por volta de 30% do texto, não no fim, em artigo com 10 blocos ou mais', () => {
+            const model = artigo(10)
+            const { container } = render(<GutenbergArticleRenderer model={model} lojaMeio={<aside data-testid="loja">Sobre o que você leu</aside>} />)
+            const blocos = [...container.querySelectorAll('[data-article-block]')]
+            const onde = blocos.findIndex(b => b.querySelector('[data-testid="loja"]'))
+            expect(onde).toBeGreaterThanOrEqual(3)
+            expect(onde / blocos.length).toBeLessThanOrEqual(0.5)
+        })
+
+        it('não aparece em artigo curto', () => {
+            const { container } = render(<GutenbergArticleRenderer model={artigo(3)} lojaMeio={<aside data-testid="loja">x</aside>} />)
+            expect(container.querySelector('[data-testid="loja"]')).toBeNull()
+        })
+    })
+
     describe('bloco de produto', () => {
         const nome = `${BLOCK_ALT_PREFIX}/product`
         const produto = (id: number): StoreProduct => ({
