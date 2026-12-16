@@ -154,14 +154,15 @@ export async function ArtistRoute({ slug, locale }: { slug: string; locale: Loca
     // toda página, não só onde já existe cobertura própria de produto.
     // Quem é de grupo ou cantor recebe itens de K-pop; ator/apresentador, comida e K-beauty de dorama.
     const tipoVitrine = !connectionGroup && (primaryRole === 'actor' || primaryRole === 'host') ? 'drama' : 'merch'
+    const donoDaPagina = { artistas: [artist.id], grupos: connectionGroup ? [connectionGroup.id] : [] }
     const semProdutoProprio = locale === DEFAULT_LOCALE && shopProducts.length === 0 && groupShopProducts.length === 0
     const shopFallbackProducts = semProdutoProprio
         // Cada ficha sorteia a sua parte do pool: antes as 436 exibições em 60 d mostravam os mesmos 8 em toda ficha (4 cliques).
-        ? await getVitrineGeral('artista:fallback', 8, tipoVitrine, `artista:${slug}`)
+        ? await getVitrineGeral('artista:fallback', 8, tipoVitrine, `artista:${slug}`, donoDaPagina)
         : []
     const shopProductsFicha = semProdutoProprio
         ? shopFallbackProducts
-        : (locale === DEFAULT_LOCALE ? await comDescobertas(ordenarPrateleira(shopProducts, `artista:${slug}`), `artista:${slug}`) : [])
+        : (locale === DEFAULT_LOCALE ? await comDescobertas(ordenarPrateleira(shopProducts, `artista:${slug}`), `artista:${slug}`, donoDaPagina) : [])
 
     const relatedHubs = getHubsForArtist(artist)
     const especial = locale === DEFAULT_LOCALE ? await especialDe('artist', slug) : null

@@ -33,6 +33,7 @@ import { ProximosShows } from '@/components/agenda/ProximosShows'
 import { isInterstitial } from '@/components/profiles/ProfileSection'
 import { RegistrarVisita } from '@/components/artists/lista/RegistrarVisita'
 import { LojaDestaque } from '@/components/ui/LojaDestaque'
+import { repartirSemRepetir } from '@/lib/wordpress/store-pagina'
 import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { MencaoAcervo } from '@/lib/wordpress/mentions'
@@ -167,8 +168,10 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
         relatedPosts.length > 0 && { href: '#ler', label: tC('tabs.ler'), quantos: relatedPosts.length },
     ].filter(Boolean) as Aba[]
 
-    const destaqueA = shopProducts[0]
-    const destaqueB = shopProducts[1]
+    // Cada produto aparece uma vez: os dois da lateral saem da prateleira (antes a mesma lista aparecia nos dois blocos).
+    const [[destaqueA, destaqueB]] = repartirSemRepetir(shopProducts.filter(p => !p.descoberta), [2])
+    const idsLateral = new Set([destaqueA, destaqueB].filter(Boolean).map(p => p.id))
+    const prateleiraGrupo = shopProducts.filter(p => !idsLateral.has(p.id))
     const lojaLateral = destaqueA ? (
         <>
             <LojaDestaque tamanho="grande" product={destaqueA} bloco="ficha-grupo-loja-lateral" contexto={`grupo:${group.slug}:lateral`}
@@ -249,7 +252,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
                 agencyName={agencyName} generation={generation} magra={magra}
                 lojaLateral={lojaLateral} nodes={nodesC} resto={restoC} quiz={<QuizFacts entityId={group.id} entitySlug={group.slug} entityType="group" entityName={name} />}
             />
-            <ShopRelatedSection bloco="ficha-grupo-loja" title={shopFallback ? 'Para sua coleção' : `${name} na sua coleção`} products={shopProducts}
+            <ShopRelatedSection bloco="ficha-grupo-loja" title={shopFallback ? 'Para sua coleção' : `${name} na sua coleção`} products={prateleiraGrupo}
                 href={shopFallback ? '/loja' : `/loja/grupo/${group.slug}`} verTudoLabel={shopFallback ? 'Ver toda a loja' : `Ver tudo de ${name}`}
                 contexto={shopFallback ? 'grupo:fallback' : `grupo:${group.slug}`} />
             {companyMentions.length > 0 && (

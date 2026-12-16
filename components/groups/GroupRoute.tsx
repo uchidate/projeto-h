@@ -135,11 +135,11 @@ export async function GroupRoute({ slug, locale }: { slug: string; locale: Local
 
     const semProdutoProprio = locale === DEFAULT_LOCALE && shopProducts.length === 0
     const shopFallbackProducts = semProdutoProprio
-        ? await getVitrineGeral('grupo:fallback', 8, 'merch', `grupo:${slug}`)
+        ? await getVitrineGeral('grupo:fallback', 8, 'merch', `grupo:${slug}`, { grupos: [group.id] })
         : []
     const shopProductsFicha = semProdutoProprio
         ? shopFallbackProducts
-        : (locale === DEFAULT_LOCALE ? await comDescobertas(ordenarPrateleira(shopProducts, `grupo:${slug}`), `grupo:${slug}`) : [])
+        : (locale === DEFAULT_LOCALE ? await comDescobertas(ordenarPrateleira(shopProducts, `grupo:${slug}`), `grupo:${slug}`, { grupos: [group.id] }) : [])
 
     const relatedHubs = getHubsForGroup(group)
     const companyMentions = locale === DEFAULT_LOCALE

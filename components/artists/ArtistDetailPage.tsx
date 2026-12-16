@@ -39,6 +39,7 @@ import { ProfileProseStyles } from '@/components/profiles/ProfileProseStyles'
 import { LojaDestaque } from '@/components/ui/LojaDestaque'
 import { LojaLateral } from '@/components/ui/LojaLateral'
 import { LojaDeslizante } from '@/components/ui/LojaDeslizante'
+import { repartirSemRepetir } from '@/lib/wordpress/store-pagina'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
 import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
 import type { StoreProduct } from '@/lib/wordpress/store'
@@ -218,8 +219,17 @@ export function ArtistDetailPage({
         linhaUnica: temLinhaUnica(lancamentosDe(discography), obrasNaTela(productions), lancamentosDe(discografiaDoGrupo)),
     }, nomesDasAbas(tC))
 
+    // Cada produto aparece uma vez por página: meio, lateral, prêmios e prateleiras dividem a mesma lista (antes a
+    // mesma camiseta saía em 3 blocos). Pool curto deixa o último bloco menor ou o tira, em vez de repetir.
+    const doArtista = shopProducts.filter(p => !p.descoberta)
+    const doGrupo = groupShopProducts.filter(p => !p.descoberta && !doArtista.some(a => a.id === p.id))
+    const [paraMeio, paraLateral, paraPremios] = repartirSemRepetir([...doArtista, ...doGrupo], [3, 3, 1])
+    const usados = new Set([...paraMeio, ...paraLateral, ...paraPremios].map(p => p.id))
+    const prateleiraArtista = shopProducts.filter(p => !usados.has(p.id))
+    const prateleiraGrupo = groupShopProducts.filter(p => !usados.has(p.id))
+
     const lojaMeio = (
-        <LojaEmLinha bloco="ficha-artista-loja-meio" products={shopProducts.length > 0 ? shopProducts : groupShopProducts}
+        <LojaEmLinha bloco="ficha-artista-loja-meio" products={paraMeio}
             // O título diz de onde vem o que está à vista: antes era "Para quem curte {artista}" mesmo mostrando merch do grupo.
             title={shopFallback ? (shopFallbackTipo === 'merch' ? 'Achados de K-pop' : 'Da nossa Loja')
                 : shopProducts.length > 0 ? `Para fãs de ${name}`
@@ -228,12 +238,9 @@ export function ArtistDetailPage({
             contexto={shopFallback ? 'artista:fallback:meio' : `artista:${artist.slug}:meio`} />
     )
 
-    const poolLoja = shopProducts.length > 0 ? shopProducts : groupShopProducts
-    const destaqueA = poolLoja[3] ?? poolLoja[0]
-    const destaqueB = poolLoja[4] ?? poolLoja[1]
     // Uma caixa só, com até 3 produtos em linha. Os contextos lateral/lateral2 continuam iguais aos dos
     // dois cartões grandes de antes, para o ranking de cliques seguir comparável.
-    const destaqueC = poolLoja[6]
+    const [destaqueA, destaqueB, destaqueC] = paraLateral
     const itensLateral = ([[destaqueA, 'lateral'], [destaqueB, 'lateral2'], [destaqueC, 'lateral3']] as const)
         .flatMap(([product, sufixo]) => (product ? [{ product, contexto: `artista:${artist.slug}:${sufixo}` }] : []))
         .filter((x, i, arr) => arr.findIndex((y) => y.product.id === x.product.id) === i)
@@ -242,7 +249,7 @@ export function ArtistDetailPage({
             title={shopFallback ? 'Da nossa Loja' : `Para fãs de ${name}`} />
     ) : null
 
-    const destaquePremios = poolLoja[5] ?? poolLoja[2]
+    const destaquePremios = paraPremios[0]
     const lojaPremios = destaquePremios ? (
         <LojaDestaque product={destaquePremios} bloco="ficha-artista-loja-premios" contexto={`artista:${artist.slug}:premios`} title="Para comemorar junto" />
     ) : null
@@ -250,13 +257,13 @@ export function ArtistDetailPage({
     const shopSection = (
         <ShopRelatedSection bloco="ficha-artista-loja"
             title={shopFallback ? 'Para sua coleção' : `${name} na sua coleção`}
-            products={shopProducts}
+            products={prateleiraArtista}
             href={shopFallback ? '/loja' : `/loja/artista/${artist.slug}`}
             verTudoLabel={shopFallback ? 'Ver toda a loja' : `Ver tudo de ${name}`}
             contexto={shopFallback ? 'artista:fallback' : `artista:${artist.slug}`}
             secondary={connectionGroup ? {
                 title: `Também é do ${stripHtml(connectionGroup.title.rendered)}: leva a loja completa`,
-                products: groupShopProducts,
+                products: prateleiraGrupo,
                 href: `/loja/grupo/${connectionGroup.slug}`,
                 verTudoLabel: `Ver tudo de ${stripHtml(connectionGroup.title.rendered)}`,
                 contexto: `artista:${artist.slug}:grupo:${connectionGroup.slug}`,

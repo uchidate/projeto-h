@@ -1,6 +1,6 @@
 import { getFeaturedStoreProducts, getStoreProducts, getStoreProductsByArtistId, getStoreProductsByIds, type StoreProduct, type TipoVitrine } from '@/lib/wordpress/store'
 import { escolherPorTemaComAderencia, type Tema } from '@/lib/wordpress/store-contexto'
-import { candidatosDescoberta, ordenarPrateleira } from '@/lib/wordpress/store-ranking'
+import { candidatosDescoberta, ordenarPrateleira, produtoCabeNaPagina, type DonoDaPagina } from '@/lib/wordpress/store-ranking'
 import { variarPorPagina } from '@/lib/wordpress/store-rotacao'
 import { alternarFamilias, CATEGORIAS_MARATONA, citaAObra, montarPrateleiraDaObra, type PrateleiraDaObra } from '@/lib/wordpress/prateleira-obra'
 
@@ -28,10 +28,10 @@ export async function buildVitrineMatcher(): Promise<(termos: (string | undefine
  * Acrescenta ao fim da lista candidatos do slot de descoberta (marcados `descoberta: true`). Falha de rede
  * nunca derruba a vitrine: sem catálogo, devolve a lista como veio.
  */
-export async function comDescobertas(lista: StoreProduct[], contexto: string): Promise<StoreProduct[]> {
+export async function comDescobertas(lista: StoreProduct[], contexto: string, dono?: DonoDaPagina): Promise<StoreProduct[]> {
     if (lista.length === 0) return lista
     try {
-        return [...lista, ...candidatosDescoberta(lista, await getStoreProducts(), contexto)]
+        return [...lista, ...candidatosDescoberta(lista, await getStoreProducts(), contexto, 6, dono)]
     } catch {
         return lista
     }
@@ -42,10 +42,20 @@ export async function comDescobertas(lista: StoreProduct[], contexto: string): P
  * `semente` separa o sorteio do contexto: as fichas medem o clique como 'artista:fallback' (um contexto só,
  * para o ranking ter volume), mas cada ficha precisa da sua parte do pool.
  */
-export async function getVitrineGeral(contexto: string, limit = 6, tipo?: TipoVitrine, semente = contexto): Promise<StoreProduct[]> {
+export async function getVitrineGeral(contexto: string, limit = 6, tipo?: TipoVitrine, semente = contexto, dono?: DonoDaPagina): Promise<StoreProduct[]> {
     // Pool maior que a faixa: cada página sorteia a sua parte (variarPorPagina), em vez de todas cortarem o mesmo topo.
-    const pool = ordenarPrateleira(await getFeaturedStoreProducts(POOL_DE_RESERVA, tipo), contexto)
-    return comDescobertas(variarPorPagina(pool, limit, semente), contexto)
+    const ordenado = ordenarPrateleira(await getFeaturedStoreProducts(POOL_DE_RESERVA, tipo), contexto)
+    const pool = dono ? semDonoAlheio(ordenado, dono) : ordenado
+    return comDescobertas(variarPorPagina(pool, limit, semente), contexto, dono)
+}
+
+/**
+ * Vitrine de página de artista/grupo sem produto próprio: tira do pool o que pertence a outro artista ou grupo
+ * (photocard do NMIXX na página do CORTIS). Se sobrar menos de 3 itens, mantém a lista original.
+ */
+export function semDonoAlheio(lista: StoreProduct[], dono: DonoDaPagina): StoreProduct[] {
+    const limpa = lista.filter(p => produtoCabeNaPagina(p, dono))
+    return limpa.length >= 3 ? limpa : lista
 }
 
 /**

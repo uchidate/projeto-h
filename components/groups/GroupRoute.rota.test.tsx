@@ -148,7 +148,7 @@ describe('GroupRoute', () => {
 
     it('sem produto próprio usa a vitrine geral do grupo', async () => {
         const { pagina } = await abrir()
-        expect(m.getVitrineGeral).toHaveBeenCalledWith('grupo:fallback', 8, 'merch', 'grupo:aespa')
+        expect(m.getVitrineGeral).toHaveBeenCalledWith('grupo:fallback', 8, 'merch', 'grupo:aespa', { grupos: [expect.anything()] })
         expect(pagina.shopProducts).toEqual([{ id: 'vitrine' }])
         expect(pagina.shopFallback).toBe(true)
     })

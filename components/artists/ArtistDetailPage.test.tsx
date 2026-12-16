@@ -242,24 +242,41 @@ describe('ArtistDetailPage — loja', () => {
         expect(m.lojas.secao.contexto).toBe('artista:iu')
     })
 
-    it('a lateral reúne até 3 produtos (4º, 5º e 7º) com contextos estáveis', () => {
-        montar({ shopProducts: produtos(8) })
+    it('meio, lateral e prêmios dividem os produtos sem repetir; a prateleira fica com o resto', () => {
+        montar({ shopProducts: produtos(9) })
+        const ids = (l: unknown) => (l as { id: number }[]).map((p) => p.id)
+        expect(ids(m.lojas.meio.products)).toEqual([1, 2, 3])
         const itens = m.lojas.lateral.itens as { product: { id: number }; contexto: string }[]
-        expect(itens.map((i) => [i.product.id, i.contexto])).toEqual([[4, 'artista:iu:lateral'], [5, 'artista:iu:lateral2'], [7, 'artista:iu:lateral3']])
+        expect(itens.map((i) => [i.product.id, i.contexto])).toEqual([[4, 'artista:iu:lateral'], [5, 'artista:iu:lateral2'], [6, 'artista:iu:lateral3']])
+        expect((m.lojas.destaque.product as { id: number }).id).toBe(7)
+        expect(ids(m.lojas.secao.products)).toEqual([8, 9])
     })
 
-    it('com poucos produtos, a lateral cai nos primeiros sem repetir o mesmo produto', () => {
+    it('com poucos produtos, o meio fica com eles e nenhum outro bloco repete o mesmo produto', () => {
         montar({ shopProducts: produtos(1) })
-        const itens = m.lojas.lateral.itens as { product: { id: number } }[]
-        expect(itens).toHaveLength(1)
+        expect((m.lojas.meio.products as unknown[]).length).toBe(1)
+        expect(m.lojas.lateral).toBeUndefined()
+        expect(m.lojas.destaque).toBeUndefined()
+        expect(m.lojas.secao.products).toEqual([])
     })
 
-    it('o destaque dos prêmios é o 6º produto ou, faltando, o 3º', () => {
+    it('sem sobra para os prêmios, o bloco some em vez de repetir produto', () => {
         montar({ shopProducts: produtos(6) })
-        expect((m.lojas.destaque.product as { id: number }).id).toBe(6)
+        expect(m.lojas.destaque).toBeUndefined()
         cleanup()
-        montar({ shopProducts: produtos(3) })
-        expect((m.lojas.destaque.product as { id: number }).id).toBe(3)
+        montar({ shopProducts: produtos(7) })
+        expect((m.lojas.destaque.product as { id: number }).id).toBe(7)
+    })
+
+    it('completa os blocos com produtos do grupo, e a faixa do grupo não repete o que já apareceu', () => {
+        const doGrupo = produtos(6).map((p) => ({ ...p, id: p.id + 100 }))
+        montar({ shopProducts: produtos(2), groupShopProducts: doGrupo, connectionGroup: grupo('bts', 'BTS') })
+        const ids = (l: unknown) => (l as { id: number }[]).map((p) => p.id)
+        expect(ids(m.lojas.meio.products)).toEqual([1, 2, 101])
+        const lateral = (m.lojas.lateral.itens as { product: { id: number } }[]).map((i) => i.product.id)
+        expect(lateral).toEqual([102, 103, 104])
+        const secundaria = m.lojas.secao.secondary as { products: unknown }
+        expect(ids(secundaria.products)).toEqual([106])
     })
 
     it('sem produto do artista, usa o do grupo e o meio diz de quem é o merch', () => {

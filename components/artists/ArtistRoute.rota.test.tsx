@@ -188,7 +188,7 @@ describe('ArtistRoute', () => {
     ])('sem grupo, papel %s recebe a vitrine %s', async (papel, tipo) => {
         m.getArtistBySlug.mockResolvedValue(ficha({ acf: { roles: papel ? [papel] : [] } }))
         const { pagina } = await abrir()
-        expect(m.getVitrineGeral).toHaveBeenCalledWith('artista:fallback', 8, tipo, 'artista:iu')
+        expect(m.getVitrineGeral).toHaveBeenCalledWith('artista:fallback', 8, tipo, 'artista:iu', { artistas: [expect.anything()], grupos: [] })
         expect(pagina.shopProducts).toEqual([{ id: 'vitrine' }])
         expect(pagina.shopFallback).toBe(true)
     })
