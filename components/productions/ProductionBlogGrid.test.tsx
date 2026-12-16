@@ -13,14 +13,14 @@ const post = (id: number, titulo: string, categorias: number[] = []) =>
 describe('ProductionBlogGrid', () => {
     it('mostra até 3 matérias, com link e categoria quando o mapa a conhece', () => {
         render(<ProductionBlogGrid title="Gatilho" posts={[post(1, 'A', [5]), post(2, 'B'), post(3, 'C'), post(4, 'D')]} categoryMap={{ 5: { name: 'K-Drama', slug: 'k-drama' } }} />)
-        expect(screen.getAllByRole('link').filter(l => l.getAttribute('href')?.startsWith('/blog/p-'))).toHaveLength(3)
+        expect(screen.getAllByRole('link').filter(l => l.getAttribute('href')?.startsWith('/pt/blog/p-'))).toHaveLength(3)
         expect(screen.getByText('K-Drama')).toBeInTheDocument()
     })
 
     it('bloco medido e "ver mais" busca pelo título da produção', () => {
         const { container } = render(<ProductionBlogGrid title="Tudo Bem" posts={[post(1, 'A')]} />)
         expect(container.querySelector('[data-bloco="ficha-producao-blog"]')).not.toBeNull()
-        expect(screen.getByRole('link', { name: /seeMore/ }).getAttribute('href')).toBe('/blog?search=Tudo%20Bem')
+        expect(screen.getByRole('link', { name: /seeMore/ }).getAttribute('href')).toBe('/pt/blog?search=Tudo%20Bem')
     })
 
     it('sem matérias não renderiza a seção', () => {

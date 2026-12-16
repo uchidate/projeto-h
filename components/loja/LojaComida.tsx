@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const food = await getFoodBySlug(slug)
     if (!food) return {}
     const name = stripHtml(food.title.rendered)
-    const url = `${SITE_URL}/loja/comida/${slug}`
+    const url = `${SITE_URL}/pt/loja/comida/${slug}`
     return {
         title: `Loja ${name}`,
         description: `Produtos para provar ${name} em casa, selecionados pelo ${SITE_NAME}.`,

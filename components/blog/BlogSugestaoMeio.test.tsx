@@ -16,7 +16,7 @@ describe('BlogSugestaoMeio', () => {
     it('renderiza link, título e marca o bloco para a medição', () => {
         const { container } = render(<BlogSugestaoMeio atual={post(1, 'Atual')} candidato={post(2, 'Próxima leitura')} />)
         expect(screen.getByText('Próxima leitura')).toBeInTheDocument()
-        expect(container.querySelector('a[href="/blog/p-2"]')).not.toBeNull()
+        expect(container.querySelector('a[href="/pt/blog/p-2"]')).not.toBeNull()
         expect(container.querySelector('[data-bloco="artigo-meio"]')).not.toBeNull()
     })
 

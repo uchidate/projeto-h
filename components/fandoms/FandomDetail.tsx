@@ -27,7 +27,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const title = `Fandom ${fandom.name}, a torcida do ${listaGrupos}`
     // A descrição só promete o que a página tem: o lightstick entra quando está cadastrado, as datas sempre que houver membros.
     const description = `Fandom ${fandom.name}: a torcida ${grupos.length > 1 ? 'dos grupos' : 'do grupo'} ${listaGrupos}. De onde vem o nome, ${fandom.lightstick ? `lightstick (${fandom.lightstick}), ` : ''}próximas datas, novidades e torcidas parecidas para você descobrir.`
-    const url = `${SITE_URL}/fandoms/${slug}`
+    const url = `${SITE_URL}/pt/fandoms/${slug}`
 
     return buildWordPressMetadata({
         title,
@@ -57,17 +57,17 @@ export default async function FandomPage({ params }: { params: Params }) {
         slug: f.slug, nome: f.name, cor: f.color ?? '#c39bff', grupo: stripHtml(f.groups[0]?.title.rendered ?? ''),
     }))
 
-    const fandomUrl = `${SITE_URL}/fandoms/${slug}`
+    const fandomUrl = `${SITE_URL}/pt/fandoms/${slug}`
     const breadcrumbSchema = buildBreadcrumbSchema([
         { name: `${SITE_NAME}`, url: SITE_URL },
-        { name: 'Fandoms', url: `${SITE_URL}/fandoms` },
+        { name: 'Fandoms', url: `${SITE_URL}/pt/fandoms` },
         { name: fandom.name, url: fandomUrl },
     ])
 
     return (
         <>
             <JsonLd data={breadcrumbSchema} />
-            <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebPage', name: `${fandom.name}: torcida do ${fandom.groups.map(g => stripHtml(g.title.rendered)).join(', ')}`, url: fandomUrl, inLanguage: htmlLang(), about: fandom.groups.map(g => ({ '@type': 'MusicGroup', name: stripHtml(g.title.rendered), url: `${SITE_URL}/groups/${g.slug}` })) }} />
+            <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebPage', name: `${fandom.name}: torcida do ${fandom.groups.map(g => stripHtml(g.title.rendered)).join(', ')}`, url: fandomUrl, inLanguage: htmlLang(), about: fandom.groups.map(g => ({ '@type': 'MusicGroup', name: stripHtml(g.title.rendered), url: `${SITE_URL}/pt/groups/${g.slug}` })) }} />
             <FandomDetailPage fandom={fandom} artists={artists} outras={outras} shopProducts={shopProducts} />
         </>
     )

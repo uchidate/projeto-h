@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const artist = await getArtistBySlug(slug)
     if (!artist) return {}
     const name = stripHtml(artist.title.rendered)
-    const url = `${SITE_URL}/loja/artista/${slug}`
+    const url = `${SITE_URL}/pt/loja/artista/${slug}`
     return {
         title: `Loja ${name}`,
         description: `Produtos relacionados a ${name} selecionados pelo ${SITE_NAME}: álbuns, photocards, lightsticks e mais.`,

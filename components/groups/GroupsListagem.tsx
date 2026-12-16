@@ -47,7 +47,7 @@ export async function metadataGroupsListagem({ searchParams, locale = DEFAULT_LO
     const t = await getTranslations({ locale, namespace: 'client.groupsLista' })
     const isPureTypeFilter = sp.type && !sp.active && !sp.letter && !sp.generation && !sp.order && (!sp.page || sp.page === '1')
     const staticSlug = emPt && isPureTypeFilter ? TYPE_TO_STATIC_SLUG[sp.type!] : undefined
-    const url = staticSlug ? `${SITE_URL}/groups/${staticSlug}` : buildGroupsUrl(sp, locale)
+    const url = staticSlug ? `${SITE_URL}/pt/groups/${staticSlug}` : buildGroupsUrl(sp, locale)
 
     const validTypes = ['girl_group', 'boy_group', 'co_ed', 'solo'] as const
     const type = validTypes.includes(sp.type as never) ? sp.type as typeof validTypes[number] : undefined

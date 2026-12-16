@@ -36,7 +36,7 @@ describe('AutoBreadcrumb', () => {
     it('constrói o href acumulado corretamente para cada nível', () => {
         pathnameValue = '/productions/k-drama'
         render(<AutoBreadcrumb />)
-        expect(screen.getByText('Produções').closest('a')).toHaveAttribute('href', '/productions')
+        expect(screen.getByText('Produções').closest('a')).toHaveAttribute('href', '/pt/productions')
     })
 
     it('gera um crumb por segmento do path', () => {

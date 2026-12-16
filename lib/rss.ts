@@ -15,7 +15,7 @@ export function buildPostsRss(posts: WPPost[], options: FeedOptions) {
         const title = stripHtml(post.title.rendered)
         const excerpt = stripHtml(post.excerpt.rendered).slice(0, 300)
         const image = getWPImage(post._embedded, post.featured_image_url)
-        const url = `${SITE_URL}/blog/${post.slug}`
+        const url = `${SITE_URL}/pt/blog/${post.slug}`
         const pubDate = instanteDoPost(post.date).toUTCString()
         const cats: Array<{ name: string }> = (post._embedded?.['wp:term']?.[0] ?? []) as Array<{ name: string }>
 

@@ -17,7 +17,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const group = await getGroupBySlug(slug)
     if (!group) return {}
     const name = stripHtml(group.title.rendered)
-    const url = `${SITE_URL}/loja/grupo/${slug}`
+    const url = `${SITE_URL}/pt/loja/grupo/${slug}`
     return {
         title: `Loja ${name}`,
         description: `Produtos relacionados a ${name} selecionados pelo ${SITE_NAME}: álbuns, photocards, lightsticks e mais.`,

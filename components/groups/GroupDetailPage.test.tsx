@@ -323,7 +323,7 @@ describe('GroupDetailPage — cabeçalho e dados estruturados', () => {
 
     it('a barra de leitura volta para a lista de grupos', () => {
         montar()
-        expect(m.reading!.backHref).toBe('/groups')
+        expect(m.reading!.backHref).toBe('/pt/groups')
         expect(m.reading!.title).toBe('TWICE')
     })
 

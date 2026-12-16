@@ -1,6 +1,7 @@
 'use client'
 /* eslint-disable react-hooks/set-state-in-effect -- o portal monta no cliente e a folha fecha ao navegar */
 
+import { semPrefixoPt } from '@/lib/i18n/endereco-pt.mjs'
 import { useEffect, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Link from '@/components/i18n/LocalizedLink'
@@ -49,7 +50,8 @@ export function MobileMais({ links, destacado = false }: { links: NavLink[]; des
         return () => { document.removeEventListener('keydown', fecharComEsc); document.body.style.overflow = '' }
     }, [aberto])
 
-    const ativo = (href: string) => (href === '/' ? pathname === '/' : pathname === href || pathname?.startsWith(`${href}/`))
+    const atual = pathname ? semPrefixoPt(pathname) : pathname
+    const ativo = (href: string) => (href === '/' ? atual === '/' : atual === href || atual?.startsWith(`${href}/`))
     const buscar = () => {
         setAberto(false)
         abrirBusca()

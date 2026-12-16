@@ -13,7 +13,7 @@ export async function metadataDoMovimento(slug: string): Promise<Metadata> {
         description: `Role a página e veja o ensaio de ${pagina.nome} ganhar vida, com os momentos da carreira.`,
         // Experiência visual com pouco texto: quem deve aparecer na busca é a ficha.
         robots: { index: false, follow: true },
-        alternates: { canonical: `/artists/${slug}/movimento` },
+        alternates: { canonical: `/pt/artists/${slug}/movimento` },
     }
 }
 

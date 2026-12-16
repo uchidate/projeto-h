@@ -46,7 +46,7 @@ export async function GET() {
     const urls = posts
         .map((post) => [
             '  <url>',
-            `    <loc>${SITE_URL}/blog/${escapeXml(post.slug)}</loc>`,
+            `    <loc>${SITE_URL}/pt/blog/${escapeXml(post.slug)}</loc>`,
             '    <news:news>',
             `      <news:publication><news:name>${escapeXml(SITE_NAME)}</news:name><news:language>pt</news:language></news:publication>`,
             `      <news:publication_date>${escapeXml(`${post.date_gmt}Z`)}</news:publication_date>`,

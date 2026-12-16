@@ -71,7 +71,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const description = (post.meta?.rank_math_description as string | undefined)
         || metaDescription(post.acf?.subtitle?.trim() || stripHtml(post.excerpt.rendered))
     const image = getWPImage(post._embedded, post.featured_image_url, title)
-    const url = `${SITE_URL}/blog/${slug}`
+    const url = `${SITE_URL}/pt/blog/${slug}`
 
     return buildWordPressMetadata({
         title,
@@ -101,12 +101,12 @@ export default async function PostPage({ params }: { params: Params }) {
     const shopProducts = loja.produtos.filter(p => !idsNoTexto.has(p.id))
 
     const title = stripHtml(post.title.rendered)
-    const url = `${SITE_URL}/blog/${slug}`
+    const url = `${SITE_URL}/pt/blog/${slug}`
 
     const breadcrumbSchema = buildBreadcrumbSchema([
         { name: `${SITE_NAME}`, url: SITE_URL },
-        { name: 'Notícias', url: `${SITE_URL}/blog` },
-        ...(cats[0] ? [{ name: cats[0].name, url: `${SITE_URL}/blog?categoria=${cats[0].slug}` }] : []),
+        { name: 'Notícias', url: `${SITE_URL}/pt/blog` },
+        ...(cats[0] ? [{ name: cats[0].name, url: `${SITE_URL}/pt/blog?categoria=${cats[0].slug}` }] : []),
         { name: title, url },
     ])
 

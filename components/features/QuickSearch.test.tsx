@@ -223,7 +223,7 @@ describe('QuickSearch', () => {
         await user.type(screen.getByRole('combobox'), 'xnghan')
         expect(screen.getByText(/nenhum resultado/i)).toBeInTheDocument()
         const link = screen.getByRole('link', { name: 'BLACKPINK' })
-        expect(link).toHaveAttribute('href', '/groups/blackpink')
+        expect(link).toHaveAttribute('href', '/pt/groups/blackpink')
         expect(link.closest('[data-bloco]')).toHaveAttribute('data-bloco', 'busca-sem-resultado')
         await user.click(link)
         expect(useQuickSearch.getState().isOpen).toBe(false)

@@ -54,14 +54,14 @@ export function montarMapaDeGuias(hubs: ArchiveHub[]) {
     function alternativas(slug: string): Record<string, string> | undefined {
         const idiomas = outrosIdiomas().filter((l) => emDia(slug, l))
         if (!idiomas.length) return undefined
-        return hreflangDe([SOURCE_LOCALE, ...idiomas], (l) => l === SOURCE_LOCALE ? `${SITE_URL}/guias/${slug}` : `${SITE_URL}${href('guide', { slug: slugPublico(slug, l)! }, l)}`)
+        return hreflangDe([SOURCE_LOCALE, ...idiomas], (l) => l === SOURCE_LOCALE ? `${SITE_URL}/pt/guias/${slug}` : `${SITE_URL}${href('guide', { slug: slugPublico(slug, l)! }, l)}`)
     }
 
     /** hreflang do índice de guias: idiomas com ao menos um guia em dia. */
     function alternativasDoIndice(): Record<string, string> | undefined {
         const idiomas = outrosIdiomas().filter((l) => traduzidos(l).length > 0)
         if (!idiomas.length) return undefined
-        return hreflangDe([SOURCE_LOCALE, ...idiomas], (l) => l === SOURCE_LOCALE ? `${SITE_URL}/guias` : `${SITE_URL}${href('guides', undefined, l)}`)
+        return hreflangDe([SOURCE_LOCALE, ...idiomas], (l) => l === SOURCE_LOCALE ? `${SITE_URL}/pt/guias` : `${SITE_URL}${href('guides', undefined, l)}`)
     }
 
     /**

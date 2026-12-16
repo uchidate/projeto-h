@@ -22,7 +22,7 @@ export async function buildGuiasMetadata(): Promise<Metadata> {
     return {
         title: 'Guias de K-Drama, K-Pop e Cinema Coreano',
         description: 'Explore guias editoriais sobre produções, artistas e grupos do entretenimento coreano. Doramas por gênero, plataforma, artistas por agência e muito mais.',
-        alternates: { canonical: `${SITE_URL}/guias`, languages: mapa.alternativasDoIndice() ?? { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: `${SITE_URL}/guias` } },
+        alternates: { canonical: `${SITE_URL}/pt/guias`, languages: mapa.alternativasDoIndice() ?? { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: `${SITE_URL}/pt/guias` } },
         ...compartilhamento({
             titulo: 'Guias de K-Drama, K-Pop e Cinema Coreano',
             descricao: 'Doramas por gênero e plataforma, artistas por agência e muito mais.',
@@ -167,7 +167,7 @@ export async function GuiasIndice({ kind, locale = DEFAULT_LOCALE }: { kind?: st
                                 </Link>
                             )
                         })}
-                        <Link href="/cultura-coreana-101" className="touch-target flex h-10 shrink-0 items-center border border-border-strong px-4 text-[14px] font-semibold text-foreground transition-colors hover:border-accent/60">{t('culture')} →</Link>
+                        <Link href="/pt/cultura-coreana-101" className="touch-target flex h-10 shrink-0 items-center border border-border-strong px-4 text-[14px] font-semibold text-foreground transition-colors hover:border-accent/60">{t('culture')} →</Link>
                     </nav>
                 </div>
                 <p className="mt-3 text-[13px] text-muted">

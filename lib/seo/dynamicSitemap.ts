@@ -1,4 +1,5 @@
 import { getMapaDeGuias } from '@/lib/guias/i18n'
+import { destinoEmPt } from '@/lib/i18n/endereco-pt.mjs'
 import { listarEspeciais } from '@/lib/movimento/receitas'
 import { SITE_URL } from '@/lib/constants/site'
 import { buildParams, wpFetchWithTotal } from '@/lib/wordpress/client'
@@ -221,16 +222,16 @@ async function fetchPages(): Promise<SitemapEntry[]> {
     return [
         ...STATIC_PAGES.map((path) => {
             const alternates = path === 'guias' ? guias.alternativasDoIndice() : alternatesDaPaginaFixa(path)
-            return { loc: path ? `${SITE_URL}/${path}` : SITE_URL, ...(alternates ? { alternates } : {}) }
+            return { loc: path ? `${SITE_URL}${destinoEmPt(`/${path}`) ?? `/${path}`}` : SITE_URL, ...(alternates ? { alternates } : {}) }
         }),
         ...hubs.map((hub) => {
             const alternates = guias.alternativas(hub.slug)
-            return { loc: `${SITE_URL}/guias/${hub.slug}`, ...(alternates ? { alternates } : {}) }
+            return { loc: `${SITE_URL}/pt/guias/${hub.slug}`, ...(alternates ? { alternates } : {}) }
         }),
         // Guias traduzidos não têm shard próprio: entram aqui, com as versões recíprocas do guia.
         ...guiasTraduzidos,
         // Especiais por assunto são publicados sem deploy: a lista vem do índice deles.
-        ...especiais.filter(e => e.tipo === 'tema').map(e => ({ loc: `${SITE_URL}/especiais/${e.slug}` })),
+        ...especiais.filter(e => e.tipo === 'tema').map(e => ({ loc: `${SITE_URL}/pt/especiais/${e.slug}` })),
     ]
 }
 
@@ -268,7 +269,7 @@ export async function getLocalizedSitemapEntries(shard: LocalizedShard, locale: 
     if (shard === POSTS_SHARD) {
         const posts = await fetchTranslatedPosts(locale)
         if (posts.length === 0) return []
-        const pt = `${SITE_URL}/blog`
+        const pt = `${SITE_URL}/pt/blog`
         const listing = `${SITE_URL}${href('blog', undefined, locale)}`
         return [{ loc: listing, alternates: { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: pt, [LOCALE_META[locale].htmlLang]: listing, 'x-default': pt } }, ...posts]
     }
@@ -298,7 +299,7 @@ export async function getLocalizedSitemapEntries(shard: LocalizedShard, locale: 
 async function fetchFandoms(): Promise<SitemapEntry[]> {
     const fandoms = await getAllFandoms()
     if (fandoms.length === 0) throw new Error('Sitemap fandoms retornou vazio')
-    return fandoms.map((f) => ({ loc: `${SITE_URL}/fandoms/${f.slug}` }))
+    return fandoms.map((f) => ({ loc: `${SITE_URL}/pt/fandoms/${f.slug}` }))
 }
 
 export async function getSitemapEntries(shard: SitemapShard): Promise<SitemapEntry[]> {

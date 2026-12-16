@@ -98,9 +98,9 @@ describe('GuiasIndice — sem filtro', () => {
         const { container } = await montar()
         const nav = container.querySelector('nav[aria-label="categoriesAria"]')!
         expect([...nav.querySelectorAll('a')].map((a) => a.getAttribute('href'))).toEqual([
-            '/guias', '/guias?kind=productions', '/guias?kind=artists', '/guias?kind=groups', '/cultura-coreana-101',
+            '/pt/guias', '/pt/guias?kind=productions', '/pt/guias?kind=artists', '/pt/guias?kind=groups', '/pt/cultura-coreana-101',
         ])
-        expect(nav.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe('/guias')
+        expect(nav.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe('/pt/guias')
     })
 
     it('tipo sem nenhum guia não ganha filtro nem seção', async () => {
@@ -151,7 +151,7 @@ describe('GuiasIndice — sem filtro', () => {
         const titulos = [...secao.querySelectorAll('h3')].map((h) => h.textContent)
         expect(titulos[titulos.length - 1]).toContain('mostRead')
         const maisLidos = secao.querySelectorAll('h3')[titulos.length - 1].parentElement!
-        expect([...maisLidos.querySelectorAll('li a')].map((a) => a.getAttribute('href'))).toEqual(['/guias/g-top', '/guias/g-meio', '/guias/g-baixo'])
+        expect([...maisLidos.querySelectorAll('li a')].map((a) => a.getAttribute('href'))).toEqual(['/pt/guias/g-top', '/pt/guias/g-meio', '/pt/guias/g-baixo'])
     })
 
     it('a busca recebe todos os guias e os de cultura; sugestões são os 3 mais lidos', async () => {
@@ -179,7 +179,7 @@ describe('GuiasIndice — ?kind=', () => {
 
     it('o filtro ativo ganha aria-current', async () => {
         const { container } = await montar('groups')
-        expect(container.querySelector('nav[aria-label="categoriesAria"] a[aria-current="page"]')?.getAttribute('href')).toBe('/guias?kind=groups')
+        expect(container.querySelector('nav[aria-label="categoriesAria"] a[aria-current="page"]')?.getAttribute('href')).toBe('/pt/guias?kind=groups')
     })
 
     it('tipo desconhecido é tratado como sem filtro', async () => {
@@ -213,8 +213,8 @@ describe('GuiasIndice — lista dentro do grupo', () => {
         getGruposDeGuias.mockResolvedValue(grupos(comResumo))
         const { container } = await montar('productions')
         const links = [...container.querySelectorAll('li a')]
-        expect(links.find((a) => a.getAttribute('href') === '/guias/com')?.textContent).toContain('Resumo longo')
-        expect(links.find((a) => a.getAttribute('href') === '/guias/sem')?.textContent).toBe('Guia sem')
+        expect(links.find((a) => a.getAttribute('href') === '/pt/guias/com')?.textContent).toContain('Resumo longo')
+        expect(links.find((a) => a.getAttribute('href') === '/pt/guias/sem')?.textContent).toBe('Guia sem')
     })
 })
 

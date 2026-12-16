@@ -26,9 +26,9 @@ describe('sitemap de posts traduzidos', () => {
         const entradas = await getLocalizedSitemapEntries('posts', 'en')
         expect(entradas.map((e) => e.loc)).toEqual([`${SITE_URL}/en/blog`, `${SITE_URL}/en/blog/meu-post`])
         expect(entradas[1].alternates).toEqual({
-            'pt-BR': `${SITE_URL}/blog/meu-post`,
+            'pt-BR': `${SITE_URL}/pt/blog/meu-post`,
             en: `${SITE_URL}/en/blog/meu-post`,
-            'x-default': `${SITE_URL}/blog/meu-post`,
+            'x-default': `${SITE_URL}/pt/blog/meu-post`,
         })
         expect(entradas[1].lastmod).toBe('2026-10-05')
         expect(() => buildUrlSet(entradas)).not.toThrow()

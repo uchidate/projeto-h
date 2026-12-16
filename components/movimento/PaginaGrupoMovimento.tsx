@@ -27,7 +27,7 @@ export async function metadataDoGrupoEmMovimento(slug: string): Promise<Metadata
         title: `${pagina.nome} em movimento`,
         description: `A trajetória do ${pagina.nome} em vídeos que andam com a sua rolagem.`,
         robots: { index: false, follow: true },
-        alternates: { canonical: `/groups/${slug}/movimento` },
+        alternates: { canonical: `/pt/groups/${slug}/movimento` },
     }
 }
 

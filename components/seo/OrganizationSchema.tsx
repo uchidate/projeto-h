@@ -20,9 +20,9 @@ export function OrganizationSchema() {
                 '@type': 'NewsMediaOrganization',
                 '@id': `${SITE_URL}/#organization`,
                 inLanguage: htmlLang(),
-                publishingPrinciples: `${SITE_URL}/editorial-standards`,
-                correctionsPolicy: `${SITE_URL}/corrections`,
-                ethicsPolicy: `${SITE_URL}/ethics`,
+                publishingPrinciples: `${SITE_URL}/pt/editorial-standards`,
+                correctionsPolicy: `${SITE_URL}/pt/corrections`,
+                ethicsPolicy: `${SITE_URL}/pt/ethics`,
             }}
         />
     )

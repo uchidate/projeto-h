@@ -77,9 +77,9 @@ describe('páginas fixas', () => {
         const entradas = await getSitemapEntries('pages')
         const locs = entradas.map((e) => e.loc)
         expect(locs).toContain(SITE_URL)
-        expect(locs).toContain(`${SITE_URL}/guias/kdrama`)
+        expect(locs).toContain(`${SITE_URL}/pt/guias/kdrama`)
         expect(locs.some((l) => l.startsWith(`${SITE_URL}/en/`) && l.endsWith('k-drama-guide'))).toBe(true)
-        expect(entradas.find((e) => e.loc === `${SITE_URL}/guias`)?.alternates).toBeUndefined()
+        expect(entradas.find((e) => e.loc === `${SITE_URL}/pt/guias`)?.alternates).toBeUndefined()
     })
 })
 

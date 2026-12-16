@@ -5,6 +5,7 @@ import { withSentryConfig } from '@sentry/nextjs/config'
 import createNextIntlPlugin from 'next-intl/plugin'
 import { SECURITY_HEADERS } from './lib/security/headers.mjs'
 import { rewritesDasRotasMigradas } from './lib/i18n/rotas-migradas.mjs'
+import { destinoEmPt } from './lib/i18n/endereco-pt.mjs'
 import { SITE_DOMAIN, WORDPRESS_HOST, UMAMI_ORIGIN, identidadeFaltando } from './lib/constants/identidade.mjs'
 
 // Build de producao sem a identidade do site configurada publicaria nome e
@@ -177,7 +178,7 @@ const nextConfig = {
         }
     },
     async redirects() {
-        return [
+        const antigos = [
             // Caminho convencional; o índice dinâmico canônico permanece em
             // /sitemap-static.xml por compatibilidade com Search Console.
             { source: '/sitemap.xml', destination: '/sitemap-static.xml', permanent: true },
@@ -415,6 +416,7 @@ const nextConfig = {
                 ['iu', 'lee-ji-eun'],
             ].map(([de, para]) => ({ source: `/:locale(en|es)/artists/${de}`, destination: `/:locale/artists/${para}`, permanent: true })),
         ]
+        return antigos.map((r) => ({ ...r, destination: destinoEmPt(r.destination) ?? r.destination }))
     },
     async headers() {
         return [

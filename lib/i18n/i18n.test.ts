@@ -22,15 +22,15 @@ describe('config', () => {
         expect(splitLocale('/english')).toEqual({ locale: 'pt', path: '/english' })
     })
 
-    it('treats an explicit /pt prefix as a path, not a locale', () => {
-        expect(splitLocale('/pt/artists')).toEqual({ locale: 'pt', path: '/pt/artists' })
+    it('reads the /pt prefix as the Portuguese locale', () => {
+        expect(splitLocale('/pt/artists')).toEqual({ locale: 'pt', path: '/artists' })
     })
 })
 
 describe('href', () => {
     it('keeps Portuguese URLs unprefixed', () => {
         expect(href('home')).toBe('/')
-        expect(href('artist', { slug: 'yoona' })).toBe('/artists/yoona')
+        expect(href('artist', { slug: 'yoona' })).toBe('/pt/artists/yoona')
     })
 
     it('prefixes other locales', () => {
@@ -39,7 +39,7 @@ describe('href', () => {
     })
 
     it('encodes slugs', () => {
-        expect(href('group', { slug: 'a b' })).toBe('/groups/a%20b')
+        expect(href('group', { slug: 'a b' })).toBe('/pt/groups/a%20b')
     })
 })
 

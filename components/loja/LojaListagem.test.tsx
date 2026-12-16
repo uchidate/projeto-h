@@ -217,7 +217,7 @@ describe('LojaListagem', () => {
         expect(screen.queryByText('Limpar')).toBeNull()
         unmount()
         const filtrado = await montar({ categoria: 'kpop_album', ofertas: '1', ordem: 'menor' })
-        expect(screen.getByText('Limpar').getAttribute('href')).toBe('/loja')
+        expect(screen.getByText('Limpar').getAttribute('href')).toBe('/pt/loja')
         const ocultos = Array.from(filtrado.container.querySelectorAll('input[type="hidden"]')).map((i) => (i as HTMLInputElement).name)
         expect(ocultos).toEqual(['categoria', 'ofertas', 'ordem'])
         expect(container).toBeTruthy()

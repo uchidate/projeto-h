@@ -1,3 +1,4 @@
+import { semPrefixoPt } from '@/lib/i18n/endereco-pt.mjs'
 import type { CompanyIndustry } from '@/lib/wordpress/types'
 
 /**
@@ -37,6 +38,9 @@ export function rotaPertenceAoItem(
     categoriaBlog?: string | null,
 ): boolean {
     if (!pathname) return false
+    // O menu escreve o link em português sem prefixo; o endereço atual vem com `/pt`.
+    pathname = semPrefixoPt(pathname)
+    href = semPrefixoPt(href)
     if (href === '/') return pathname === '/'
     // Raiz de um idioma (/en): é a Home, não o prefixo de todas as páginas daquele idioma.
     if (/^\/[a-z]{2}$/.test(href)) return pathname === href || pathname === `${href}/`

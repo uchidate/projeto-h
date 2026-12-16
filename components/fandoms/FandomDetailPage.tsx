@@ -89,7 +89,7 @@ export function FandomDetailPage({ fandom, artists, outras, shopProducts = [] }:
     const { name, color, lightstick, groups } = fandom
     const accent = color ?? SITE_ACCENT
     const ink = tinta(accent)
-    const fandomUrl = `${SITE_URL}/fandoms/${fandom.slug}`
+    const fandomUrl = `${SITE_URL}/pt/fandoms/${fandom.slug}`
 
     const nomesGrupos = groups.map(g => stripHtml(g.title.rendered))
     const estreias = groups.map(g => getYear(g.acf?.debut_date)).filter((a): a is number => !!a)

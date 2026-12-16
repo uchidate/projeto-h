@@ -26,7 +26,7 @@ describe('GroupMemberCard', () => {
 
     it('linka pro perfil do artista via /artists/{slug}', () => {
         render(<GroupMemberCard member={member()} accent="#e91e8c" />)
-        expect(screen.getByRole('link')).toHaveAttribute('href', '/artists/membro-teste')
+        expect(screen.getByRole('link')).toHaveAttribute('href', '/pt/artists/membro-teste')
     })
 
     it('mostra o nome sem tags HTML', () => {

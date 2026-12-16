@@ -19,12 +19,12 @@ describe('entidades traduzíveis', () => {
     })
 
     it('o caminho em outro idioma sai do registro de rotas, não do português com prefixo', () => {
-        expect(caminhoDaFicha('food', 'gochujang', 'pt')).toBe('/comidas/gochujang')
+        expect(caminhoDaFicha('food', 'gochujang', 'pt')).toBe('/pt/comidas/gochujang')
         expect(caminhoDaFicha('food', 'gochujang', 'en')).toBe('/en/foods/gochujang')
         expect(caminhoDaFicha('company', 'cj-enm', 'en')).toBe('/en/companies/cj-enm')
         expect(caminhoDaFicha('artist', 'iu', 'en')).toBe('/en/artists/iu')
         expect(caminhoDaListagem('company', 'en')).toBe('/en/companies')
-        expect(caminhoDaListagem('food', 'pt')).toBe('/comidas')
+        expect(caminhoDaListagem('food', 'pt')).toBe('/pt/comidas')
     })
 
     it('o índice lista só os shards que o idioma tem, quando informados', () => {

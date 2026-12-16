@@ -134,7 +134,7 @@ describe('CookieBanner', () => {
 
     it('o link de política de privacidade aponta para /privacidade', () => {
         render(<CookieBanner />)
-        expect(screen.getByRole('link', { name: /política de privacidade/i })).toHaveAttribute('href', '/privacidade')
+        expect(screen.getByRole('link', { name: /política de privacidade/i })).toHaveAttribute('href', '/pt/privacidade')
     })
 
     it('notifica o Consent Mode ao decidir', async () => {

@@ -264,7 +264,7 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                 '@type': 'CollectionPage',
                 name: `${t('schemaName')} | ${SITE_NAME}`,
                 description: t('schemaDescription'),
-                url: `${SITE_URL}${locale === DEFAULT_LOCALE ? '' : `/${locale}`}/groups`,
+                url: `${SITE_URL}/${locale}/groups`,
                 inLanguage: LOCALE_META[locale].htmlLang,
                 publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
             }} />

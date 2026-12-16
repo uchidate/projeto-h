@@ -9,7 +9,7 @@ import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
 import { produtosDaCategoria } from '@/lib/blog/categoriaLoja'
 import { SITE_URL, baseOG, baseTwitter } from '@/lib/constants/site'
 
-const URL_MERCH = `${SITE_URL}/merch`
+const URL_MERCH = `${SITE_URL}/pt/merch`
 
 export const metadata: Metadata = {
     title: 'Merch de K-pop: lightstick, photocard e álbum físico',

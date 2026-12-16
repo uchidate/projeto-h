@@ -34,7 +34,7 @@ export async function buildGuiaMetadata({ params }: { params: Promise<{ slug: st
     const { slug } = await params
     const hub = await getHub(slug)
     if (!hub) return {}
-    const url = `${SITE_URL}/guias/${slug}`
+    const url = `${SITE_URL}/pt/guias/${slug}`
     // Rank Math do CPT guia, quando preenchido; senão, o título e a descrição do guia.
     const titulo = hub.seoTitle || hub.title
     const descricao = hub.seoDescription || hub.description

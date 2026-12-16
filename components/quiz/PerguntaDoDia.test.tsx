@@ -71,7 +71,7 @@ describe('PerguntaDoDia: link do quiz', () => {
     it('aparece depois da resposta e some quando o idioma não tem quiz', async () => {
         const { unmount } = montar()
         await userEvent.click(botao('Seul'))
-        expect(screen.getByRole('link')).toHaveAttribute('href', '/quiz')
+        expect(screen.getByRole('link')).toHaveAttribute('href', '/pt/quiz')
         unmount()
 
         montar({ quizHref: null })

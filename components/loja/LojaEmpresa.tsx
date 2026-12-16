@@ -16,7 +16,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const company = await getCompanyBySlug(slug)
     if (!company) return {}
     const name = stripHtml(company.title.rendered)
-    const url = `${SITE_URL}/loja/empresa/${slug}`
+    const url = `${SITE_URL}/pt/loja/empresa/${slug}`
     return {
         title: `Loja ${name}`,
         description: `Produtos de ${name} selecionados pelo ${SITE_NAME}.`,

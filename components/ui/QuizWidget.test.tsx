@@ -7,12 +7,12 @@ describe('QuizWidget', () => {
     it('usa "Hallyu" como categoria default (sem prop category)', () => {
         render(<QuizWidget />)
         expect(screen.getByText('Quiz Hallyu')).toBeInTheDocument()
-        expect(screen.getByRole('link')).toHaveAttribute('href', '/quiz')
+        expect(screen.getByRole('link')).toHaveAttribute('href', '/pt/quiz')
     })
 
     it('aponta o link pra /quiz/X quando uma categoria específica é passada', () => {
         render(<QuizWidget category="k-pop" />)
-        expect(screen.getByRole('link')).toHaveAttribute('href', '/quiz/k-pop')
+        expect(screen.getByRole('link')).toHaveAttribute('href', '/pt/quiz/k-pop')
     })
 
     it('gera título/descrição default com base na categoria', () => {

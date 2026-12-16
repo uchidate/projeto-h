@@ -38,7 +38,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
     return {
         title: 'Agências K-Pop',
         description: AGENCY_DESCRIPTION,
-        alternates: { canonical: `${SITE_URL}/agencies`, ...(languages ? { languages } : {}) },
+        alternates: { canonical: `${SITE_URL}/pt/agencies`, ...(languages ? { languages } : {}) },
         robots: hasFilters ? { index: false, follow: true } : undefined,
         ...compartilhamento({
             titulo: 'Agências K-Pop',
@@ -137,7 +137,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                 '@context': 'https://schema.org',
                 '@type': 'CollectionPage',
                 name: 'Agências K-Pop',
-                url: `${SITE_URL}/agencies`,
+                url: `${SITE_URL}/pt/agencies`,
                 description: 'As principais agências de entretenimento coreanas.',
                 mainEntity: {
                     '@type': 'ItemList',
@@ -146,7 +146,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                         '@type': 'ListItem',
                         position: index + 1,
                         name: stripHtml(agency.title.rendered),
-                        url: `${SITE_URL}/agencies/${agency.slug}`,
+                        url: `${SITE_URL}/pt/agencies/${agency.slug}`,
                     })),
                 },
             }} />

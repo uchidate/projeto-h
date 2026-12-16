@@ -36,9 +36,9 @@ const filtro = (ativo: boolean) => `flex shrink-0 items-center justify-between g
 export const metadataLoja: Metadata = {
     title: 'Loja K-Pop',
     description: `Produtos K-Pop, K-Beauty e K-Drama selecionados pelo ${SITE_NAME}: álbuns, lightsticks, photocards, skincare coreana e muito mais.`,
-    alternates: { canonical: `${SITE_URL}/loja` },
+    alternates: { canonical: `${SITE_URL}/pt/loja` },
     openGraph: {
-        ...baseOG(`${SITE_URL}/loja`),
+        ...baseOG(`${SITE_URL}/pt/loja`),
         title: `Loja K-Pop — ${SITE_NAME}`,
         description: 'Produtos de K-Pop, K-Beauty e K-Drama. Comprar pelo nosso link apoia o site sem custo extra.',
     },
@@ -118,7 +118,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
                         Buscar
                     </button>
                     {hasActive && (
-                        <a href="/loja" className="flex h-11 shrink-0 items-center rounded-full border border-border px-4 text-[13px] font-semibold text-muted transition-colors hover:border-accent/50 hover:text-accent">
+                        <a href="/pt/loja" className="flex h-11 shrink-0 items-center rounded-full border border-border px-4 text-[13px] font-semibold text-muted transition-colors hover:border-accent/50 hover:text-accent">
                             Limpar
                         </a>
                     )}

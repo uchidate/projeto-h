@@ -28,7 +28,7 @@ describe('HomeExplore', () => {
         render((await HomeExplore({ cartoes: [cartao({ novo: true })] }))!)
 
         expect(screen.getByText('1.234')).toBeTruthy()
-        expect(screen.getByRole('link', { name: 'Matéria' }).getAttribute('href')).toBe('/blog/materia')
+        expect(screen.getByRole('link', { name: 'Matéria' }).getAttribute('href')).toBe('/pt/blog/materia')
         expect(screen.getByText(/ultimo/).textContent).toContain('24 de out')
         expect(screen.getByText('novo')).toBeTruthy()
     })

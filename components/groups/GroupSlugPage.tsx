@@ -90,7 +90,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
     const tipoConfig = TIPO_CONFIGS[slug]
     if (tipoConfig) {
-        const url = `${SITE_URL}/groups/${slug}`
+        const url = `${SITE_URL}/pt/groups/${slug}`
         const ogImage = buildOgImageUrl({ title: tipoConfig.labelPlural, subtitle: tipoConfig.metaDesc, type: 'group' })
         return {
             title: tipoConfig.labelPlural,
@@ -124,7 +124,7 @@ export default async function GroupPage({ params }: { params: Params }) {
     const tipoConfig = TIPO_CONFIGS[slug]
     if (tipoConfig) {
         const { items: groups } = await getGroups(tipoConfig.query)
-        const pageUrl = `${SITE_URL}/groups/${slug}`
+        const pageUrl = `${SITE_URL}/pt/groups/${slug}`
 
         return (
             <>

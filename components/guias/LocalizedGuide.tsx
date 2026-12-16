@@ -21,7 +21,7 @@ const POR_GUIA = 48
 const TIPO_DA_FICHA = { productions: 'production', artists: 'artist', groups: 'group' } as const
 const ROTA_DA_LISTAGEM = { productions: 'productions', artists: 'artists', groups: 'groups' } as const
 
-const caminhoPt = (slugPt: string) => `/guias/${slugPt}`
+const caminhoPt = (slugPt: string) => `/pt/guias/${slugPt}`
 
 async function carregar(slugPublico: string, locale: Locale) {
     const mapa = await getMapaDeGuias()
@@ -120,7 +120,7 @@ export async function buildLocalizedGuidesIndexMetadata(locale: Locale): Promise
         description: t('description'),
         alternates: {
             canonical: url,
-            languages: mapa.alternativasDoIndice() ?? { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: `${SITE_URL}/guias`, [LOCALE_META[locale].htmlLang]: url, 'x-default': `${SITE_URL}/guias` },
+            languages: mapa.alternativasDoIndice() ?? { [LOCALE_META[DEFAULT_LOCALE].htmlLang]: `${SITE_URL}/pt/guias`, [LOCALE_META[locale].htmlLang]: url, 'x-default': `${SITE_URL}/pt/guias` },
         },
         robots: { index: mapa.traduzidos(locale).length > 0, follow: true },
     }

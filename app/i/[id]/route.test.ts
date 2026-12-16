@@ -16,7 +16,7 @@ describe('GET /i/[id] (link curto das redes)', () => {
         const res = await chamar('35235')
         expect(res.status).toBe(302)
         const destino = new URL(res.headers.get('location')!)
-        expect(destino.pathname).toBe('/blog/eunkwang-unfold-album-solo-btob-faixa-a-faixa')
+        expect(destino.pathname).toBe('/pt/blog/eunkwang-unfold-album-solo-btob-faixa-a-faixa')
         expect(destino.searchParams.get('utm_source')).toBe('instagram')
         expect(destino.searchParams.get('utm_medium')).toBe('social')
         expect(destino.searchParams.get('utm_campaign')).toBe('eunkwang-unfold-album-solo-btob-faixa-a-faixa')

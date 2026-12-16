@@ -188,7 +188,7 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
                 '@type': 'CollectionPage',
                 name: `${t('schemaName')} | ${SITE_NAME}`,
                 description: t('schemaDescription'),
-                url: `${SITE_URL}${emPt ? '' : `/${locale}`}/artists`,
+                url: `${SITE_URL}/${locale}/artists`,
                 inLanguage: LOCALE_META[locale].htmlLang,
                 publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
             }} />

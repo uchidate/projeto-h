@@ -38,7 +38,7 @@ describe('KoreaRegionMap', () => {
 
     it('só vira link a região que tem prato, no mapa e nas fichas', async () => {
         const c = await montar()
-        const esperado = ['/comidas?region=Seoul', '/comidas?region=Sejong']
+        const esperado = ['/pt/comidas?region=Seoul', '/pt/comidas?region=Sejong']
         expect(hrefs(c, 'svg a').sort()).toEqual([...esperado].sort())
         expect(hrefs(c, 'svg + div a').sort()).toEqual([...esperado].sort())
         expect(c.querySelectorAll('polygon')).toHaveLength(KOREA_REGIONS.length - 1)
@@ -60,7 +60,7 @@ describe('KoreaRegionMap', () => {
     it('filtrando, abre o mapa e oferece voltar à lista', async () => {
         const c = await montar({ activeRegion: 'Seoul' })
         expect(c.querySelector('details')?.open).toBe(true)
-        expect(hrefs(c, 'svg + div a')).toContain('/comidas')
+        expect(hrefs(c, 'svg + div a')).toContain('/pt/comidas')
     })
 
     it('em outro idioma, conta e linka na versão dele', async () => {

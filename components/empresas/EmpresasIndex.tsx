@@ -15,7 +15,7 @@ import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
 type SearchParams = Promise<{ search?: string; page?: string; industry?: string; chaebol?: string }>
 
 export async function generateMetadata(): Promise<Metadata> {
-    const url = `${SITE_URL}/empresas`
+    const url = `${SITE_URL}/pt/empresas`
     const languages = await defaultCatalogLanguages('companies')
     return {
         title: 'Empresas Sul-Coreanas — Samsung, Hyundai, Kakao e muito mais',

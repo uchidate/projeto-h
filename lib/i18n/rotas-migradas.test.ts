@@ -72,7 +72,7 @@ describe('rotas migradas para a árvore única', () => {
         // Rotas com parâmetro: `/artists/:slug` vira `/artists/X` dos dois lados antes de comparar.
         // O nome do parâmetro pode diferir entre ROUTES e o registro (quiz: categoria/category); passamos os dois.
         const params = Object.fromEntries([...pt.matchAll(/:(\w+)/g), ...interno.matchAll(/:(\w+)/g), ...['categoria', 'category'].map((n) => [0, n])].map((m) => [m[1], 'X']))
-        const esperado = pt.replace(/:(\w+)/g, 'X')
+        const esperado = (pt === '/' ? pt : `/pt${pt}`).replace(/:(\w+)/g, 'X')
         const achada = rotas.find((r) => {
             try { return hrefSolto(r, params, 'pt') === esperado } catch { return false }
         })
@@ -88,8 +88,10 @@ describe('rotas migradas para a árvore única', () => {
 
     it('gera um rewrite simples por rota, para /pt/<pasta>', () => {
         const simples = rewritesDasRotasMigradas().filter((r) => !('has' in r))
-        expect(simples).toContainEqual({ source: '/contato', destination: '/pt/contact' })
-        expect(simples).toHaveLength(ROTAS_MIGRADAS.length)
+        expect(simples).toContainEqual({ source: '/', destination: '/pt' })
+        expect(simples).toContainEqual({ source: '/pt/contato', destination: '/pt/contact' })
+        // Quem tem o mesmo nome em português e na pasta não precisa de rewrite.
+        expect(simples.filter((r) => r.source === r.destination)).toEqual([])
     })
 
     it('os desvios por query vêm ANTES dos rewrites simples (o primeiro que casa vale)', () => {
@@ -102,15 +104,15 @@ describe('rotas migradas para a árvore única', () => {
 
     it('rotas fixas vêm antes das com parâmetro (/artists/birthdays antes de /artists/:slug)', () => {
         const simples = rewritesDasRotasMigradas().filter((r) => !('has' in r)).map((r) => r.source)
-        expect(simples.indexOf('/artists/birthdays')).toBeGreaterThanOrEqual(0)
-        expect(simples.indexOf('/artists/birthdays')).toBeLessThan(simples.indexOf('/artists/:slug'))
+        expect(simples.indexOf('/pt/empresas/grupo/:slug')).toBeGreaterThanOrEqual(0)
+        expect(simples.indexOf('/pt/empresas/grupo/:slug')).toBeLessThan(simples.indexOf('/pt/empresas/:slug'))
         const primeiraDinamica = simples.findIndex((x) => x.includes(':'))
         expect(simples.slice(primeiraDinamica).every((x) => x.includes(':'))).toBe(true)
     })
 
     it('/groups desvia por query nos dois idiomas, para o filtrado do idioma certo', () => {
         const todos = rewritesDasRotasMigradas()
-        expect(todos).toContainEqual({ source: '/groups', has: [{ type: 'query', key: 'type' }], destination: '/pt/groups/filtrado' })
+        expect(todos).toContainEqual({ source: '/pt/groups', has: [{ type: 'query', key: 'type' }], destination: '/pt/groups/filtrado' })
         expect(todos).toContainEqual({ source: '/en/groups', has: [{ type: 'query', key: 'page' }], destination: '/en/groups/filtrado' })
         // A listagem é a mesma nos dois idiomas, então os filtros também desviam o inglês.
         expect(todos).toContainEqual({ source: '/en/groups', has: [{ type: 'query', key: 'type' }], destination: '/en/groups/filtrado' })

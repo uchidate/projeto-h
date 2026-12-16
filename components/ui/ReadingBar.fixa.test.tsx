@@ -31,7 +31,7 @@ describe('ReadingBar · irmãos', () => {
         render(<ReadingBar {...base} caminho={caminho} irmaos={irmaos} />)
         expect(screen.queryByRole('link', { name: 'RM' })).toBeNull()
         fireEvent.click(screen.getByRole('button', { name: /Trocar|trocar|switch/i }))
-        expect(screen.getByRole('link', { name: 'RM' }).getAttribute('href')).toBe('/artists/rm')
+        expect(screen.getByRole('link', { name: 'RM' }).getAttribute('href')).toBe('/pt/artists/rm')
         fireEvent.keyDown(window, { key: 'Escape' })
         expect(screen.queryByRole('link', { name: 'RM' })).toBeNull()
     })
@@ -55,12 +55,12 @@ describe('ReadingBar · sugestões', () => {
 
     it('mostra a seta do próximo e, no painel, de onde veio e cada sugestão com o motivo', () => {
         render(<ReadingBar {...base} sugestoes={sugestoes} caminho={caminho} />)
-        expect(document.querySelector('a[aria-label][href="/artists/a3"]')).toBeTruthy()
+        expect(document.querySelector('a[aria-label][href="/pt/artists/a3"]')).toBeTruthy()
         fireEvent.click(screen.getByRole('button', { name: /Trocar|trocar|switch/i }))
         expect(screen.getByText('Do grupo X')).toBeTruthy()
-        expect(document.querySelector('[data-motivo="conexao"]')?.getAttribute('href')).toBe('/artists/c1')
-        expect(document.querySelector('[data-motivo="lista"]')?.getAttribute('href')).toBe('/artists/a3')
-        expect(document.querySelector('a[href="/artists?aba=alta"]')).toBeTruthy()
+        expect(document.querySelector('[data-motivo="conexao"]')?.getAttribute('href')).toBe('/pt/artists/c1')
+        expect(document.querySelector('[data-motivo="lista"]')?.getAttribute('href')).toBe('/pt/artists/a3')
+        expect(document.querySelector('a[href="/pt/artists?aba=alta"]')).toBeTruthy()
     })
 
     it('sem sugestões não há seta nem botão do painel', () => {

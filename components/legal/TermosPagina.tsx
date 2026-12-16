@@ -3,7 +3,7 @@ import { SITE_NAME, SITE_URL, compartilhamento } from '@/lib/constants/site'
 
 export const metadata: Metadata = {
     title: 'Termos de Uso',
-    alternates: { canonical: `${SITE_URL}/termos` },
+    alternates: { canonical: `${SITE_URL}/pt/termos` },
     ...compartilhamento({ titulo: 'Termos de Uso', caminho: '/termos' }),
 }
 
@@ -20,7 +20,7 @@ export default function TermosPage() {
                 </section>
                 <section>
                     <h2 className="text-[18px] font-bold mb-2">2. Imagens</h2>
-                    <p className="text-muted">Imagens de artistas, grupos e produções são utilizadas para fins informativos e jornalísticos. Caso você seja detentor de direitos e queira solicitar remoção, entre em <a href="/contato" className="text-accent hover:underline">contato</a>.</p>
+                    <p className="text-muted">Imagens de artistas, grupos e produções são utilizadas para fins informativos e jornalísticos. Caso você seja detentor de direitos e queira solicitar remoção, entre em <a href="/pt/contato" className="text-accent hover:underline">contato</a>.</p>
                 </section>
                 <section>
                     <h2 className="text-[18px] font-bold mb-2">3. Isenção de responsabilidade</h2>
@@ -28,7 +28,7 @@ export default function TermosPage() {
                 </section>
                 <section>
                     <h2 className="text-[18px] font-bold mb-2">4. Contato</h2>
-                    <p className="text-muted">Dúvidas ou solicitações: <a href="/contato" className="text-accent hover:underline">formulário de contato</a>.</p>
+                    <p className="text-muted">Dúvidas ou solicitações: <a href="/pt/contato" className="text-accent hover:underline">formulário de contato</a>.</p>
                 </section>
             </div>
         </div>

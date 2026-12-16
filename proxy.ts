@@ -2,17 +2,12 @@ import { NextResponse } from 'next/server'
 import { withAuth } from 'next-auth/middleware'
 import { producaoFoiRemovida } from '@/lib/producoes-removidas'
 import { secaoFoiRemovida } from '@/lib/secoes-removidas'
+import { destinoEmPt, semPrefixoPt } from '@/lib/i18n/endereco-pt.mjs'
 
 const PROTECTED_PREFIXES = ['/dashboard', '/perfil', '/minhas-listas']
 
 const proxy = withAuth(
     async function protegerRota(req) {
-        // `/pt/...` não é URL pública (o português não tem prefixo; D3 do plano de i18n). Como as rotas migradas
-        // existem internamente sob `/pt`, o 404 é daqui: reescreve para um idioma que não existe, que cai no mesmo
-        // 404 de qualquer `/xx/...`. Trocar por um redirecionamento 308 é decisão futura, separada.
-        if (/^\/pt(\/|$)/.test(req.nextUrl.pathname)) {
-            return NextResponse.rewrite(new URL(`/xx${req.nextUrl.pathname.slice(3)}`, req.url))
-        }
         // 410 para seções que saíram do site (`/news/<id>` e `/admin/…` do sistema anterior).
         if (secaoFoiRemovida(req.nextUrl.pathname)) {
             return new NextResponse(null, { status: 410 })
@@ -23,6 +18,15 @@ const proxy = withAuth(
         const producao = req.nextUrl.pathname.match(/^(?:\/[a-z]{2})?\/productions\/([^/]+)\/?$/)
         if (producao && producaoFoiRemovida(decodeURIComponent(producao[1]))) {
             return new NextResponse(null, { status: 410 })
+        }
+        // A home em português é `/`: `/pt` sozinho não é um segundo endereço dela.
+        if (/^\/pt\/?$/.test(req.nextUrl.pathname)) {
+            return NextResponse.redirect(new URL(`/${req.nextUrl.search}`, req.url), 308)
+        }
+        // Endereço antigo em português (sem prefixo): um salto, permanente, levando a query. Depois dos 410.
+        const novo = destinoEmPt(req.nextUrl.pathname)
+        if (novo) {
+            return NextResponse.redirect(new URL(`${novo}${req.nextUrl.search}`, req.url), 308)
         }
         // NOTA: este proxy já teve uma checagem de redirects dinâmicos via
         // fetch em /<namespace>/redirects (plugin de redirects do WordPress)
@@ -38,7 +42,7 @@ const proxy = withAuth(
     {
         callbacks: {
             authorized: ({ token, req }) => {
-                const { pathname } = req.nextUrl
+                const pathname = semPrefixoPt(req.nextUrl.pathname)
                 // Exige auth apenas nas rotas protegidas; todo o resto é público
                 if (PROTECTED_PREFIXES.some((p) => pathname.startsWith(p))) {
                     return !!token

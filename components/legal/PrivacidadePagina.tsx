@@ -4,7 +4,7 @@ import { ConsentPreferences } from '@/components/consent/ConsentPreferences'
 
 export const metadata: Metadata = {
     title: 'Política de Privacidade',
-    alternates: { canonical: `${SITE_URL}/privacidade` },
+    alternates: { canonical: `${SITE_URL}/pt/privacidade` },
     ...compartilhamento({ titulo: 'Política de Privacidade', caminho: '/privacidade' }),
 }
 
