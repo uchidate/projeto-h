@@ -22,6 +22,7 @@ import { getCenas } from '@/lib/tmdb/imagens'
 import { getEpisodios } from '@/lib/tmdb/episodios'
 import { getAvaliacao } from '@/lib/tmdb/avaliacao'
 import { getDisponibilidade } from '@/lib/tmdb/watchProviders'
+import { descricaoOndeAssistir, tituloOndeAssistir, usaPadraoOndeAssistir, type Fmt } from '@/lib/seo/productionOndeAssistir'
 import { RastreioDeRolagem } from '@/components/analytics/RastreioDeRolagem'
 
 import { href } from '@/lib/i18n/routes'
@@ -59,9 +60,25 @@ export async function buildProductionMetadata(slug: string, locale: Locale): Pro
             : 'production.type.drama',
     )
     // Título manual do Rank Math tem prioridade; fallback mantém nome + intenção de busca.
-    const title = (production.meta?.rank_math_title as string | undefined) || t('production.metaTitle', { title: productionTitle, type: productionType })
-    const description = (production.meta?.rank_math_description as string | undefined)
+    let title = (production.meta?.rank_math_title as string | undefined) || t('production.metaTitle', { title: productionTitle, type: productionType })
+    let description = (production.meta?.rank_math_description as string | undefined)
         || metaDescription(stripHtml(production.excerpt.rendered))
+    // Experimento "onde assistir" (lib/seo/productionOndeAssistir.ts): título e descrição a partir de campos estruturados.
+    if (usaPadraoOndeAssistir(slug)) {
+        const fmt: Fmt = (key, vars) => t(`production.seo.${key}` as Parameters<typeof t>[0], vars)
+        const disponibilidade = await getDisponibilidade(found.acf?.tmdb_id, found.acf?.type)
+        const castSlugs = (found.production_cast ?? []).map(c => c.slug).slice(0, 3)
+        const elenco = castSlugs.length > 0
+            ? (await getArtists({ slug: castSlugs.join(','), perPage: castSlugs.length })).items.map(a => stripHtml(a.title.rendered))
+            : []
+        const ano = production.acf?.year
+        title = tituloOndeAssistir(productionTitle, ano, fmt)
+        description = descricaoOndeAssistir({
+            titulo: productionTitle, ano, tipo: productionType,
+            episodios: Number(production.acf?.episodes) || undefined,
+            brasil: disponibilidade?.brasil, elenco,
+        }, fmt)
+    }
     const image = getWPImage(undefined, production.featured_image_url, title)
     const url = `${SITE_URL}${href('production', { slug }, locale)}`
 
@@ -92,7 +109,7 @@ export async function ProductionRoute({ slug, locale }: { slug: string; locale: 
     if (!sourceProduction) notFound()
     const emFallback = semTraducao(sourceProduction, locale)
     // Só consulta quando o catálogo não tem plataforma: com dado nosso, o cartão normal já responde.
-    const semPlataforma = !(sourceProduction.acf?.platforms?.length)
+    const semPlataforma = !(sourceProduction.acf?.platforms?.length) || usaPadraoOndeAssistir(slug)
     const disponibilidadePromise = semPlataforma
         ? getDisponibilidade(sourceProduction.acf?.tmdb_id, sourceProduction.acf?.type)
         : Promise.resolve(null)
