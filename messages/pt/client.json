@@ -639,7 +639,7 @@
     "metaTitle": "Notícias de K-Pop, K-Drama e Cultura Coreana",
     "metaTitleCategory": "Notícias — {category}",
     "metaPage": " — página {page}",
-    "metaDescription": "Artigos, reviews e guias sobre K-Drama, K-Pop e cultura coreana em português.",
+    "metaDescription": "Notícias, guias e reviews de K-Pop, K-Drama e cultura coreana, escritos em português, com as fontes citadas ao fim de cada matéria.",
     "now": "agora",
     "minutesAgo": "há {n} min",
     "hoursAgo": "há {n} h",
@@ -689,7 +689,7 @@
     "quizText": "Teste seus conhecimentos sobre grupos K-Pop",
     "clear": "Limpar",
     "metaTitle": "Grupos K-Pop",
-    "metaDescription": "Conheça todos os grupos K-Pop — integrantes, discografia, curiosidades e mais, em português.",
+    "metaDescription": "Grupos de K-Pop com integrantes, data de estreia, discografia e curiosidades. Fichas em português, com o perfil de cada artista.",
     "schemaDescription": "Grupos e bandas K-Pop — girl groups, boy groups e mais.",
     "schemaName": "Grupos K-Pop"
   },
@@ -752,7 +752,7 @@
     "schemaName": "Artistas K-Pop & K-Drama",
     "schemaDescription": "Perfis de artistas de K-Pop e K-Drama — cantores, atores, idols e mais.",
     "metaTitle": "Artistas K-Pop",
-    "metaDescription": "Perfis completos de artistas K-Pop — cantores, atores, idols e mais, tudo em português.",
+    "metaDescription": "Perfis de artistas coreanos: idols, cantores e atores, com idade, grupo, filmografia e carreira. Tudo em português.",
     "today": "Hoje",
     "yearsOld": "{n} anos"
   },

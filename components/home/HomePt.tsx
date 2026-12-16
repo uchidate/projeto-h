@@ -30,7 +30,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
     return {
         title: { absolute: `${SITE_NAME} — K-Pop, K-Drama e Cultura Coreana` },
-        description: 'Dramas, filmes, artistas e grupos coreanos — tudo em português. O seu portal Hallyu no Brasil.',
+        description: 'Dramas, filmes, artistas e grupos coreanos em português: fichas com elenco e integrantes, notícias e guias. O portal Hallyu do Brasil.',
         alternates: {
             canonical: SITE_URL,
             ...(comConteudo.length > 0 ? {
