@@ -378,6 +378,19 @@
       "movie": "韓国映画",
       "variety": "韓国バラエティ番組",
       "drama": "韓国ドラマ"
+    },
+    "seo": {
+      "titleFull": "{title}（{year}）：配信先・キャスト・あらすじ",
+      "titleMid": "{title}（{year}）：配信先とキャスト",
+      "titleShort": "{title}（{year}）：配信先",
+      "descBase": "{title}（{year}）：{type}{episodes}。",
+      "descEpisodes": "、全{count}話",
+      "descBr": " ブラジルでの配信先：{platforms}。",
+      "descNoBr": " ブラジルでの配信は未確認。",
+      "descCast": " キャスト：{names}。",
+      "watchBr": "ブラジルでは、JustWatchによると{title}は{platforms}で視聴できます。配信状況は変わるため、各サービスでご確認ください。",
+      "watchNoBr": "JustWatchによると、{title}のブラジルでの配信は確認されていません。変更があればこのページを更新します。",
+      "watchCatalog": "{title}は__SITE__で{platforms}に関連付けられています。配信状況は国によって異なります。ブラジルが対象か各サービスでご確認ください。"
     }
   },
   "switcher": {

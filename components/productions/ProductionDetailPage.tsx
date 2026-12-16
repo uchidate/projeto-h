@@ -12,6 +12,7 @@ import { ReadingBar } from '@/components/ui/ReadingBar'
 
 import type { ArchiveHub } from '@/lib/guias/types'
 import { type EntityFAQItem } from '@/components/seo/EntityFAQ'
+import { respostaOndeAssistir, usaPadraoOndeAssistir } from '@/lib/seo/productionOndeAssistir'
 import type { Episodio } from '@/lib/tmdb/episodios'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { MotivoPrateleira } from '@/lib/wordpress/prateleira-obra'
@@ -50,6 +51,18 @@ function ProductionDetailPageConteudo({ production, cast = [], related = [], rel
         { href: '#artigos', label: t('production.nav.articles'), visible: relatedPosts.length > 0 },
         { href: '#faq', label: t('production.nav.faq'), visible: true },
     ].filter(l => l.visible)
+    // Experimento "onde assistir": a pergunta literal, com resposta para o Brasil (JustWatch) e sem prometer o que não está confirmado.
+    const respostaBr = usaPadraoOndeAssistir(production.slug)
+        ? respostaOndeAssistir(title, disponibilidade?.brasil, platforms.map(platform => platform.name), (key, vars) => tEntity(`production.seo.${key}` as Parameters<typeof tEntity>[0], vars))
+        : null
+    const watchItem = respostaBr
+        ? { question: t('production.faq.watchQ', { title }), answer: respostaBr }
+        : primaryPlatform
+            ? {
+                question: t('production.faq.watchQ', { title }),
+                answer: t('production.faq.watchA', { title, platforms: platforms.map(platform => platform.name).join(', ') }),
+            }
+            : null
     const faqItems = [
         {
             question: t('production.faq.aboutQ', { title }),
@@ -61,12 +74,7 @@ function ProductionDetailPageConteudo({ production, cast = [], related = [], rel
                 answer: t('production.faq.releaseA', { title, release: releaseLabel }),
             }
             : null,
-        primaryPlatform
-            ? {
-                question: t('production.faq.watchQ', { title }),
-                answer: t('production.faq.watchA', { title, platforms: platforms.map(platform => platform.name).join(', ') }),
-            }
-            : null,
+        watchItem,
         genres.length > 0
             ? {
                 question: t('production.faq.genreQ', { title }),

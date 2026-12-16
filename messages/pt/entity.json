@@ -378,6 +378,19 @@
       "movie": "Filme coreano",
       "variety": "Variety show coreano",
       "drama": "Dorama coreano"
+    },
+    "seo": {
+      "titleFull": "{title} ({year}): onde assistir, elenco e sinopse",
+      "titleMid": "{title} ({year}): onde assistir e elenco",
+      "titleShort": "{title} ({year}): onde assistir",
+      "descBase": "{title} ({year}): {type}{episodes}.",
+      "descEpisodes": ", {count, plural, one {# episódio} other {# episódios}}",
+      "descBr": " Onde assistir no Brasil: {platforms}.",
+      "descNoBr": " Sem streaming confirmado no Brasil.",
+      "descCast": " Elenco: {names}.",
+      "watchBr": "No Brasil, {title} está disponível em {platforms}, segundo o JustWatch. O catálogo dos serviços muda; confira na plataforma.",
+      "watchNoBr": "Não há streaming confirmado de {title} no Brasil, segundo o JustWatch. Se isso mudar, esta ficha é atualizada.",
+      "watchCatalog": "{title} aparece relacionado a {platforms} no __SITE__. A disponibilidade varia por país: confira se o catálogo da plataforma inclui o Brasil."
     }
   },
   "switcher": {
