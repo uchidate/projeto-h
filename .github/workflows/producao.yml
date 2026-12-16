@@ -530,6 +530,11 @@ jobs:
         with:
           node-version-file: .nvmrc
 
+      # Leve (só HTTP, ~15 s) e antes do navegador: status, noindex, canonical e hreflang de uma amostra do
+      # sitemap, saltos dos endereços antigos em português e robots/sitemap/home. Falha rápido e barato.
+      - name: SEO pós-deploy (HTTP)
+        run: node scripts/confere-seo-deploy.mjs ${{ vars.SITE_URL }}
+
       - name: Playwright
         uses: ./.github/actions/playwright-enxuto
 
