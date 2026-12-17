@@ -1,4 +1,5 @@
 import { getMapaDeGuias } from '@/lib/guias/i18n'
+import { fichasDoGuia } from '@/lib/guias/fichas-do-guia'
 import { urlPublica } from '@/lib/i18n/url-publica'
 import { destinoEmPt } from '@/lib/i18n/endereco-pt.mjs'
 import { listarEspeciais } from '@/lib/movimento/receitas'
@@ -211,16 +212,39 @@ export function alternatesDaPaginaFixa(path: string): Record<string, string> | u
     return undefined
 }
 
+/** Filtra por um teste assíncrono, no máximo `limite` ao mesmo tempo (o WordPress não aguenta rajada: ver build-derruba-wp). */
+async function filtrarEmLotes<T>(itens: T[], limite: number, passa: (item: T) => Promise<boolean>): Promise<T[]> {
+    const resultado: T[] = []
+    for (let i = 0; i < itens.length; i += limite) {
+        const lote = itens.slice(i, i + limite)
+        const ok = await Promise.all(lote.map(passa))
+        lote.forEach((item, j) => { if (ok[j]) resultado.push(item) })
+    }
+    return resultado
+}
+
 async function fetchPages(): Promise<SitemapEntry[]> {
     const [guias, especiais] = await Promise.all([getMapaDeGuias(), listarEspeciais()])
     const hubs = guias.hubs
     // Só guia com tradução em dia: a desatualizada mostra o português e fica fora do índice.
-    const guiasTraduzidos = localizedSitemapLocales().flatMap((locale) =>
-        guias.traduzidos(locale).map((slugPt) => ({
-            loc: `${SITE_URL}${href('guide', { slug: guias.slugPublico(slugPt, locale)! }, locale)}`,
-            alternates: guias.alternativas(slugPt),
-        })),
+    const candidatos = localizedSitemapLocales().flatMap((locale) =>
+        guias.traduzidos(locale).map((slugPt) => ({ slugPt, locale })),
     )
+    // E com ao menos uma ficha traduzida: sem ela a página é noindex (components/guias/LocalizedGuide.tsx) e não pode estar no sitemap.
+    const indexaveis = await filtrarEmLotes(candidatos, 4, async ({ slugPt, locale }) => {
+        const original = hubs.find((h) => h.slug === slugPt)
+        const hub = original && guias.localizar(original, locale)
+        if (!hub) return false
+        try {
+            return (await fichasDoGuia(hub, locale)).produtos.length > 0
+        } catch {
+            return true // sem resposta do WordPress, mantém: tirar do sitemap por falha seria pior que listar
+        }
+    })
+    const guiasTraduzidos = indexaveis.map(({ slugPt, locale }) => ({
+        loc: `${SITE_URL}${href('guide', { slug: guias.slugPublico(slugPt, locale)! }, locale)}`,
+        alternates: guias.alternativas(slugPt),
+    }))
     return [
         ...STATIC_PAGES.map((path) => {
             const alternates = path === 'guias' ? guias.alternativasDoIndice() : alternatesDaPaginaFixa(path)

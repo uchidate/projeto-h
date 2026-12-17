@@ -5,11 +5,9 @@ import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
 import { SITE_URL } from '@/lib/constants/site'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
-import { hasLocale, localizeEntity } from '@/lib/i18n/entity-translation'
 import { href } from '@/lib/i18n/routes'
-import { getHubItems } from '@/lib/guias/hub-items'
+import { fichasDoGuia } from '@/lib/guias/fichas-do-guia'
 import { getMapaDeGuias } from '@/lib/guias/i18n'
-import type { WPArtist, WPGroup, WPProduction } from '@/lib/wordpress/types'
 import { EntityGrid } from '@/components/features/LocalizedCatalog'
 
 /**
@@ -17,9 +15,6 @@ import { EntityGrid } from '@/components/features/LocalizedCatalog'
  * as fichas com página traduzida (`oc_locale`), com o mesmo filtro do guia em português. Tradução desatualizada mostra o
  * texto em português, fora do índice.
  */
-const POR_GUIA = 48
-
-const TIPO_DA_FICHA = { productions: 'production', artists: 'artist', groups: 'group' } as const
 const ROTA_DA_LISTAGEM = { productions: 'productions', artists: 'artists', groups: 'groups' } as const
 
 const caminhoPt = (slugPt: string) => `/pt/guias/${slugPt}`
@@ -30,11 +25,8 @@ async function carregar(slugPublico: string, locale: Locale) {
     const original = slugPt ? mapa.hubs.find((h) => h.slug === slugPt) : undefined
     const hub = original && mapa.localizar(original, locale)
     if (!slugPt || !hub) return null
-    const r = await getHubItems(hub, { locale, perPage: POR_GUIA })
-    const tipo = TIPO_DA_FICHA[r.kind]
-    const produtos = (r.items as Array<WPArtist | WPGroup | WPProduction>).filter((p) => hasLocale(p, locale)).map((p) => localizeEntity(p, locale, tipo))
-    const total = r.total
-    return { slugPt, hub, produtos, total, kind: r.kind, alternativas: mapa.alternativas(slugPt) }
+    const { produtos, total, kind } = await fichasDoGuia(hub, locale)
+    return { slugPt, hub, produtos, total, kind, alternativas: mapa.alternativas(slugPt) }
 }
 
 export async function buildLocalizedGuideMetadata(slugPublico: string, locale: Locale): Promise<Metadata> {

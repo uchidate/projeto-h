@@ -22,8 +22,11 @@ vi.mock('@/lib/guias/i18n', () => ({
         slugPublico: () => 'k-drama-guide',
         alternativas: () => ({ 'pt-BR': 'https://exemplo/guias/kdrama' }),
         alternativasDoIndice: () => undefined,
+        localizar: (hub: { slug: string }) => hub,
     }),
 }))
+const fichas = vi.hoisted(() => ({ resposta: (): Promise<{ produtos: unknown[] }> => Promise.resolve({ produtos: [{}] }) }))
+vi.mock('@/lib/guias/fichas-do-guia', () => ({ fichasDoGuia: () => fichas.resposta() }))
 vi.mock('@/lib/wordpress/fandoms', () => ({ getAllFandoms: async () => [] }))
 
 import { SITE_URL } from '@/lib/constants/site'
@@ -80,6 +83,20 @@ describe('páginas fixas', () => {
         expect(locs).toContain(`${SITE_URL}/pt/guias/kdrama`)
         expect(locs.some((l) => l.startsWith(`${SITE_URL}/en/`) && l.endsWith('k-drama-guide'))).toBe(true)
         expect(entradas.find((e) => e.loc === `${SITE_URL}/pt/guias`)?.alternates).toBeUndefined()
+    })
+
+    const guiaEn = (entradas: Array<{ loc: string }>) => entradas.some((e) => e.loc.startsWith(`${SITE_URL}/en/`) && e.loc.endsWith('k-drama-guide'))
+
+    it('guia traduzido sem nenhuma ficha traduzida fica fora (a página é noindex)', async () => {
+        fichas.resposta = () => Promise.resolve({ produtos: [] })
+        expect(guiaEn(await getSitemapEntries('pages'))).toBe(false)
+        fichas.resposta = () => Promise.resolve({ produtos: [{}] })
+    })
+
+    it('se o WordPress falhar na checagem, o guia fica no sitemap em vez de sumir', async () => {
+        fichas.resposta = () => Promise.reject(new Error('wp fora'))
+        expect(guiaEn(await getSitemapEntries('pages'))).toBe(true)
+        fichas.resposta = () => Promise.resolve({ produtos: [{}] })
     })
 })
 
