@@ -555,9 +555,17 @@ jobs:
         continue-on-error: true
         env:
           SHA: ${{ github.sha }}
+          ANTERIOR: ${{ github.event.before }}
           URL_EXECUCAO: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
-          printf 'Commit %s\nO deploy terminou, mas a fumaça encontrou uma regressão.\nAbra a execução para ver o passo que falhou.\n' "${SHA:0:9}" \
+          # Com o commit anterior (push na main), o aviso já traz o comando de reversão: a imagem anterior segue no disco
+          # e voltar leva segundos. Sem ele (disparo manual), cai no `reverter.sh` sem argumento, que lista o que dá para promover.
+          if [[ "${ANTERIOR:-}" =~ ^[0-9a-f]{40}$ && "${ANTERIOR}" != "0000000000000000000000000000000000000000" ]]; then
+            VOLTAR="Para voltar (segundos): bash scripts/reverter.sh ${ANTERIOR:0:9}"
+          else
+            VOLTAR="Para voltar: bash scripts/reverter.sh (lista o que dá para promover)"
+          fi
+          printf 'Commit %s\nO deploy terminou, mas a fumaça encontrou uma regressão.\n%s\nAbra a execução para ver o passo que falhou.\n' "${SHA:0:9}" "$VOLTAR" \
             | ssh oc "/usr/local/bin/ntfy-envia.sh infra 'Fumaça de produção FALHOU' urgent 'rotating_light,x' 'view, Abrir execução, ${URL_EXECUCAO}'"
 
   # Versão e release (semantic-release): cria a tag vX.Y.Z, a release no GitHub e comenta
