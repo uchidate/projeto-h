@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { linksDePaginacao, paginaDe, paginaInvalida, robotsDaListagem, urlDaListagem } from './index'
+import { buscaFundaDemais, PAGINAS_MAX_BUSCA, linksDePaginacao, paginaDe, paginaInvalida, robotsDaListagem, urlDaListagem } from './index'
 
 const ORIGEM = 'https://exemplo.test'
 
@@ -60,5 +60,15 @@ describe('robotsDaListagem', () => {
     it('noindex só quando pedido', () => {
         expect(robotsDaListagem(true)).toEqual({ robots: { index: false, follow: true } })
         expect(robotsDaListagem(false)).toEqual({})
+    })
+})
+
+
+describe('buscaFundaDemais', () => {
+    it('só a busca por texto tem limite de profundidade', () => {
+        expect(buscaFundaDemais('round 6', PAGINAS_MAX_BUSCA)).toBe(false)
+        expect(buscaFundaDemais('round 6', PAGINAS_MAX_BUSCA + 1)).toBe(true)
+        expect(buscaFundaDemais(undefined, 50)).toBe(false)
+        expect(buscaFundaDemais('', 50)).toBe(false)
     })
 })

@@ -90,3 +90,13 @@ export async function metadataDeListagem(opts: {
         twitter: baseTwitter(),
     }
 }
+
+/**
+ * Busca por texto vira `LIKE '%termo%'` no MySQL (varre os posts inteiros, 1 a 9 s). Ninguém lê
+ * a página 17 de uma busca; quem pede é rastreador. A partir daqui a URL responde 404 sem tocar no WP.
+ */
+export const PAGINAS_MAX_BUSCA = 5
+
+export function buscaFundaDemais(search: string | undefined, page: number): boolean {
+    return Boolean(search) && page > PAGINAS_MAX_BUSCA
+}

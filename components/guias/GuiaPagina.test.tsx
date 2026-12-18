@@ -242,18 +242,18 @@ describe('GuiaPagina: posts do blog', () => {
     it('guia de um artista busca posts que o citam', async () => {
         configurar(guia({}, { artistSlug: 'iu' }), { kind: 'artists', items: [artista(1, 'iu')], total: 1 })
         await montar()
-        expect(getPosts).toHaveBeenCalledWith({ mentionsType: 'artist', mentionsSlug: 'iu', perPage: 3, includeContent: false })
+        expect(getPosts).toHaveBeenCalledWith({ mentionsType: 'artist', mentionsSlug: 'iu', perPage: 3, includeContent: false, revalidate: 21600 })
     })
 
     it('guia de integrantes busca posts do grupo', async () => {
         configurar(guia({}, { groupSlug: 'twice' }))
         await montar()
-        expect(getPosts).toHaveBeenCalledWith({ mentionsType: 'group', mentionsSlug: 'twice', perPage: 3, includeContent: false })
+        expect(getPosts).toHaveBeenCalledWith({ mentionsType: 'group', mentionsSlug: 'twice', perPage: 3, includeContent: false, revalidate: 21600 })
     })
 
     it('demais guias buscam pela primeira palavra-chave', async () => {
         await montar()
-        expect(getPosts).toHaveBeenCalledWith({ search: 'artistas coreanos', perPage: 3, includeContent: false })
+        expect(getPosts).toHaveBeenCalledWith({ search: 'artistas coreanos', perPage: 3, includeContent: false, revalidate: 21600 })
     })
 })
 
