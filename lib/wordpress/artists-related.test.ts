@@ -42,6 +42,20 @@ describe('getRelatedArtists', () => {
         expect(result.map(a => a.id)).toEqual([1])
     })
 
+    it('a URL não leva o id da ficha (cache compartilhado por agência e por papel) e a própria ficha sai da lista', async () => {
+        const urls: string[] = []
+        fetchMock.mockImplementation(async (url: string) => {
+            urls.push(url)
+            return { ok: true, json: async () => [artist(7, 'propria'), artist(1, 'a'), artist(2, 'b'), artist(3, 'c')] }
+        })
+        const r1 = await getRelatedArtists(7, 42)
+        const r2 = await getRelatedArtists(8, 42)
+        expect(urls.every(u => !u.includes('exclude='))).toBe(true)
+        expect(urls[0]).toBe(urls[1])
+        expect(r1.map(a => a.id)).toEqual([1, 2, 3])
+        expect(r2.map(a => a.id)).toEqual([7, 1, 2, 3])
+    })
+
     it('retorna array vazio (não lança) em caso de erro de rede', async () => {
         fetchMock.mockRejectedValue(new Error('network error'))
         expect(await getRelatedArtists(0, 42)).toEqual([])
