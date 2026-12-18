@@ -156,3 +156,19 @@ describe('getPostSlugById (link curto /i/{id})', () => {
         await expect(getPostSlugById(35235)).rejects.toBeInstanceOf(WordPressIndisponivelError)
     })
 })
+
+describe('getPosts: revalidate', () => {
+    it('aceita revalidate maior para a ficha e usa 300 por padrão', async () => {
+        const { getPosts } = await import('./posts')
+        const chamadas: number[] = []
+        const cliente = await import('./client')
+        const espia = vi.spyOn(cliente, 'wpFetchWithTotal').mockImplementation(async (_u: string, o?: { revalidate?: number | false }) => {
+            chamadas.push(Number(o?.revalidate))
+            return { items: [], total: 0, totalPages: 0 } as never
+        })
+        await getPosts({ perPage: 1 })
+        await getPosts({ perPage: 1, revalidate: 21600 })
+        espia.mockRestore()
+        expect(chamadas).toEqual([300, 21600])
+    })
+})

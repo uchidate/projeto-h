@@ -117,7 +117,7 @@ export async function ArtistRoute({ slug, locale }: { slug: string; locale: Loca
     const [productionsRaw, groups, { items: relatedPosts }, agency, wpReleases, categories, shopProducts] = await Promise.all([
         getProductionsByArtist(slug),
         groupIds.length > 0 ? getGroupsByIds(groupIds) : getGroupsByMemberId(artist.id),
-        getPosts({ mentionsType: 'artist', mentionsSlug: slug, perPage: 4, orderby: 'date', includeContent: false }),
+        getPosts({ mentionsType: 'artist', mentionsSlug: slug, perPage: 4, orderby: 'date', includeContent: false, revalidate: 21600 }),
         artist.acf?.agency ? getAgencyById(artist.acf.agency) : Promise.resolve(null),
         getMusicReleases({ artistId: artist.id }),
         getCategories(),
