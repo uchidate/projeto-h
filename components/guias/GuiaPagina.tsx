@@ -50,6 +50,12 @@ export async function buildGuiaMetadata({ params }: { params: Promise<{ slug: st
 }
 
 /** Palavras genéricas ficam fora da busca da vitrine: "doramas" e "coreanos" casariam caneca e macarrão em qualquer guia de produção. */
+/**
+ * Matérias do guia: o `getPosts` padrão guarda 5 min, e o Next usa o MENOR `revalidate` da página, então o guia
+ * (que declara 1 h) refazia a busca por texto no MySQL a cada 5 min (1 a 9 s, varre os posts). Publicar post expurga a tag `posts`.
+ */
+const REVALIDAR_MATERIAS = 21600
+
 const PALAVRAS_GENERICAS = /\b(doramas?|k-?dramas?|kdramas?|coreanas?|coreanos?|filmes?|series?|séries?|guia|artistas?|grupos?|kpop|k-pop|melhores|famosos?|famosas?)\b/gi
 
 /** Um de cada lista por vez (o grupo e cada integrante aparecem cedo), sem repetir produto, no máximo 6. */
@@ -81,10 +87,10 @@ export async function GuiaPagina({ slug, sp }: { slug: string; sp: SearchParamsG
         getAllHubs(),
         getHubItems(hub, { page, genre, platform, network, type, year }),
         hub.filter.artistSlug
-            ? getPosts({ mentionsType: 'artist', mentionsSlug: hub.filter.artistSlug, perPage: 3, includeContent: false })
+            ? getPosts({ mentionsType: 'artist', mentionsSlug: hub.filter.artistSlug, perPage: 3, includeContent: false, revalidate: REVALIDAR_MATERIAS })
             : grupoSlug
-                ? getPosts({ mentionsType: 'group', mentionsSlug: grupoSlug, perPage: 3, includeContent: false })
-                : getPosts({ search: hub.keywords[0], perPage: 3, includeContent: false }),
+                ? getPosts({ mentionsType: 'group', mentionsSlug: grupoSlug, perPage: 3, includeContent: false, revalidate: REVALIDAR_MATERIAS })
+                : getPosts({ search: hub.keywords[0], perPage: 3, includeContent: false, revalidate: REVALIDAR_MATERIAS }),
         getProductionGenres(),
         grupoSlug ? getGroups({ slug: grupoSlug, perPage: 1 }).then(r => r.items[0]).catch(() => undefined) : Promise.resolve(undefined),
     ])

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { hreflangDe, idiomasComConteudo } from '@/lib/i18n/alternates'
-import { linksDePaginacao, paginaDe, paginaInvalida, robotsDaListagem, urlDaListagem } from '@/lib/listagem'
+import { buscaFundaDemais, linksDePaginacao, paginaDe, paginaInvalida, robotsDaListagem, urlDaListagem } from '@/lib/listagem'
 import { notFound } from 'next/navigation'
 import type { WPPost } from '@/lib/wordpress/types'
 import { getPosts, getCategories, getSidebarPosts } from '@/lib/wordpress/posts'
@@ -65,7 +65,8 @@ function consultaDaLista(sp: Recorte & { tipo?: string }, idsGuias: number[]) {
     if (semFiltro && sp.tipo === 'guias') return { tipo: 'guias' as const, extra: { categoryIds: idsGuias } }
     if (semFiltro) return { tipo: undefined, extra: { categoriesExclude: idsGuias } }
     // Busca por texto: por data, "Round 6" trazia um protetor solar em primeiro; a relevância põe o guia da série à frente.
-    return { tipo: undefined, extra: sp.search ? { orderby: 'relevance' as const } : {} }
+    // A busca por texto varre os posts inteiros no MySQL; 1 h de cache (a publicação expurga a tag `posts`).
+    return { tipo: undefined, extra: sp.search ? { orderby: 'relevance' as const, revalidate: 3600 } : {} }
 }
 
 function buildBlogUrl(siteUrl: string, page: number, opts: { category?: string; tag?: string }, locale: Locale = DEFAULT_LOCALE) {
@@ -76,6 +77,7 @@ export async function metadataBlogListagem({ searchParams, locale = DEFAULT_LOCA
     const sp = await searchParams
     const page = paginaDe(sp.page)
     const lang = locale === DEFAULT_LOCALE ? undefined : locale
+    if (buscaFundaDemais(sp.search, page)) notFound()
     const t = await getTranslations({ locale, namespace: 'client.blogLista' })
     const canonical = buildBlogUrl(SITE_URL, page, sp, locale)
     const idsGuias = idsGuiaDeCompra(await getCategories())
@@ -117,6 +119,7 @@ export async function BlogListagem({ searchParams, locale = DEFAULT_LOCALE }: { 
     const page = paginaDe(sp.page)
     const emPt = locale === DEFAULT_LOCALE
     const lang = emPt ? undefined : locale
+    if (buscaFundaDemais(sp.search, page)) notFound()
 
     const semFiltro = semRecorte(sp)
     // Ordem por leitura usa o campo `views`, que só o original em português acumula.

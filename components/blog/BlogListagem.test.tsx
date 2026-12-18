@@ -112,6 +112,14 @@ describe('BlogListagem — consulta da lista', () => {
         expect(getPosts).toHaveBeenCalledWith(expect.objectContaining({ search: 'round 6', orderby: 'relevance' }))
     })
 
+    it('busca guarda 1 h no cache e não passa de 5 páginas (404 sem tocar no WP)', async () => {
+        await propsDa({ search: 'round 6' })
+        expect(getPosts).toHaveBeenCalledWith(expect.objectContaining({ search: 'round 6', revalidate: 3600 }))
+        getPosts.mockClear()
+        await expect(propsDa({ search: 'round 6', page: '6' })).rejects.toThrow('NEXT_NOT_FOUND')
+        expect(getPosts).not.toHaveBeenCalled()
+    })
+
     it('só a lista sem filtro carrega a base do acervo (8 páginas de 100 no máximo)', async () => {
         getPosts.mockImplementation(async (o) => (o.perPage === 100 ? resultado(posts(2), 12) : resultado(posts(3))))
         await propsDa()
