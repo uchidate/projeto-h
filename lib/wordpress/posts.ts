@@ -30,6 +30,11 @@ export type PostsQuery = {
     includeContent?: boolean
     /** Idioma dos posts (D5-a). Sem valor, o WP devolve só português: traduções nunca vazam em listagem. */
     lang?: string
+    /**
+     * Segundos de cache. O Next usa o MENOR `revalidate` entre as chamadas de uma página: com 300 aqui, a ficha (que declara 6 h)
+     * voltava a renderizar a cada 5 min. Ficha passa 21600; a publicação de post expurga a tag `posts`, então não fica velho.
+     */
+    revalidate?: number
 }
 
 export async function getPosts(query: PostsQuery = {}) {
@@ -61,7 +66,7 @@ export async function getPosts(query: PostsQuery = {}) {
         if (tags[0]) params.tags = tags[0].id
     }
     return wpFetchWithTotal<WPPost>(`/wp/v2/posts${buildParams(params)}`, {
-        revalidate: 300, tags: [WP_CACHE_TAGS.posts],
+        revalidate: query.revalidate ?? 300, tags: [WP_CACHE_TAGS.posts],
     })
 }
 

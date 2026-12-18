@@ -153,7 +153,7 @@ export async function ProductionRoute({ slug, locale }: { slug: string; locale: 
             castSlugs,
             genres: [],
         }),
-        getPostsCitando(productionTitle, { perPage: 4, orderby: 'date', includeContent: false }),
+        getPostsCitando(productionTitle, { perPage: 4, orderby: 'date', includeContent: false, revalidate: 21600 }),
         getCategories(),
         getProductionGenres(),
         getFoodsFeaturedInProduction(production.id),

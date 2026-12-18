@@ -96,7 +96,7 @@ export async function GroupRoute({ slug, locale }: { slug: string; locale: Local
 
     const [members, { items: relatedPosts }, relatedGroups, wpReleases, shopProducts] = await Promise.all([
         getArtistsByIds(memberIds),
-        getPosts({ mentionsType: 'group', mentionsSlug: slug, perPage: 6, orderby: 'date', includeContent: false }),
+        getPosts({ mentionsType: 'group', mentionsSlug: slug, perPage: 6, orderby: 'date', includeContent: false, revalidate: 21600 }),
         getRelatedGroups(group.id, group.acf?.agency ?? undefined),
         getMusicReleases({ groupId: group.id }),
         getStoreProductsByGroupId(group.id),
