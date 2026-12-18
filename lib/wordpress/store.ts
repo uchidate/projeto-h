@@ -138,7 +138,9 @@ export async function getStoreProductsDaLoja(): Promise<StoreProduct[]> {
     // Toda rota que ordena prateleira lê os produtos antes; aqui o ranking remoto já fica em memória
     // para o ordenarPrateleira (síncrono) usar. Não lança: falha mantém o ranking anterior ou o arquivo.
     await garantirRankingRemoto()
-    const opts = { revalidate: 300, tags: [WP_CACHE_TAGS.storeProducts] }
+    // 1 h (era 5 min): a vitrine entra em toda ficha (artista, grupo, produção) e o Next usa o MENOR revalidate da página,
+    // então estes 300 s derrubavam o cache de 6 h das fichas para 5 min. Mudança de produto e de preço revalida pela tag storeProducts.
+    const opts = { revalidate: 3600, tags: [WP_CACHE_TAGS.storeProducts] }
     const first = await wpFetchWithTotal<StoreProduct>(
         '/wp/v2/store_products?per_page=100&page=1&orderby=id&order=asc&status=publish',
         opts,
