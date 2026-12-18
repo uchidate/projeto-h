@@ -69,12 +69,21 @@ export const AD_LAYOUT_POLICIES: Record<AdLayout, AdLayoutPolicy> = {
         wrapperClassName: 'my-8',
         fullWidthResponsive: false,
     },
-    // Faixa logo abaixo da navbar (home e listagens). Formato padrão de portal:
-    // 728x90 / 970x90, com a reserva de 100px do `horizontal`. O `leaderboard`
-    // em `auto` reservava 250px e o Google podia servir 970x250, o que empurrava
-    // o conteúdo da página para baixo logo na primeira dobra.
+    // Faixa logo abaixo da navbar (home e listagens). Era `horizontal` (728x90 / 970x90, reserva de
+    // 100px) para o Google não servir 970x250 e empurrar o conteúdo da primeira dobra.
+    //
+    // Medido no Umami em 2026-11-20..12-18 (28 dias): as faixas `topo` preencheram 19% em
+    // `groups_leaderboard` (5 de 26 desfechos), 33% em `artists_apos_destaque` e 17% a 50% nas de
+    // produção e agência, contra 62% a 86% das posições `auto` da mesma página. É o mesmo efeito já
+    // medido no `leaderboard` (6,4% contra 50% em 2026-09): formato fixo restringe o leilão.
+    // A exceção era a faixa da home (80% em 20 pedidos).
+    //
+    // Voltou a `auto`. A reserva acompanha o formato (`.ad-reserve-auto`: 250px, ou até 400px no
+    // celular), então a faixa nasce com a altura do criativo típico e o Google só desloca a página se
+    // servir algo maior que a reserva. `fullWidthResponsive` segue desligado, que é o que impede o
+    // Google de trocar a unidade por uma de tela inteira.
     topo: {
-        format: 'horizontal',
+        format: 'auto',
         eager: false,
         containerClassName: 'w-full min-w-0 min-h-[100px]',
         maxWidthPx: 970,
