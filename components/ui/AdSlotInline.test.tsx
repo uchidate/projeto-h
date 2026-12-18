@@ -98,13 +98,13 @@ describe('AdSlotInline', () => {
     // O formato voltou a ser `auto` porque `horizontal` preenchia 6,4% contra
     // 50% do `article_body` na mesma página. O teste passa a travar a proteção
     // onde ela de fato mora, em vez de travar junto um efeito colateral caro.
-    it('faixa do topo usa formato horizontal (728x90/970x90) e wrapper compacto', () => {
+    it('faixa do topo usa formato auto (como o leaderboard) e wrapper compacto', () => {
         const { container } = render(
             <AdsProvider settings={settings()}><AdSlotInline slot="inline" layout="topo" analyticsPlacement="test_topo" /></AdsProvider>,
         )
         const aside = screen.getByRole('complementary')
         expect(aside).toHaveClass('my-4')
-        expect(container.querySelector('[data-ad-container]') ?? container.querySelector('.ad-reserve')).toHaveClass('ad-reserve-horizontal')
+        expect(container.querySelector('[data-ad-container]') ?? container.querySelector('.ad-reserve')).toHaveClass('ad-reserve-auto')
     })
 
     it('mantém full-width-responsive desligado no leaderboard, sem prender o formato', () => {
