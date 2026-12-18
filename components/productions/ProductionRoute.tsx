@@ -153,7 +153,8 @@ export async function ProductionRoute({ slug, locale }: { slug: string; locale: 
             castSlugs,
             genres: [],
         }),
-        getPostsCitando(productionTitle, { perPage: 4, orderby: 'date', includeContent: false, revalidate: 21600 }),
+        // Título em português: é o que o índice de menções guarda (na ficha traduzida `productionTitle` cairia na busca por texto).
+        getPostsCitando(stripHtml(sourceProduction.title.rendered), { perPage: 4, orderby: 'date', includeContent: false, revalidate: 21600 }),
         getCategories(),
         getProductionGenres(),
         getFoodsFeaturedInProduction(production.id),

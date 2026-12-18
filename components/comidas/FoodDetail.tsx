@@ -98,10 +98,12 @@ export default async function FoodPage({ params }: { params: Params }) {
     const spicy = acf.spicy_level ?? 0
     const foodUrl = `${SITE_URL}${href('food', { slug }, locale)}`
 
+    // O índice de menções guarda o título em português: na ficha traduzida, `name` é o título traduzido e cairia na busca por texto (LIKE) a cada página.
+    const nomeNoAcervo = stripHtml(sourceFood.title.rendered)
     const [vitrine, posts, mentions] = await Promise.all([
         getVitrineVinculada(acf.linked_products, [name, ...(acf.main_ingredients ?? [])], `comida:${slug}`, { temas: ['culinaria'] }),
-        getPostsQueCitam(name),
-        getMencoesNoAcervo(name, 3, { excluirCpt: 'food', excluirSlug: slug }),
+        getPostsQueCitam(nomeNoAcervo),
+        getMencoesNoAcervo(nomeNoAcervo, 3, { excluirCpt: 'food', excluirSlug: slug }),
     ])
 
     const [relatedFoods, dramasInFood, naLojaMatcher] = await Promise.all([

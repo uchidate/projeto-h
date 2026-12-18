@@ -86,7 +86,7 @@ export async function carregarAgencia(slug: string, locale: Locale = DEFAULT_LOC
     const [artistsResult, groupsResult, postsResult] = await Promise.allSettled([
         getArtists({ perPage: 100, orderby: 'date', order: 'desc', ...networkQuery }),
         getGroups({ perPage: 100, orderby: 'date', order: 'desc', ...networkQuery }),
-        getPostsCitando(name, { perPage: 4, orderby: 'date', order: 'desc', includeContent: false }),
+        getPostsCitando(stripHtml(sourceAgency.title.rendered), { perPage: 4, orderby: 'date', order: 'desc', includeContent: false }),
     ])
 
     const rawArtists = artistsResult.status === 'fulfilled' ? artistsResult.value.items : []

@@ -117,10 +117,12 @@ export default async function CompanyPage({ params }: { params: Params }) {
     const indEmoji = emojiDoSetor(acf.industry)
     const companyUrl = `${SITE_URL}${href('company', { slug }, locale)}`
 
+    // O índice de menções guarda o título em português: na ficha traduzida, `name` é o título traduzido e cairia na busca por texto (LIKE) a cada página.
+    const nomeNoAcervo = stripHtml(sourceCompany.title.rendered)
     const [vitrine, posts, mentions] = await Promise.all([
         getVitrineVinculada(acf.linked_products, [name, ...(acf.global_brands ?? []), ...(acf.famous_products ?? [])], `empresa:${slug}`),
-        getPostsQueCitam(name),
-        getMencoesNoAcervo(name, 3, { excluirCpt: 'company', excluirSlug: slug }),
+        getPostsQueCitam(nomeNoAcervo),
+        getMencoesNoAcervo(nomeNoAcervo, 3, { excluirCpt: 'company', excluirSlug: slug }),
     ])
 
     const hasOwnChaebolGroup = !!acf.chaebol_group && acf.chaebol_group.trim().toLowerCase() !== name.trim().toLowerCase()
