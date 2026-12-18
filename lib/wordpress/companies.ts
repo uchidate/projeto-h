@@ -46,7 +46,7 @@ export async function getCompanyBySlug(slug: string): Promise<WPCompany | null> 
     // um soluço do WordPress em 404 permanente aos olhos do Google.
     return wpFetchPorSlug<WPCompany>(
         `/wp/v2/company${buildParams({ slug, status: 'publish', _embed: true })}`,
-        { revalidate: 1800, tags: [getWPItemTag('company', slug)] },
+        { revalidate: 21600, tags: [getWPItemTag('company', slug)] },
     )
 }
 
