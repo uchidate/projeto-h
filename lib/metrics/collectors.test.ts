@@ -1,6 +1,7 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { coletarCms, coletarConteudo, coletarBuildInfo, limparEstado } from './collectors'
 import { metricas, reiniciarMetricas } from './registry'
+import { limparSonda } from '@/lib/wordpress/sonda'
 
 function respostaWp(total: string | null, ok = true): Response {
     const headers = new Headers()
@@ -24,19 +25,20 @@ describe('coletarCms', () => {
     beforeEach(() => {
         reiniciarMetricas()
         limparEstado()
+        limparSonda()
         fetchMock = vi.fn()
         vi.stubGlobal('fetch', fetchMock)
     })
     afterEach(() => { vi.unstubAllGlobals() })
 
     it('sonda o WordPress sem baixar o índice inteiro da API', async () => {
-        fetchMock.mockResolvedValue(respostaWp(null, true))
+        fetchMock.mockResolvedValue(Response.json({ slug: 'post' }))
         await coletarCms()
-        expect(fetchMock).toHaveBeenCalledWith(expect.stringMatching(/\?_fields=namespaces$/), expect.anything())
+        expect(fetchMock).toHaveBeenCalledWith(expect.stringMatching(/\/wp\/v2\/types\/post\?_fields=slug$/), expect.anything())
     })
 
     it('marca cms_up=1 quando o WordPress responde', async () => {
-        fetchMock.mockResolvedValue(respostaWp(null, true))
+        fetchMock.mockResolvedValue(Response.json({ slug: 'post' }))
         await coletarCms()
         expect(await valorDe('portal_cms_up')).toBe(1)
     })

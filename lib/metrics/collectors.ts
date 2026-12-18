@@ -17,7 +17,8 @@
  * "o acervo está vazio", que é uma afirmação falsa e alarmante. A ausência da
  * série, somada a `collector_success 0`, diz a verdade: não sabemos agora.
  */
-import { WP_API_URL, WP_SONDA_URL } from '@/lib/wordpress/config'
+import { WP_API_URL } from '@/lib/wordpress/config'
+import { sondarWordPress } from '@/lib/wordpress/sonda'
 import { metricas } from './registry'
 
 /** Tipos de conteúdo do WordPress que compõem o inventário editorial. */
@@ -149,19 +150,8 @@ export async function coletarConteudo(): Promise<void> {
  */
 export async function coletarCms(): Promise<void> {
     const m = metricas()
-    const inicio = Date.now()
-    let ok = false
-    try {
-        const res = await fetch(WP_SONDA_URL, {
-            cache: 'no-store',
-            headers: { Accept: 'application/json' },
-            signal: AbortSignal.timeout(TIMEOUT_SONDAGEM_MS),
-        })
-        ok = res.ok
-    } catch {
-        ok = false
-    }
-    const seg = (Date.now() - inicio) / 1000
+    const { ok, latencyMs } = await sondarWordPress(TIMEOUT_SONDAGEM_MS)
+    const seg = latencyMs / 1000
     m.cmsDuracao.observe({ resultado: ok ? 'sucesso' : 'falha' }, seg)
     m.cmsUp.set(ok ? 1 : 0)
     m.coletorSucesso.set({ coletor: 'cms' }, 1)

@@ -35,11 +35,11 @@ export const WP_API_URL = urlDaApiValida(process.env.WORDPRESS_API_URL)
 /**
  * Endereço para saber se o WordPress responde.
  *
- * O índice completo da API tem 455 KB e era baixado a cada verificação de saúde e a cada coleta de
- * métricas (cerca de 14 vezes por minuto em 2026-11-27). Com `_fields=namespaces` a resposta fica
- * em poucas centenas de bytes e continua provando que a REST API está de pé.
+ * Qualquer variante da raiz `/wp-json` monta o índice completo da API no PHP (1,3 s sem filtro; 3,2 s com
+ * `_fields=namespaces`, que filtra depois de montar). Um recurso pequeno (`/wp/v2/types/post`) prova
+ * a REST API de pé sem isso. Quem sonda usa `sondarWordPress` (lib/wordpress/sonda.ts), que ainda guarda o resultado 30 s.
  */
-export const WP_SONDA_URL = `${WP_API_URL}?_fields=namespaces`
+export const WP_SONDA_URL = `${WP_API_URL}/wp/v2/types/post?_fields=slug`
 
 export const IS_BUILD =
     process.env.NEXT_PHASE === 'phase-production-build' && !process.env.WORDPRESS_API_URL

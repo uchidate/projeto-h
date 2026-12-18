@@ -1,5 +1,5 @@
 import { NextResponse } from 'next/server'
-import { WP_SONDA_URL } from '@/lib/wordpress/config'
+import { sondarWordPress } from '@/lib/wordpress/sonda'
 
 export const dynamic = 'force-dynamic'
 
@@ -8,36 +8,8 @@ export const dynamic = 'force-dynamic'
 // endpoint continuava respondendo {ok:true} sempre — o deploy nunca teria
 // detectado o problema. Timeout curto pra não travar a verificação de saúde
 // que o deploy faz (scripts/deploy-manual.sh) caso o WP esteja só lento.
-type WordPressHealth = {
-    ok: boolean
-    latencyMs: number
-    reason?: 'http-error' | 'invalid-response' | 'unreachable'
-}
-
-async function checkWordPress(): Promise<WordPressHealth> {
-    const startedAt = Date.now()
-    try {
-        const res = await fetch(WP_SONDA_URL, {
-            cache: 'no-store',
-            headers: { Accept: 'application/json' },
-            signal: AbortSignal.timeout(3000),
-        })
-        const latencyMs = Date.now() - startedAt
-        if (!res.ok) return { ok: false, latencyMs, reason: 'http-error' }
-
-        let payload: { namespaces?: unknown }
-        try {
-            payload = await res.json() as { namespaces?: unknown }
-        } catch {
-            return { ok: false, latencyMs, reason: 'invalid-response' }
-        }
-        if (!Array.isArray(payload?.namespaces)) {
-            return { ok: false, latencyMs, reason: 'invalid-response' }
-        }
-        return { ok: true, latencyMs }
-    } catch {
-        return { ok: false, latencyMs: Date.now() - startedAt, reason: 'unreachable' }
-    }
+async function checkWordPress() {
+    return sondarWordPress(3000)
 }
 
 /**
