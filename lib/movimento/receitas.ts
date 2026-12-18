@@ -1,4 +1,5 @@
 import { WP_API_URL } from '@/lib/wordpress/config'
+import { WP_CACHE_TAGS } from '@/lib/wordpress/cache'
 import { lerIndice, lerPagina, type ItemDoIndice, type PaginaEmMovimento, type TipoDePagina } from './paginas'
 
 // Pelo mesmo endereço do WordPress que o resto do site usa (no servidor, a rede interna).
@@ -6,7 +7,9 @@ const BASE = `${WP_API_URL.replace(/\/wp-json\/?$/, '')}/wp-content/uploads/movi
 
 async function baixar(caminho: string): Promise<unknown> {
     try {
-        const res = await fetch(`${BASE}/${caminho}`, { next: { revalidate: 600, tags: ['movimento'] } })
+        // 6 h (era 10 min): o índice entra em toda ficha (artista, grupo, produção) e o Next usa o MENOR revalidate da página,
+        // então estes 600 s seguravam o cache das fichas em 10 min. Publicar página especial: revalidar a tag movimento (/api/revalidate).
+        const res = await fetch(`${BASE}/${caminho}`, { next: { revalidate: 21600, tags: [WP_CACHE_TAGS.movimento] } })
         return res.ok ? await res.json() : null
     } catch {
         // Arquivo que não existe não dá 404: o WordPress redireciona para a capa, que não é JSON.

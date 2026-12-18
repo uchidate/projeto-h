@@ -18,6 +18,8 @@ export const WP_CACHE_TAGS = {
     storeProducts: 'store-products',
     musicReleases: 'music-releases',
     quizQuestions: 'quiz-questions',
+    // Índice e páginas "em movimento" (arquivos no WordPress). Tag de coleção para poder revalidar pelo /api/revalidate.
+    movimento: 'movimento',
 } as const
 
 export type WPPostType = 'post' | 'production' | 'artist' | 'group' | 'agency' | 'food' | 'company' | 'music_release' | 'quiz_question'

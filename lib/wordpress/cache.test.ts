@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { isWPPostType, getWPCollectionTag, getWPItemTag, WP_CACHE_TAGS } from './cache'
+import { isWPPostType, getWPCollectionTag, getWPItemTag, isKnownWPTag, WP_CACHE_TAGS } from './cache'
 
 describe('isWPPostType', () => {
     it('accepts every known type', () => {
@@ -35,5 +35,13 @@ describe('getWPCollectionTag', () => {
 describe('getWPItemTag', () => {
     it('builds a "{type}-{slug}" tag', () => {
         expect(getWPItemTag('artist', 'jimin')).toBe('artist-jimin')
+    })
+})
+
+describe('tag movimento', () => {
+    // O índice de páginas especiais entra em toda ficha com cache de 6 h: sem ser tag conhecida, o /api/revalidate a recusava (400).
+    it('é tag de coleção conhecida, para poder revalidar ao publicar página especial', () => {
+        expect(WP_CACHE_TAGS.movimento).toBe('movimento')
+        expect(isKnownWPTag('movimento')).toBe(true)
     })
 })
