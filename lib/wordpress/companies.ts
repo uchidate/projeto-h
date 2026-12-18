@@ -119,12 +119,15 @@ export async function getCompaniesByChaebolGroup(groupSlug: string): Promise<{ g
  */
 export async function getRelatedCompanies(excludeId: number, industry?: CompanyIndustry, perPage = 6, chaebolGroup?: string | null): Promise<WPCompany[]> {
     try {
-        const [pool, groupPool] = await Promise.all([
+        // A própria ficha sai da lista AQUI e não na URL: `exclude=<id>` dava a cada ficha uma consulta e um cache próprios,
+        // quando a lista é a mesma para todas da mesma indústria. Sem o id a URL é compartilhada; pede-se 1 item a mais.
+        const semAFicha = (itens: WPCompany[]) => itens.filter(c => c.id !== excludeId)
+        const [poolBruto, groupPoolBruto] = await Promise.all([
             wpBuscarOpcional<WPCompany[]>(
                 `/wp/v2/company${buildParams({
-                    per_page: 24, status: 'publish',
+                    per_page: 25, status: 'publish',
                     _fields: 'id,slug,title,featured_image_url,acf',
-                    orderby: 'date', order: 'desc', exclude: excludeId,
+                    orderby: 'date', order: 'desc',
                     oc_industry: industry ?? undefined,
                 })}`,
                 { revalidate: 1800, tags: [WP_CACHE_TAGS.companies] },
@@ -132,14 +135,16 @@ export async function getRelatedCompanies(excludeId: number, industry?: CompanyI
             chaebolGroup
                 ? wpBuscarOpcional<WPCompany[]>(
                     `/wp/v2/company${buildParams({
-                        per_page: 50, status: 'publish',
+                        per_page: 51, status: 'publish',
                         _fields: 'id,slug,title,featured_image_url,acf',
-                        orderby: 'date', order: 'desc', exclude: excludeId,
+                        orderby: 'date', order: 'desc',
                     })}`,
                     { revalidate: 1800, tags: [WP_CACHE_TAGS.companies] },
                 )
                 : Promise.resolve([]),
         ])
+        const pool = semAFicha(poolBruto).slice(0, 24)
+        const groupPool = semAFicha(groupPoolBruto).slice(0, 50)
         const sameGroup = chaebolGroup
             ? groupPool.filter(c => c.acf?.chaebol_group?.trim().toLowerCase() === chaebolGroup.trim().toLowerCase())
             : []

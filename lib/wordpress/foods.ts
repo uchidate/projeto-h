@@ -75,16 +75,18 @@ export async function getFoodsByIds(ids: number[]): Promise<WPFood[]> {
 
 export async function getRelatedFoods(excludeId: number, category?: FoodCategory, perPage = 6): Promise<WPFood[]> {
     try {
+        // Sem `exclude=<id>` na URL: a lista é a mesma para toda ficha da categoria, então a consulta (e o cache) é compartilhada
+        // e a própria ficha sai aqui. Pede-se 1 item a mais para compensar.
         const params: Record<string, string | number | boolean | undefined> = {
-            per_page: 24, status: 'publish',
+            per_page: 25, status: 'publish',
             _fields: 'id,slug,title,featured_image_url,acf',
-            orderby: 'date', order: 'desc', exclude: excludeId,
+            orderby: 'date', order: 'desc',
             oc_category: category ?? undefined,
         }
-        const pool = await wpBuscarOpcional<WPFood[]>(
+        const pool = (await wpBuscarOpcional<WPFood[]>(
             `/wp/v2/food${buildParams(params)}`,
             { revalidate: 1800, tags: [WP_CACHE_TAGS.foods] },
-        )
+        )).filter(f => f.id !== excludeId).slice(0, 24)
         const seed = excludeId % (pool.length || 1)
         const shuffled = [...pool.slice(seed), ...pool.slice(0, seed)]
         return shuffled.slice(0, perPage)

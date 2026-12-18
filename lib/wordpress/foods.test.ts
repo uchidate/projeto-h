@@ -104,7 +104,21 @@ describe('getRelatedFoods', () => {
 
     it('lida com pool de tamanho 1 sem dividir por zero', async () => {
         fetchMock.mockResolvedValue({ ok: true, json: async () => [food(1, 'kimchi')] })
-        const result = await getRelatedFoods(1, undefined, 5)
+        const result = await getRelatedFoods(99, undefined, 5)
         expect(result).toEqual([food(1, 'kimchi')])
+    })
+
+    it('a URL não leva o id da ficha (consulta compartilhada) e a própria ficha sai da lista', async () => {
+        const urls: string[] = []
+        fetchMock.mockImplementation(async (url: string) => {
+            urls.push(url)
+            return { ok: true, json: async () => [food(1, 'kimchi'), food(2, 'bibimbap'), food(3, 'bulgogi')] }
+        })
+        const r1 = await getRelatedFoods(1, undefined, 5)
+        const r2 = await getRelatedFoods(2, undefined, 5)
+        expect(urls.every(u => !u.includes('exclude='))).toBe(true)
+        expect(urls[0]).toBe(urls[1])
+        expect(r1.map(f => f.id).sort()).toEqual([2, 3])
+        expect(r2.map(f => f.id).sort()).toEqual([1, 3])
     })
 })
