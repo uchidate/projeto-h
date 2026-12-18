@@ -46,6 +46,6 @@ export async function getAgencyBySlug(slug: string): Promise<WPAgency | null> {
     // um soluço do WordPress em 404 permanente aos olhos do Google.
     return wpFetchPorSlug<WPAgency>(
         `/wp/v2/agency${buildParams({ slug, status: 'publish', _embed: true })}`,
-        { revalidate: 3600, tags: [getWPItemTag('agency', slug)] },
+        { revalidate: 21600, tags: [getWPItemTag('agency', slug)] },
     )
 }

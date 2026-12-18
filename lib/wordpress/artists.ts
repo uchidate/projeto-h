@@ -77,7 +77,7 @@ export async function getArtistBySlug(slug: string): Promise<WPArtist | null> {
     // um soluço do WordPress em 404 permanente aos olhos do Google.
     return wpFetchPorSlug<WPArtist>(
         `/wp/v2/artist${buildParams({ slug, status: 'publish', _embed: true })}`,
-        { revalidate: 1800, tags: [getWPItemTag('artist', slug)] },
+        { revalidate: 21600, tags: [getWPItemTag('artist', slug)] },
     )
 }
 

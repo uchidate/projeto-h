@@ -98,7 +98,7 @@ export async function getProductionBySlug(slug: string): Promise<WPProduction | 
     // um soluço do WordPress em 404 permanente aos olhos do Google.
     return wpFetchPorSlug<WPProduction>(
         `/wp/v2/production${buildParams({ slug, status: 'publish', _embed: true })}`,
-        { revalidate: 1800, tags: [getWPItemTag('production', slug)] },
+        { revalidate: 21600, tags: [getWPItemTag('production', slug)] },
     )
 }
 

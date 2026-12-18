@@ -53,7 +53,7 @@ export async function getFoodBySlug(slug: string): Promise<WPFood | null> {
     // um soluço do WordPress em 404 permanente aos olhos do Google.
     return wpFetchPorSlug<WPFood>(
         `/wp/v2/food${buildParams({ slug, status: 'publish', _embed: true })}`,
-        { revalidate: 1800, tags: [getWPItemTag('food', slug)] },
+        { revalidate: 21600, tags: [getWPItemTag('food', slug)] },
     )
 }
 

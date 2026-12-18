@@ -149,6 +149,6 @@ export async function getGroupBySlug(slug: string): Promise<WPGroup | null> {
     // um soluço do WordPress em 404 permanente aos olhos do Google.
     return wpFetchPorSlug<WPGroup>(
         `/wp/v2/group${buildParams({ slug, status: 'publish', _embed: true })}`,
-        { revalidate: 1800, tags: [getWPItemTag('group', slug)] },
+        { revalidate: 21600, tags: [getWPItemTag('group', slug)] },
     )
 }
