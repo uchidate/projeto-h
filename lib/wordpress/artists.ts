@@ -85,21 +85,25 @@ export async function getRelatedArtists(excludeId: number, agencyId?: number, ro
     try {
         // Vínculo primeiro (mesma agência, depois mesmo papel); dentro dele, os mais relevantes.
         // Antes a ordem era a data de modificação da ficha, que não diz nada ao leitor.
+        // A própria ficha sai da lista AQUI, não na URL: com `exclude=<id>` cada artista gerava uma consulta diferente ao WordPress
+        // (cache próprio, 1 a 9 s de junção em postmeta cada), quando a lista é a mesma para todos da agência ou do papel.
+        // Sem o exclude a URL é compartilhada: uma consulta por agência e por papel. Pede-se um item a mais para compensar a saída.
+        const semAFicha = (itens: WPArtist[]) => itens.filter(a => a.id !== excludeId)
         // With agency: fetch same-agency artists (most relevant)
         if (agencyId) {
-            const artists = await wpBuscarOpcional<WPArtist[]>(
-                `/wp/v2/artist${buildParams({ per_page: perPage, status: 'publish', _fields: 'id,slug,title,featured_image_url,acf', oc_orderby: 'relevance', order: 'desc', exclude: excludeId, oc_agency: agencyId })}`,
+            const artists = semAFicha(await wpBuscarOpcional<WPArtist[]>(
+                `/wp/v2/artist${buildParams({ per_page: perPage + 1, status: 'publish', _fields: 'id,slug,title,featured_image_url,acf', oc_orderby: 'relevance', order: 'desc', oc_agency: agencyId })}`,
                 { revalidate: 1800, tags: [WP_CACHE_TAGS.artists] },
-            )
+            ))
             if (artists.length >= 3) return artists.slice(0, perPage)
         }
         // Fallback: fetch by role to show musically similar artists
-        const params: Record<string, string | number | boolean | undefined> = { per_page: 24, status: 'publish', _fields: 'id,slug,title,featured_image_url,acf', oc_orderby: 'relevance', order: 'desc', exclude: excludeId }
+        const params: Record<string, string | number | boolean | undefined> = { per_page: 25, status: 'publish', _fields: 'id,slug,title,featured_image_url,acf', oc_orderby: 'relevance', order: 'desc' }
         if (role) params.oc_role = role
-        const pool = await wpBuscarOpcional<WPArtist[]>(
+        const pool = semAFicha(await wpBuscarOpcional<WPArtist[]>(
             `/wp/v2/artist${buildParams(params)}`,
             { revalidate: 1800, tags: [WP_CACHE_TAGS.artists] },
-        )
+        )).slice(0, 24)
         // Shuffle pool using excludeId as seed for variety between artists
         const seed = excludeId % pool.length || 1
         const shuffled = [...pool.slice(seed), ...pool.slice(0, seed)]
