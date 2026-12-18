@@ -10,7 +10,7 @@ vi.mock('@/components/ui/AdSlotInline', () => ({
 }))
 
 describe('ProfileSidebarAd', () => {
-    it('usa o contrato retangular eager comum a todos os perfis desktop', () => {
+    it('usa o contrato retangular comum a todos os perfis desktop, com pedido preguiçoso', () => {
         render(<ProfileSidebarAd analyticsPlacement="artist_bio_desktop" />)
 
         const wrapper = screen.getByRole('complementary', { name: 'Publicidade' }).parentElement
@@ -20,6 +20,7 @@ describe('ProfileSidebarAd', () => {
         expect(props).toMatchObject({
             slot: 'inline',
             layout: 'sidebar',
+            eager: false,
             analyticsPlacement: 'artist_bio_desktop',
         })
     })
