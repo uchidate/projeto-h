@@ -31,7 +31,7 @@ name: ⏳ Vigia de fila
 
 on:
   schedule:
-    - cron: '*/15 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
 
 concurrency:

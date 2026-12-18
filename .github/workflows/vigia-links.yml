@@ -45,6 +45,9 @@ jobs:
     #
     # Uma hora por semana, de madrugada, e barato. Degradar o site para os
     # visitantes nao e.
+    # Nas 6 ultimas segundas a varredura completa estourou os 90 min e foi
+    # cancelada sem relatorio. Agora o agendado usa amostra; varredura
+    # completa so manual (workflow_dispatch com amostra=0).
     timeout-minutes: 90
     steps:
       - uses: actions/checkout@v7
@@ -73,7 +76,7 @@ jobs:
           SONDA_TOKEN: ${{ secrets.SONDA_TOKEN }}
         run: |
           node scripts/verifica-links.mjs \
-            ${{ github.event.inputs.amostra && format('--amostra {0}', github.event.inputs.amostra) || '' }} \
+            --amostra ${{ github.event.inputs.amostra || '600' }} \
             --json /tmp/links.json | tee /tmp/links.log
 
       # ── Publicar como metrica, nao so como issue ──────────────────────────
