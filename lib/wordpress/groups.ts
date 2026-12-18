@@ -125,11 +125,12 @@ export async function getGroupsByMemberId(memberId: number): Promise<WPGroup[]> 
 
 export async function getRelatedGroups(excludeId: number, agencyId?: number, perPage = 6): Promise<WPGroup[]> {
     try {
+        // Sem `exclude=<id>` na URL: a lista é a mesma para todo grupo da agência; a própria ficha sai aqui e a consulta é compartilhada.
         const groups = await wpBuscarOpcional<WPGroup[]>(
-            `/wp/v2/group${buildParams({ per_page: perPage, status: 'publish', _fields: 'id,slug,title,date,featured_image_url,acf', orderby: 'date', order: 'desc', exclude: excludeId, oc_agency: agencyId })}`,
+            `/wp/v2/group${buildParams({ per_page: perPage + 1, status: 'publish', _fields: 'id,slug,title,date,featured_image_url,acf', orderby: 'date', order: 'desc', oc_agency: agencyId })}`,
             { revalidate: 1800, tags: [WP_CACHE_TAGS.groups] },
         )
-        return groups.slice(0, perPage)
+        return groups.filter(g => g.id !== excludeId).slice(0, perPage)
     } catch { return [] }
 }
 

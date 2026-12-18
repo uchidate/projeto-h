@@ -135,10 +135,12 @@ export async function getProductionsByArtist(artistSlug: string, perPage = 20): 
     } catch { return [] }
 }
 
-async function getRelatedProductions(genreId: number, excludeId: number, perPage = 6): Promise<WPProduction[]> {
+// Sem `exclude=<id>` na URL: a lista é a mesma para toda obra do gênero, então a consulta (e o cache) é compartilhada; a própria
+// obra sai em getSmartRelatedProductions (que já filtra excludeId). Pede-se 1 item a mais para compensar.
+async function getRelatedProductions(genreId: number, _excludeId: number, perPage = 6): Promise<WPProduction[]> {
     try {
         return await wpBuscarOpcional<WPProduction[]>(
-            `/wp/v2/production${buildParams({ production_genre: genreId, exclude: excludeId, per_page: perPage, status: 'publish', _fields: 'id,slug,title,date,featured_image_url,acf,production_genre', orderby: 'date', order: 'desc' })}`,
+            `/wp/v2/production${buildParams({ production_genre: genreId, per_page: perPage + 1, status: 'publish', _fields: 'id,slug,title,date,featured_image_url,acf,production_genre', orderby: 'date', order: 'desc' })}`,
             { revalidate: 1800, tags: [WP_CACHE_TAGS.productions] },
         )
     } catch { return [] }
