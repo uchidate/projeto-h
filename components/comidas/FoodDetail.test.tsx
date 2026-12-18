@@ -9,7 +9,7 @@ import { getPostsQueCitam } from '@/lib/wordpress/posts'
 import { getMencoesNoAcervo } from '@/lib/wordpress/mentions'
 import { getReceita } from '@/lib/receitas'
 import { temRecurso } from '@/lib/i18n/recursos'
-import { semTraducao } from '@/lib/i18n/entity-translation'
+import { localizeEntity, semTraducao } from '@/lib/i18n/entity-translation'
 import { buildRecipeSchema } from '@/lib/seo/jsonld'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { ADSENSE } from '@/lib/config/ads'
@@ -26,7 +26,7 @@ vi.mock('@/lib/i18n/alternates', () => ({
 }))
 vi.mock('@/lib/i18n/entity-translation', () => ({
     availableLocales: () => ['pt', 'en'],
-    localizeEntity: (e: unknown) => e,
+    localizeEntity: vi.fn((e: unknown) => e),
     semTraducao: vi.fn(() => false),
 }))
 vi.mock('@/lib/i18n/routes', () => ({
@@ -362,6 +362,15 @@ describe('FoodPage: relacionadas, loja e blog', () => {
         expect(container.querySelector('[data-section="loja-blog"]')).not.toBeNull()
         expect(container.querySelector('[data-loja]')!.getAttribute('data-href')).toBe('/loja/comida/bibimbap')
         expect(container.querySelector('[data-citado]')!.getAttribute('data-citado')).toBe('2')
+        expect(getMencoesNoAcervo).toHaveBeenCalledWith('Bibimbap', 3, { excluirCpt: 'food', excluirSlug: 'bibimbap' })
+    })
+
+    // O índice de menções guarda o título em português; a ficha traduzida buscava pelo título traduzido e
+    // caía na busca por texto (LIKE no MySQL) a cada página (medido em 18/12/2026).
+    it('ficha traduzida procura matérias e menções pelo título em português', async () => {
+        vi.mocked(localizeEntity).mockImplementationOnce(((e: Obj) => ({ ...e, title: { rendered: 'Bibimbap (mixed rice)' } })) as never)
+        await montar(comida(), 'en')
+        expect(getPostsQueCitam).toHaveBeenCalledWith('Bibimbap')
         expect(getMencoesNoAcervo).toHaveBeenCalledWith('Bibimbap', 3, { excluirCpt: 'food', excluirSlug: 'bibimbap' })
     })
 
