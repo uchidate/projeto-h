@@ -72,7 +72,7 @@ export function PrateleiraRotativa({ produtos, descobertas = [], contexto, quant
         // Uma fileira que rola de lado em todos os tamanhos: mais produtos no mesmo espaço, com setas no desktop e o próximo cartão sempre aparecendo pela metade.
         <div ref={ref} className="relative">
             <div ref={faixa} className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-0.5 pb-3 pt-0.5 [scrollbar-width:none] sm:gap-4 [&::-webkit-scrollbar]:hidden">
-                {exibidos.map(p => <div key={p.id} className="w-[56%] shrink-0 snap-start sm:w-[200px] lg:w-[216px] [&>*]:h-full"><StoreCard product={p} contexto={contexto} /></div>)}
+                {exibidos.map((p, i) => <div key={p.id} className="w-[56%] shrink-0 snap-start sm:w-[200px] lg:w-[216px] [&>*]:h-full"><StoreCard product={p} posicao={i + 1} contexto={contexto} /></div>)}
             </div>
             {exibidos.length > 4 && (
                 <>

@@ -643,11 +643,13 @@ export function trackVitrineVista(params: { contexto: string; produtoIds: number
  * página/vitrine onde apareceu (ex.: "artista:jisoo-kim", "loja"), pra medir
  * relevância por página e não só popularidade global.
  */
-export function trackProductClick(params: { productId: number; store: string; contexto: string; descoberta?: boolean }) {
+export function trackProductClick(params: { productId: number; store: string; contexto: string; descoberta?: boolean; posicao?: number }) {
     enviar('product_click', {
         product_id: params.productId,
         product_store: params.store,
         click_context: params.contexto,
+        // Posição do cartão no bloco (1 = primeiro): mostra se o clique é do topo ou do fim da prateleira.
+        ...(params.posicao ? { click_position: params.posicao } : {}),
         // `click_slot` só vai no clique do slot de descoberta (produto que o ranking ainda não leu).
         ...(params.descoberta ? { click_slot: 'descoberta' } : {}),
     })

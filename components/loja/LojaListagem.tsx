@@ -269,7 +269,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
                                             <p className="text-[12px] text-muted">{filtered.length} produto{filtered.length !== 1 ? 's' : ''} encontrado{filtered.length !== 1 ? 's' : ''}</p>
                                         </div>
                                         <VitrineVista contexto="loja:filtro" produtoIds={filtered.slice(0, 8).map(p => p.id)} className={GRADE}>
-                                            {filtered.map(p => <StoreCard key={p.id} product={p} vitrine contexto="loja:filtro" link={productLinks.get(p.id)} />)}
+                                            {filtered.map((p, i) => <StoreCard key={p.id} product={p} vitrine posicao={i + 1} contexto="loja:filtro" link={productLinks.get(p.id)} />)}
                                         </VitrineVista>
                                     </section>
                                 )
@@ -290,7 +290,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
                                             )}
                                         </div>
                                         <VitrineVista contexto={`loja:categoria:${cat}`} produtoIds={items.slice(0, 8).map(p => p.id)} className={GRADE}>
-                                            {items.slice(0, ITENS_POR_CATEGORIA).map((p, i) => <div key={p.id} className={`[&>*]:h-full ${i >= ITENS_POR_CATEGORIA_CELULAR ? 'max-sm:hidden' : ''}`}><StoreCard product={p} vitrine contexto={`loja:categoria:${cat}`} link={productLinks.get(p.id)} /></div>)}
+                                            {items.slice(0, ITENS_POR_CATEGORIA).map((p, i) => <div key={p.id} className={`[&>*]:h-full ${i >= ITENS_POR_CATEGORIA_CELULAR ? 'max-sm:hidden' : ''}`}><StoreCard product={p} vitrine posicao={i + 1} contexto={`loja:categoria:${cat}`} link={productLinks.get(p.id)} /></div>)}
                                         </VitrineVista>
                                         {items.length > ITENS_POR_CATEGORIA_CELULAR && (
                                             <a href={setParam('categoria', cat)}

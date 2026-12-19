@@ -67,7 +67,7 @@ export default async function LojaGrupoPage({ params }: { params: Params }) {
                     </div>
                 ) : (
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-                        {produtos.map(p => <StoreCard key={p.id} product={p} vitrine contexto={`loja_grupo:${slug}`} />)}
+                        {produtos.map((p, i) => <StoreCard key={p.id} product={p} posicao={i + 1} vitrine contexto={`loja_grupo:${slug}`} />)}
                     </div>
                 )}
                 <div className="mt-10 border-t border-border pt-6">

@@ -111,6 +111,11 @@ describe('slot de descoberta da vitrine', () => {
         expect(umamiTrack).toHaveBeenCalledWith('product_click', { product_id: 7, product_store: 'shopee', click_context: 'grupo:bts' })
     })
 
+    it('clique leva click_position quando a posição é conhecida', () => {
+        trackProductClick({ productId: 7, store: 'shopee', contexto: 'loja:mais-vendidos', posicao: 3 })
+        expect(umamiTrack).toHaveBeenCalledWith('product_click', { product_id: 7, product_store: 'shopee', click_context: 'loja:mais-vendidos', click_position: 3 })
+    })
+
     it('clique no slot de descoberta leva click_slot', () => {
         trackProductClick({ productId: 7, store: 'shopee', contexto: 'grupo:bts', descoberta: true })
         expect(umamiTrack).toHaveBeenCalledWith('product_click', { product_id: 7, product_store: 'shopee', click_context: 'grupo:bts', click_slot: 'descoberta' })

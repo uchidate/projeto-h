@@ -66,7 +66,7 @@ export function LojaFaixa({ titulo, subtitulo, produtos, contexto, productLinks,
                     {produtos.map((p, i) => (
                         <div key={p.id} className="relative w-44 shrink-0 snap-start sm:w-56 [&>:last-child]:h-full">
                             <Marca tipo={marca} posicao={i + 1} />
-                            <StoreCard product={p} vitrine contexto={contexto} link={productLinks.get(p.id)} />
+                            <StoreCard product={p} vitrine contexto={contexto} posicao={i + 1} link={productLinks.get(p.id)} />
                         </div>
                     ))}
                 </FaixaComSetas>
