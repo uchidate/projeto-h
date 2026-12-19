@@ -12,6 +12,8 @@
  * mesma coisa divergem, e quando divergem ninguem sabe em qual acreditar.
  * Instrumentacao mora num lugar so.
  */
+import { contextoDoAparelho } from '@/lib/vitals/contexto-do-aparelho'
+
 
 declare global {
     interface Window {
@@ -583,6 +585,25 @@ export function trackWebVital(params: { nome: string; valor: number; avaliacao: 
         // apagaria a métrica inteira.
         value: params.nome === 'CLS' ? Math.round(params.valor * 1000) / 1000 : Math.round(params.valor),
         rating: params.avaliacao,
+        page_type: params.tipoPagina,
+        // Faixas de rede e de aparelho: separam "o site está lento" de "a rede ou o celular são fracos".
+        network: contextoDoAparelho().rede,
+        device_class: contextoDoAparelho().aparelho,
+    })
+}
+
+/**
+ * Seções de uma ficha que a pessoa chegou a ver, num evento só ao sair da página.
+ *
+ * Um evento por página vista (não um por seção) e 25% das sessões, pelo mesmo motivo do tempo engajado.
+ * `secoes` é a lista de ids na ordem em que apareceram; sem o texto da página nem dado pessoal.
+ */
+export function trackFichaSecoes(params: { secoes: string[]; tipoPagina: string }) {
+    if (!naAmostra('hh-amostra-secoes', 0.25)) return
+    umami('ficha_secoes', {
+        sections: params.secoes.join(','),
+        section_count: params.secoes.length,
+        last_section: params.secoes.at(-1),
         page_type: params.tipoPagina,
     })
 }

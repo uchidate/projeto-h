@@ -3,7 +3,7 @@
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import { useReportWebVitals } from 'next/web-vitals'
-import { trackInpDetalhe, trackTempoEngajado, trackWebVital } from '@/lib/analytics'
+import { trackFichaSecoes, trackInpDetalhe, trackTempoEngajado, trackWebVital } from '@/lib/analytics'
 import { detalharInp } from '@/lib/vitals/inp-atribuicao'
 import { tipoDePagina } from '@/lib/tipoDePagina'
 
@@ -58,10 +58,34 @@ export function RastreioDeExperiencia() {
         }
         const enviar = () => {
             pausar()
+            enviarSecoes()
             if (enviado.current || acumulado.current < MINIMO_ENGAJADO_S) return
             enviado.current = true
             trackTempoEngajado({ segundos: acumulado.current, tipoPagina: tipo })
         }
+        // Fichas: quais seções (`section[id]`) chegaram a ficar na tela. Um evento só, ao sair.
+        const vistas: string[] = []
+        const ehFicha = tipo.startsWith('ficha-')
+        const observador =
+            ehFicha && typeof IntersectionObserver !== 'undefined'
+                ? new IntersectionObserver(
+                      (entradas) => {
+                          for (const e of entradas) {
+                              const id = e.target.id
+                              if (e.isIntersecting && id && !vistas.includes(id)) vistas.push(id)
+                          }
+                      },
+                      { threshold: 0.3 },
+                  )
+                : null
+        if (observador) document.querySelectorAll('main section[id]').forEach((el) => observador.observe(el))
+        let secoesEnviadas = false
+        const enviarSecoes = () => {
+            if (secoesEnviadas || vistas.length === 0) return
+            secoesEnviadas = true
+            trackFichaSecoes({ secoes: vistas.slice(0, 20), tipoPagina: tipo })
+        }
+
         const aoMudarVisibilidade = () => {
             if (document.visibilityState === 'hidden') {
                 // Aba escondida pode nunca voltar (celular mata a aba em
@@ -77,6 +101,7 @@ export function RastreioDeExperiencia() {
         return () => {
             // Troca de rota: a página anterior terminou.
             enviar()
+            observador?.disconnect()
             document.removeEventListener('visibilitychange', aoMudarVisibilidade)
             window.removeEventListener('pagehide', enviar)
         }
