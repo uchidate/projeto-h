@@ -1,0 +1,47 @@
+import { describe, expect, it } from 'vitest'
+import { ITENS_AMAZON, itensParaFicha } from './itens'
+import { linkDaAmazon, regiaoPeloFuso } from './regiao'
+
+describe('regiaoPeloFuso', () => {
+    it('Brasil e fuso ausente não mostram o bloco', () => {
+        expect(regiaoPeloFuso('America/Sao_Paulo')).toBeNull()
+        expect(regiaoPeloFuso('America/Manaus')).toBeNull()
+        expect(regiaoPeloFuso('')).toBeNull()
+        expect(regiaoPeloFuso(undefined)).toBeNull()
+    })
+    it('Reino Unido usa a loja britânica; o resto usa a dos EUA', () => {
+        expect(regiaoPeloFuso('Europe/London')).toBe('uk')
+        expect(regiaoPeloFuso('America/New_York')).toBe('us')
+        expect(regiaoPeloFuso('Asia/Tokyo')).toBe('us')
+    })
+})
+
+describe('linkDaAmazon', () => {
+    it('leva o ID de rastreamento da região', () => {
+        expect(linkDaAmazon('us', 'COSRX Snail Mucin 96 essence')).toBe('https://www.amazon.com/s?k=COSRX+Snail+Mucin+96+essence&tag=hallyuhub-20')
+        expect(linkDaAmazon('uk', 'Pachinko')).toBe('https://www.amazon.co.uk/s?k=Pachinko&tag=hallyuhub-21')
+    })
+})
+
+describe('itensParaFicha', () => {
+    it('ids são únicos', () => {
+        expect(new Set(ITENS_AMAZON.map((i) => i.id)).size).toBe(ITENS_AMAZON.length)
+    })
+    it('grupo com lightstick próprio mostra o dele primeiro', () => {
+        expect(itensParaFicha('grupo', 'bts')[0].nome).toContain('BTS')
+        expect(itensParaFicha('grupo', 'blackpink')[0].nome).toContain('BLACKPINK')
+    })
+    it('não mostra lightstick de outro grupo', () => {
+        const nomes = itensParaFicha('grupo', 'bts', 10).map((i) => i.nome)
+        expect(nomes.filter((n) => /official light stick/i.test(n))).toEqual(['BTS official light stick (Army Bomb)'])
+    })
+    it('obra traz itens de obra e a ordem é estável por slug', () => {
+        const a = itensParaFicha('producao', 'squid-game')
+        expect(a.length).toBe(6)
+        expect(a.every((i) => i.fichas.includes('producao'))).toBe(true)
+        expect(itensParaFicha('producao', 'squid-game')).toEqual(a)
+    })
+    it('todos os tipos de ficha têm itens', () => {
+        for (const tipo of ['artista', 'grupo', 'producao'] as const) expect(itensParaFicha(tipo, 'x').length).toBeGreaterThan(0)
+    })
+})

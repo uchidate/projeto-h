@@ -1,3 +1,4 @@
+import { AmazonForaDoBrasil } from '@/components/amazon/AmazonForaDoBrasil'
 import Link from '@/components/i18n/LocalizedLink'
 import { juntarSameAs, urlWikipedia } from '@/lib/seo/entidade'
 import { useLocale, useTranslations } from 'next-intl'
@@ -255,6 +256,11 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
             <ShopRelatedSection bloco="ficha-grupo-loja" title={shopFallback ? 'Para sua coleção' : `${name} na sua coleção`} products={prateleiraGrupo}
                 href={shopFallback ? '/loja' : `/loja/grupo/${group.slug}`} verTudoLabel={shopFallback ? 'Ver toda a loja' : `Ver tudo de ${name}`}
                 contexto={shopFallback ? 'grupo:fallback' : `grupo:${group.slug}`} />
+            {locale === 'en' && (
+                <div className="page-wrap py-6">
+                    <AmazonForaDoBrasil tipo="grupo" slug={group.slug} />
+                </div>
+            )}
             {companyMentions.length > 0 && (
                 <div className="page-wrap py-6">
                     <MencionadoAcervo mentions={companyMentions} title="Marcas associadas no acervo" />
