@@ -1,3 +1,4 @@
+import { ShoppingBag } from 'lucide-react'
 import { StoreCard } from '@/components/ui/StoreCard'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
@@ -29,16 +30,31 @@ function Legenda({ html }: { html?: string }) {
     return <p className="mt-2 !text-left !text-xs !leading-snug !hyphens-none text-foreground-subtle" dangerouslySetInnerHTML={{ __html: html }} />
 }
 
+/** Moldura dos produtos dentro do texto: separa o bloco de loja do artigo e deixa claro que é indicação com link de afiliado. */
+function PainelLoja({ children }: { children: React.ReactNode }) {
+    return (
+        <aside className="not-prose my-8 rounded-2xl border border-accent-a11y/25 bg-linear-to-b from-accent-a11y/8 via-surface-editorial to-background p-3.5 shadow-[0_2px_14px_-8px_rgba(0,0,0,0.25)] sm:p-5" aria-label="Produtos citados no texto">
+            <p className="mb-3 flex items-center gap-2 text-[11px] text-foreground-subtle">
+                <span className="inline-flex items-center gap-1 rounded-full bg-accent-a11y px-2.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-white"><ShoppingBag className="h-3 w-3" aria-hidden />Na loja</span>
+                Citado no texto · link de afiliado
+            </p>
+            {children}
+        </aside>
+    )
+}
+
 /**
  * Produto mostrado no ponto do texto em que ele é o assunto (bloco `product` do editor).
  * Usa o mesmo cartão da loja, então foto, preço e selos são os de agora e o clique entra na medição.
  */
 export function ProdutoNoArtigo({ produto, legendaHtml, contexto }: ProdutoDoTexto & { contexto: string }) {
     return (
-        <div className="not-prose mx-auto my-8 w-full max-w-[34rem]" data-produto-no-artigo={produto.id}>
-            <StoreCard product={produto} contexto={contexto} linha />
-            <Legenda html={legendaRepeteTitulo(legendaHtml, produto.title.rendered) ? undefined : legendaHtml} />
-        </div>
+        <PainelLoja>
+            <div className="mx-auto w-full max-w-[36rem]" data-produto-no-artigo={produto.id}>
+                <StoreCard product={produto} contexto={contexto} linha />
+                <Legenda html={legendaRepeteTitulo(legendaHtml, produto.title.rendered) ? undefined : legendaHtml} />
+            </div>
+        </PainelLoja>
     )
 }
 
@@ -53,19 +69,21 @@ export function ProdutosNoArtigo({ itens, contexto }: { itens: ProdutoDoTexto[];
     if (itens.length === 1) return <ProdutoNoArtigo {...itens[0]} contexto={contexto} />
     // Dois cartões cabem inteiros lado a lado; de três em diante, um pedaço do próximo mostra que a faixa rola.
     const largura = itens.length === 2 ? 'w-[calc(50%-0.375rem)]' : 'w-[44%]'
-    const colunas = itens.length === 2 || itens.length === 4 ? 'md:grid-cols-2 md:max-w-[34rem]' : 'md:grid-cols-3'
+    const colunas = itens.length === 2 || itens.length === 4 ? 'md:grid-cols-2 md:max-w-[40rem]' : 'md:grid-cols-3'
     // Celular: faixa que rola de lado (dois cartões e um pedaço do terceiro à vista indicam que há mais), em vez de grade que deixa um cartão sozinho na última linha.
     return (
+        <PainelLoja>
         <div
-            className={`not-prose -mx-4 my-8 flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:mx-auto sm:scroll-px-0 sm:px-0 md:grid md:items-stretch md:gap-4 md:overflow-visible md:pb-0 md:mx-auto ${colunas}`}
+            className={`flex snap-x snap-mandatory scroll-px-4 gap-3 overflow-x-auto px-4 pb-2 sm:scroll-px-0 sm:px-0 md:grid md:items-stretch md:gap-4 md:overflow-visible md:pb-0 md:mx-auto ${colunas}`}
             data-produtos-no-artigo={itens.length}
         >
             {itens.map(({ produto, legendaHtml }) => (
                 <div key={produto.id} className={`flex ${largura} shrink-0 snap-start flex-col sm:w-[45%] md:w-auto md:min-w-0 [&>div]:flex-1`} data-produto-no-artigo={produto.id}>
                     <StoreCard product={produto} contexto={contexto} />
-                    <Legenda html={legendaHtml} />
+                    <Legenda html={legendaRepeteTitulo(legendaHtml, produto.title.rendered) ? undefined : legendaHtml} />
                 </div>
             ))}
         </div>
+        </PainelLoja>
     )
 }

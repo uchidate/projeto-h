@@ -8,6 +8,7 @@ import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { intlLocale } from '@/lib/i18n/format'
 import { getWPImage, stripHtml, formatDatePt } from '@/lib/utils'
 import { AbasCelular } from '@/components/home/AbasCelular'
+import { FaixaComSetas } from '@/components/ui/FaixaComSetas'
 import { HomeProdutoMini } from '@/components/home/HomeProdutoMini'
 import type { EditoriaMontada } from '@/lib/home/editorias'
 import type { PrateleirasEditorias } from '@/lib/home/editorias-loja'
@@ -81,9 +82,10 @@ export async function HomeEditorias({ editorias: colunas, prateleiras = {}, loca
                                         <p className="min-w-0 flex-1 truncate text-[15px] font-extrabold uppercase tracking-wide">{t(`loja.${coluna.chave}`)}</p>
                                         <span className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.08em]">{t('loja.naLoja')}</span>
                                     </div>
-                                    <div className="grid grid-cols-2 items-stretch gap-2 p-2.5">
-                                        {prateleiras[coluna.chave]!.map(p => <HomeProdutoMini key={p.id} product={p} contexto={`home_editoria_${coluna.chave}`} />)}
-                                    </div>
+                                    {/* Fileira com botões de anterior/próximo: mais produtos no mesmo espaço, sem depender de arrastar. */}
+                                    <FaixaComSetas className="gap-2 p-2.5" setasNoCelular>
+                                        {prateleiras[coluna.chave]!.map(p => <div key={p.id} className="w-[44%] shrink-0 snap-start [&>*]:h-full"><HomeProdutoMini product={p} contexto={`home_editoria_${coluna.chave}`} /></div>)}
+                                    </FaixaComSetas>
                                 </div>
                             )}
                         </div>

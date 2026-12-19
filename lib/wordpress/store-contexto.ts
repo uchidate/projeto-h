@@ -22,6 +22,13 @@ const STOPWORDS = new Set([
     'unidades', 'cor', 'tipo', 'pele', 'facial', 'cada', 'mais', 'uma', 'dos', 'das', 'por',
 ])
 
+/** Palavras que dizem O QUE é o produto (e não de quem): citadas no título da página, pesam mais que a marca. */
+const TIPOS_DE_PRODUTO = new Set([
+    'protetor', 'solar', 'serum', 'creme', 'mascara', 'batom', 'blush', 'tonico', 'esfoliante', 'hidratante', 'limpeza', 'sabonete',
+    'shampoo', 'condicionador', 'lenco', 'maquiagem', 'base', 'esmalte', 'perfume', 'lightstick', 'photocard', 'album', 'pelucia',
+    'camiseta', 'moletom', 'chaveiro', 'caneca', 'ramyun', 'lamen', 'kimchi', 'tteokbokki', 'molho', 'chocolate',
+])
+
 function normalizar(s: string): string {
     return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
 }
@@ -31,19 +38,22 @@ export function detectarTemas(texto: string): Tema[] {
 }
 
 /** Palavras do título do produto que dizem algo (marca, franquia, grupo) e aparecem no texto da página. */
-function palavrasEmComum(produto: StoreProduct, textoNorm: string): number {
+function palavrasEmComum(produto: StoreProduct, textoNorm: string, tituloNorm = ''): number {
     const palavras = normalizar(produto.title.rendered.replace(/&[a-z#0-9]+;/gi, ' '))
         .split(/[^a-z0-9]+/)
         .filter(w => w.length >= 5 && !STOPWORDS.has(w))
     const unicas = new Set(palavras)
     let n = 0
-    for (const w of unicas) if (textoNorm.includes(w)) n++
+    // Palavra do título da página pesa o dobro (é o assunto, não só menção no resumo); se for o tipo do produto, pesa o quádruplo — o leitor de um guia de protetor solar quer protetor solar, não outro item da mesma marca.
+    for (const w of unicas) if (textoNorm.includes(w)) n += tituloNorm && tituloNorm.includes(w) ? (TIPOS_DE_PRODUTO.has(w) ? 4 : 2) : 1
     return n
 }
 
 interface Opcoes {
     /** Título + resumo + categorias da página; serve para detectar temas e palavras em comum. */
     texto?: string
+    /** Título da página: as palavras dele em comum com o produto contam em dobro. */
+    titulo?: string
     /** Temas forçados (ex.: ['drama'] numa ficha de produção), somados aos detectados no texto. */
     temas?: Tema[]
     limite?: number
@@ -66,12 +76,13 @@ export function escolherPorTemaComAderencia(produtos: StoreProduct[], opcoes: Op
     const temas = [...new Set([...(opcoes.temas ?? []), ...detectarTemas(texto)])]
     const categoriasDoTema = new Set(temas.flatMap(t => TEMAS[t].categorias))
     const textoNorm = normalizar(texto)
+    const tituloNorm = normalizar(opcoes.titulo ?? '')
     const excluidos = new Set(excluirIds)
 
     const pontuados = produtos
         .filter(p => !p.acf.is_hidden && !excluidos.has(p.id) && p.acf.affiliate_url && p.acf.image_url && p.acf.price)
         .map(p => {
-            const comum = palavrasEmComum(p, textoNorm)
+            const comum = palavrasEmComum(p, textoNorm, tituloNorm)
             const tema = categoriasDoTema.has(p.acf.category ?? '') ? 1 : 0
             return { p, aderencia: comum * 3 + tema * 2, score: comum * 3 + tema * 2 + (p.acf.featured ? 1 : 0), sinal: comum > 0 || tema > 0 }
         })

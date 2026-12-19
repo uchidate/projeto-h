@@ -9,9 +9,39 @@ export type ParamsLoja = {
     ofertas?: string
     queda?: string
     ordem?: string
+    /** `1`: só produtos com selo de frete grátis. */
+    frete?: string
+    /** Faixa de preço: ate30 | 30a80 | 80a200 | mais200. */
+    preco?: string
 }
 
-export type ChaveFiltroLoja = 'categoria' | 'loja' | 'ofertas' | 'queda' | 'ordem'
+export type ChaveFiltroLoja = 'categoria' | 'loja' | 'ofertas' | 'queda' | 'ordem' | 'frete' | 'preco'
+
+/** Faixas de preço oferecidas na loja: chave na URL, rótulo e limites em reais (máximo exclusivo). */
+export const FAIXAS_DE_PRECO: { chave: string; rotulo: string; min: number; max: number }[] = [
+    { chave: 'ate30', rotulo: 'Até R$ 30', min: 0, max: 30 },
+    { chave: '30a80', rotulo: 'R$ 30 a 80', min: 30, max: 80 },
+    { chave: '80a200', rotulo: 'R$ 80 a 200', min: 80, max: 200 },
+    { chave: 'mais200', rotulo: 'Acima de R$ 200', min: 200, max: Infinity },
+]
+
+export const ORDENS_DA_LOJA: { chave: string; rotulo: string }[] = [
+    { chave: '', rotulo: 'Relevância' },
+    { chave: 'vendidos', rotulo: 'Mais vendidos' },
+    { chave: 'novos', rotulo: 'Mais novos' },
+    { chave: 'menor', rotulo: 'Menor preço' },
+    { chave: 'maior', rotulo: 'Maior preço' },
+]
+
+/** O selo de frete grátis vem do campo `badge` do produto (é o mesmo texto que o cartão mostra). */
+export function temFreteGratis(p: StoreProduct): boolean {
+    return /frete\s+gr[aá]tis/i.test(p.acf.badge ?? '')
+}
+
+export function vendidosDe(p: StoreProduct): number {
+    const n = Number(p.acf.sold_count)
+    return Number.isFinite(n) && n > 0 ? n : 0
+}
 
 /** Quantos produtos têm desconto real e quantos baixaram de preço (os números dos botões "Ofertas" e "Baixou de preço"). */
 export function contarOfertasEQuedas(produtos: StoreProduct[]): { totalOfertas: number; totalQuedas: number } {
@@ -33,6 +63,15 @@ export function filtrarLoja(produtos: StoreProduct[], params: ParamsLoja): Store
     if (params.busca) {
         const q = params.busca.toLowerCase()
         filtrados = filtrados.filter(p => p.title.rendered.toLowerCase().includes(q))
+    }
+
+    if (params.frete === '1') filtrados = filtrados.filter(temFreteGratis)
+    const faixa = FAIXAS_DE_PRECO.find(f => f.chave === params.preco)
+    if (faixa) {
+        filtrados = filtrados.filter(p => {
+            const n = parsePrecoBR(p.acf.price)
+            return Number.isFinite(n) && n >= faixa.min && n < faixa.max
+        })
     }
 
     if (params.queda === '1') {
@@ -57,6 +96,8 @@ export function filtrarLoja(produtos: StoreProduct[], params: ParamsLoja): Store
         }
         filtrados = [...filtrados].sort((a, b) => valor(a) - valor(b))
     }
+    if (params.ordem === 'vendidos') filtrados = [...filtrados].sort((a, b) => vendidosDe(b) - vendidosDe(a))
+    if (params.ordem === 'novos') filtrados = [...filtrados].sort((a, b) => (b.date_gmt ?? '').localeCompare(a.date_gmt ?? ''))
     return filtrados
 }
 
@@ -72,6 +113,8 @@ export function montarHref(params: ParamsLoja, chave: ChaveFiltroLoja, valor: st
     if (chave !== 'queda' && params.queda === '1') ps.set('queda', '1')
     if (params.busca) ps.set('busca', params.busca)
     if (chave !== 'ordem' && params.ordem) ps.set('ordem', params.ordem)
+    if (chave !== 'frete' && params.frete === '1') ps.set('frete', '1')
+    if (chave !== 'preco' && params.preco) ps.set('preco', params.preco)
     if (valor) ps.set(chave, valor)
     const qs = ps.toString()
     return qs ? `/pt/loja?${qs}` : '/pt/loja'

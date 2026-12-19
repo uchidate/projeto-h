@@ -152,3 +152,26 @@ describe('montarHref', () => {
         expect(montarHref({ busca: 'k&b #1' }, 'loja', '')).toBe('/pt/loja?busca=k%26b+%231')
     })
 })
+
+describe('filtros novos da loja: frete, faixa de preço e ordens', () => {
+    const mk = (id: number, preco: string, extra: Partial<StoreProduct['acf']> = {}, date = '2026-10-01T00:00:00'): StoreProduct => ({
+        id, title: { rendered: `Produto ${id}` }, date_gmt: date,
+        acf: { price: preco, original_price: null, image_url: 'x', affiliate_url: 'y', store: 'shopee', category: 'kbeauty', badge: null, rating: null, sold_count: null, featured: false, is_hidden: false, position: 50, related_group: null, related_artist: null, price_history: null, ...extra },
+    })
+    const lista = [mk(1, 'R$ 20,00', { sold_count: '50' }), mk(2, 'R$ 50,00', { badge: 'FRETE GRÁTIS', sold_count: '900' }, '2026-12-01T00:00:00'), mk(3, 'R$ 250,00', { sold_count: '10' })]
+    it('frete=1 deixa só os que têm o selo', () => {
+        expect(filtrarLoja(lista, { frete: '1' }).map(p => p.id)).toEqual([2])
+    })
+    it('faixa de preço usa limite inferior inclusivo e superior exclusivo', () => {
+        expect(filtrarLoja(lista, { preco: 'ate30' }).map(p => p.id)).toEqual([1])
+        expect(filtrarLoja(lista, { preco: '30a80' }).map(p => p.id)).toEqual([2])
+        expect(filtrarLoja(lista, { preco: 'mais200' }).map(p => p.id)).toEqual([3])
+    })
+    it('ordem por vendidos e por novos', () => {
+        expect(filtrarLoja(lista, { ordem: 'vendidos' }).map(p => p.id)).toEqual([2, 1, 3])
+        expect(filtrarLoja(lista, { ordem: 'novos' })[0].id).toBe(2)
+    })
+    it('montarHref preserva frete e faixa de preço', () => {
+        expect(montarHref({ frete: '1', preco: '30a80' }, 'ordem', 'vendidos')).toBe('/pt/loja?frete=1&preco=30a80&ordem=vendidos')
+    })
+})

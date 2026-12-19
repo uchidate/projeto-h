@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { ShoppingBag } from 'lucide-react'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { calcularDesconto } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
@@ -31,7 +32,7 @@ export function LojaLateral({ itens, bloco, title }: Props) {
         <aside data-bloco={bloco} aria-label={title}
             className="overflow-hidden rounded-xl border border-accent/40 bg-linear-to-b from-accent/10 to-surface shadow-[0_0_24px_-10px_var(--color-accent)]">
             <p className="flex items-center gap-2 border-b border-accent/20 px-3 py-2 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-accent">
-                <span aria-hidden>🛍️</span> {title} <span className="ml-auto font-sans normal-case tracking-normal text-foreground-subtle">afiliado</span>
+                <ShoppingBag className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden /> {title} <span className="ml-auto font-sans normal-case tracking-normal text-foreground-subtle">afiliado</span>
             </p>
             <ul className="divide-y divide-accent/15">
                 {validos.map(({ product, contexto }) => {

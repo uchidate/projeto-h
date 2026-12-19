@@ -33,7 +33,7 @@ describe('StoreCard', () => {
 
     it('mostra o label da loja configurada (shopee)', () => {
         render(<StoreCard product={product({ store: 'shopee' })} />)
-        expect(screen.getAllByText('Shopee').length).toBeGreaterThan(0)
+        expect(screen.getAllByText(/Shopee/).length).toBeGreaterThan(0)
     })
 
     it('cai no fallback "Ver produto" para loja desconhecida', () => {
@@ -63,7 +63,7 @@ describe('StoreCard', () => {
 
     it('mostra o rating formatado com 1 casa decimal quando > 0', () => {
         render(<StoreCard product={product({ rating: 4.567 })} />)
-        expect(screen.getByText('4.6')).toBeInTheDocument()
+        expect(screen.getByText('4,6')).toBeInTheDocument()
     })
 
     it('não mostra rating quando é 0', () => {

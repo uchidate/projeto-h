@@ -2,14 +2,16 @@
 
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { ExternalLink, Star } from 'lucide-react'
-import { calcularDesconto, ehMenorPrecoEmDias, ehNovo, quedaDePreco, type StoreProduct } from '@/lib/wordpress/store'
+import { Building2, ExternalLink, Star, Utensils } from 'lucide-react'
+import { calcularDesconto, ehMenorPrecoEmDias, ehNovo, leituraDePreco, quedaDePreco, type StoreProduct } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
 import { trackProductClick } from '@/lib/analytics'
 import type { ProductLink } from '@/lib/wordpress/productLinks'
 import { zoomDaFoto } from '@/lib/wordpress/fotoDeRevendedora'
 import { Preco } from '@/components/ui/Preco'
 import { chamadaDaLoja } from '@/lib/wordpress/chamada-da-loja'
+import { CORES_DA_LOJA as COR } from '@/lib/loja/cores'
+import { registrarInteresse } from '@/lib/loja/interesses'
 
 export const STORE_CONFIG: Record<string, { label: string; color: string; bg: string; textColor: string; stripe: string }> = {
     shopee:       { label: 'Shopee',        color: 'text-orange-500', bg: 'bg-orange-700',  textColor: 'text-white', stripe: 'bg-orange-600' },
@@ -43,6 +45,7 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
     const menorPreco = ehMenorPrecoEmDias(acf.price, acf.price_history, 30)
     const queda = quedaDePreco(acf.price, acf.price_history, 30)
     const novo = ehNovo(product.date_gmt, 14)
+    const leitura = leituraDePreco(acf.price, acf.price_history)
     // `sold_count` chega como texto: "0" é verdadeiro e virava "0 vendidos".
     const vendidos = Number(acf.sold_count) > 0 ? acf.sold_count : null
     // Alguns produtos antigos têm `badge` preenchido à mão com o próprio
@@ -52,18 +55,20 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
 
     if (!acf.affiliate_url) return null
 
-    const registrarClique = () => trackProductClick({ productId: product.id, store, contexto, descoberta: product.descoberta })
+    const registrarClique = () => {
+        trackProductClick({ productId: product.id, store, contexto, descoberta: product.descoberta })
+        registrarInteresse({ id: product.id, categoria: acf.category })
+    }
 
     if (linha) {
         return (
             <a href={acf.affiliate_url} target="_blank" rel="noopener noreferrer sponsored"
                 title={`Ver no ${cfg.label} (link externo)`}
                 onClick={registrarClique}
-                className="group relative flex gap-3 border border-border/60 bg-background p-2.5 pl-3.5 transition-colors hover:border-accent/50 sm:gap-4 sm:p-3 sm:pl-4">
-                <span className={`absolute inset-y-0 left-0 w-1 ${cfg.stripe}`} aria-hidden="true" />
-                <div className="relative h-28 w-28 shrink-0 overflow-hidden bg-surface sm:h-36 sm:w-36">
+                className="group relative flex gap-3 rounded-xl border border-border bg-background p-2.5 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.18)] transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)] sm:gap-4 sm:p-3">
+                <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-lg bg-white sm:h-36 sm:w-36">
                     {acf.image_url ? (
-                        <Image src={acf.image_url} alt={name} fill sizes="(max-width: 640px) 112px, 144px" className={`object-cover ${zoomDaFoto(product.id)}`} />
+                        <Image src={acf.image_url} alt={name} fill sizes="(max-width: 640px) 112px, 144px" className={zoomDaFoto(product.id) ? `object-cover ${zoomDaFoto(product.id)}` : 'object-contain p-1'} />
                     ) : (
                         <div className="flex h-full w-full items-end bg-linear-to-br from-foreground/90 to-foreground/70 p-2">
                             <span className="line-clamp-4 text-xs font-black uppercase leading-tight text-background/60">{name}</span>
@@ -92,7 +97,7 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
                         </div>
                     )}
                     {vendidos ? <span className="mt-0.5 truncate text-[11px] font-medium text-muted">{vendidos} vendidos</span> : null}
-                    <span className="mt-auto inline-flex w-fit items-center gap-1 bg-accent-a11y px-3 py-1.5 pt-1.5 text-[11px] font-black uppercase tracking-wide text-white">
+                    <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-lg bg-accent-a11y px-3.5 py-2 text-[12px] font-bold text-white shadow-sm group-hover:brightness-110">
                         {chamadaDaLoja(acf.store)} <ExternalLink className="h-3 w-3" />
                     </span>
                 </div>
@@ -129,7 +134,8 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
 
     const chamada = chamadaDaLoja(acf.store)
 
-    if (vitrine) {
+    // Prateleiras espalhadas pelo site usam o mesmo cartão da Loja; só o botão é cheio (chama mais o clique).
+    if (!compact && !linha) {
         const zoom = zoomDaFoto(product.id)
         const nota = acf.rating && acf.rating > 0 ? acf.rating.toFixed(1).replace('.', ',') : null
         // Cabe na linha do celular: "10399 vendidos" saía cortado.
@@ -137,11 +143,17 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
         const quantos = total >= 1000 ? `${Math.floor(total / 1000)} mil+` : vendidos
         // Cada informação tem posição fixa, ocupada ou não: preço e botão ficam na mesma altura em todos os cartões.
         const faixa = /^a partir de (.+)$/i.exec(acf.price ?? '')
-        const destaque = queda ? `Caiu ${queda.percentual}%` : menorPreco ? 'Menor preço em 30 dias' : null
+        // Só o que o histórico de preços prova: queda recente, menor preço em N dias ou quanto está abaixo da média de 30 dias.
+        const destaque = queda ? `Caiu ${queda.percentual}%`
+            : leitura.menorHaDias !== null && leitura.menorHaDias >= 30 ? `Menor preço em ${leitura.menorHaDias} dias`
+            : menorPreco ? 'Menor preço em 30 dias'
+            : leitura.abaixoDaMedia ? `R$ ${leitura.abaixoDaMedia.reais} abaixo da média`
+            : null
+        const dicaDestaque = !queda && !menorPreco && leitura.abaixoDaMedia ? `R$ ${leitura.abaixoDaMedia.reais} abaixo da média dos últimos 30 dias` : undefined
         const visto = product.precoVistoEm ? `visto em ${product.precoVistoEm}` : null
         const era = queda && !visto ? ` (era ${queda.de.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })})` : ''
         return (
-            <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-background transition-shadow duration-200 hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.45)]">
+            <div className={`relative flex h-full flex-col overflow-hidden rounded-xl border bg-background shadow-[0_2px_10px_-4px_rgba(0,0,0,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)] ${acf.featured && !vitrine ? 'border-accent/60' : 'border-border'}`}>
                 <a href={acf.affiliate_url} target="_blank" rel="noopener noreferrer sponsored" title={`${chamada} (link externo)`} onClick={registrarClique}
                     className="group flex flex-1 flex-col">
                     <div className="relative aspect-square overflow-hidden bg-white">
@@ -155,8 +167,8 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
                             </div>
                         )}
                         <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
-                            {desconto !== null && <span className="rounded-md bg-foreground px-1.5 py-0.5 text-[11px] font-black tabular-nums text-background">-{desconto}%</span>}
-                            {badgeTexto && <span className="rounded-md bg-accent-a11y px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">{badgeTexto}</span>}
+                            {(desconto ?? queda?.percentual) != null && <span style={{ backgroundColor: COR.desconto }} className="rounded-sm px-2 py-1 text-[12px] font-black tabular-nums leading-none text-white">-{desconto ?? queda?.percentual}%</span>}
+                            {badgeTexto && <span style={{ backgroundColor: COR.frete }} className="rounded-sm px-1.5 py-1 text-[10px] font-black uppercase leading-none tracking-wide text-white">{badgeTexto}</span>}
                             {novo && <span className="rounded-md bg-accent-a11y px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">Novo</span>}
                         </div>
                     </div>
@@ -170,15 +182,15 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
                         <div className="mt-auto pt-2.5">
                             <span className="block h-4 text-[11px] font-medium leading-4 text-muted">{faixa ? 'a partir de' : ''}</span>
                             <div className="flex h-7 items-baseline gap-x-1.5 overflow-hidden whitespace-nowrap">
-                                {acf.price && <span className="text-[19px] font-black leading-7 tracking-tight tabular-nums text-foreground sm:text-[21px]">{faixa ? faixa[1] : acf.price}</span>}
+                                {acf.price && <span className="text-[20px] font-black leading-7 tracking-tight tabular-nums text-accent-a11y sm:text-[22px]">{faixa ? faixa[1] : acf.price}</span>}
                                 {/* Só risca quando há desconto real: havia "preço antigo" menor que o atual (R$ 29,99 com 25,99 riscado). */}
                                 {desconto !== null && <span className="truncate text-[12px] text-muted line-through">{acf.original_price}</span>}
                             </div>
-                            <span className="block h-4 truncate text-[11px] leading-4 text-muted">
-                                {destaque && <span className="font-bold text-accent-a11y">{destaque}{era}</span>}
+                            <span className="block h-4 truncate text-[11px] leading-4 text-muted" title={dicaDestaque}>
+                                {destaque && <span style={{ color: COR.preco }} className="font-bold">{destaque}{era}</span>}
                                 {destaque && visto ? ' · ' : ''}{visto}
                             </span>
-                            <span className="mt-2.5 flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] border-[1.5px] border-accent-a11y px-1 text-[12px] font-bold text-accent-a11y transition-colors group-hover:bg-accent-a11y group-hover:text-white sm:text-[13px]">
+                            <span className={`mt-2.5 flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-full px-1 text-[12px] font-bold transition group-hover:brightness-95 sm:text-[13px]`} style={{ backgroundColor: COR.compra, color: COR.texto }}>
                                 {chamada} <ExternalLink className="hidden h-3.5 w-3.5 shrink-0 sm:block" aria-hidden />
                             </span>
                         </div>
@@ -188,7 +200,7 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
                 {link && (
                     <Link href={link.type === 'company' ? `/empresas/${link.slug}` : `/comidas/${link.slug}`}
                         className="absolute right-2 top-2 max-w-[70%] truncate rounded-full border border-black/10 bg-white/95 px-2.5 py-1 text-[11px] font-semibold text-[#a80f57] hover:underline">
-                        {link.type === 'company' ? '🏢' : '🍽️'} <span className="hidden sm:inline">Sobre </span>{link.title}
+                        {link.type === 'company' ? <Building2 className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden /> : <Utensils className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />}<span className="hidden sm:inline">Sobre </span>{link.title}
                     </Link>
                 )}
             </div>
@@ -277,7 +289,7 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
         {link && (
             <Link href={link.type === 'company' ? `/empresas/${link.slug}` : `/comidas/${link.slug}`}
                 className="mt-1 block truncate px-1 pt-1.5 text-[11px] font-semibold text-accent hover:underline">
-                {link.type === 'company' ? '🏢' : '🍽️'} Sobre {link.title}
+                {link.type === 'company' ? <Building2 className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden /> : <Utensils className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />}Sobre {link.title}
             </Link>
         )}
         </div>

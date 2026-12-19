@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { formatCategory, getStoreProducts, getStoreProductsDaLoja } from './store'
+import { formatCategory, getStoreProducts, getStoreProductsDaLoja, leituraDePreco } from './store'
 
 describe('formatCategory', () => {
     it('retorna o label conhecido pra uma categoria mapeada', () => {
@@ -84,5 +84,34 @@ describe('getFeaturedStoreProducts', () => {
         ] }))
         const { getFeaturedStoreProducts } = await import('./store')
         expect((await getFeaturedStoreProducts(10, 'drama')).map(p => p.id)).toEqual([11, 12, 14])
+    })
+})
+
+describe('leituraDePreco', () => {
+    const DIA = 24 * 60 * 60 * 1000
+    const agora = new Date('2026-12-18T12:00:00Z').getTime()
+    const historico = (precos: number[]) => precos.map((v, i) => ({ date: new Date(agora - (precos.length - 1 - i) * DIA).toISOString().slice(0, 10), price: `R$ ${v.toFixed(2).replace('.', ',')}` }))
+    it('mostra quanto está abaixo da média dos 30 dias', () => {
+        const h = historico([50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 50, 44])
+        const r = leituraDePreco('R$ 44,00', h, agora)
+        expect(r.abaixoDaMedia?.reais).toBe(6)
+        expect(r.menorHaDias).toBe(29)
+    })
+    it('preço acima da média ou igual não ganha selo', () => {
+        const h = historico(Array(30).fill(30).concat([40]))
+        const r = leituraDePreco('R$ 40,00', h, agora)
+        expect(r.abaixoDaMedia).toBeNull()
+        expect(r.menorHaDias).toBeNull()
+    })
+    it('variação de centavos não vira "abaixo da média"', () => {
+        const h = historico([30, 30.5, 30, 30.5, 30, 30.5, 30, 30.5, 30, 30.5, 30, 30.5, 30, 29.9])
+        expect(leituraDePreco('R$ 29,90', h, agora).abaixoDaMedia).toBeNull()
+    })
+    it('histórico curto (menos de 7 dias) não diz nada', () => {
+        expect(leituraDePreco('R$ 10,00', historico([20, 20, 10]), agora)).toEqual({ abaixoDaMedia: null, menorHaDias: null })
+    })
+    it('sem preço mais baixo no histórico, conta quantos dias ele cobre', () => {
+        const h = historico(Array(45).fill(60).concat([50]))
+        expect(leituraDePreco('R$ 50,00', h, agora).menorHaDias).toBe(45)
     })
 })

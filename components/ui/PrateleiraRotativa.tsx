@@ -1,7 +1,8 @@
 'use client'
 /* eslint-disable react-hooks/set-state-in-effect -- sorteio depende de Math.random(), que não pode rodar durante a renderização (SSR determinístico) */
 
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
+import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { sortearComDescoberta } from '@/lib/wordpress/store-rotacao'
 import { garantirLoja } from '@/lib/wordpress/garantir-loja'
@@ -23,12 +24,12 @@ const CHAVE_VISTOS = 'hh:loja:vistos'
 function lerVistos(): number[] {
     try {
         const v = JSON.parse(localStorage.getItem(CHAVE_VISTOS) ?? '[]')
-        return Array.isArray(v) ? v.filter((x): x is number => typeof x === 'number').slice(0, 15) : []
+        return Array.isArray(v) ? v.filter((x): x is number => typeof x === 'number').slice(0, 30) : []
     } catch { return [] }
 }
 
 function guardarVistos(ids: number[]) {
-    try { localStorage.setItem(CHAVE_VISTOS, JSON.stringify([...new Set(ids)].slice(0, 15))) } catch { /* modo privado/sem storage */ }
+    try { localStorage.setItem(CHAVE_VISTOS, JSON.stringify([...new Set(ids)].slice(0, 30))) } catch { /* modo privado/sem storage */ }
 }
 
 /**
@@ -47,7 +48,7 @@ function guardarVistos(ids: number[]) {
  * sem mismatch de hidratação); o sorteio troca depois, no efeito — roda uma
  * vez por montagem, ou seja, a cada carregamento/navegação da página.
  */
-export function PrateleiraRotativa({ produtos, descobertas = [], contexto, quantidade = 5 }: Props) {
+export function PrateleiraRotativa({ produtos, descobertas = [], contexto, quantidade = 10 }: Props) {
     const [exibidos, setExibidos] = useState(() => garantirLoja(produtos.slice(0, quantidade), produtos, 'shopee', 1))
 
     useEffect(() => {
@@ -63,11 +64,22 @@ export function PrateleiraRotativa({ produtos, descobertas = [], contexto, quant
 
     const ref = useVitrineVista<HTMLDivElement>(contexto, exibidos.map(p => p.id), exibidos.filter(p => p.descoberta).map(p => p.id))
 
+    const faixa = useRef<HTMLDivElement>(null)
+    const rolar = (sentido: 1 | -1) => faixa.current?.scrollBy({ left: sentido * faixa.current.clientWidth * 0.8, behavior: 'smooth' })
+    const seta = 'absolute top-1/2 z-10 hidden h-10 w-10 -translate-y-1/2 items-center justify-center rounded-full border border-border bg-background text-accent-a11y shadow-lg transition hover:scale-105 hover:bg-accent-a11y hover:text-white sm:flex'
+
     return (
-        // Celular: fileira que rola para o lado (~1 cartão de altura); antes a grade 2×2 ocupava ~700 px no fim da ficha.
-        // Tablet: 4 colunas (o 5º some); desktop: 5 colunas (cartões ~250px, não 310px).
-        <div ref={ref} className="flex snap-x snap-mandatory gap-3 overflow-x-auto pb-2 [scrollbar-width:thin] sm:grid sm:grid-cols-4 sm:overflow-visible sm:pb-0 lg:grid-cols-5">
-            {exibidos.map((p, i) => <div key={p.id} className={`w-[44%] shrink-0 snap-start sm:w-auto [&>*]:h-full ${i === 4 ? 'sm:max-lg:hidden' : ''}`}><StoreCard product={p} contexto={contexto} /></div>)}
+        // Uma fileira que rola de lado em todos os tamanhos: mais produtos no mesmo espaço, com setas no desktop e o próximo cartão sempre aparecendo pela metade.
+        <div ref={ref} className="relative">
+            <div ref={faixa} className="flex snap-x snap-mandatory gap-3 overflow-x-auto scroll-smooth px-0.5 pb-3 pt-0.5 [scrollbar-width:none] sm:gap-4 [&::-webkit-scrollbar]:hidden">
+                {exibidos.map(p => <div key={p.id} className="w-[56%] shrink-0 snap-start sm:w-[200px] lg:w-[216px] [&>*]:h-full"><StoreCard product={p} contexto={contexto} /></div>)}
+            </div>
+            {exibidos.length > 4 && (
+                <>
+                    <button type="button" aria-label="Produtos anteriores" onClick={() => rolar(-1)} className={`${seta} -left-4`}><ChevronLeft className="h-5 w-5" /></button>
+                    <button type="button" aria-label="Mais produtos" onClick={() => rolar(1)} className={`${seta} -right-4`}><ChevronRight className="h-5 w-5" /></button>
+                </>
+            )}
         </div>
     )
 }

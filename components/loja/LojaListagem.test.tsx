@@ -112,22 +112,21 @@ describe('LojaListagem', () => {
         getStoreProducts.mockResolvedValue(produtos)
         getGroupsByIds.mockResolvedValue([10, 20, 30].map((id) => ({ id, slug: `grupo-${id}`, title: { rendered: `Grupo ${id}` } })))
         const { unmount } = await montar()
-        expect(screen.getByRole('navigation', { name: 'Produtos por grupo' })).toBeTruthy()
-        expect(hrefDe(/Grupo 10/)).toBe('/loja/grupo/grupo-10')
+        expect(screen.getByRole('region', { name: 'Compre pelo seu grupo' })).toBeTruthy()
+        expect(within(screen.getByRole('region', { name: 'Compre pelo seu grupo' })).getByRole('link', { name: /Grupo 10/ }).getAttribute('href')).toBe('/loja/grupo/grupo-10')
+        expect(screen.getByRole('link', { name: 'Grupo 10' }).getAttribute('href')).toContain('busca=Grupo%2010')
         unmount()
         await montar({ busca: 'produto' })
-        expect(screen.queryByRole('navigation', { name: 'Produtos por grupo' })).toBeNull()
+        expect(screen.queryByRole('region', { name: 'Compre pelo seu grupo' })).toBeNull()
     })
 
-    it('com mais de 5 grupos, oferece abrir o restante sem tirar nenhum link', async () => {
-        const ids6 = [10, 20, 30, 40, 50, 60, 70]
-        getStoreProducts.mockResolvedValue(ids6.flatMap((g) => [1, 2, 3].map(() => produto({ related_group: g }))))
-        getGroupsByIds.mockResolvedValue(ids6.map((id) => ({ id, slug: `grupo-${id}`, title: { rendered: `Grupo ${id}` } })))
+    it('a faixa de grupos leva a todos os grupos com 3+ produtos, sem esconder nenhum', async () => {
+        const ids = [10, 20, 30, 40, 50, 60, 70]
+        getStoreProducts.mockResolvedValue(ids.flatMap((g) => [1, 2, 3].map(() => produto({ related_group: g }))))
+        getGroupsByIds.mockResolvedValue(ids.map((id) => ({ id, slug: `grupo-${id}`, title: { rendered: `Grupo ${id}` } })))
         await montar()
-        const faixa = screen.getByRole('navigation', { name: 'Produtos por grupo' })
+        const faixa = screen.getByRole('region', { name: 'Compre pelo seu grupo' })
         expect(within(faixa).getAllByRole('link')).toHaveLength(7)
-        expect(within(faixa).getByRole('checkbox')).toBeTruthy()
-        expect(faixa.textContent).toContain('+ 2 grupos')
     })
 
     it('grupo com menos de 3 produtos fica fora da faixa e nem consulta o WordPress', async () => {
@@ -141,7 +140,7 @@ describe('LojaListagem', () => {
         getStoreProducts.mockResolvedValue(produtos)
         getGroupsByIds.mockRejectedValue(new Error('WP fora'))
         await montar()
-        expect(screen.queryByRole('navigation', { name: 'Produtos por grupo' })).toBeNull()
+        expect(screen.queryByRole('region', { name: 'Compre pelo seu grupo' })).toBeNull()
         expect(screen.getAllByTestId('card').length).toBeGreaterThan(0)
     })
 
