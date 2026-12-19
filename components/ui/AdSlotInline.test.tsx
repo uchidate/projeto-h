@@ -137,7 +137,7 @@ describe('AdSlotInline', () => {
         expect(container).toBeEmptyDOMElement()
     })
 
-    it('remove também o wrapper e suas margens quando não há inventário', async () => {
+    it('sem inventário, mantém o espaço enquanto o leitor o vê (tirar o bloco da tela é layout shift)', async () => {
         const { container } = render(
             <AdsProvider settings={settings()}>
                 <AdSlotInline slot="inline" analyticsPlacement="article_body" />
@@ -145,6 +145,25 @@ describe('AdSlotInline', () => {
         )
         triggerIntersection()
         container.querySelector('ins')?.setAttribute('data-ad-status', 'unfill-optimized')
+        await waitFor(() => expect(observerInstances.length).toBeGreaterThan(1))
+        // o espaço continua na tela até o bloco sair da vista
+        expect(container).not.toBeEmptyDOMElement()
+        expect(container.querySelector('aside')).toBeInTheDocument()
+    })
+
+    it('remove também o wrapper e suas margens quando não há inventário e o bloco saiu da tela', async () => {
+        const { container } = render(
+            <AdsProvider settings={settings()}>
+                <AdSlotInline slot="inline" analyticsPlacement="article_body" />
+            </AdsProvider>,
+        )
+        triggerIntersection()
+        container.querySelector('ins')?.setAttribute('data-ad-status', 'unfill-optimized')
+        await waitFor(() => expect(observerInstances.length).toBeGreaterThan(1))
+        const ultimo = observerInstances[observerInstances.length - 1]
+        act(() => {
+            ultimo.callback([{ isIntersecting: false } as IntersectionObserverEntry], ultimo as unknown as IntersectionObserver)
+        })
         await waitFor(() => expect(container).toBeEmptyDOMElement())
         expect(screen.queryByRole('complementary', { name: 'Publicidade' })).not.toBeInTheDocument()
     })
