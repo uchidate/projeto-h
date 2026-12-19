@@ -8,8 +8,8 @@ const TEMA_DA_COLUNA: Record<ChaveEditoria, Tema> = { kpop: 'musica', doramas: '
 export type PrateleirasEditorias = Partial<Record<ChaveEditoria, StoreProduct[]>>
 
 /** Cada coluna mostra POR_COLUNA produtos; buscam-se candidatos de sobra porque a home não repete produto entre prateleiras. */
-export const POR_COLUNA = 2
-const CANDIDATOS = 8
+export const POR_COLUNA = 6
+const CANDIDATOS = 16
 
 /** Produtos do tema que combina com a coluna; coluna sem produto fica sem prateleira. */
 export async function carregarPrateleirasEditorias(): Promise<PrateleirasEditorias> {

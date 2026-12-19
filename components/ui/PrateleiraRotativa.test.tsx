@@ -65,8 +65,8 @@ describe('PrateleiraRotativa', () => {
 
     it.each(['{quebrado', '{"a":1}'])('histórico inválido (%s) é ignorado', (salvo) => {
         localStorage.setItem(CHAVE, salvo)
-        render(<PrateleiraRotativa produtos={[1, 2, 3, 4, 5, 6].map(n => produto(n))} contexto="ficha" />)
-        expect(screen.getAllByTestId('produto')).toHaveLength(5)
+        render(<PrateleiraRotativa produtos={[1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12].map(n => produto(n))} contexto="ficha" />)
+        expect(screen.getAllByTestId('produto')).toHaveLength(10)
         expect(m.sortear.mock.calls[0][3]).toEqual(new Set())
     })
 })

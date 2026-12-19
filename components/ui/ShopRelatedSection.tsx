@@ -23,9 +23,9 @@ interface Props extends Shelf {
 function ShelfBlock({ title, products, href = '/loja', verTudoLabel = 'Ver tudo na loja', contexto = 'loja' }: Shelf) {
     return (
         <div>
-            <div className="mb-5 flex items-center justify-between">
-                <h2 className="text-[19px] font-black tracking-[-0.03em] sm:text-[22px]">{title}</h2>
-                <Link href={href} className="shrink-0 whitespace-nowrap text-[13px] font-bold text-accent hover:underline">
+            <div className="mb-5 flex items-end justify-between gap-4">
+                <h2 className="border-l-4 border-accent-a11y pl-3 text-[21px] font-black leading-tight tracking-[-0.03em] sm:text-[26px]">{title}</h2>
+                <Link href={href} className="shrink-0 whitespace-nowrap rounded-full border border-accent-a11y/40 bg-background px-3.5 py-1.5 text-[12px] font-bold text-accent-a11y transition-colors hover:bg-accent-a11y hover:text-white sm:text-[13px]">
                     {verTudoLabel} →
                 </Link>
             </div>
@@ -48,15 +48,16 @@ export function ShopRelatedSection({ title, products, href = '/loja', verTudoLab
     const extraShelf = hasPrimary ? (hasSecondary ? secondary : undefined) : undefined
 
     return (
-        <div data-bloco={bloco} className="border-y border-accent/20 bg-accent-a11y/5 py-10">
+        <div data-bloco={bloco} className="border-y-2 border-accent-a11y/30 bg-linear-to-b from-accent-a11y/10 via-surface-editorial to-background py-9 sm:py-11">
             <div className="page-wrap">
-                <p className="mb-1 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-accent">
-                    🛍️ Shop <span className="font-sans normal-case tracking-normal text-foreground-subtle">· links de afiliado</span>
+                <p className="mb-4 flex items-center gap-2 text-[11px] text-foreground-subtle">
+                    <span className="rounded-full bg-accent-a11y px-2.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-white">🛍️ Shop</span>
+                    Links de afiliado: o HallyuHub pode receber uma comissão, sem custo extra para você.
                 </p>
                 <div className="space-y-8">
                     <ShelfBlock {...primaryShelf} />
                     {extraShelf && (
-                        <div className="border-t border-accent/15 pt-8">
+                        <div className="border-t border-border pt-8">
                             <ShelfBlock {...extraShelf} />
                         </div>
                     )}

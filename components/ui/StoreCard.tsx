@@ -59,11 +59,10 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
             <a href={acf.affiliate_url} target="_blank" rel="noopener noreferrer sponsored"
                 title={`Ver no ${cfg.label} (link externo)`}
                 onClick={registrarClique}
-                className="group relative flex gap-3 border border-border/60 bg-background p-2.5 pl-3.5 transition-colors hover:border-accent/50 sm:gap-4 sm:p-3 sm:pl-4">
-                <span className={`absolute inset-y-0 left-0 w-1 ${cfg.stripe}`} aria-hidden="true" />
-                <div className="relative h-28 w-28 shrink-0 overflow-hidden bg-surface sm:h-36 sm:w-36">
+                className="group relative flex gap-3 rounded-xl border border-border bg-background p-2.5 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.18)] transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)] sm:gap-4 sm:p-3">
+                <div className="relative h-28 w-28 shrink-0 overflow-hidden rounded-lg bg-white sm:h-36 sm:w-36">
                     {acf.image_url ? (
-                        <Image src={acf.image_url} alt={name} fill sizes="(max-width: 640px) 112px, 144px" className={`object-cover ${zoomDaFoto(product.id)}`} />
+                        <Image src={acf.image_url} alt={name} fill sizes="(max-width: 640px) 112px, 144px" className={zoomDaFoto(product.id) ? `object-cover ${zoomDaFoto(product.id)}` : 'object-contain p-1'} />
                     ) : (
                         <div className="flex h-full w-full items-end bg-linear-to-br from-foreground/90 to-foreground/70 p-2">
                             <span className="line-clamp-4 text-xs font-black uppercase leading-tight text-background/60">{name}</span>
@@ -92,7 +91,7 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
                         </div>
                     )}
                     {vendidos ? <span className="mt-0.5 truncate text-[11px] font-medium text-muted">{vendidos} vendidos</span> : null}
-                    <span className="mt-auto inline-flex w-fit items-center gap-1 bg-accent-a11y px-3 py-1.5 pt-1.5 text-[11px] font-black uppercase tracking-wide text-white">
+                    <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-lg bg-accent-a11y px-3.5 py-2 text-[12px] font-bold text-white shadow-sm group-hover:brightness-110">
                         {chamadaDaLoja(acf.store)} <ExternalLink className="h-3 w-3" />
                     </span>
                 </div>
@@ -129,7 +128,8 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
 
     const chamada = chamadaDaLoja(acf.store)
 
-    if (vitrine) {
+    // Prateleiras espalhadas pelo site usam o mesmo cartão da Loja; só o botão é cheio (chama mais o clique).
+    if (!compact && !linha) {
         const zoom = zoomDaFoto(product.id)
         const nota = acf.rating && acf.rating > 0 ? acf.rating.toFixed(1).replace('.', ',') : null
         // Cabe na linha do celular: "10399 vendidos" saía cortado.
@@ -141,7 +141,7 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
         const visto = product.precoVistoEm ? `visto em ${product.precoVistoEm}` : null
         const era = queda && !visto ? ` (era ${queda.de.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })})` : ''
         return (
-            <div className="relative flex h-full flex-col overflow-hidden rounded-xl border border-border bg-background transition-shadow duration-200 hover:shadow-[0_10px_28px_-16px_rgba(0,0,0,0.45)]">
+            <div className={`relative flex h-full flex-col overflow-hidden rounded-xl border bg-background shadow-[0_2px_10px_-4px_rgba(0,0,0,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)] ${acf.featured && !vitrine ? 'border-accent/60' : 'border-border'}`}>
                 <a href={acf.affiliate_url} target="_blank" rel="noopener noreferrer sponsored" title={`${chamada} (link externo)`} onClick={registrarClique}
                     className="group flex flex-1 flex-col">
                     <div className="relative aspect-square overflow-hidden bg-white">
@@ -170,7 +170,7 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
                         <div className="mt-auto pt-2.5">
                             <span className="block h-4 text-[11px] font-medium leading-4 text-muted">{faixa ? 'a partir de' : ''}</span>
                             <div className="flex h-7 items-baseline gap-x-1.5 overflow-hidden whitespace-nowrap">
-                                {acf.price && <span className="text-[19px] font-black leading-7 tracking-tight tabular-nums text-foreground sm:text-[21px]">{faixa ? faixa[1] : acf.price}</span>}
+                                {acf.price && <span className="text-[20px] font-black leading-7 tracking-tight tabular-nums text-accent-a11y sm:text-[22px]">{faixa ? faixa[1] : acf.price}</span>}
                                 {/* Só risca quando há desconto real: havia "preço antigo" menor que o atual (R$ 29,99 com 25,99 riscado). */}
                                 {desconto !== null && <span className="truncate text-[12px] text-muted line-through">{acf.original_price}</span>}
                             </div>
@@ -178,7 +178,7 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
                                 {destaque && <span className="font-bold text-accent-a11y">{destaque}{era}</span>}
                                 {destaque && visto ? ' · ' : ''}{visto}
                             </span>
-                            <span className="mt-2.5 flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] border-[1.5px] border-accent-a11y px-1 text-[12px] font-bold text-accent-a11y transition-colors group-hover:bg-accent-a11y group-hover:text-white sm:text-[13px]">
+                            <span className={`mt-2.5 flex h-10 items-center justify-center gap-1.5 whitespace-nowrap rounded-[9px] border-[1.5px] border-accent-a11y px-1 text-[12px] font-bold transition-colors sm:text-[13px] ${vitrine ? 'text-accent-a11y group-hover:bg-accent-a11y group-hover:text-white' : 'bg-accent-a11y text-white shadow-sm group-hover:brightness-110'}`}>
                                 {chamada} <ExternalLink className="hidden h-3.5 w-3.5 shrink-0 sm:block" aria-hidden />
                             </span>
                         </div>

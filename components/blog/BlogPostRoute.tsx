@@ -46,8 +46,9 @@ async function getShopProductsForPost(post: Awaited<ReturnType<typeof getPostByS
     const texto = `${stripHtml(post.title.rendered)} ${stripHtml(post.excerpt.rendered)} ${categorias.join(' ')}`
     const tematicos = escolherPorTema(await getStoreProducts(), {
         texto,
+        titulo: stripHtml(post.title.rendered),
         excluirIds: daEntidade.map(p => p.id),
-        limite: 6 - daEntidade.length,
+        limite: 12 - daEntidade.length,
     })
     const produtos = [...daEntidade, ...tematicos]
     return { produtos, origem: daEntidade.length * 2 > produtos.length ? origem : null }

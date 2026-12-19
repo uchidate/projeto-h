@@ -140,7 +140,7 @@ describe('PostPage', () => {
         escolherPorTema.mockReturnValue([produto(10), produto(11)])
         const props = propsDaPagina(await PostPage({ params: params('artigo') }))
         expect(props.shopProducts.map((p) => p.id)).toEqual([1, 10, 11])
-        expect(escolherPorTema).toHaveBeenCalledWith([], expect.objectContaining({ excluirIds: [1], limite: 5 }))
+        expect(escolherPorTema).toHaveBeenCalledWith([], expect.objectContaining({ excluirIds: [1], limite: 11 }))
     })
 
     it('post sem entidade usa só produtos por tema e não nomeia ninguém', async () => {

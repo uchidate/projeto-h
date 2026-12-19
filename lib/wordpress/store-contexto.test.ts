@@ -87,3 +87,29 @@ describe('ficha de empresa/comida (texto = nome, sem tema)', () => {
         expect(escolherPorTema(lista, { texto: 'Hyundai Motor' })).toEqual([])
     })
 })
+
+describe('escolherPorTema com título', () => {
+    it('palavra do título pesa mais que menção no resumo: o produto do assunto vem antes da marca solta', () => {
+        const catalogo = [
+            produto(1, 'Marca Luma sérum de olhos', 'kbeauty'),
+            produto(2, 'Outra marca protetor solar leve', 'kbeauty'),
+        ]
+        const texto = 'Protetor solar coreano: guia Marca Luma resumo'
+        const sem = escolherPorTema(catalogo, { texto }).map(p => p.id)
+        const com = escolherPorTema(catalogo, { texto, titulo: 'Protetor solar coreano' }).map(p => p.id)
+        expect(com[0]).toBe(2)
+        expect(sem).toHaveLength(2)
+    })
+})
+
+describe('escolherPorTema: tipo de produto pesa mais que a marca', () => {
+    it('guia de protetor solar de uma marca põe protetores de outras marcas antes de sérum da própria marca', () => {
+        const catalogo = [
+            produto(1, 'Marca Luma sérum de olhos', 'kbeauty'),
+            produto(2, 'Marca Luma protetor solar leve', 'kbeauty'),
+            produto(3, 'Outra Praia protetor solar gel', 'kbeauty'),
+        ]
+        const r = escolherPorTema(catalogo, { texto: 'Marca Luma protetor solar guia', titulo: 'Marca Luma protetor solar' }).map(p => p.id)
+        expect(r).toEqual([2, 3, 1])
+    })
+})
