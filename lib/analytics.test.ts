@@ -82,8 +82,8 @@ describe('segunda rodada: amostragem e formato', () => {
         sessionStorage.setItem('hh-amostra-vitals', '1')
         trackWebVital({ nome: 'CLS', valor: 0.04567, avaliacao: 'good', tipoPagina: 'artigo' })
         trackWebVital({ nome: 'INP', valor: 187.6, avaliacao: 'good', tipoPagina: 'artigo' })
-        expect(umamiTrack).toHaveBeenCalledWith('web_vital', { metric: 'CLS', value: 0.046, rating: 'good', page_type: 'artigo' })
-        expect(umamiTrack).toHaveBeenCalledWith('web_vital', { metric: 'INP', value: 188, rating: 'good', page_type: 'artigo' })
+        expect(umamiTrack).toHaveBeenCalledWith('web_vital', { metric: 'CLS', value: 0.046, rating: 'good', page_type: 'artigo', network: expect.any(String), device_class: expect.any(String) })
+        expect(umamiTrack).toHaveBeenCalledWith('web_vital', { metric: 'INP', value: 188, rating: 'good', page_type: 'artigo', network: expect.any(String), device_class: expect.any(String) })
     })
 
     it('decisão pelo banner leva os segundos desde a exibição', async () => {

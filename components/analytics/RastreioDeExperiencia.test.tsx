@@ -2,8 +2,8 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from '@testing-library/react'
 
-const { trackTempoEngajado, rota } = vi.hoisted(() => ({ trackTempoEngajado: vi.fn(), rota: { atual: '/blog/um-post' } }))
-vi.mock('@/lib/analytics', () => ({ trackTempoEngajado, trackWebVital: vi.fn(), trackInpDetalhe: vi.fn() }))
+const { trackTempoEngajado, trackFichaSecoes, rota } = vi.hoisted(() => ({ trackTempoEngajado: vi.fn(), trackFichaSecoes: vi.fn(), rota: { atual: '/blog/um-post' } }))
+vi.mock('@/lib/analytics', () => ({ trackTempoEngajado, trackWebVital: vi.fn(), trackInpDetalhe: vi.fn(), trackFichaSecoes }))
 vi.mock('next/web-vitals', () => ({ useReportWebVitals: () => {} }))
 vi.mock('next/navigation', () => ({ usePathname: () => rota.atual }))
 
@@ -47,5 +47,38 @@ describe('RastreioDeExperiencia — tempo engajado', () => {
         vi.advanceTimersByTime(1_000)
         unmount()
         expect(trackTempoEngajado).not.toHaveBeenCalled()
+    })
+})
+
+describe('RastreioDeExperiencia — seções da ficha', () => {
+    let aoObservar: (entradas: Array<{ target: Element; isIntersecting: boolean }>) => void
+    beforeEach(() => {
+        trackFichaSecoes.mockClear()
+        Object.defineProperty(document, 'visibilityState', { value: 'visible', configurable: true })
+        document.body.innerHTML = '<main><section id="visao"></section><section id="musica"></section></main>'
+        class FalsoObservador {
+            constructor(cb: typeof aoObservar) { aoObservar = cb }
+            observe() {}
+            disconnect() {}
+        }
+        vi.stubGlobal('IntersectionObserver', FalsoObservador)
+    })
+    afterEach(() => vi.unstubAllGlobals())
+
+    it('em ficha, envia as seções vistas, sem repetir, ao sair', () => {
+        rota.atual = '/pt/artists/lisa'
+        const { unmount } = render(<RastreioDeExperiencia />)
+        const [visao, musica] = Array.from(document.querySelectorAll('section'))
+        aoObservar([{ target: visao, isIntersecting: true }, { target: musica, isIntersecting: false }])
+        aoObservar([{ target: visao, isIntersecting: true }, { target: musica, isIntersecting: true }])
+        unmount()
+        expect(trackFichaSecoes).toHaveBeenCalledWith({ secoes: ['visao', 'musica'], tipoPagina: 'ficha-artista' })
+    })
+
+    it('fora de ficha não observa nada', () => {
+        rota.atual = '/blog/um-post'
+        const { unmount } = render(<RastreioDeExperiencia />)
+        unmount()
+        expect(trackFichaSecoes).not.toHaveBeenCalled()
     })
 })
