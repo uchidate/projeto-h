@@ -42,7 +42,7 @@ describe('AmazonLoja', () => {
         fireEvent.click(screen.getByRole('button', { name: 'United Kingdom' }))
         const links = linksDeProduto()
         expect(links.length).toBeGreaterThan(0)
-        expect(links.every((a) => a.getAttribute('href')?.includes('amazon.co.uk'))).toBe(true)
+        expect(links.every((a) => a.getAttribute('href')?.startsWith('https://www.amazon.co.uk/'))).toBe(true)
     })
 
     it('o clique registra o contexto da página da loja', () => {
