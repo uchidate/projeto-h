@@ -3,6 +3,7 @@
 import { rotaPertenceAoItem } from '@/lib/temas'
 import { useLocale, useTranslations } from 'next-intl'
 import { intlLocale } from '@/lib/i18n/format'
+import { horaDaEdicao } from '@/lib/i18n/hora-da-edicao'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import Link from '@/components/i18n/LocalizedLink'
 import { usePathname } from 'next/navigation'
@@ -66,12 +67,7 @@ function AnimatedLogoLink({ subtitles, homeHref }: { subtitles: string[]; homeHr
 }
 
 function formatEditionDate(now = new Date()) {
-    const date = new Intl.DateTimeFormat(intlLocale(), {
-        weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
-    }).format(now)
-    const seul = now.toLocaleTimeString(intlLocale(), { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false })
-    const sp = now.toLocaleTimeString(intlLocale(), { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false })
-    return `${date} · seul ${seul} · são paulo ${sp}`
+    return horaDaEdicao(now, intlLocale(), Intl.DateTimeFormat().resolvedOptions().timeZone)
 }
 
 const NavBar = ({
