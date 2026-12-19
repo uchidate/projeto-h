@@ -4,11 +4,23 @@ import { SITE_URL } from '@/lib/constants/site'
 // configuracao (identidade.mjs). Conteudo estatico: gerado no build.
 export const dynamic = 'force-static'
 
+// Filtros de guia (plataforma, ano, gênero): cada combinação é uma URL nova e custa ~6 consultas ao WordPress na origem,
+// e robôs enumeram as combinações (≈25 mil pedidos/dia a /pt/guias, 85% indo à origem, contra ~200 vistas humanas).
+// Em 90 dias de Search Console esses filtros somaram ~1 impressão por URL; `page` e `type` (paginação e tipo) dão
+// cliques e continuam livres. O usuário não é afetado: só o rastreamento. O canonical da página já aponta para a base.
+// `guias` é o caminho em português; `guides`, o do inglês.
+const FILTROS_DE_GUIA = ['guias', 'guides'].flatMap(caminho =>
+    ['platform', 'year', 'genre'].map(param => `Disallow: /*/${caminho}/*${param}=`),
+).join('\n')
+
 const ROBOTS = `User-agent: *
 Allow: /
 
 # API não é conteúdo indexável
 Disallow: /api/
+
+# Filtros de guia: combinações sem fim e sem procura (ver o comentário no código).
+${FILTROS_DE_GUIA}
 
 # Páginas privadas e busca permanecem rastreáveis para o Google ler noindex.
 # Autenticação protege os dados; robots.txt não é controle de acesso.
@@ -28,6 +40,7 @@ User-agent: Perplexity-User
 User-agent: PetalBot
 Allow: /
 Disallow: /api/
+${FILTROS_DE_GUIA}
 
 User-agent: GPTBot
 User-agent: ClaudeBot
