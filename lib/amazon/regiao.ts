@@ -28,11 +28,12 @@ const LOJAS: Record<RegiaoAmazon, { dominio: string; tag: string }> = {
 }
 
 /**
- * Link do item: direto no produto (`/dp/ASIN`) nos EUA quando há ASIN; senão, a busca. No Reino Unido segue a busca,
- * porque o mesmo produto costuma ter outro ASIN lá e um código errado levaria a uma página inexistente.
+ * Link do item: direto no produto (`/dp/ASIN`) quando há código confirmado para a região; senão, a busca.
+ * Cada região tem o seu código: o mesmo produto costuma ter outro ASIN no Reino Unido, e um código errado
+ * levaria a uma página inexistente.
  */
 export function linkDoItem(regiao: RegiaoAmazon, busca: string, asin?: string): string {
-    if (regiao === 'us' && asin) return `https://${LOJAS.us.dominio}/dp/${asin}?tag=${LOJAS.us.tag}`
+    if (asin) return `https://${LOJAS[regiao].dominio}/dp/${asin}?tag=${LOJAS[regiao].tag}`
     return linkDaAmazon(regiao, busca)
 }
 

@@ -49,7 +49,7 @@ export function AmazonForaDoBrasil({ tipo, slug, nome }: Props) {
                     {itens.map((item, i) => (
                         <li key={item.id}>
                             <a
-                                href={linkDoItem(regiao, item.busca, item.asin)}
+                                href={linkDoItem(regiao, item.busca, regiao === 'uk' ? item.asinUk : item.asin)}
                                 target="_blank"
                                 rel="sponsored noopener noreferrer"
                                 onClick={() => trackProductClick({ productId: 900000 + item.id, store: 'amazon', contexto, posicao: i + 1 })}

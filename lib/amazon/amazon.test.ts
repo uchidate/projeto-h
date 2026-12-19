@@ -27,12 +27,15 @@ describe('linkDoItem', () => {
     it('nos EUA, com ASIN, vai direto ao produto com o ID de rastreamento', () => {
         expect(linkDoItem('us', 'COSRX', 'B00PBX3L7K')).toBe('https://www.amazon.com/dp/B00PBX3L7K?tag=hallyuhub-20')
     })
-    it('sem ASIN, ou no Reino Unido, usa a busca', () => {
+    it('no Reino Unido, com ASIN do Reino Unido, vai direto ao produto', () => {
+        expect(linkDoItem('uk', 'COSRX', 'B00PBX3L7K')).toBe('https://www.amazon.co.uk/dp/B00PBX3L7K?tag=hallyuhub-21')
+    })
+    it('sem ASIN da região usa a busca', () => {
         expect(linkDoItem('us', 'Pachinko')).toBe(linkDaAmazon('us', 'Pachinko'))
-        expect(linkDoItem('uk', 'COSRX', 'B00PBX3L7K')).toBe(linkDaAmazon('uk', 'COSRX'))
+        expect(linkDoItem('uk', 'Pachinko')).toBe(linkDaAmazon('uk', 'Pachinko'))
     })
     it('todo ASIN da lista tem 10 caracteres', () => {
-        for (const i of ITENS_AMAZON) if (i.asin) expect(i.asin).toMatch(/^[A-Z0-9]{10}$/)
+        for (const i of ITENS_AMAZON) for (const a of [i.asin, i.asinUk]) if (a) expect(a).toMatch(/^[A-Z0-9]{10}$/)
     })
 })
 

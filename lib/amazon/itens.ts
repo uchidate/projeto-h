@@ -12,6 +12,8 @@ export interface ItemAmazon {
     busca: string
     /** Código do produto na Amazon dos EUA. Só onde o anúncio é estável e vendido pela marca ou pela Amazon; sem ele, vale a busca. */
     asin?: string
+    /** Código no Reino Unido, só quando confirmado (o mesmo produto costuma ter outro código lá). */
+    asinUk?: string
     fichas: readonly TipoDeFicha[]
     /** Slugs de grupo para os quais o item é específico: aparece primeiro nessas fichas. */
     grupos?: readonly string[]
@@ -35,10 +37,10 @@ export const ITENS_AMAZON: readonly ItemAmazon[] = [
     { id: 11, categoria: 'Fan gear', nome: 'Acrylic stand for albums and light sticks', busca: 'acrylic display stand kpop album lightstick', fichas: FA },
     { id: 12, categoria: 'Fan gear', nome: 'Clear bag for concerts', busca: 'clear stadium bag concert', fichas: FA },
     { id: 13, categoria: 'Fan gear', nome: 'Official K-pop photobooks', busca: 'official kpop photobook', fichas: FA },
-    { id: 14, categoria: 'K-beauty', nome: 'COSRX Snail Mucin 96 Power Essence', busca: 'COSRX Snail Mucin 96 essence', asin: 'B00PBX3L7K', fichas: TODAS },
+    { id: 14, categoria: 'K-beauty', nome: 'COSRX Snail Mucin 96 Power Essence', busca: 'COSRX Snail Mucin 96 essence', asin: 'B00PBX3L7K', asinUk: 'B00PBX3L7K', fichas: TODAS },
     { id: 15, categoria: 'K-beauty', nome: 'Beauty of Joseon Relief Sun SPF50', busca: 'Beauty of Joseon Relief Sun Rice Probiotics SPF50', fichas: TODAS },
     { id: 16, categoria: 'K-beauty', nome: 'Anua Heartleaf 77% Soothing Toner', busca: 'Anua Heartleaf 77 soothing toner', fichas: TODAS },
-    { id: 17, categoria: 'K-beauty', nome: 'Laneige Lip Sleeping Mask', busca: 'Laneige Lip Sleeping Mask Berry', asin: 'B07XXPHQZK', fichas: TODAS },
+    { id: 17, categoria: 'K-beauty', nome: 'Laneige Lip Sleeping Mask', busca: 'Laneige Lip Sleeping Mask Berry', asin: 'B07XXPHQZK', asinUk: 'B07XXPHQZK', fichas: TODAS },
     { id: 18, categoria: 'K-beauty', nome: 'Round Lab Birch Juice Sunscreen', busca: 'Round Lab Birch Juice sunscreen SPF50', fichas: TODAS },
     { id: 19, categoria: 'K-beauty', nome: 'Korean sheet masks, variety pack', busca: 'korean sheet mask variety pack', fichas: TODAS },
     { id: 20, categoria: 'K-beauty', nome: 'Medicube Zero Pore Pad', busca: 'Medicube Zero Pore Pad 2.0', fichas: TODAS },
