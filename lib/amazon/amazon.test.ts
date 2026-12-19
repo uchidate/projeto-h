@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ITENS_AMAZON, itensParaFicha } from './itens'
-import { linkDaAmazon, regiaoPeloFuso } from './regiao'
+import { linkDaAmazon, linkDoItem, regiaoPeloFuso } from './regiao'
 
 describe('regiaoPeloFuso', () => {
     it('Brasil e fuso ausente não mostram o bloco', () => {
@@ -20,6 +20,19 @@ describe('linkDaAmazon', () => {
     it('leva o ID de rastreamento da região', () => {
         expect(linkDaAmazon('us', 'COSRX Snail Mucin 96 essence')).toBe('https://www.amazon.com/s?k=COSRX+Snail+Mucin+96+essence&tag=hallyuhub-20')
         expect(linkDaAmazon('uk', 'Pachinko')).toBe('https://www.amazon.co.uk/s?k=Pachinko&tag=hallyuhub-21')
+    })
+})
+
+describe('linkDoItem', () => {
+    it('nos EUA, com ASIN, vai direto ao produto com o ID de rastreamento', () => {
+        expect(linkDoItem('us', 'COSRX', 'B00PBX3L7K')).toBe('https://www.amazon.com/dp/B00PBX3L7K?tag=hallyuhub-20')
+    })
+    it('sem ASIN, ou no Reino Unido, usa a busca', () => {
+        expect(linkDoItem('us', 'Pachinko')).toBe(linkDaAmazon('us', 'Pachinko'))
+        expect(linkDoItem('uk', 'COSRX', 'B00PBX3L7K')).toBe(linkDaAmazon('uk', 'COSRX'))
+    })
+    it('todo ASIN da lista tem 10 caracteres', () => {
+        for (const i of ITENS_AMAZON) if (i.asin) expect(i.asin).toMatch(/^[A-Z0-9]{10}$/)
     })
 })
 

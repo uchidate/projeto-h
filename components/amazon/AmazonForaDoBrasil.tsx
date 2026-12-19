@@ -4,7 +4,7 @@ import { useSyncExternalStore } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { trackProductClick } from '@/lib/analytics'
 import { itensParaFicha, type TipoDeFicha } from '@/lib/amazon/itens'
-import { linkDaAmazon, regiaoPeloFuso, type RegiaoAmazon } from '@/lib/amazon/regiao'
+import { linkDoItem, regiaoPeloFuso, type RegiaoAmazon } from '@/lib/amazon/regiao'
 
 const semAssinatura = () => () => {}
 const regiaoDoNavegador = (): RegiaoAmazon | null => regiaoPeloFuso(Intl.DateTimeFormat().resolvedOptions().timeZone)
@@ -49,7 +49,7 @@ export function AmazonForaDoBrasil({ tipo, slug, nome }: Props) {
                     {itens.map((item, i) => (
                         <li key={item.id}>
                             <a
-                                href={linkDaAmazon(regiao, item.busca)}
+                                href={linkDoItem(regiao, item.busca, item.asin)}
                                 target="_blank"
                                 rel="sponsored noopener noreferrer"
                                 onClick={() => trackProductClick({ productId: 900000 + item.id, store: 'amazon', contexto, posicao: i + 1 })}

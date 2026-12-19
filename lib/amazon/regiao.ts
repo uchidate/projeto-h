@@ -27,6 +27,15 @@ const LOJAS: Record<RegiaoAmazon, { dominio: string; tag: string }> = {
     uk: { dominio: 'www.amazon.co.uk', tag: 'hallyuhub-21' },
 }
 
+/**
+ * Link do item: direto no produto (`/dp/ASIN`) nos EUA quando há ASIN; senão, a busca. No Reino Unido segue a busca,
+ * porque o mesmo produto costuma ter outro ASIN lá e um código errado levaria a uma página inexistente.
+ */
+export function linkDoItem(regiao: RegiaoAmazon, busca: string, asin?: string): string {
+    if (regiao === 'us' && asin) return `https://${LOJAS.us.dominio}/dp/${asin}?tag=${LOJAS.us.tag}`
+    return linkDaAmazon(regiao, busca)
+}
+
 /** Link de busca com o ID de rastreamento. Vale para qualquer produto comprado na sessão. */
 export function linkDaAmazon(regiao: RegiaoAmazon, busca: string): string {
     const { dominio, tag } = LOJAS[regiao]
