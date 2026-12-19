@@ -3,6 +3,7 @@ import { buscarEmLotes } from './em-lotes'
 import { getWPItemTag, WP_CACHE_TAGS } from './cache'
 import type { WPGroup } from './types'
 import { aliasDeRelevancia } from './relevancia'
+import { camposDeTraducaoDaListagem } from './campos-traducao'
 
 export type GroupsQuery = {
     /** Só itens com tradução publicada neste idioma (REST `oc_locale`); traz `translations`. */
@@ -36,13 +37,16 @@ export type GroupsQuery = {
 }
 
 /** Campos pedidos ao REST. `translations.<idioma>.x` limita a tradução ao idioma da página. */
-export function camposDoGrupo(locale?: string, leve?: boolean): string {
+export function camposDoGrupo(locale?: string, leve?: boolean, slug?: string): string {
     if (leve) {
         // acf.noticias_14d: selo "Em alta" e a faixa "Em alta" de /groups (lib/constants/em-alta.ts).
         const base = 'id,slug,title,date,featured_image_url,acf.debut_date,acf.noticias_14d'
         return locale ? `${base},translations.${locale}.title,translations.${locale}.stale` : base
     }
-    return locale ? 'id,slug,title,date,featured_image_url,acf,former_member_slugs,translations' : 'id,slug,title,date,featured_image_url,acf,former_member_slugs'
+    const base = 'id,slug,title,date,featured_image_url,acf,former_member_slugs'
+    if (!locale) return base
+    // Listagem: só a tradução do idioma da página. Por slug (ficha), a tradução inteira.
+    return slug ? `${base},translations` : `${base},${camposDeTraducaoDaListagem(locale)}`
 }
 
 export async function getGroups(query: GroupsQuery = {}) {
@@ -54,7 +58,7 @@ export async function getGroups(query: GroupsQuery = {}) {
         // fallback caso o filtro ainda não esteja deployado no WP.
         page, per_page: perPage, orderby: isMetaOrder ? 'date' : orderby, order, status: 'publish',
         oc_orderby: isMetaOrder ? alias : undefined,
-        _fields: camposDoGrupo(locale, leve),
+        _fields: camposDoGrupo(locale, leve, slug),
         oc_locale: locale,
         slug: slug ?? undefined, search: search ?? undefined,
         oc_type: type, oc_active: active !== undefined ? String(active) : undefined,
