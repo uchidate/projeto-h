@@ -3,6 +3,7 @@ import { buscarEmLotes } from './em-lotes'
 import { getWPItemTag, WP_CACHE_TAGS } from './cache'
 import type { WPProduction, WPTerm } from './types'
 import { aliasDeRelevancia } from './relevancia'
+import { camposDeTraducaoDaListagem } from './campos-traducao'
 
 export type ProductionsQuery = {
     /** Só itens com tradução publicada neste idioma (REST `oc_locale`); traz `translations`. */
@@ -66,7 +67,7 @@ export async function getProductions(query: ProductionsQuery = {}) {
         page, per_page: perPage,
         orderby: isCustomOrder ? 'date' : orderby,
         order, status: 'publish',
-        _fields: locale ? 'id,slug,title,date,featured_image_url,acf,production_genre,translations' : 'id,slug,title,date,featured_image_url,acf,production_genre',
+        _fields: locale ? `id,slug,title,date,featured_image_url,acf,production_genre,${slug ? 'translations' : camposDeTraducaoDaListagem(locale)}` : 'id,slug,title,date,featured_image_url,acf,production_genre',
         oc_locale: locale,
         slug: slug ?? undefined, search: search ?? undefined,
         oc_type: type, oc_year: year, oc_max_year: maxYear, oc_min_rating: minRating,

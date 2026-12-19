@@ -3,6 +3,7 @@ import { buscarEmLotes } from './em-lotes'
 import { getWPItemTag, WP_CACHE_TAGS } from './cache'
 import type { WPArtist } from './types'
 import { aliasDeRelevancia } from './relevancia'
+import { camposDeTraducaoDaListagem } from './campos-traducao'
 
 export type ArtistsQuery = {
     /** Só itens com tradução publicada neste idioma (REST `oc_locale`); traz `translations`. */
@@ -36,7 +37,7 @@ export async function getArtists(query: ArtistsQuery = {}) {
     const alias = orderby === 'relevance' ? aliasDeRelevancia(query.relevanciaGeral ? undefined : locale) : orderby
     const params: Record<string, string | number | boolean | undefined> = {
         page, per_page: perPage, orderby: isMetaOrder ? 'date' : orderby, order, status: 'publish',
-        _fields: locale || comTraducoes ? 'id,slug,title,date,featured_image_url,acf,translations' : 'id,slug,title,date,featured_image_url,acf',
+        _fields: comTraducoes || (locale && slug) ? 'id,slug,title,date,featured_image_url,acf,translations' : locale ? `id,slug,title,date,featured_image_url,acf,${camposDeTraducaoDaListagem(locale)}` : 'id,slug,title,date,featured_image_url,acf',
         oc_locale: locale,
         slug: slug ?? undefined, search: search ?? undefined,
         oc_role: role ?? undefined, oc_gender: gender ?? undefined,
