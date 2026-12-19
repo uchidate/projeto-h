@@ -391,6 +391,9 @@ jobs:
       - name: Coletar métricas do job
         if: always()
         id: metricas
+        # Só mede fila e duração para o resumo. Timeout da API do GitHub aqui não pode
+        # reprovar um deploy que deu certo nem pular a fumaça e o release (19/12).
+        continue-on-error: true
         uses: actions/github-script@v9
         with:
           script: |
