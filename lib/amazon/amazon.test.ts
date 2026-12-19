@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'
 import { ITENS_AMAZON, itensParaFicha, itensPorCategoria } from './itens'
+import { TEXTO_DA_CATEGORIA } from './textos'
 import { linkDaAmazon, linkDoItem, regiaoPeloFuso } from './regiao'
 
 describe('regiaoPeloFuso', () => {
@@ -62,6 +63,11 @@ describe('itensParaFicha', () => {
         expect(grupos.flatMap((g) => g.itens)).toHaveLength(ITENS_AMAZON.length)
         expect(new Set(grupos.map((g) => g.categoria)).size).toBe(grupos.length)
         expect(grupos[0].categoria).toBe('Light stick')
+    })
+    it('toda categoria da loja tem texto próprio, sem sobrar texto de categoria que não existe', () => {
+        const categorias = itensPorCategoria().map((g) => g.categoria).sort()
+        expect(Object.keys(TEXTO_DA_CATEGORIA).sort()).toEqual(categorias)
+        for (const t of Object.values(TEXTO_DA_CATEGORIA)) expect(t.length).toBeGreaterThan(150)
     })
     it('grupo novo mostra o light stick e o álbum dele antes dos itens gerais', () => {
         const nomes = itensParaFicha('grupo', 'aespa', 2).map((i) => i.nome)

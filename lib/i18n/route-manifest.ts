@@ -59,7 +59,7 @@ export const MANIFESTO_DE_ROTAS: Record<string, RotaDoManifesto> = {
     '/comidas': { tipo: 'listagem', estado: 'parcial', falta: 'listagem traduzida (filtros, artigos, mapa por região e grade das fichas traduzidas); sem a vitrine, as marcas e as receitas, que são da loja brasileira' },
     '/fandoms': { tipo: 'listagem', ...pronta },
     '/positions': { tipo: 'listagem', ...pronta },
-    '/loja': { tipo: 'listagem', estado: 'parcial', falta: 'em inglês é só a lista de produtos da Amazon (EUA e Reino Unido) para quem visita de fora do Brasil, com noindex até haver texto próprio; o catálogo com preço em reais e afiliado das lojas brasileiras segue só em português' },
+    '/loja': { tipo: 'listagem', estado: 'parcial', falta: 'em inglês é só a lista de produtos da Amazon (EUA e Reino Unido) para quem visita de fora do Brasil, indexável, com texto próprio por categoria; o catálogo com preço em reais e afiliado das lojas brasileiras segue só em português' },
     '/merch': { tipo: 'listagem', estado: 'somentePt', motivo: 'guias de colecionismo e vitrine da loja brasileira com preço em reais e link de afiliado; sem sentido para leitor de outro país' },
     '/blog': { tipo: 'listagem', estado: 'parcial', falta: 'só a listagem (artigos com selo PT abrindo no original); /en/blog/[slug] serve o original em português com aviso e noindex; artigos com tradução publicada aparecem traduzidos' },
     '/guias': { tipo: 'listagem', ...pronta },

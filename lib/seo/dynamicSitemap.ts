@@ -250,6 +250,8 @@ async function fetchPages(): Promise<SitemapEntry[]> {
             const alternates = path === 'guias' ? guias.alternativasDoIndice() : alternatesDaPaginaFixa(path)
             return { loc: path ? `${SITE_URL}${destinoEmPt(`/${path}`) ?? `/${path}`}` : SITE_URL, ...(alternates ? { alternates } : {}) }
         }),
+        // Loja da Amazon em inglês: só existe em inglês (a /loja em português é outro catálogo), então sem alternates.
+        { loc: urlPublica('/loja', 'en') },
         ...hubs.map((hub) => {
             const alternates = guias.alternativas(hub.slug)
             return { loc: urlPublica(`/guias/${hub.slug}`), ...(alternates ? { alternates } : {}) }

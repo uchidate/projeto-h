@@ -6,7 +6,7 @@ import { metadataDaRota } from '@/lib/i18n/metadata-pagina'
 import { paginaLocalizada } from '@/lib/i18n/pagina-localizada'
 
 // Português: catálogo das lojas brasileiras. Inglês: só a lista de produtos da Amazon (EUA e Reino Unido) para
-// quem visita de fora do Brasil, com noindex (lista de links de afiliado, sem texto próprio). Espanhol e japonês: 404.
+// quem visita de fora do Brasil, indexável, com texto próprio por categoria. Espanhol e japonês: 404.
 // Estática de propósito: ler `searchParams` aqui tornaria a rota dinâmica (`cache-control: no-store`).
 // Com filtro ou busca, um rewrite de lib/i18n/rotas-migradas.mjs manda a mesma URL (só em português) para ./filtrado.
 export const revalidate = 300
@@ -20,9 +20,8 @@ const pagina = paginaLocalizada({
         return metadataDaRota({
             locale,
             rota: 'loja',
-            titulo: 'Shop K-culture on Amazon',
-            descricao: 'Light sticks, albums, photocard gear, K-beauty, Korean snacks and books picked by HallyuHub, with links to Amazon in the US and the UK.',
-            robots: { index: false, follow: true },
+            titulo: 'K-pop, K-beauty and Korean Culture Picks on Amazon',
+            descricao: 'Light sticks, albums, photocard gear, K-beauty, Korean snacks and books picked by HallyuHub, with tips on what to check before you buy. Links to Amazon US and UK.',
         })
     },
     render: ({ locale }) => {

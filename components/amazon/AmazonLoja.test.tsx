@@ -36,6 +36,13 @@ describe('AmazonLoja', () => {
         expect(screen.getByRole('link', { name: /Brazilian store/ }).getAttribute('href')).toBe('/loja')
     })
 
+    it('o texto das categorias aparece mesmo sem loja escolhida (é o que o Google lê)', () => {
+        comFuso('America/Sao_Paulo')
+        render(<AmazonLoja />)
+        expect(screen.getByText(/syncs by Bluetooth/)).toBeTruthy()
+        expect(screen.getByRole('heading', { name: 'How this page works' })).toBeTruthy()
+    })
+
     it('quem está no Brasil pode escolher o Reino Unido à mão', () => {
         comFuso('America/Sao_Paulo')
         render(<AmazonLoja />)

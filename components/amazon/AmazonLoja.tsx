@@ -3,7 +3,9 @@
 import { useState, useSyncExternalStore } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { trackProductClick } from '@/lib/analytics'
+import { href } from '@/lib/i18n/routes'
 import { itensPorCategoria } from '@/lib/amazon/itens'
+import { TEXTO_DA_CATEGORIA } from '@/lib/amazon/textos'
 import { linkDoItem, regiaoPeloFuso, type RegiaoAmazon } from '@/lib/amazon/regiao'
 
 const semAssinatura = () => () => {}
@@ -30,8 +32,8 @@ export function AmazonLoja() {
             <header>
                 <h1 className="text-3xl font-bold tracking-tight sm:text-4xl">Shop K-culture on Amazon</h1>
                 <p className="mt-3 max-w-2xl text-base text-muted-foreground">
-                    Light sticks, albums, photocard gear, K-beauty, Korean snacks, books and more, picked by the HallyuHub team.
-                    Each link opens the search on Amazon, so you always see the current price and stock.
+                    Light sticks, albums, photocard gear, K-beauty, Korean snacks, books and more, picked by the HallyuHub team for people who follow K-pop and Korean dramas outside Brazil.
+                    Each link opens the search on Amazon in your country, so you always see the current price and stock.
                 </p>
                 <p className="mt-2 text-xs text-muted-foreground">
                     As an Amazon Associate, HallyuHub earns from qualifying purchases. Buying through our links costs you nothing extra.
@@ -55,16 +57,19 @@ export function AmazonLoja() {
                 ))}
             </div>
 
-            {!regiao ? (
-                <p className="mt-8 rounded-xl border border-border bg-card p-5 text-sm text-muted-foreground">
-                    Choose your Amazon store above to see the picks.
+            {!regiao && (
+                <p className="mt-6 rounded-xl border border-border bg-card p-4 text-sm text-muted-foreground">
+                    Choose your Amazon store above to see the links.
                     {' '}Shopping from Brazil? Our <a href="/loja" className="font-medium text-foreground underline">Brazilian store</a> has prices in reais.
                 </p>
-            ) : (
-                <div className="mt-8 space-y-10">
-                    {categorias.map(({ categoria, itens }) => (
-                        <section key={categoria} aria-labelledby={`cat-${categoria}`}>
-                            <h2 id={`cat-${categoria}`} className="border-l-4 border-[#FF9900] pl-3 text-xl font-bold">{categoria}</h2>
+            )}
+
+            <div className="mt-8 space-y-10">
+                {categorias.map(({ categoria, itens }) => (
+                    <section key={categoria} aria-labelledby={`cat-${categoria}`}>
+                        <h2 id={`cat-${categoria}`} className="border-l-4 border-[#FF9900] pl-3 text-xl font-bold">{categoria}</h2>
+                        <p className="mt-2 max-w-3xl text-sm text-muted-foreground">{TEXTO_DA_CATEGORIA[categoria]}</p>
+                        {regiao && (
                             <ul className="mt-4 grid gap-2 sm:grid-cols-2">
                                 {itens.map((item, i) => (
                                     <li key={item.id}>
@@ -83,10 +88,22 @@ export function AmazonLoja() {
                                     </li>
                                 ))}
                             </ul>
-                        </section>
-                    ))}
-                </div>
-            )}
+                        )}
+                    </section>
+                ))}
+            </div>
+
+            <section aria-labelledby="como-funciona" className="mt-12 max-w-3xl border-t border-border pt-8">
+                <h2 id="como-funciona" className="text-xl font-bold">How this page works</h2>
+                <p className="mt-2 text-sm text-muted-foreground">
+                    We list products by name and send you to Amazon search for your country, the United States or the United Kingdom, chosen from your time zone.
+                    You can switch stores with the buttons at the top. We do not show prices here because they change all the time; the price and delivery you see on Amazon are the ones that count.
+                </p>
+                <p className="mt-2 text-sm text-muted-foreground">
+                    HallyuHub is an Amazon Associate and earns a commission from qualifying purchases made after clicking these links. It costs you nothing extra and helps keep the site running.
+                    For Korean culture news, artist profiles and drama guides, see our <a href={href('home', undefined, 'en')} className="font-medium text-foreground underline">English home page</a>.
+                </p>
+            </section>
         </div>
     )
 }
