@@ -1,7 +1,7 @@
 'use client'
 
 import { useSyncExternalStore } from 'react'
-import { ExternalLink } from 'lucide-react'
+import { ArrowUpRight } from 'lucide-react'
 import { trackProductClick } from '@/lib/analytics'
 import { itensParaFicha, type TipoDeFicha } from '@/lib/amazon/itens'
 import { linkDaAmazon, regiaoPeloFuso, type RegiaoAmazon } from '@/lib/amazon/regiao'
@@ -13,6 +13,8 @@ const regiaoNoServidor = (): RegiaoAmazon | null => null
 interface Props {
     tipo: TipoDeFicha
     slug: string
+    /** Nome do artista, grupo ou obra, para o título do bloco. */
+    nome?: string
 }
 
 /**
@@ -22,36 +24,50 @@ interface Props {
  * tiraria a ficha do cache. Brasil e fuso desconhecido não mostram nada. Sem preço, porque a Amazon só
  * permite exibi-lo pela API de produtos; o aviso de afiliado fica sempre visível.
  */
-export function AmazonForaDoBrasil({ tipo, slug }: Props) {
+export function AmazonForaDoBrasil({ tipo, slug, nome }: Props) {
     // No servidor e na hidratação o snapshot é null (nada renderiza); no cliente vem o fuso. Sem setState em efeito.
     const regiao = useSyncExternalStore(semAssinatura, regiaoDoNavegador, regiaoNoServidor)
 
     if (!regiao) return null
-    const itens = itensParaFicha(tipo, slug)
+    const itens = itensParaFicha(tipo, slug, 4)
     if (itens.length === 0) return null
     const contexto = `amazon:${tipo}:${slug}`
 
+    const titulo = nome
+        ? tipo === 'producao' ? `Loved ${nome}? Keep the fandom going` : `Picks for ${nome} fans`
+        : 'Fan picks from Amazon'
+
     return (
-        <section aria-labelledby="h-amazon" data-bloco={`${tipo}-amazon`} className="rounded-2xl border border-border bg-card p-5">
-            <h2 id="h-amazon" className="text-lg font-semibold">Shop on Amazon</h2>
-            <p className="mt-1 text-sm text-muted-foreground">Picks for fans, from the Amazon store in your region.</p>
-            <ul className="mt-4 grid gap-2 sm:grid-cols-2">
-                {itens.map((item, i) => (
-                    <li key={item.id}>
-                        <a
-                            href={linkDaAmazon(regiao, item.busca)}
-                            target="_blank"
-                            rel="sponsored noopener noreferrer"
-                            onClick={() => trackProductClick({ productId: 900000 + item.id, store: 'amazon', contexto, posicao: i + 1 })}
-                            className="flex items-center justify-between gap-3 rounded-xl border border-border px-4 py-3 text-sm hover:bg-muted"
-                        >
-                            <span>{item.nome}</span>
-                            <ExternalLink aria-hidden className="size-4 shrink-0 text-muted-foreground" />
-                        </a>
-                    </li>
-                ))}
-            </ul>
-            <p className="mt-3 text-xs text-muted-foreground">As an Amazon Associate, HallyuHub earns from qualifying purchases.</p>
+        <section aria-labelledby="h-amazon" data-bloco={`${tipo}-amazon`} className="overflow-hidden rounded-2xl border border-border bg-card">
+            <div className="h-1 bg-[#FF9900]" aria-hidden />
+            <div className="p-4 sm:p-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-3">
+                    <h2 id="h-amazon" className="text-base font-bold leading-tight sm:text-lg">{titulo}</h2>
+                    <span className="text-xs font-semibold uppercase tracking-wide text-muted-foreground">on Amazon</span>
+                </div>
+                <ul className="mt-3 grid gap-2 sm:grid-cols-2">
+                    {itens.map((item, i) => (
+                        <li key={item.id}>
+                            <a
+                                href={linkDaAmazon(regiao, item.busca)}
+                                target="_blank"
+                                rel="sponsored noopener noreferrer"
+                                onClick={() => trackProductClick({ productId: 900000 + item.id, store: 'amazon', contexto, posicao: i + 1 })}
+                                className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-background px-3.5 py-2.5 transition hover:border-[#FF9900] hover:bg-[#FF9900]/5 focus-visible:outline-2 focus-visible:outline-[#FF9900]"
+                            >
+                                <span className="min-w-0">
+                                    <span className="block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{item.categoria}</span>
+                                    <span className="block truncate text-sm font-medium">{item.nome}</span>
+                                </span>
+                                <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-[#FF9900] text-black transition group-hover:bg-[#FFB84D]">
+                                    <ArrowUpRight className="size-4" />
+                                </span>
+                            </a>
+                        </li>
+                    ))}
+                </ul>
+                <p className="mt-3 text-[11px] text-muted-foreground">As an Amazon Associate, HallyuHub earns from qualifying purchases.</p>
+            </div>
         </section>
     )
 }

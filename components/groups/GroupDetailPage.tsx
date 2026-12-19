@@ -258,7 +258,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
                 contexto={shopFallback ? 'grupo:fallback' : `grupo:${group.slug}`} />
             {locale === 'en' && (
                 <div className="page-wrap py-6">
-                    <AmazonForaDoBrasil tipo="grupo" slug={group.slug} />
+                    <AmazonForaDoBrasil tipo="grupo" slug={group.slug} nome={name} />
                 </div>
             )}
             {companyMentions.length > 0 && (
