@@ -41,6 +41,7 @@ import { LojaLateral } from '@/components/ui/LojaLateral'
 import { LojaDeslizante } from '@/components/ui/LojaDeslizante'
 import { repartirSemRepetir } from '@/lib/wordpress/store-pagina'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
+import { AmazonForaDoBrasil } from '@/components/amazon/AmazonForaDoBrasil'
 import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { MencaoAcervo } from '@/lib/wordpress/mentions'
@@ -315,7 +316,7 @@ export function ArtistDetailPage({
                 artist={artist} name={name} image={image} roleLabels={roleLabels}
                 groups={groups} agency={agency} productions={productions} relatedPosts={relatedPosts}
                 relatedArtists={relatedArtists} discography={discography} discografiaDoGrupo={discografiaDoGrupo} model={model} magra={magra}
-                lojaMeio={lojaMeio} lojaLateral={lojaLateral} lojaPremios={lojaPremios} nodes={nodesC} resto={restoC} quiz={<QuizFacts entityId={artist.id} entitySlug={artist.slug} entityType="artist" entityName={name} />}
+                lojaMeio={locale === 'en' ? <>{lojaMeio}<div className="mt-4"><AmazonForaDoBrasil tipo="artista" slug={artist.slug} /></div></> : lojaMeio} lojaLateral={lojaLateral} lojaPremios={lojaPremios} nodes={nodesC} resto={restoC} quiz={<QuizFacts entityId={artist.id} entitySlug={artist.slug} entityType="artist" entityName={name} />}
                 titulos={{ dossier: t('blocks.dossier'), story: t('blocks.artistStoryTitle', { name }), awards: t('ui.awardsTitle') }}
             />
             {shopSection}

@@ -25,6 +25,7 @@ import type { Avaliacao } from '@/lib/tmdb/avaliacao'
 import { LojaDestaque } from '@/components/ui/LojaDestaque'
 import { LojaDeslizante } from '@/components/ui/LojaDeslizante'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
+import { AmazonForaDoBrasil } from '@/components/amazon/AmazonForaDoBrasil'
 import { tituloPrateleira, type MotivoPrateleira } from '@/lib/wordpress/prateleira-obra'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { WPFood } from '@/lib/wordpress/types'
@@ -140,6 +141,7 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                         {/* A ficha é a página de maior tráfego e não tinha loja: faixa curta depois das relacionadas,
                             ainda antes dos episódios. */}
                         <LojaEmLinha bloco="producao-loja-meio" products={shopProducts} motivos={shopMotivos} title={tituloPrateleira(title, shopProducts.slice(0, 3).map(p => shopMotivos[p.id]))} contexto={`producao:${production.slug}:meio`} />
+                        {locale === 'en' && <AmazonForaDoBrasil tipo="producao" slug={production.slug} />}
 
                         <EmAltaNoStreaming porPlataforma={emAlta} credito={<AtribuicaoJustWatch />} />
 
