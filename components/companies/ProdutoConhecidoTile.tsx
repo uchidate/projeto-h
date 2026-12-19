@@ -112,8 +112,8 @@ export function ProdutoConhecidoTile({ name, image, emoji, ofertas, contexto }: 
             {aberto && pos && typeof document !== 'undefined' && createPortal(
                 <div data-produto-popover style={{ position: 'fixed', top: pos.top, left: pos.left, transform: 'translateX(-50%)' }}
                     className="z-50 w-[240px] rounded-xl border border-border bg-background p-2 shadow-xl">
-                    {ofertas.map(o => (
-                        <LojaClique key={o.id} href={o.href} productId={o.id} store={o.store} contexto={contexto}
+                    {ofertas.map((o, i) => (
+                        <LojaClique key={o.id} posicao={i + 1} href={o.href} productId={o.id} store={o.store} contexto={contexto}
                             className="group flex items-center gap-2.5 rounded-lg p-1.5 hover:bg-surface transition-colors">
                             <span className="relative h-11 w-11 shrink-0 overflow-hidden rounded-md bg-surface border border-border">
                                 {o.image && <Image src={o.image} alt={o.nome} fill sizes="44px" className="object-cover" />}

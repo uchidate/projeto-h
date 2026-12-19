@@ -20,8 +20,8 @@ export async function HomeLoja({ produtos, locale = DEFAULT_LOCALE }: { produtos
                 <p className="w-full text-[13px] text-white/90">{t('aviso')}</p>
             </div>
             <div className="-mx-4 grid auto-cols-[190px] grid-flow-col gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:-mx-6 sm:px-6 lg:mx-0 lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-5 lg:overflow-visible lg:px-0">
-                {produtos.map(p => (
-                    <HomeLojaCard key={p.id} product={p} vendidos={t('vendidos', { n: numero(vendidos(p)) })} comprar={t('comprar')}
+                {produtos.map((p, i) => (
+                    <HomeLojaCard key={p.id} product={p} posicao={i + 1} vendidos={t('vendidos', { n: numero(vendidos(p)) })} comprar={t('comprar')}
                         selo={quedaDePreco(p.acf.price, p.acf.price_history, 30) ? t('precoCaiu') : undefined} />
                 ))}
             </div>

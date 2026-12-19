@@ -12,17 +12,19 @@ interface Props {
     comprar: string
     /** Rótulo do selo da imagem (ex.: "Preço caiu"); sem ele, a categoria do produto. */
     selo?: string
+    /** Posição na faixa, começando em 1 (vai no clique). */
+    posicao?: number
 }
 
 /** Card branco da faixa de mais vendidos: o clique vai direto ao marketplace e é medido como o das outras vitrines. */
-export function HomeLojaCard({ product, vendidos, comprar, selo }: Props) {
+export function HomeLojaCard({ product, vendidos, comprar, selo, posicao }: Props) {
     const { acf, title } = product
     const nome = stripHtml(title.rendered)
     const store = acf.store ?? 'outro'
     if (!acf.affiliate_url || !acf.image_url) return null
     return (
         <a href={acf.affiliate_url} target="_blank" rel="noopener noreferrer sponsored"
-            onClick={() => trackProductClick({ productId: product.id, store, contexto: 'home_mais_vendidos' })}
+            onClick={() => trackProductClick({ productId: product.id, store, contexto: 'home_mais_vendidos', posicao })}
             className="group flex h-full min-w-0 flex-col bg-white text-[#14141c] shadow-[0_2px_0_rgba(0,0,0,0.12)]">
             <span className="relative block aspect-square overflow-hidden bg-white">
                 <Image src={acf.image_url} alt={nome} fill sizes="(max-width: 1024px) 190px, 17vw" className="object-contain p-1 transition-transform group-hover:scale-[1.03]" />

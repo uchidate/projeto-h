@@ -107,7 +107,7 @@ export function QuickSearch() {
         const r = results[index]
         if (!r) return
         trackSearchClick({ query: query.trim(), position: index + 1, type: r.type, href: r.href })
-        if (r.type === 'store_product' && r.store) trackProductClick({ productId: r.id, store: r.store, contexto: 'busca_rapida' })
+        if (r.type === 'store_product' && r.store) trackProductClick({ productId: r.id, store: r.store, contexto: 'busca_rapida', posicao: index + 1 })
         handleSelect(r.href)
     }
 

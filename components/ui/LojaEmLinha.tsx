@@ -47,7 +47,7 @@ export function LojaEmLinha({ products, bloco, contexto, title = 'Da nossa Loja'
             </div>
             {/* Celular: três cartões lado a lado (foto em cima), ~240 px de altura em vez de ~400 px empilhados. */}
             <VitrineVista contexto={contexto} produtoIds={itens.map(p => p.id)} className="grid grid-cols-3 gap-2 sm:gap-3">
-                {itens.map(p => {
+                {itens.map((p, i) => {
                     const { acf } = p
                     const nome = stripHtml(p.title.rendered)
                     const desconto = calcularDesconto(acf.price, acf.original_price)
@@ -55,7 +55,7 @@ export function LojaEmLinha({ products, bloco, contexto, title = 'Da nossa Loja'
                     const motivo = motivos?.[p.id]
                     const selo = motivo && motivo !== 'maratona' ? ROTULO_MOTIVO[motivo] : null
                     return (
-                        <LojaClique key={p.id} href={acf.affiliate_url!} productId={p.id} store={acf.store ?? 'outro'} contexto={contexto}
+                        <LojaClique key={p.id} href={acf.affiliate_url!} productId={p.id} store={acf.store ?? 'outro'} contexto={contexto} posicao={i + 1}
                             className="group flex min-w-0 flex-col gap-2 rounded-lg border border-border bg-background p-1.5 transition-colors hover:border-accent sm:p-3">
                             <span className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:gap-3">
                             <span className="relative aspect-square w-full shrink-0 overflow-hidden bg-surface sm:h-24 sm:w-24">

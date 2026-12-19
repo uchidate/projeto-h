@@ -84,7 +84,7 @@ export async function HomeEditorias({ editorias: colunas, prateleiras = {}, loca
                                     </div>
                                     {/* Fileira com botões de anterior/próximo: mais produtos no mesmo espaço, sem depender de arrastar. */}
                                     <FaixaComSetas className="gap-2 p-2.5" setasNoCelular>
-                                        {prateleiras[coluna.chave]!.map(p => <div key={p.id} className="w-[44%] shrink-0 snap-start [&>*]:h-full"><HomeProdutoMini product={p} contexto={`home_editoria_${coluna.chave}`} /></div>)}
+                                        {prateleiras[coluna.chave]!.map((p, i) => <div key={p.id} className="w-[44%] shrink-0 snap-start [&>*]:h-full"><HomeProdutoMini product={p} posicao={i + 1} contexto={`home_editoria_${coluna.chave}`} /></div>)}
                                     </FaixaComSetas>
                                 </div>
                             )}
