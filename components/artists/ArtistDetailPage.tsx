@@ -316,7 +316,7 @@ export function ArtistDetailPage({
                 artist={artist} name={name} image={image} roleLabels={roleLabels}
                 groups={groups} agency={agency} productions={productions} relatedPosts={relatedPosts}
                 relatedArtists={relatedArtists} discography={discography} discografiaDoGrupo={discografiaDoGrupo} model={model} magra={magra}
-                lojaMeio={locale === 'en' ? <>{lojaMeio}<div className="mt-4"><AmazonForaDoBrasil tipo="artista" slug={artist.slug} /></div></> : lojaMeio} lojaLateral={lojaLateral} lojaPremios={lojaPremios} nodes={nodesC} resto={restoC} quiz={<QuizFacts entityId={artist.id} entitySlug={artist.slug} entityType="artist" entityName={name} />}
+                lojaMeio={locale === 'en' ? <>{lojaMeio}<div className="mt-4"><AmazonForaDoBrasil tipo="artista" slug={artist.slug} nome={name} /></div></> : lojaMeio} lojaLateral={lojaLateral} lojaPremios={lojaPremios} nodes={nodesC} resto={restoC} quiz={<QuizFacts entityId={artist.id} entitySlug={artist.slug} entityType="artist" entityName={name} />}
                 titulos={{ dossier: t('blocks.dossier'), story: t('blocks.artistStoryTitle', { name }), awards: t('ui.awardsTitle') }}
             />
             {shopSection}

@@ -141,7 +141,7 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                         {/* A ficha é a página de maior tráfego e não tinha loja: faixa curta depois das relacionadas,
                             ainda antes dos episódios. */}
                         <LojaEmLinha bloco="producao-loja-meio" products={shopProducts} motivos={shopMotivos} title={tituloPrateleira(title, shopProducts.slice(0, 3).map(p => shopMotivos[p.id]))} contexto={`producao:${production.slug}:meio`} />
-                        {locale === 'en' && <AmazonForaDoBrasil tipo="producao" slug={production.slug} />}
+                        {locale === 'en' && <AmazonForaDoBrasil tipo="producao" slug={production.slug} nome={title} />}
 
                         <EmAltaNoStreaming porPlataforma={emAlta} credito={<AtribuicaoJustWatch />} />
 
