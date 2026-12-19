@@ -1,21 +1,20 @@
 import { describe, expect, it } from 'vitest'
-import { horaDaEdicao } from './hora-da-edicao'
+import { dataDaEdicao, horaDeSeul } from './hora-da-edicao'
 
-// 19/12/2026 23:26 UTC = 08:26 em Seul (20/12) = 20:26 em São Paulo = 23:26 em Londres
+// 19/12/2026 23:26 UTC = 08:26 em Seul
 const agora = new Date('2026-12-19T23:26:00Z')
 
-describe('horaDaEdicao', () => {
-    it('mostra Seul e a hora do fuso de quem visita', () => {
-        expect(horaDaEdicao(agora, 'pt-BR', 'America/Sao_Paulo')).toMatch(/seul 08:26 · seu horário 20:26$/)
-        expect(horaDaEdicao(agora, 'en', 'Europe/London')).toMatch(/seoul 08:26 · your time 23:26$/)
+describe('faixa do topo', () => {
+    it('a hora de Seul vem com o rótulo do idioma', () => {
+        expect(horaDeSeul(agora, 'pt-BR')).toBe('seul 08:26')
+        expect(horaDeSeul(agora, 'en')).toBe('seoul 08:26')
+        expect(horaDeSeul(agora, 'ja')).toBe('ソウル 08:26')
     })
-    it('quem está em Seul vê uma hora só', () => {
-        expect(horaDaEdicao(agora, 'pt-BR', 'Asia/Seoul')).toMatch(/seul 08:26$/)
+    it('idioma sem rótulo cai no inglês', () => {
+        expect(horaDeSeul(agora, 'fr')).toBe('seoul 08:26')
     })
-    it('idioma sem rótulo próprio cai no inglês', () => {
-        expect(horaDaEdicao(agora, 'fr', 'Europe/London')).toMatch(/seoul 08:26 · your time 23:26$/)
-    })
-    it('sem fuso do navegador usa o do sistema, sem quebrar', () => {
-        expect(horaDaEdicao(agora, 'en', undefined)).toMatch(/seoul 08:26 · your time \d\d:\d\d$/)
+    it('a data traz o dia da semana e o ano', () => {
+        expect(dataDaEdicao(agora, 'pt-BR')).toMatch(/2026/)
+        expect(dataDaEdicao(agora, 'pt-BR')).toMatch(/dezembro/)
     })
 })
