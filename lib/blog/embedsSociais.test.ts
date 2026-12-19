@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { redeDoLink } from './embedsSociais'
+import { codigoDoReel, redeDoLink, urlDoEmbedDoReel } from './embedsSociais'
 
 describe('redeDoLink', () => {
     it('reconhece post de cada rede', () => {
@@ -16,5 +16,23 @@ describe('redeDoLink', () => {
         expect(redeDoLink('https://evil.com/p/abc')).toBeNull()
         expect(redeDoLink('http://x.com/a/status/1')).toBeNull()
         expect(redeDoLink('x.com/a/status/1')).toBeNull()
+    })
+})
+
+describe('codigoDoReel', () => {
+    it('devolve o código só de Reel do Instagram', () => {
+        expect(codigoDoReel('https://www.instagram.com/reel/DZKjR2sB8q2/')).toBe('DZKjR2sB8q2')
+        expect(codigoDoReel('https://instagram.com/reel/Abc_12-x/?igsh=1')).toBe('Abc_12-x')
+    })
+
+    it('ignora post comum, outro domínio e link inválido', () => {
+        expect(codigoDoReel('https://www.instagram.com/p/Abc123/')).toBeNull()
+        expect(codigoDoReel('https://evil.com/reel/Abc123/')).toBeNull()
+        expect(codigoDoReel('http://www.instagram.com/reel/Abc123/')).toBeNull()
+        expect(codigoDoReel('não é url')).toBeNull()
+    })
+
+    it('monta o endereço do embed', () => {
+        expect(urlDoEmbedDoReel('Abc123')).toBe('https://www.instagram.com/reel/Abc123/embed/')
     })
 })

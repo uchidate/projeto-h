@@ -1,7 +1,7 @@
 'use client'
 
 import { useEffect } from 'react'
-import { redeDoLink, SCRIPT_DA_REDE, type RedeSocial } from '@/lib/blog/embedsSociais'
+import { codigoDoReel, redeDoLink, SCRIPT_DA_REDE, urlDoEmbedDoReel, type RedeSocial } from '@/lib/blog/embedsSociais'
 
 type Janela = Window & {
     twttr?: { widgets?: { load: (el?: Element) => void } }
@@ -9,6 +9,20 @@ type Janela = Window & {
 }
 
 const carregados = new Set<RedeSocial>()
+
+/** Reel: iframe oficial com altura pela largura do bloco (ver `figure.oc-social--reel` em globals.css); a citação com o link fica oculta. */
+function montarReel(figura: Element, codigo: string) {
+    if (figura.querySelector('iframe')) return
+    const iframe = document.createElement('iframe')
+    iframe.src = urlDoEmbedDoReel(codigo)
+    iframe.title = 'Reel do Instagram'
+    iframe.loading = 'lazy'
+    iframe.allowFullscreen = true
+    iframe.setAttribute('scrolling', 'no')
+    figura.classList.add('oc-social--reel')
+    figura.querySelector('blockquote')?.setAttribute('hidden', '')
+    figura.appendChild(iframe)
+}
 
 function ativar(rede: RedeSocial, figura: Element) {
     const w = window as Janela
@@ -47,7 +61,9 @@ export function EmbedsSociais() {
                 obs.unobserve(e.target)
                 const href = e.target.querySelector('a[href]')?.getAttribute('href') ?? ''
                 const rede = redeDoLink(href)
-                if (rede) ativar(rede, e.target)
+                const reel = codigoDoReel(href)
+                if (reel) montarReel(e.target, reel)
+                else if (rede) ativar(rede, e.target)
             }
         }, { rootMargin: '400px 0px' })
         figuras.forEach((f) => obs.observe(f))
