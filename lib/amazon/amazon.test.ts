@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ITENS_AMAZON, itensParaFicha } from './itens'
+import { ITENS_AMAZON, itensParaFicha, itensPorCategoria } from './itens'
 import { linkDaAmazon, linkDoItem, regiaoPeloFuso } from './regiao'
 
 describe('regiaoPeloFuso', () => {
@@ -56,6 +56,16 @@ describe('itensParaFicha', () => {
         expect(a.length).toBe(6)
         expect(a.every((i) => i.fichas.includes('producao'))).toBe(true)
         expect(itensParaFicha('producao', 'squid-game')).toEqual(a)
+    })
+    it('itensPorCategoria reúne todos os itens, sem repetir nem perder nenhum', () => {
+        const grupos = itensPorCategoria()
+        expect(grupos.flatMap((g) => g.itens)).toHaveLength(ITENS_AMAZON.length)
+        expect(new Set(grupos.map((g) => g.categoria)).size).toBe(grupos.length)
+        expect(grupos[0].categoria).toBe('Light stick')
+    })
+    it('grupo novo mostra o light stick e o álbum dele antes dos itens gerais', () => {
+        const nomes = itensParaFicha('grupo', 'aespa', 2).map((i) => i.nome)
+        expect(nomes).toEqual(['aespa official light stick', 'aespa albums'])
     })
     it('todos os tipos de ficha têm itens', () => {
         for (const tipo of ['artista', 'grupo', 'producao'] as const) expect(itensParaFicha(tipo, 'x').length).toBeGreaterThan(0)
