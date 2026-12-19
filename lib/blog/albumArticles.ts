@@ -22,10 +22,17 @@ export function ligarArtigosAosAlbuns(albuns: { id: string; title: string }[], p
     return ligacoes
 }
 
+/**
+ * 6 h, igual à página (revalidate = 21600). Sem isto o getPosts usa 300 s e o Next adota o MENOR revalidate
+ * da página: a ficha de artista e a de grupo em português caíam em s-maxage=300 (a EN ficava em 1800) e a
+ * Cloudflare renovava de 5 em 5 minutos. Artigo novo de álbum entra pela tag `posts` (/api/revalidate).
+ */
+export const REVALIDAR_S = 21600
+
 /** Artigos que citam o artista ou grupo, para casar com a discografia. Falha de rede = sem links. */
 export async function getArtigosDeAlbum(tipo: 'artist' | 'group', slug: string): Promise<PostMinimo[]> {
     try {
-        const { items } = await getPosts({ mentionsType: tipo, mentionsSlug: slug, perPage: 40, orderby: 'date', includeContent: false })
+        const { items } = await getPosts({ mentionsType: tipo, mentionsSlug: slug, perPage: 40, orderby: 'date', includeContent: false, revalidate: REVALIDAR_S })
         return items
     } catch {
         return []
