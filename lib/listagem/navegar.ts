@@ -19,9 +19,11 @@ import { localizarCaminho } from '@/lib/i18n/localizar-caminho'
 export const LISTAGENS_COM_FILTRO = ['/artists', '/groups', '/productions', '/blog', '/loja', '/comidas', '/guias']
 
 /** Os mesmos caminhos em cada idioma (`/artists`, `/en/artists`, `/ja/artists`…), pelo registro de rotas. */
-const CAMINHOS_COM_FILTRO = new Set(
-    LISTAGENS_COM_FILTRO.flatMap((caminho) => LOCALES.map((locale) => localizarCaminho(caminho, locale))),
-)
+const CAMINHOS_COM_FILTRO = new Set([
+    // O caminho em português sem prefixo (`/loja?categoria=…`) também chega ao navegador, servido por rewrite.
+    ...LISTAGENS_COM_FILTRO,
+    ...LISTAGENS_COM_FILTRO.flatMap((caminho) => LOCALES.map((locale) => localizarCaminho(caminho, locale))),
+])
 
 /**
  * Páginas de detalhe que também paginam/filtram por query e desviam para `<página>/filtrado`

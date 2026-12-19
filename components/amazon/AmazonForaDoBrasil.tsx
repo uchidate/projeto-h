@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from 'react'
 import { ArrowUpRight } from 'lucide-react'
+import { href } from '@/lib/i18n/routes'
 import { trackProductClick } from '@/lib/analytics'
 import { itensParaFicha, type TipoDeFicha } from '@/lib/amazon/itens'
 import { linkDoItem, regiaoPeloFuso, type RegiaoAmazon } from '@/lib/amazon/regiao'
@@ -66,7 +67,10 @@ export function AmazonForaDoBrasil({ tipo, slug, nome }: Props) {
                         </li>
                     ))}
                 </ul>
-                <p className="mt-3 text-[11px] text-muted-foreground">As an Amazon Associate, HallyuHub earns from qualifying purchases.</p>
+                <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
+                    <p className="text-[11px] text-muted-foreground">As an Amazon Associate, HallyuHub earns from qualifying purchases.</p>
+                    <a href={href('loja', undefined, 'en')} className="text-xs font-semibold underline underline-offset-2 hover:text-[#B36B00]">See all picks</a>
+                </div>
             </div>
         </section>
     )

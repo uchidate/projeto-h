@@ -33,6 +33,12 @@ describe('AmazonForaDoBrasil', () => {
         expect(screen.getByText(/earns from qualifying purchases/)).toBeTruthy()
     })
 
+    it('leva à página com todos os itens em inglês', () => {
+        comFuso('America/New_York')
+        render(<AmazonForaDoBrasil tipo="grupo" slug="bts" />)
+        expect(screen.getByRole('link', { name: 'See all picks' }).getAttribute('href')).toBe('/en/loja')
+    })
+
     it('no Reino Unido usa a loja e o ID britânicos', () => {
         comFuso('Europe/London')
         render(<AmazonForaDoBrasil tipo="producao" slug="squid-game" />)

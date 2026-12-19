@@ -49,6 +49,7 @@ export const ROUTES = {
     achievements: { pt: '/conquistas', en: '/achievements' },
     privacy: { pt: '/privacidade', en: '/privacy' },
     terms: { pt: '/termos', en: '/terms' },
+    loja: { pt: '/loja', en: '/loja' },
 } as const satisfies Record<string, { pt: string; en: string } & Partial<Record<Locale, string>>>
 
 type Rota = { pt: string; en: string } & Partial<Record<Locale, string>>
