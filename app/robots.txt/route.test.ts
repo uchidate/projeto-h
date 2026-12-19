@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { GET } from './route'
+import { GET, revalidate } from './route'
 
 const robotsTxt = await GET().text()
 
@@ -24,5 +24,10 @@ describe('robots.txt', () => {
     it('segue servindo texto simples', () => {
         expect(GET().headers.get('content-type')).toContain('text/plain')
         expect(robotsTxt).toContain('Sitemap:')
+    })
+
+    // Sem isto o Next manda s-maxage de 1 ano e uma mudança no arquivo fica presa na borda sem expurgo manual.
+    it('renova em até 1 hora, não em 1 ano', () => {
+        expect(revalidate).toBe(3600)
     })
 })
