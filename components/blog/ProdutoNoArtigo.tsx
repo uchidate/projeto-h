@@ -1,3 +1,4 @@
+import { ShoppingBag } from 'lucide-react'
 import { StoreCard } from '@/components/ui/StoreCard'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
@@ -34,7 +35,7 @@ function PainelLoja({ children }: { children: React.ReactNode }) {
     return (
         <aside className="not-prose my-8 rounded-2xl border border-accent-a11y/25 bg-linear-to-b from-accent-a11y/8 via-surface-editorial to-background p-3.5 shadow-[0_2px_14px_-8px_rgba(0,0,0,0.25)] sm:p-5" aria-label="Produtos citados no texto">
             <p className="mb-3 flex items-center gap-2 text-[11px] text-foreground-subtle">
-                <span className="rounded-full bg-accent-a11y px-2.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-white">🛍️ Na loja</span>
+                <span className="inline-flex items-center gap-1 rounded-full bg-accent-a11y px-2.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-white"><ShoppingBag className="h-3 w-3" aria-hidden />Na loja</span>
                 Citado no texto · link de afiliado
             </p>
             {children}

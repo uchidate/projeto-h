@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useRef, type ReactNode } from 'react'
+import { useEffect, useRef, type CSSProperties, type ReactNode } from 'react'
 import { trackVitrineVista } from '@/lib/analytics'
 
 /**
@@ -29,9 +29,9 @@ export function useVitrineVista<T extends HTMLElement>(contexto: string, produto
 }
 
 /** Envoltório para vitrines de servidor (ex.: bloco compacto do artigo). */
-export function VitrineVista({ contexto, produtoIds, children, className }: {
-    contexto: string; produtoIds: number[]; children: ReactNode; className?: string
+export function VitrineVista({ contexto, produtoIds, children, className, estilo }: {
+    contexto: string; produtoIds: number[]; children: ReactNode; className?: string; estilo?: CSSProperties
 }) {
     const ref = useVitrineVista<HTMLDivElement>(contexto, produtoIds)
-    return <div ref={ref} className={className}>{children}</div>
+    return <div ref={ref} className={className} style={estilo}>{children}</div>
 }

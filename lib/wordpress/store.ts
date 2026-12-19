@@ -73,6 +73,43 @@ export function quedaDePreco(
  * Preço que ficou igual o tempo todo não é "menor preço": antes do histórico diário isso passava
  * despercebido, com leituras diárias todo produto estável ganharia o selo.
  */
+/** Leitura do preço de hoje contra o histórico diário que a loja guarda; só devolve o que o histórico prova. */
+export interface LeituraDePreco {
+    /** Quanto o preço de hoje está abaixo da média dos últimos 30 dias (reais inteiros e percentual). */
+    abaixoDaMedia: { reais: number; percentual: number } | null
+    /** Há quantos dias o preço não era tão baixo (ou, se nunca foi mais baixo, quantos dias o histórico cobre). */
+    menorHaDias: number | null
+}
+
+export function leituraDePreco(price: string | null, history: { date: string; price: string }[] | null, agora = Date.now()): LeituraDePreco {
+    const vazio: LeituraDePreco = { abaixoDaMedia: null, menorHaDias: null }
+    if (!price || !history || history.length < 7) return vazio
+    const atual = parsePrecoBR(price)
+    if (!Number.isFinite(atual) || atual <= 0) return vazio
+    const DIA = 24 * 60 * 60 * 1000
+    const pontos = history
+        .map(h => ({ t: new Date(h.date).getTime(), v: parsePrecoBR(h.price) }))
+        .filter(h => Number.isFinite(h.t) && Number.isFinite(h.v) && h.v > 0)
+        .sort((a, b) => a.t - b.t)
+    if (pontos.length < 7) return vazio
+
+    const janela = pontos.filter(h => h.t >= agora - 30 * DIA)
+    let abaixoDaMedia: LeituraDePreco['abaixoDaMedia'] = null
+    if (janela.length >= 7) {
+        const media = janela.reduce((soma, h) => soma + h.v, 0) / janela.length
+        const diferenca = media - atual
+        // Diferença pequena é ruído (centavos): exige pelo menos R$ 2 e 5% da média.
+        if (diferenca >= 2 && diferenca / media >= 0.05) abaixoDaMedia = { reais: Math.round(diferenca), percentual: Math.round((diferenca / media) * 100) }
+    }
+
+    // Último dia em que o preço esteve claramente abaixo do de hoje (mais de 1% abaixo, para não contar variação de centavos).
+    const maisBarato = [...pontos].reverse().find(h => h.v < atual * 0.99)
+    const primeiro = pontos[0].t
+    const dias = Math.floor(((maisBarato ? agora - maisBarato.t : agora - primeiro)) / DIA)
+    const menorHaDias = dias >= 14 ? dias : null
+    return { abaixoDaMedia, menorHaDias }
+}
+
 export function ehMenorPrecoEmDias(price: string | null, history: { date: string; price: string }[] | null, dias = 30): boolean {
     if (!price || !history || history.length < 2) return false
     const atual = parsePrecoBR(price)

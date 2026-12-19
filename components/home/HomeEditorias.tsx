@@ -83,7 +83,7 @@ export async function HomeEditorias({ editorias: colunas, prateleiras = {}, loca
                                         <span className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.08em]">{t('loja.naLoja')}</span>
                                     </div>
                                     {/* Fileira com botões de anterior/próximo: mais produtos no mesmo espaço, sem depender de arrastar. */}
-                                    <FaixaComSetas className="gap-2 p-2.5">
+                                    <FaixaComSetas className="gap-2 p-2.5" setasNoCelular>
                                         {prateleiras[coluna.chave]!.map(p => <div key={p.id} className="w-[44%] shrink-0 snap-start [&>*]:h-full"><HomeProdutoMini product={p} contexto={`home_editoria_${coluna.chave}`} /></div>)}
                                     </FaixaComSetas>
                                 </div>
