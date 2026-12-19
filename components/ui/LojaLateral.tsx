@@ -35,14 +35,14 @@ export function LojaLateral({ itens, bloco, title }: Props) {
                 <ShoppingBag className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden /> {title} <span className="ml-auto font-sans normal-case tracking-normal text-foreground-subtle">afiliado</span>
             </p>
             <ul className="divide-y divide-accent/15">
-                {validos.map(({ product, contexto }) => {
+                {validos.map(({ product, contexto }, i) => {
                     const { acf } = product
                     const nome = stripHtml(product.title.rendered)
                     const loja = acf.store ?? 'outro'
                     const desconto = calcularDesconto(acf.price, acf.original_price)
                     return (
                         <li key={product.id}>
-                            <LojaClique href={acf.affiliate_url!} productId={product.id} store={loja} contexto={contexto}
+                            <LojaClique href={acf.affiliate_url!} productId={product.id} store={loja} contexto={contexto} posicao={i + 1}
                                 className="group flex items-center gap-3 p-3 transition-colors hover:bg-accent/5">
                                 <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-background">
                                     {acf.image_url && <Image src={acf.image_url} alt={nome} fill sizes="64px" className="object-cover transition-transform group-hover:scale-105" />}

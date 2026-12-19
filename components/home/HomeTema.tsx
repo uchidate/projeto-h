@@ -109,10 +109,10 @@ export async function HomeTema({ tema, chave, cor, href, bloco, locale = DEFAULT
                         <Link href="/loja" className="shrink-0 px-3 py-2 font-mono text-[10px] font-black uppercase leading-none tracking-[0.1em] text-white bg-[#ff246e]">{t('verPrateleira')}</Link>
                     </div>
                     <div className="grid grid-cols-2 gap-3 lg:hidden">
-                        {produtos.slice(0, 2).map(p => <HomeProdutoMini key={p.id} product={p} contexto={`home_${chave}`} />)}
+                        {produtos.slice(0, 2).map((p, i) => <HomeProdutoMini key={p.id} product={p} posicao={i + 1} contexto={`home_${chave}`} />)}
                     </div>
                     <div className="hidden gap-3 lg:grid lg:grid-cols-5">
-                        {produtos.map(p => <StoreCard key={p.id} product={p} contexto={`home_${chave}`} />)}
+                        {produtos.map((p, i) => <StoreCard key={p.id} product={p} posicao={i + 1} contexto={`home_${chave}`} />)}
                     </div>
                 </div>
             )}

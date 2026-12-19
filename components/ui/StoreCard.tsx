@@ -31,12 +31,14 @@ interface StoreCardProps {
     linha?: boolean
     /** Página/vitrine onde o card aparece (ex.: "artista:jisoo-kim") — base do ranking por CTR. */
     contexto?: string
+    /** Posição do cartão dentro do bloco, começando em 1. Vai no clique para medir topo contra fim da prateleira. */
+    posicao?: number
     /** Ficha de empresa/comida que linkou este produto via `linked_products` — fecha o loop loja→acervo. */
     link?: ProductLink
 }
 
 
-export function StoreCard({ product, compact = false, vitrine = false, linha = false, contexto = 'loja', link }: StoreCardProps) {
+export function StoreCard({ product, compact = false, vitrine = false, linha = false, contexto = 'loja', posicao, link }: StoreCardProps) {
     const { acf, title } = product
     const name = stripHtml(title.rendered)
     const store = acf.store ?? 'outro'
@@ -56,7 +58,7 @@ export function StoreCard({ product, compact = false, vitrine = false, linha = f
     if (!acf.affiliate_url) return null
 
     const registrarClique = () => {
-        trackProductClick({ productId: product.id, store, contexto, descoberta: product.descoberta })
+        trackProductClick({ productId: product.id, store, contexto, descoberta: product.descoberta, posicao })
         registrarInteresse({ id: product.id, categoria: acf.category })
     }
 

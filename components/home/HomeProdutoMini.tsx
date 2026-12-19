@@ -11,14 +11,14 @@ import { chamadaDaLoja } from '@/lib/wordpress/chamada-da-loja'
  * marketplace e é medido. Cada informação tem altura fixa: os cartões das três colunas saem iguais e alinhados,
  * tenha o nome uma ou duas linhas, tenha o preço "a partir de" ou não (2026-12-05).
  */
-export function HomeProdutoMini({ product, contexto }: { product: StoreProduct; contexto: string }) {
+export function HomeProdutoMini({ product, contexto, posicao }: { product: StoreProduct; contexto: string; posicao?: number }) {
     const { acf, title } = product
     const nome = stripHtml(title.rendered)
     if (!acf.affiliate_url || !acf.image_url) return null
     const faixa = /^a partir de (.+)$/i.exec(acf.price ?? '')
     return (
         <a href={acf.affiliate_url} target="_blank" rel="noopener noreferrer sponsored"
-            onClick={() => trackProductClick({ productId: product.id, store: acf.store ?? 'outro', contexto })}
+            onClick={() => trackProductClick({ productId: product.id, store: acf.store ?? 'outro', contexto, posicao })}
             className="group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-background shadow-[0_2px_10px_-4px_rgba(0,0,0,0.18)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)]">
             <span className="relative block aspect-square bg-white">
                 <Image src={acf.image_url} alt={nome} fill sizes="(max-width: 1024px) 45vw, 12vw" className="object-contain p-1.5" />

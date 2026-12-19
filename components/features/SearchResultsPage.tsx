@@ -26,7 +26,7 @@ function ResultCard({ result, query, position }: { result: SearchResult; query: 
     const registrarClique = () => {
         trackSearchClick({ query, position, type: result.type, href: result.href })
         if (result.type === 'store_product' && result.store) {
-            trackProductClick({ productId: result.id, store: result.store, contexto: 'busca' })
+            trackProductClick({ productId: result.id, store: result.store, contexto: 'busca', posicao: position })
         }
     }
 
