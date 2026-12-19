@@ -3,6 +3,7 @@
 import { rotaPertenceAoItem } from '@/lib/temas'
 import { useLocale, useTranslations } from 'next-intl'
 import { intlLocale } from '@/lib/i18n/format'
+import { dataDaEdicao, horaDeSeul } from '@/lib/i18n/hora-da-edicao'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import Link from '@/components/i18n/LocalizedLink'
 import { usePathname } from 'next/navigation'
@@ -65,15 +66,6 @@ function AnimatedLogoLink({ subtitles, homeHref }: { subtitles: string[]; homeHr
     )
 }
 
-function formatEditionDate(now = new Date()) {
-    const date = new Intl.DateTimeFormat(intlLocale(), {
-        weekday: 'long', day: '2-digit', month: 'long', year: 'numeric',
-    }).format(now)
-    const seul = now.toLocaleTimeString(intlLocale(), { timeZone: 'Asia/Seoul', hour: '2-digit', minute: '2-digit', hour12: false })
-    const sp = now.toLocaleTimeString(intlLocale(), { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit', hour12: false })
-    return `${date} · seul ${seul} · são paulo ${sp}`
-}
-
 const NavBar = ({
     navLinks,
     logoSubtitles,
@@ -104,6 +96,7 @@ const NavBar = ({
     // O logo leva a home do idioma da pagina: em /en, a /en, nao ao portugues.
     const homeHref = isDefaultLocale ? '/' : `/${locale}`
     const [editionDate, setEditionDate] = useState('')
+    const [horaSeul, setHoraSeul] = useState('')
 
     /* A Loja saiu da lista de navegação e virou botão próprio no cabeçalho:
        comércio e conteúdo competiam pelo mesmo tipo de slot. O filtro mantém o
@@ -116,7 +109,11 @@ const NavBar = ({
     const linksEsquerda = contentLinks.filter(link => !vaiParaDireita(link.href))
 
     useEffect(() => {
-        const tick = () => setEditionDate(formatEditionDate())
+        const tick = () => {
+            const agora = new Date()
+            setEditionDate(dataDaEdicao(agora, intlLocale()))
+            setHoraSeul(horaDeSeul(agora, intlLocale()))
+        }
         tick()
         const now = new Date()
         const msToNextMinute = (60 - now.getSeconds()) * 1000 - now.getMilliseconds()
@@ -269,7 +266,10 @@ const NavBar = ({
                     {/* Faixa de data */}
                     <div className="navbar-dark-strip flex h-8 items-center justify-between border-b border-border px-10 font-mono text-[12px] lowercase tracking-[0.02em]">
                         <span className="text-white/80">{editionDate}</span>
-                        <SeletorIdioma tom="escuro" className="shrink-0" />
+                        <div className="flex shrink-0 items-center gap-5">
+                            <span className="text-white/60">{horaSeul}</span>
+                            <SeletorIdioma tom="escuro" className="shrink-0" />
+                        </div>
                     </div>
 
                     {/* Logo + botões */}
