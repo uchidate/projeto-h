@@ -40,7 +40,7 @@ export async function carregarSeguindo(token: string, locale: Locale = SOURCE_LO
         ...artistas.map(a => ({ tipo: 'artist' as const, slug: a.slug, nome: stripHtml(a.title.rendered) })),
         ...grupos.map(g => ({ tipo: 'group' as const, slug: g.slug, nome: stripHtml(g.title.rendered) })),
     ].slice(0, MAX_SEGUIDOS)
-    const lidas = await Promise.allSettled(seguidos.map(s => getPosts({ mentionsType: s.tipo, mentionsSlug: s.slug, perPage: 2, includeContent: false, ...(locale === SOURCE_LOCALE ? {} : { lang: locale }) })))
+    const lidas = await Promise.allSettled(seguidos.map(s => getPosts({ mentionsType: s.tipo, mentionsSlug: s.slug, perPage: 2, includeContent: false, revalidate: 300, ...(locale === SOURCE_LOCALE ? {} : { lang: locale }) })))
     const vistos = new Set<number>()
     const novidades: NovidadeSeguida[] = []
     lidas.forEach((r, i) => {

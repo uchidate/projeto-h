@@ -31,7 +31,7 @@ export async function GET(req: NextRequest) {
     try {
         const fandom = valido(torcida) ? await getFandomBySlug(torcida) : null
         const slugs = fandom ? fandom.groups.map(g => g.slug).slice(0, 3) : [grupo]
-        const listas = await Promise.all(slugs.map(s => getPosts({ mentionsType: 'group', mentionsSlug: s, perPage: 3, includeContent: false, lang: idioma }).then(r => r.items).catch(() => [])))
+        const listas = await Promise.all(slugs.map(s => getPosts({ mentionsType: 'group', mentionsSlug: s, perPage: 3, includeContent: false, lang: idioma, revalidate: 300 }).then(r => r.items).catch(() => [])))
         const posts = Array.from(new Map(listas.flat().map(p => [p.id, p])).values()).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
         const artigos = posts.map(p => ({ slug: slugPublicoDoPost(p.translations, p.slug), titulo: stripHtml(p.title.rendered), foto: p.featured_image_url ?? null, data: p.date }))
 

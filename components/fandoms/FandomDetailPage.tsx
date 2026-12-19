@@ -64,7 +64,7 @@ const TITULO = 'font-[family-name:var(--font-playfair)] text-[28px] font-extrabo
 /** Últimos artigos que citam o grupo principal da torcida. Some se não houver nenhum. */
 async function NovidadesDaTorcida({ grupoSlugs, nome, cor, ink }: { grupoSlugs: string[]; nome: string; cor: string; ink: string }) {
     // Até 3 grupos da torcida; junta, tira repetidos e fica com os 3 mais recentes.
-    const listas = await Promise.all(grupoSlugs.slice(0, 3).map(slug => getPosts({ mentionsType: 'group', mentionsSlug: slug, perPage: 3, includeContent: false }).then(r => r.items).catch(() => [])))
+    const listas = await Promise.all(grupoSlugs.slice(0, 3).map(slug => getPosts({ mentionsType: 'group', mentionsSlug: slug, perPage: 3, includeContent: false, revalidate: 600 }).then(r => r.items).catch(() => [])))
     const items = Array.from(new Map(listas.flat().map(p => [p.id, p])).values()).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
     if (items.length === 0) return null
     return (

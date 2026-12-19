@@ -67,7 +67,7 @@ export async function buscarVinculos(artista: string, exceto: string): Promise<V
     const [pessoa, producoes, materias] = await Promise.all([
         getArtists({ slug: artista, perPage: 1 }).then(r => r.items[0]).catch(() => undefined),
         getProductionsByArtist(artista, 30).catch(() => []),
-        getPosts({ mentionsType: 'artist', mentionsSlug: artista, perPage: 3, orderby: 'date', includeContent: false }).then(r => r.items).catch(() => []),
+        getPosts({ mentionsType: 'artist', mentionsSlug: artista, perPage: 3, orderby: 'date', includeContent: false, revalidate: 600 }).then(r => r.items).catch(() => []),
     ])
     if (!pessoa) return null
     return {
