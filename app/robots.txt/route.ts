@@ -3,6 +3,9 @@ import { SITE_URL } from '@/lib/constants/site'
 // Era public/robots.txt; virou rota para o dominio dos sitemaps vir da
 // configuracao (identidade.mjs). Conteudo estatico: gerado no build.
 export const dynamic = 'force-static'
+// 1 h. Estático sem `revalidate` sai com s-maxage de 1 ano: a Cloudflare guardou o robots.txt antigo por 2 h depois
+// do deploy de 19/12/2026 (filtros de guia) e só um expurgo manual tirou. Com 1 h, uma mudança chega sozinha.
+export const revalidate = 3600
 
 // Filtros de guia (plataforma, ano, gênero): cada combinação é uma URL nova e custa ~6 consultas ao WordPress na origem,
 // e robôs enumeram as combinações (≈25 mil pedidos/dia a /pt/guias, 85% indo à origem, contra ~200 vistas humanas).
