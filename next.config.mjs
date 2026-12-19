@@ -45,6 +45,11 @@ const nextConfig = {
     // O lint continua onde sempre esteve de fato: `npm run lint` no quality.yml e
     // no gate do deploy. A razao original do flag (ESLint 9 + eslint-config-next
     // gerando JSON circular durante o build) ficou obsoleta junto com a opcao.
+    // Prazo de cada página na geração estática (padrão do Next: 60 s). A listagem /groups faz 3 consultas
+    // pesadas ao WP por idioma (~1,4 MB cada) e, com o build no mesmo servidor do WP sob carga, passou de 60 s nas
+    // 3 tentativas e derrubou o deploy caa13b2 (19/12/2026: "Failed to build /[locale]/groups/page ... after 3
+    // attempts"). Só alonga o build lento; a navegação pública não usa isto.
+    staticPageGenerationTimeout: 180,
     experimental: {
         staleTimes: {
             dynamic: 0,
