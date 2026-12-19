@@ -588,6 +588,24 @@ export function trackWebVital(params: { nome: string; valor: number; avaliacao: 
 }
 
 /**
+ * Pior interação de uma visita com INP acima da meta: elemento e fase.
+ *
+ * Amostra própria (50%): só dispara com INP > 200 ms, então o volume já é
+ * pequeno, e a pergunta (qual botão, qual fase) precisa de amostra suficiente.
+ */
+export function trackInpDetalhe(params: { alvo: string; tipoEvento: string; atrasoEntrada: number; processamento: number; desenho: number; tipoPagina: string }) {
+    if (!naAmostra('hh-amostra-inp', 0.5)) return
+    umami('inp_detalhe', {
+        target: params.alvo,
+        event_type: params.tipoEvento,
+        input_delay: params.atrasoEntrada,
+        processing: params.processamento,
+        presentation: params.desenho,
+        page_type: params.tipoPagina,
+    })
+}
+
+/**
  * Tempo de atenção por página: só conta com a aba visível.
  *
  * Um evento por página vista, no momento em que a pessoa sai. 25% das sessões:
