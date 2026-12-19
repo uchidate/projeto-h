@@ -3,7 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { render } from '@testing-library/react'
 
 const { trackTempoEngajado, rota } = vi.hoisted(() => ({ trackTempoEngajado: vi.fn(), rota: { atual: '/blog/um-post' } }))
-vi.mock('@/lib/analytics', () => ({ trackTempoEngajado, trackWebVital: vi.fn() }))
+vi.mock('@/lib/analytics', () => ({ trackTempoEngajado, trackWebVital: vi.fn(), trackInpDetalhe: vi.fn() }))
 vi.mock('next/web-vitals', () => ({ useReportWebVitals: () => {} }))
 vi.mock('next/navigation', () => ({ usePathname: () => rota.atual }))
 

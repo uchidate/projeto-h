@@ -3,7 +3,8 @@
 import { useEffect, useRef } from 'react'
 import { usePathname } from 'next/navigation'
 import { useReportWebVitals } from 'next/web-vitals'
-import { trackTempoEngajado, trackWebVital } from '@/lib/analytics'
+import { trackInpDetalhe, trackTempoEngajado, trackWebVital } from '@/lib/analytics'
+import { detalharInp } from '@/lib/vitals/inp-atribuicao'
 import { tipoDePagina } from '@/lib/tipoDePagina'
 
 type Metrica = Parameters<Parameters<typeof useReportWebVitals>[0]>[0]
@@ -18,6 +19,10 @@ function reportarVital(metrica: Metrica) {
         avaliacao: metrica.rating ?? 'desconhecida',
         tipoPagina: tipoDePagina(window.location.pathname),
     })
+    if (metrica.name === 'INP') {
+        const detalhe = detalharInp(metrica.value, (metrica as { entries?: readonly unknown[] }).entries)
+        if (detalhe) trackInpDetalhe({ ...detalhe, tipoPagina: tipoDePagina(window.location.pathname) })
+    }
 }
 
 /** Segundos mínimos para registrar: abaixo disso é clique errado ou bot, não atenção. */
