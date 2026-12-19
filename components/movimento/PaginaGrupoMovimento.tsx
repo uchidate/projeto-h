@@ -82,7 +82,7 @@ export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
     const [integrantes, lancamentos, { items: noticias }] = await Promise.all([
         getArtistsByIds(grupo.acf?.members ?? []),
         getMusicReleases({ groupId: grupo.id }),
-        getPosts({ mentionsType: 'group', mentionsSlug: slug, perPage: 3, orderby: 'date', includeContent: false }),
+        getPosts({ mentionsType: 'group', mentionsSlug: slug, perPage: 3, orderby: 'date', includeContent: false, revalidate: 600 }),
     ])
     const capitulos = grupo.acf?.story_chapters ?? []
     const metricas = grupo.acf?.key_metrics ?? []
