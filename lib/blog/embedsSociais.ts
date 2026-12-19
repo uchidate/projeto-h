@@ -24,3 +24,18 @@ export function redeDoLink(url: string): RedeSocial | null {
     if (host === 'tiktok.com') return /\/video\/\d+/.test(u.pathname) ? 'tiktok' : null
     return null
 }
+
+/**
+ * Código de um Reel do Instagram (`/reel/CODIGO/`), ou null para post comum, TV e qualquer outro endereço.
+ * O Reel é montado por nós como iframe de altura calculada: o `embed.js` do Instagram dimensiona o Reel pela
+ * mensagem que o iframe manda de volta, e quando ela falha ou chega errada o vídeo aparece cortado (18/12/2026).
+ */
+export function codigoDoReel(url: string): string | null {
+    if (redeDoLink(url) !== 'instagram') return null
+    return /^\/reel\/([\w-]+)/.exec(new URL(url).pathname)?.[1] ?? null
+}
+
+/** Endereço do iframe oficial de embed de um Reel. */
+export function urlDoEmbedDoReel(codigo: string): string {
+    return `https://www.instagram.com/reel/${codigo}/embed/`
+}
