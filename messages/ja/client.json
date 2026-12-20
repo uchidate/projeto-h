@@ -1325,6 +1325,12 @@
       "ongoing": "開催中",
       "tomorrow": "明日",
       "inDays": "{n}日後"
+    },
+    "tickets": "チケット",
+    "sales": {
+      "breve": "まもなく販売",
+      "aberta": "チケット発売中",
+      "esgotada": "完売"
     }
   }
 }
