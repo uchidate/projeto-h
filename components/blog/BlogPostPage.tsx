@@ -3,6 +3,7 @@ import { urlPublica } from '@/lib/i18n/url-publica'
 import Image from 'next/image'
 import { BrandDot } from '@/components/ui/BrandDot'
 import Link from '@/components/i18n/LocalizedLink'
+import type { ReactNode } from 'react'
 import { Clock, Calendar, Eye, Tag, Film, User } from 'lucide-react'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizEmbedLoader } from '@/components/blog/QuizEmbedLoader'
@@ -56,6 +57,8 @@ interface Props {
     origemLoja?: string | null
     /** Produtos escolhidos pelo redator dentro do texto (bloco `product`). */
     produtosNoTexto?: StoreProduct[]
+    /** Datas de shows ligadas ao artigo (agenda do fã), montadas no servidor. */
+    agenda?: ReactNode
 }
 
 function SeloColuna() {
@@ -66,7 +69,7 @@ function SeloColuna() {
     )
 }
 
-export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProductsDaPagina = [], origemLoja = null, produtosNoTexto = [] }: Props) {
+export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProductsDaPagina = [], origemLoja = null, produtosNoTexto = [], agenda = null }: Props) {
     /* Hallmark · macrostructure: Long Document · genre: editorial · theme: editorial tokens
      * audience: leitores de cultura coreana · use: leitura e descoberta · tone: editorial
      * pre-emit critique: P5 H4 E4 S5 R4 V4
@@ -429,6 +432,8 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                                         <BlogSuggestedNext candidatos={relatedPosts} atual={post} />
                                     </div>
                                 )}
+
+                                {agenda}
 
                                 {/* Tags / Explorar por tema */}
                                 {tags.length > 0 && (

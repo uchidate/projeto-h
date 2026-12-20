@@ -14,6 +14,7 @@ import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { RastreioDeLeitura } from '@/components/analytics/RastreioDeLeitura'
 import { BlogPostPage } from '@/components/blog/BlogPostPage'
+import { AgendaDoArtigo } from '@/components/agenda/ProximosShows'
 import { WpEditSetter } from '@/components/ui/WpEditContext'
 import { metaDescription } from '@/lib/seo/metaDescription'
 import { buildPostAlternates } from '@/lib/blog/translations'
@@ -122,7 +123,8 @@ export default async function PostPage({ params }: { params: Params }) {
                 tempo de atencao sem tornar o artigo inteiro um Client
                 Component, o que custaria desempenho e SEO. */}
             <RastreioDeLeitura slug={slug} caminho={`/blog/${slug}`} />
-            <BlogPostPage post={localizarLinksEm(post, DEFAULT_LOCALE)} relatedPosts={relatedPosts} shopProducts={shopProducts} origemLoja={loja.origem} produtosNoTexto={produtosNoTexto} />
+            <BlogPostPage post={localizarLinksEm(post, DEFAULT_LOCALE)} relatedPosts={relatedPosts} shopProducts={shopProducts} origemLoja={loja.origem} produtosNoTexto={produtosNoTexto}
+                agenda={<AgendaDoArtigo slug={slug} grupoIds={(post.related_entities?.groups ?? []).map(g => g.id)} locale={DEFAULT_LOCALE} />} />
         </>
     )
 }
