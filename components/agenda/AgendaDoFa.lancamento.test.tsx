@@ -38,4 +38,9 @@ describe('agenda com lançamento', () => {
         render(<AgendaDoFa eventos={EVENTOS} grupos={GRUPOS} hojeDoServidor="2099-01-01" />)
         expect(screen.getByText(/Na estrada/)).toBeTruthy()
     })
+    it('estreia mostra o formato e o elenco', () => {
+        const so = [{ ...base, id: 4, inicio: '2099-01-20', fim: '2099-01-20', cidade: '', tipo: 'estreia' as const, titulo: 'Drama X', formato: 'serie' as const, elenco: 'Jeongyeon, Nayeon' }]
+        render(<AgendaDoFa eventos={so} grupos={GRUPOS} hojeDoServidor="2099-01-01" />)
+        expect(screen.getAllByText('Série · com Jeongyeon, Nayeon').length).toBeGreaterThan(0)
+    })
 })

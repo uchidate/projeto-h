@@ -24,6 +24,10 @@ export type EventoDaAgenda = {
     /** Hora de início no relógio do local (HH:MM) e o fuso desse local (IANA). Sem os dois, só a data aparece. */
     hora?: string
     fuso?: string
+    /** Estreia: série ou filme. */
+    formato?: 'serie' | 'filme'
+    /** Estreia: quem do grupo está no elenco, separados por vírgula. */
+    elenco?: string
 }
 
 export type GrupoDaAgenda = { id: number; slug: string; nome: string; foto: string }

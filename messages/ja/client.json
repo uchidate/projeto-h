@@ -1347,6 +1347,11 @@
     "dayBefore": "(前日)",
     "dayAfter": "(翌日)",
     "nextDate": "次の予定",
-    "onTheAgenda": "スケジュール · {count}件"
+    "onTheAgenda": "スケジュール · {count}件",
+    "formats": {
+      "serie": "シリーズ",
+      "filme": "映画"
+    },
+    "withCast": "出演: {nomes}"
   }
 }

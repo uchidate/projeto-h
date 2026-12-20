@@ -1347,6 +1347,11 @@
     "dayBefore": "(previous day)",
     "dayAfter": "(next day)",
     "nextDate": "NEXT DATE",
-    "onTheAgenda": "On the calendar · {count} {count, plural, one {date} other {dates}}"
+    "onTheAgenda": "On the calendar · {count} {count, plural, one {date} other {dates}}",
+    "formats": {
+      "serie": "Series",
+      "filme": "Film"
+    },
+    "withCast": "with {nomes}"
   }
 }

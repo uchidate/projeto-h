@@ -61,6 +61,8 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
         const dia = h.dia === 0 ? '' : ` ${t(h.dia < 0 ? 'dayBefore' : 'dayAfter')}`
         return `${e.hora} · ${t('inYourTime', { hora: h.leitor })}${dia}`
     }
+    // Estreia: "Série · com Jeongyeon"; o que não tem formato nem elenco cai no tipo.
+    const sobreAObra = (e: EventoDaAgenda) => [e.formato && t(`formats.${e.formato}`), e.elenco && t('withCast', { nomes: e.elenco })].filter(Boolean).join(' · ')
     const rotuloSemCidade = (e: EventoDaAgenda) => e.titulo || t(`types.${e.tipo ?? 'outro'}`)
     const cidadeCurta = (e: EventoDaAgenda) => e.cidade ? lugarNoIdioma(e.cidade.split(',')[0], locale) : rotuloSemCidade(e)
     const cidadeInteira = (e: EventoDaAgenda) => e.cidade ? lugarNoIdioma(e.cidade, locale) : rotuloSemCidade(e)
@@ -171,7 +173,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                 <div className="min-w-0 p-4 sm:p-5">
                     <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-white/70">{grupo.nome}</p>
                     <p className="mt-1.5 font-[family-name:var(--font-playfair)] text-[30px] font-black leading-tight sm:text-[36px]">{cidadeCurta(destaque)}</p>
-                    <p className="text-[13px] text-white/70">{eDeShow(destaque) ? destaque.local : t(`types.${destaque.tipo ?? 'outro'}`)}</p>
+                    <p className="text-[13px] text-white/70">{eDeShow(destaque) ? destaque.local : sobreAObra(destaque) || t(`types.${destaque.tipo ?? 'outro'}`)}</p>
                     <p className="my-3 text-[15px] font-extrabold">{longa(destaque.inicio)}{horaDe(destaque) && ` · ${horaDe(destaque)}`}</p>
                     {acoes(destaque, true)}
                 </div>
@@ -221,7 +223,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                 <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-l-4 bg-surface p-4" style={{ borderColor: cor }}>
                     <div className="min-w-0">
                         <p className="text-[18px] font-black">{cidadeInteira(parada)}{!eDeShow(parada) && <span className="ml-2 rounded-full border border-border-strong px-2 py-0.5 align-middle text-[11px] font-bold">{t(`types.${parada.tipo ?? 'outro'}`)}</span>}</p>
-                        <p className="text-[12.5px] text-muted">{parada.local}{parada.local ? ' · ' : ''}{longa(parada.inicio)}{horaDe(parada) && ` · ${horaDe(parada)}`}{parada.fim !== parada.inicio ? ` ${t('until')} ${longa(parada.fim)}` : ''}</p>
+                        <p className="text-[12.5px] text-muted">{!eDeShow(parada) && sobreAObra(parada)}{!eDeShow(parada) && sobreAObra(parada) && ' · '}{parada.local}{parada.local ? ' · ' : ''}{longa(parada.inicio)}{horaDe(parada) && ` · ${horaDe(parada)}`}{parada.fim !== parada.inicio ? ` ${t('until')} ${longa(parada.fim)}` : ''}</p>
                         <p className="text-[12.5px] text-muted">{quando(parada, hoje)}{parada.venda ? ` · ${t(`sales.${parada.venda}`)}` : ''}{parada.fonte ? ` · ${t('source', { nome: parada.fonte })}` : ''}</p>
                     </div>
                     {acoes(parada, false)}
