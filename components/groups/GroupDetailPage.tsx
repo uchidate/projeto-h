@@ -247,7 +247,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
             />
 
             <GroupFichaC
-                agenda={locale === 'pt' ? <ProximosShows grupoId={group.id} /> : undefined}
+                agenda={<ProximosShows grupoId={group.id} locale={locale} />}
                 group={group} model={model} activeMembers={activeMembers} formerMembers={formerMembers} formerSemFicha={formerSemFicha} memberPositions={memberPositions}
                 relatedGroups={relatedGroups} relatedPosts={relatedPosts} discography={discography} soloReleases={soloReleases}
                 agencyName={agencyName} generation={generation} magra={magra}

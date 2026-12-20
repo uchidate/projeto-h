@@ -1291,5 +1291,40 @@
   },
   "leiaMais": {
     "botao": "Read more"
+  },
+  "agenda": {
+    "label": "Fan agenda",
+    "heading": "Coming up",
+    "fullLink": "See the full agenda →",
+    "chooseGroup": "Choose a group",
+    "inBrazil": "🇧🇷 IN BRAZIL",
+    "inBrazilShort": "In Brazil",
+    "nextStop": "NEXT STOP",
+    "left1": "IN",
+    "leftN": "IN",
+    "day1": "DAY",
+    "dayN": "DAYS",
+    "today": "It's today",
+    "onTheRoad": "On the road · {count} {count, plural, one {stop} other {stops}}",
+    "back": "Back along the route",
+    "forward": "Forward along the route",
+    "until": "to",
+    "source": "source: {nome}",
+    "prevMonth": "Previous month",
+    "nextMonth": "Next month",
+    "allDates": "All dates · {count}",
+    "seeAllDates": "See all {count} dates",
+    "myCalendar": "＋ Add to my calendar",
+    "readArticle": "Read the article",
+    "upcomingShows": "Upcoming shows",
+    "seeFullAgenda": "See the full agenda",
+    "seeFullAgendaMany": "See the full agenda ({count} dates for this group)",
+    "calendarIn": "in",
+    "when": {
+      "today": "today",
+      "ongoing": "happening now",
+      "tomorrow": "tomorrow",
+      "inDays": "in {n} days"
+    }
   }
 }

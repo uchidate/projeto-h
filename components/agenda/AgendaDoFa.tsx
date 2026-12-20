@@ -2,8 +2,13 @@
 
 import { useRef, useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
+import { useLocale, useTranslations } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
-import { arquivoDeCalendario, faltam, hojeNoBrasil, porVir, quando, type EventoDaAgenda, type GrupoDaAgenda } from '@/lib/events/agenda'
+import type { Locale } from '@/lib/i18n/config'
+import { intlLocale } from '@/lib/i18n/format'
+import { arquivoDeCalendario, faltam, hojeNoBrasil, porVir, quandoDe, type EventoDaAgenda, type GrupoDaAgenda } from '@/lib/events/agenda'
+import { dataCurta, dataLonga, diasDaSemana, mesCurto, mesEAno } from '@/lib/events/datas'
+import { lugarNoIdioma } from '@/lib/events/lugares'
 
 interface Props {
     eventos: EventoDaAgenda[]
@@ -15,22 +20,30 @@ interface Props {
 
 // Cor do grupo dentro da agenda: pela ordem de chegada, sempre a mesma na página.
 const CORES = ['#c4123f', '#2f6fed', '#a8650a', '#7b3fd0', '#0f8a6b']
-const MESES = ['Janeiro', 'Fevereiro', 'Março', 'Abril', 'Maio', 'Junho', 'Julho', 'Agosto', 'Setembro', 'Outubro', 'Novembro', 'Dezembro']
-const curta = (d: string) => `${d.slice(8)} ${MESES[Number(d.slice(5, 7)) - 1].slice(0, 3).toLowerCase()}`
-const longa = (d: string) => `${Number(d.slice(8))} de ${MESES[Number(d.slice(5, 7)) - 1].toLowerCase()} de ${d.slice(0, 4)}`
-const cidadeCurta = (e: EventoDaAgenda) => e.cidade.split(',')[0]
 const semAssinatura = () => () => {}
 
-function baixarNoCalendario(e: EventoDaAgenda, grupo: string) {
-    const url = URL.createObjectURL(new Blob([arquivoDeCalendario(e, grupo)], { type: 'text/calendar' }))
+function baixarNoCalendario(e: EventoDaAgenda, grupo: string, cidadeCurta: string, em: string) {
+    const url = URL.createObjectURL(new Blob([arquivoDeCalendario({ ...e, cidade: cidadeCurta }, grupo, em)], { type: 'text/calendar' }))
     const a = document.createElement('a')
     a.href = url
-    a.download = `${grupo}-${cidadeCurta(e)}.ics`.toLowerCase().replace(/\s+/g, '-')
+    a.download = `${grupo}-${cidadeCurta}.ics`.toLowerCase().replace(/\s+/g, '-')
     a.click()
     URL.revokeObjectURL(url)
 }
 
 export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }: Props) {
+    const t = useTranslations('client.agenda')
+    const locale = useLocale() as Locale
+    const intl = intlLocale(locale)
+    const curta = (d: string) => dataCurta(d, intl)
+    const longa = (d: string) => dataLonga(d, intl)
+    const cidadeCurta = (e: EventoDaAgenda) => lugarNoIdioma(e.cidade.split(',')[0], locale)
+    const cidadeInteira = (e: EventoDaAgenda) => lugarNoIdioma(e.cidade, locale)
+    const quando = (e: EventoDaAgenda, h: string) => {
+        const q = quandoDe(e, h)
+        if (q.tipo === 'dias') return t('when.inDays', { n: q.n })
+        return t(q.tipo === 'hoje' ? 'when.today' : q.tipo === 'andamento' ? 'when.ongoing' : 'when.tomorrow')
+    }
     // A página fica em cache: quem conta os dias é o relógio de quem lê.
     const hoje = useSyncExternalStore(semAssinatura, () => hojeNoBrasil(), () => hojeDoServidor)
     const futuros = porVir(eventos, hoje)
@@ -57,8 +70,8 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
 
     const acoes = (e: EventoDaAgenda, escuro: boolean) => (
         <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => baixarNoCalendario(e, grupo.nome)} className="min-h-10 rounded-full px-4 text-[12.5px] font-extrabold text-white" style={{ background: cor }}>＋ Meu calendário</button>
-            {e.materia && <Link href={`/blog/${e.materia}`} className={`flex min-h-10 items-center rounded-full border px-4 text-[12.5px] font-extrabold ${escuro ? 'border-white/30 text-white' : 'border-border-strong'}`}>Ler a matéria</Link>}
+            <button type="button" onClick={() => baixarNoCalendario(e, grupo.nome, cidadeCurta(e), t('calendarIn'))} className="min-h-10 rounded-full px-4 text-[12.5px] font-extrabold text-white" style={{ background: cor }}>{t('myCalendar')}</button>
+            {e.materia && <Link href={`/blog/${e.materia}`} className={`flex min-h-10 items-center rounded-full border px-4 text-[12.5px] font-extrabold ${escuro ? 'border-white/30 text-white' : 'border-border-strong'}`}>{t('readArticle')}</Link>}
         </div>
     )
 
@@ -84,16 +97,16 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
     const diasDoMes = new Date(Date.UTC(ano, numeroDoMes, 0)).getUTCDate()
 
     return (
-        <section data-bloco="agenda-do-fa" aria-label="Agenda do fã" className="min-w-0">
+        <section data-bloco="agenda-do-fa" aria-label={t('label')} className="min-w-0">
             <div className="flex flex-wrap items-end justify-between gap-3 border-t-2 pt-3" style={{ borderColor: cor }}>
                 <div>
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted">Agenda do fã</p>
-                    <h2 className="font-[family-name:var(--font-playfair)] text-[28px] font-black leading-tight sm:text-[34px]">Vem aí</h2>
+                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted">{t('label')}</p>
+                    <h2 className="font-[family-name:var(--font-playfair)] text-[28px] font-black leading-tight sm:text-[34px]">{t('heading')}</h2>
                 </div>
-                {!completa && <Link href="/calendario" className="text-[13px] font-extrabold" style={{ color: cor }}>Ver agenda completa →</Link>}
+                {!completa && <Link href="/calendario" className="text-[13px] font-extrabold" style={{ color: cor }}>{t('fullLink')}</Link>}
             </div>
 
-            <div className="mt-3 flex gap-4 overflow-x-auto p-1" role="group" aria-label="Escolher o grupo">
+            <div className="mt-3 flex gap-4 overflow-x-auto p-1" role="group" aria-label={t('chooseGroup')}>
                 {comData.map(g => {
                     const ativo = g.id === grupo.id
                     return (
@@ -110,7 +123,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
             <div className="mt-3 grid overflow-hidden rounded-[22px] bg-[#17101f] text-white md:grid-cols-[minmax(0,340px)_minmax(0,1fr)_160px]">
                 <div className="relative min-h-[180px] md:min-h-[230px]">
                     {grupo.foto && <Image src={grupo.foto} alt={grupo.nome} fill sizes="(min-width: 768px) 340px, 100vw" className="object-cover object-[center_25%]" />}
-                    <span className="absolute left-3 top-3 rounded-full px-3 py-1.5 text-[11px] font-black" style={{ background: cor }}>{noBrasil ? '🇧🇷 NO BRASIL' : 'PRÓXIMA PARADA'}</span>
+                    <span className="absolute left-3 top-3 rounded-full px-3 py-1.5 text-[11px] font-black" style={{ background: cor }}>{noBrasil ? t('inBrazil') : t('nextStop')}</span>
                 </div>
                 <div className="min-w-0 p-4 sm:p-5">
                     <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-white/70">{grupo.nome}</p>
@@ -122,19 +135,19 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                 <div className="flex items-center justify-center gap-3 border-t-[3px] border-dashed border-[var(--color-bg)] p-2 md:flex-col md:gap-1 md:border-l-[3px] md:border-t-0" style={{ background: `linear-gradient(160deg, ${cor}, #2a0f52)` }}>
                     {dias > 0 ? (
                         <>
-                            <span className="text-[11px] font-black tracking-[0.18em]">{dias === 1 ? 'FALTA' : 'FALTAM'}</span>
+                            <span className="text-[11px] font-black tracking-[0.18em]">{dias === 1 ? t('left1') : t('leftN')}</span>
                             <strong className="font-[family-name:var(--font-playfair)] text-[34px] leading-none md:text-[58px]">{dias}</strong>
-                            <span className="text-[11px] font-black tracking-[0.18em]">{dias === 1 ? 'DIA' : 'DIAS'}</span>
+                            <span className="text-[11px] font-black tracking-[0.18em]">{dias === 1 ? t('day1') : t('dayN')}</span>
                         </>
-                    ) : <strong className="font-[family-name:var(--font-playfair)] text-[34px]">É hoje</strong>}
+                    ) : <strong className="font-[family-name:var(--font-playfair)] text-[34px]">{t('today')}</strong>}
                 </div>
             </div>
 
             <div className="mb-2 mt-6 flex items-center justify-between">
-                <p className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-muted">Na estrada · {doGrupo.length} {doGrupo.length === 1 ? 'parada' : 'paradas'}</p>
+                <p className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-muted">{t('onTheRoad', { count: doGrupo.length })}</p>
                 <div className="flex gap-1.5">
                     {[-1, 1].map(n => (
-                        <button key={n} type="button" aria-label={n < 0 ? 'Voltar no trajeto' : 'Avançar no trajeto'} onClick={() => trilho.current?.scrollBy({ left: n * trilho.current.clientWidth * 0.7, behavior: 'smooth' })}
+                        <button key={n} type="button" aria-label={n < 0 ? t('back') : t('forward')} onClick={() => trilho.current?.scrollBy({ left: n * trilho.current.clientWidth * 0.7, behavior: 'smooth' })}
                             className="h-9 w-9 rounded-full border border-border-strong">{n < 0 ? '‹' : '›'}</button>
                     ))}
                 </div>
@@ -151,7 +164,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                                     <span className="relative block h-7">
                                         <span aria-hidden className={`absolute top-3 h-1 ${i === 0 ? 'left-1/2' : 'left-0'} ${i === doGrupo.length - 1 ? 'right-1/2' : 'right-0'}`} style={{ background: `${cor}40` }} />
                                         {e.brasil
-                                            ? <span aria-label="No Brasil" className="relative text-[18px]">🇧🇷</span>
+                                            ? <span aria-label={t('inBrazilShort')} className="relative text-[18px]">🇧🇷</span>
                                             : <span aria-hidden className={`relative top-1.5 mx-auto block h-4 w-4 rounded-full border-[3px] bg-surface ${eProxima ? 'motion-safe:animate-pulse' : ''}`} style={{ borderColor: cor, background: eProxima ? cor : undefined }} />}
                                     </span>
                                     <span className="block truncate px-1 text-[12px] font-bold">{cidadeCurta(e)}</span>
@@ -164,9 +177,9 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
             {parada && (
                 <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-l-4 bg-surface p-4" style={{ borderColor: cor }}>
                     <div className="min-w-0">
-                        <p className="text-[18px] font-black">{parada.cidade}</p>
-                        <p className="text-[12.5px] text-muted">{parada.local}{parada.local ? ' · ' : ''}{longa(parada.inicio)}{parada.fim !== parada.inicio ? ` até ${longa(parada.fim)}` : ''}</p>
-                        <p className="text-[12.5px] text-muted">{quando(parada, hoje)}{parada.fonte ? ` · fonte: ${parada.fonte}` : ''}</p>
+                        <p className="text-[18px] font-black">{cidadeInteira(parada)}</p>
+                        <p className="text-[12.5px] text-muted">{parada.local}{parada.local ? ' · ' : ''}{longa(parada.inicio)}{parada.fim !== parada.inicio ? ` ${t('until')} ${longa(parada.fim)}` : ''}</p>
+                        <p className="text-[12.5px] text-muted">{quando(parada, hoje)}{parada.fonte ? ` · ${t('source', { nome: parada.fonte })}` : ''}</p>
                     </div>
                     {acoes(parada, false)}
                 </div>
@@ -176,25 +189,25 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                 <div className="mt-6 grid items-start gap-4 md:grid-cols-[320px_minmax(0,1fr)]">
                     <div className="rounded-2xl bg-[#17101f] p-4 text-white">
                         <div className="flex items-center justify-between">
-                            <button type="button" aria-label="Mês anterior" onClick={() => mudarMes(-1)} className="h-8 w-8 rounded-full bg-white/10">‹</button>
-                            <p className="font-[family-name:var(--font-playfair)] text-[19px] font-bold">{MESES[numeroDoMes - 1]} {ano}</p>
-                            <button type="button" aria-label="Próximo mês" onClick={() => mudarMes(1)} className="h-8 w-8 rounded-full bg-white/10">›</button>
+                            <button type="button" aria-label={t('prevMonth')} onClick={() => mudarMes(-1)} className="h-8 w-8 rounded-full bg-white/10">‹</button>
+                            <p className="font-[family-name:var(--font-playfair)] text-[19px] font-bold">{mesEAno(ano, numeroDoMes, intl)}</p>
+                            <button type="button" aria-label={t('nextMonth')} onClick={() => mudarMes(1)} className="h-8 w-8 rounded-full bg-white/10">›</button>
                         </div>
                         <div className="mt-3 grid grid-cols-7 gap-1 text-center">
-                            {['D', 'S', 'T', 'Q', 'Q', 'S', 'S'].map((d, i) => <span key={i} className="text-[10px] font-extrabold text-white/50">{d}</span>)}
+                            {diasDaSemana(intl).map((d, i) => <span key={i} className="text-[10px] font-extrabold text-white/50">{d}</span>)}
                             {Array.from({ length: vazios }, (_, i) => <span key={`v${i}`} />)}
                             {Array.from({ length: diasDoMes }, (_, i) => {
                                 const data = `${mes}-${String(i + 1).padStart(2, '0')}`
                                 const e = doGrupo.find(x => x.inicio <= data && x.fim >= data)
                                 const classe = `flex aspect-square items-center justify-center rounded-full text-[12px] ${data === hoje ? 'outline outline-2 outline-white' : ''}`
                                 return e
-                                    ? <button key={data} type="button" aria-label={`${i + 1}: ${e.cidade}`} onClick={() => abrirPeloCalendario(e)} className={`${classe} font-black`} style={{ background: cor }}>{i + 1}</button>
+                                    ? <button key={data} type="button" aria-label={`${i + 1}: ${cidadeInteira(e)}`} onClick={() => abrirPeloCalendario(e)} className={`${classe} font-black`} style={{ background: cor }}>{i + 1}</button>
                                     : <span key={data} className={`${classe} text-white/65`}>{i + 1}</span>
                             })}
                         </div>
                     </div>
                     <div className="min-w-0">
-                        <p className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-muted">Todas as datas · {futuros.length}</p>
+                        <p className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-muted">{t('allDates', { count: futuros.length })}</p>
                         <ul className="mt-2">
                             {futuros.map((e, i) => {
                                 const indice = comData.findIndex(g => g.id === e.grupoId)
@@ -203,7 +216,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                                     <li key={e.id} className={`items-center gap-3 border-b border-border py-2.5 ${!todas && i >= 6 ? 'hidden' : 'flex'}`}>
                                         <span className="w-12 shrink-0 border-r-[3px] pr-2 text-center" style={{ borderColor: CORES[indice % CORES.length] }}>
                                             <strong className="block font-[family-name:var(--font-playfair)] text-[22px] leading-none">{e.inicio.slice(8)}</strong>
-                                            <span className="text-[10px] font-extrabold uppercase">{curta(e.inicio).slice(3)}</span>
+                                            <span className="text-[10px] font-extrabold uppercase">{mesCurto(e.inicio, intl)}</span>
                                         </span>
                                         <span className="min-w-0 flex-1">
                                             <span className="block text-[10px] font-black tracking-wider" style={{ color: CORES[indice % CORES.length] }}>{comData[indice]?.nome}</span>
@@ -215,7 +228,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                                 )
                             })}
                         </ul>
-                        {!todas && futuros.length > 6 && <button type="button" onClick={() => setTodas(true)} className="mt-3 min-h-11 w-full rounded-xl border text-[13px] font-extrabold" style={{ borderColor: cor }}>Ver as {futuros.length} datas</button>}
+                        {!todas && futuros.length > 6 && <button type="button" onClick={() => setTodas(true)} className="mt-3 min-h-11 w-full rounded-xl border text-[13px] font-extrabold" style={{ borderColor: cor }}>{t('seeAllDates', { count: futuros.length })}</button>}
                     </div>
                 </div>
             )}

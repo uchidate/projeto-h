@@ -1291,5 +1291,40 @@
   },
   "leiaMais": {
     "botao": "Leer más"
+  },
+  "agenda": {
+    "label": "Agenda del fan",
+    "heading": "Próximamente",
+    "fullLink": "Ver la agenda completa →",
+    "chooseGroup": "Elegir grupo",
+    "inBrazil": "🇧🇷 EN BRASIL",
+    "inBrazilShort": "En Brasil",
+    "nextStop": "PRÓXIMA PARADA",
+    "left1": "FALTA",
+    "leftN": "FALTAN",
+    "day1": "DÍA",
+    "dayN": "DÍAS",
+    "today": "Es hoy",
+    "onTheRoad": "De gira · {count} {count, plural, one {parada} other {paradas}}",
+    "back": "Retroceder en el recorrido",
+    "forward": "Avanzar en el recorrido",
+    "until": "hasta",
+    "source": "fuente: {nome}",
+    "prevMonth": "Mes anterior",
+    "nextMonth": "Mes siguiente",
+    "allDates": "Todas las fechas · {count}",
+    "seeAllDates": "Ver las {count} fechas",
+    "myCalendar": "＋ Añadir a mi calendario",
+    "readArticle": "Leer la nota",
+    "upcomingShows": "Próximos conciertos",
+    "seeFullAgenda": "Ver la agenda completa",
+    "seeFullAgendaMany": "Ver la agenda completa ({count} fechas de este grupo)",
+    "calendarIn": "en",
+    "when": {
+      "today": "hoy",
+      "ongoing": "en curso",
+      "tomorrow": "mañana",
+      "inDays": "en {n} días"
+    }
   }
 }
