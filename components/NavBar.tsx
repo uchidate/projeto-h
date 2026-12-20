@@ -4,7 +4,7 @@ import { rotaPertenceAoItem } from '@/lib/temas'
 import { useLocale, useTranslations } from 'next-intl'
 import { intlLocale } from '@/lib/i18n/format'
 import { dataDaEdicao, horaDeSeul } from '@/lib/i18n/hora-da-edicao'
-import { DEFAULT_LOCALE } from '@/lib/i18n/config'
+import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import Link from '@/components/i18n/LocalizedLink'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
@@ -111,8 +111,8 @@ const NavBar = ({
     useEffect(() => {
         const tick = () => {
             const agora = new Date()
-            setEditionDate(dataDaEdicao(agora, intlLocale()))
-            setHoraSeul(horaDeSeul(agora, intlLocale()))
+            setEditionDate(dataDaEdicao(agora, intlLocale(locale as Locale)))
+            setHoraSeul(horaDeSeul(agora, intlLocale(locale as Locale)))
         }
         tick()
         const now = new Date()
@@ -123,7 +123,7 @@ const NavBar = ({
             return () => clearInterval(iv)
         }, msToNextMinute)
         return () => clearTimeout(t)
-    }, [])
+    }, [locale])
 
     useEffect(() => {
         // Auto-hide no mobile: rolou pra baixo além da 1ª dobra → navbar +
