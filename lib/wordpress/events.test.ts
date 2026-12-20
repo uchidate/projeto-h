@@ -56,4 +56,11 @@ describe('getEventos', () => {
         expect(r[0]).toMatchObject({ tipo: 'lancamento', titulo: 'Novo – & álbum', cidade: '' })
         expect(r[1].tipo).toBe('show')
     })
+
+    it('estreia mostra só o nome da obra: o "estreia de" já está no rótulo do tipo', async () => {
+        wpBuscarOpcional.mockResolvedValue([
+            { id: 10, title: { rendered: 'TWICE: estreia de 신병 더 무비 &#8211; X' }, meta: { ev_tipo: 'estreia', ev_inicio: '2099-02-01', ev_grupo_ids: [1] } },
+        ])
+        expect((await getEventos())[0]).toMatchObject({ tipo: 'estreia', titulo: '신병 더 무비 – X' })
+    })
 })

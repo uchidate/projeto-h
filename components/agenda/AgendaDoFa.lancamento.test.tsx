@@ -27,4 +27,15 @@ describe('agenda com lançamento', () => {
         fireEvent.click(screen.getByRole('button', { name: /Novo álbum X/ }))
         expect(screen.getAllByText('Lançamento').length).toBeGreaterThan(0)
     })
+    it('grupo sem show: "Próxima data" e "Na agenda", sem falar de estrada nem de parada', () => {
+        const so = [{ ...base, id: 3, inicio: '2099-01-20', fim: '2099-01-20', cidade: '', tipo: 'estreia' as const, titulo: 'Drama X' }]
+        render(<AgendaDoFa eventos={so} grupos={GRUPOS} hojeDoServidor="2099-01-01" />)
+        expect(screen.getByText('PRÓXIMA DATA')).toBeTruthy()
+        expect(screen.getByText(/Na agenda · 1 data/)).toBeTruthy()
+        expect(screen.queryByText(/PRÓXIMA PARADA|Na estrada/)).toBeNull()
+    })
+    it('com show no grupo, continua "Na estrada"', () => {
+        render(<AgendaDoFa eventos={EVENTOS} grupos={GRUPOS} hojeDoServidor="2099-01-01" />)
+        expect(screen.getByText(/Na estrada/)).toBeTruthy()
+    })
 })
