@@ -1345,6 +1345,8 @@
     },
     "inYourTime": "{hora} en tu hora",
     "dayBefore": "(día anterior)",
-    "dayAfter": "(día siguiente)"
+    "dayAfter": "(día siguiente)",
+    "nextDate": "PRÓXIMA FECHA",
+    "onTheAgenda": "En la agenda · {count} {count, plural, one {fecha} other {fechas}}"
   }
 }

@@ -61,7 +61,8 @@ export async function getEventos(): Promise<EventoDaAgenda[]> {
             const tipo = TIPOS_DO_EVENTO.find(t => t === meta.ev_tipo) ?? 'show'
             const cidade = texto(meta.ev_cidade)
             // Show sem cidade não tem o que mostrar; lançamento e estreia vivem do nome.
-            const nome = textoDoTitulo(title?.rendered)
+            // "TWICE: estreia de X" vira só "X": o tipo já aparece no rótulo.
+            const nome = textoDoTitulo(title?.rendered).replace(/^estreia de\s+/i, '')
             if (!cidade && (tipo === 'show' || tipo === 'fanmeeting' || !nome)) return []
             return [{
                 id, grupoId, inicio, fim: texto(meta.ev_fim) || inicio, cidade, local: texto(meta.ev_local), tipo, titulo: nome,

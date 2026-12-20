@@ -1345,6 +1345,8 @@
     },
     "inYourTime": "あなたの時間で{hora}",
     "dayBefore": "(前日)",
-    "dayAfter": "(翌日)"
+    "dayAfter": "(翌日)",
+    "nextDate": "次の予定",
+    "onTheAgenda": "スケジュール · {count}件"
   }
 }

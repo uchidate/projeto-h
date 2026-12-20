@@ -166,7 +166,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
             <div className="mt-3 grid overflow-hidden rounded-[22px] bg-[#17101f] text-white md:grid-cols-[minmax(0,340px)_minmax(0,1fr)_160px]">
                 <div className="relative min-h-[180px] md:min-h-[230px]">
                     {grupo.foto && <Image src={grupo.foto} alt={grupo.nome} fill sizes="(min-width: 768px) 340px, 100vw" className="object-cover object-[center_25%]" />}
-                    <span className="absolute left-3 top-3 rounded-full px-3 py-1.5 text-[11px] font-black" style={{ background: cor }}>{noBrasil ? t('inBrazil') : t('nextStop')}</span>
+                    <span className="absolute left-3 top-3 rounded-full px-3 py-1.5 text-[11px] font-black" style={{ background: cor }}>{noBrasil ? t('inBrazil') : eDeShow(destaque) ? t('nextStop') : t('nextDate')}</span>
                 </div>
                 <div className="min-w-0 p-4 sm:p-5">
                     <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-white/70">{grupo.nome}</p>
@@ -187,7 +187,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
             </div>
 
             <div className="mb-2 mt-6 flex items-center justify-between">
-                <p className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-muted">{t('onTheRoad', { count: doGrupo.length })}</p>
+                <p className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-muted">{t(doGrupo.some(eDeShow) ? 'onTheRoad' : 'onTheAgenda', { count: doGrupo.length })}</p>
                 <div className="flex gap-1.5">
                     {[-1, 1].map(n => (
                         <button key={n} type="button" aria-label={n < 0 ? t('back') : t('forward')} onClick={() => trilho.current?.scrollBy({ left: n * trilho.current.clientWidth * 0.7, behavior: 'smooth' })}
