@@ -1,5 +1,6 @@
 import { getTranslations } from 'next-intl/server'
 import Link from '@/components/i18n/LocalizedLink'
+import { LinkDaAgenda } from '@/components/agenda/LinkDaAgenda'
 import type { Locale } from '@/lib/i18n/config'
 import { intlLocale } from '@/lib/i18n/format'
 import { dataCurta } from '@/lib/events/datas'
@@ -22,6 +23,7 @@ export function escolherShows(eventos: EventoDaAgenda[], quantos = NA_LISTA): Ev
 
 export function ListaDeShows({ eventos, locale, t, semMateria, escolhidos = false }: { eventos: EventoDaAgenda[]; locale: Locale; t: Traduz; semMateria?: string; escolhidos?: boolean }) {
     const intl = intlLocale(locale)
+    const onde = escolhidos ? 'artigo' : 'ficha'
     if (eventos.length === 0) return null
     return (
         <section id={escolhidos ? undefined : 'shows'} className={escolhidos ? 'mt-10' : 'page-wrap scroll-mt-28 py-8 max-md:py-5'} data-bloco={escolhidos ? 'artigo-shows' : 'grupo-shows'}>
@@ -32,10 +34,10 @@ export function ListaDeShows({ eventos, locale, t, semMateria, escolhidos = fals
                         <span className="w-32 shrink-0 font-mono text-xs font-black uppercase">{dia(e.inicio, intl)}</span>
                         <span className="font-semibold">{lugarNoIdioma(e.cidade, locale)}</span>
                         {e.venda && <span className="rounded-full border border-border-strong px-2 py-0.5 text-[11px] font-bold">{t(`sales.${e.venda}`)}</span>}
-                        {e.ingressos && e.venda !== 'esgotada' && <a href={e.ingressos} target="_blank" rel="noopener noreferrer nofollow" className="text-[12px] font-bold underline">{t('tickets')}</a>}
+                        {e.ingressos && e.venda !== 'esgotada' && <LinkDaAgenda href={e.ingressos} externo acao="ingressos" onde={onde} tipo={e.tipo} className="text-[12px] font-bold underline">{t('tickets')}</LinkDaAgenda>}
                         {e.brasil && <span className="rounded-full bg-foreground px-2 py-0.5 text-[11px] font-bold text-background">{t('inBrazilShort')}</span>}
                         <span className="text-sm text-muted-foreground">{[e.local, e.fonte && t('source', { nome: e.fonte })].filter(Boolean).join(' · ')}</span>
-                        {e.materia && e.materia !== semMateria && <Link href={`/blog/${e.materia}`} className="text-[12px] font-bold underline">{t('readArticle')}</Link>}
+                        {e.materia && e.materia !== semMateria && <LinkDaAgenda href={`/blog/${e.materia}`} acao="materia" onde={onde} tipo={e.tipo} className="text-[12px] font-bold underline">{t('readArticle')}</LinkDaAgenda>}
                     </li>
                 ))}
             </ul>

@@ -1342,6 +1342,9 @@
       "fanmeeting": "Fan meeting",
       "programa": "TV appearance",
       "outro": "Event"
-    }
+    },
+    "inYourTime": "{hora} your time",
+    "dayBefore": "(previous day)",
+    "dayAfter": "(next day)"
   }
 }

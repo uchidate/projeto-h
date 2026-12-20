@@ -1342,6 +1342,9 @@
       "fanmeeting": "Fan meeting",
       "programa": "Programa",
       "outro": "Evento"
-    }
+    },
+    "inYourTime": "{hora} en tu hora",
+    "dayBefore": "(día anterior)",
+    "dayAfter": "(día siguiente)"
   }
 }

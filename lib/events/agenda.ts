@@ -21,6 +21,9 @@ export type EventoDaAgenda = {
     ingressos?: string
     /** Estado da venda: abre em breve, aberta ou esgotada. Vazio = sem informação. */
     venda?: 'breve' | 'aberta' | 'esgotada'
+    /** Hora de início no relógio do local (HH:MM) e o fuso desse local (IANA). Sem os dois, só a data aparece. */
+    hora?: string
+    fuso?: string
 }
 
 export type GrupoDaAgenda = { id: number; slug: string; nome: string; foto: string }

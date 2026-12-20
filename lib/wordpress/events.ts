@@ -1,3 +1,4 @@
+import { fusoValido, horaValida } from '@/lib/events/hora'
 import { buildParams, wpBuscarOpcional } from './client'
 import { WP_CACHE_TAGS } from './cache'
 import { eNoBrasil, TIPOS_DO_EVENTO, type EventoDaAgenda } from '@/lib/events/agenda'
@@ -68,6 +69,7 @@ export async function getEventos(): Promise<EventoDaAgenda[]> {
                 materia: slugDe.get(Number(meta.ev_post_id)),
                 ingressos: linkSeguro(meta.ev_ingressos_url),
                 venda: VENDAS.find(v => v === meta.ev_venda),
+                ...(horaValida(meta.ev_hora) && fusoValido(meta.ev_fuso) ? { hora: meta.ev_hora, fuso: meta.ev_fuso } : {}),
             }]
         })
     } catch {

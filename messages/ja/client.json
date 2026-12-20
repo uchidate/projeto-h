@@ -1342,6 +1342,9 @@
       "fanmeeting": "ファンミーティング",
       "programa": "番組出演",
       "outro": "イベント"
-    }
+    },
+    "inYourTime": "あなたの時間で{hora}",
+    "dayBefore": "(前日)",
+    "dayAfter": "(翌日)"
   }
 }

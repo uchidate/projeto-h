@@ -693,3 +693,19 @@ export function trackProductClick(params: { productId: number; store: string; co
         ...(params.descoberta ? { click_slot: 'descoberta' } : {}),
     })
 }
+
+/**
+ * Agenda do fã (2026-12-20): o que o leitor faz com ela. Sem isso não dá para saber qual recurso (ingressos, calendário,
+ * "só os meus grupos", matéria ligada) vale o custo de mantê-lo e de alimentá-lo com dados.
+ */
+export type AcaoDaAgenda = 'ingressos' | 'calendario' | 'so_meus' | 'todos_os_grupos' | 'materia' | 'trocar_grupo'
+export type OndeNaAgenda = 'home' | 'calendario' | 'ficha' | 'artigo' | 'blog'
+
+export function trackAgendaAcao(params: { acao: AcaoDaAgenda; onde: OndeNaAgenda; grupo?: string; tipo?: string }) {
+    enviar('agenda_action', {
+        action: params.acao,
+        place: params.onde,
+        ...(params.grupo ? { group: params.grupo.slice(0, LIMITE_TEXTO) } : {}),
+        ...(params.tipo ? { event_type: params.tipo } : {}),
+    })
+}
