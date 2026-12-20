@@ -1,5 +1,8 @@
 /** Regras puras da agenda do fã (2026-12-05): o que ainda vem, de quem, quanto falta e o arquivo de calendário. */
 
+export type TipoDoEvento = 'show' | 'estreia' | 'premiacao' | 'lancamento' | 'fanmeeting' | 'programa' | 'outro'
+export const TIPOS_DO_EVENTO: TipoDoEvento[] = ['show', 'estreia', 'premiacao', 'lancamento', 'fanmeeting', 'programa', 'outro']
+
 export type EventoDaAgenda = {
     id: number
     grupoId: number
@@ -10,6 +13,10 @@ export type EventoDaAgenda = {
     brasil: boolean
     fonte: string
     materia?: string
+    /** Sem tipo vale `show`: é o que a base tinha antes dos lançamentos e comebacks. */
+    tipo?: TipoDoEvento
+    /** Nome do evento sem o grupo ("Novo álbum X"). Para o que não tem cidade, é o que aparece no lugar dela. */
+    titulo?: string
     /** Link oficial de ingressos (só http/https). */
     ingressos?: string
     /** Estado da venda: abre em breve, aberta ou esgotada. Vazio = sem informação. */
@@ -19,6 +26,9 @@ export type EventoDaAgenda = {
 export type GrupoDaAgenda = { id: number; slug: string; nome: string; foto: string }
 
 const CIDADES_DO_BRASIL = ['são paulo', 'rio de janeiro', 'belo horizonte', 'curitiba', 'porto alegre', 'brasília', 'recife', 'salvador', 'fortaleza']
+
+/** Show e fan meeting têm cidade e ingresso; o resto (lançamento, estreia...) é uma data com nome. */
+export const eDeShow = (e: Pick<EventoDaAgenda, 'tipo'>) => !e.tipo || e.tipo === 'show' || e.tipo === 'fanmeeting'
 
 export const eNoBrasil = (cidade: string, pais: string) =>
     /^bra[sz]il$/i.test(pais.trim()) || CIDADES_DO_BRASIL.includes(cidade.split(',')[0].trim().toLowerCase())
@@ -58,7 +68,7 @@ export function arquivoDeCalendario(e: EventoDaAgenda, grupo: string, em = 'em')
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HallyuHub//Agenda//PT', 'BEGIN:VEVENT',
         `UID:evento-${e.id}@hallyuhub.com.br`, `DTSTAMP:${semDia(e.inicio)}T000000Z`,
         `DTSTART;VALUE=DATE:${semDia(e.inicio)}`, `DTEND;VALUE=DATE:${diaSeguinte(e.fim)}`,
-        `SUMMARY:${escapar(`${grupo} ${em} ${e.cidade}`)}`, `LOCATION:${escapar([e.local, e.cidade].filter(Boolean).join(', '))}`,
+        `SUMMARY:${escapar(eDeShow(e) || !e.titulo ? `${grupo} ${em} ${e.cidade}` : `${grupo}: ${e.titulo}`)}`, `LOCATION:${escapar([e.local, e.cidade].filter(Boolean).join(', '))}`,
         'END:VEVENT', 'END:VCALENDAR',
     ].join('\r\n')
 }

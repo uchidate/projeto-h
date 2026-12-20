@@ -6,7 +6,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
 import type { Locale } from '@/lib/i18n/config'
 import { intlLocale } from '@/lib/i18n/format'
-import { arquivoDeCalendario, faltam, hojeNoBrasil, porVir, quandoDe, type EventoDaAgenda, type GrupoDaAgenda } from '@/lib/events/agenda'
+import { arquivoDeCalendario, eDeShow, faltam, hojeNoBrasil, porVir, quandoDe, type EventoDaAgenda, type GrupoDaAgenda } from '@/lib/events/agenda'
 import { dataCurta, dataLonga, diasDaSemana, mesCurto, mesEAno } from '@/lib/events/datas'
 import { lugarNoIdioma } from '@/lib/events/lugares'
 import { CHAVE_GRUPOS_VISTOS, lerGruposVistos, ordenarPorVisita } from '@/lib/events/meus-grupos'
@@ -47,8 +47,10 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
     const intl = intlLocale(locale)
     const curta = (d: string) => dataCurta(d, intl)
     const longa = (d: string) => dataLonga(d, intl)
-    const cidadeCurta = (e: EventoDaAgenda) => lugarNoIdioma(e.cidade.split(',')[0], locale)
-    const cidadeInteira = (e: EventoDaAgenda) => lugarNoIdioma(e.cidade, locale)
+    // Lançamento e estreia não têm cidade: no lugar dela vai o nome do evento (ou o tipo, se não houver nome).
+    const rotuloSemCidade = (e: EventoDaAgenda) => e.titulo || t(`types.${e.tipo ?? 'outro'}`)
+    const cidadeCurta = (e: EventoDaAgenda) => e.cidade ? lugarNoIdioma(e.cidade.split(',')[0], locale) : rotuloSemCidade(e)
+    const cidadeInteira = (e: EventoDaAgenda) => e.cidade ? lugarNoIdioma(e.cidade, locale) : rotuloSemCidade(e)
     const quando = (e: EventoDaAgenda, h: string) => {
         const q = quandoDe(e, h)
         if (q.tipo === 'dias') return t('when.inDays', { n: q.n })
@@ -153,7 +155,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                 <div className="min-w-0 p-4 sm:p-5">
                     <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-white/70">{grupo.nome}</p>
                     <p className="mt-1.5 font-[family-name:var(--font-playfair)] text-[30px] font-black leading-tight sm:text-[36px]">{cidadeCurta(destaque)}</p>
-                    <p className="text-[13px] text-white/70">{destaque.local}</p>
+                    <p className="text-[13px] text-white/70">{eDeShow(destaque) ? destaque.local : t(`types.${destaque.tipo ?? 'outro'}`)}</p>
                     <p className="my-3 text-[15px] font-extrabold">{longa(destaque.inicio)}</p>
                     {acoes(destaque, true)}
                 </div>
@@ -202,7 +204,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
             {parada && (
                 <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-l-4 bg-surface p-4" style={{ borderColor: cor }}>
                     <div className="min-w-0">
-                        <p className="text-[18px] font-black">{cidadeInteira(parada)}</p>
+                        <p className="text-[18px] font-black">{cidadeInteira(parada)}{!eDeShow(parada) && <span className="ml-2 rounded-full border border-border-strong px-2 py-0.5 align-middle text-[11px] font-bold">{t(`types.${parada.tipo ?? 'outro'}`)}</span>}</p>
                         <p className="text-[12.5px] text-muted">{parada.local}{parada.local ? ' · ' : ''}{longa(parada.inicio)}{parada.fim !== parada.inicio ? ` ${t('until')} ${longa(parada.fim)}` : ''}</p>
                         <p className="text-[12.5px] text-muted">{quando(parada, hoje)}{parada.venda ? ` · ${t(`sales.${parada.venda}`)}` : ''}{parada.fonte ? ` · ${t('source', { nome: parada.fonte })}` : ''}</p>
                     </div>

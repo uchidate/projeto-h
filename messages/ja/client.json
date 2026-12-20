@@ -1333,6 +1333,15 @@
       "esgotada": "完売"
     },
     "onlyMine": "フォロー中のグループのみ",
-    "allGroups": "すべてのグループ"
+    "allGroups": "すべてのグループ",
+    "types": {
+      "show": "コンサート",
+      "estreia": "初放送",
+      "premiacao": "授賞式",
+      "lancamento": "リリース",
+      "fanmeeting": "ファンミーティング",
+      "programa": "番組出演",
+      "outro": "イベント"
+    }
   }
 }
