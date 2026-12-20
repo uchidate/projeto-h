@@ -1347,6 +1347,11 @@
     "dayBefore": "(día anterior)",
     "dayAfter": "(día siguiente)",
     "nextDate": "PRÓXIMA FECHA",
-    "onTheAgenda": "En la agenda · {count} {count, plural, one {fecha} other {fechas}}"
+    "onTheAgenda": "En la agenda · {count} {count, plural, one {fecha} other {fechas}}",
+    "formats": {
+      "serie": "Serie",
+      "filme": "Película"
+    },
+    "withCast": "con {nomes}"
   }
 }
