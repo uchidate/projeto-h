@@ -1,4 +1,5 @@
 import { buildParams, wpBuscarOpcional } from './client'
+import { WP_CACHE_TAGS } from './cache'
 import { eNoBrasil, type EventoDaAgenda } from '@/lib/events/agenda'
 
 type Registro = { id: number; meta?: Record<string, unknown> }
@@ -13,13 +14,13 @@ export async function getEventos(): Promise<EventoDaAgenda[]> {
     try {
         const registros = await wpBuscarOpcional<Registro[]>(
             `/wp/v2/events${buildParams({ per_page: 100, status: 'publish', _fields: 'id,meta' })}`,
-            { revalidate: 3600 },
+            { revalidate: 3600, tags: [WP_CACHE_TAGS.events] },
         ) ?? []
         const comMateria = registros.map(r => Number(r.meta?.ev_post_id) || 0).filter(Boolean)
         const materias = comMateria.length
             ? await wpBuscarOpcional<{ id: number; slug: string }[]>(
                 `/wp/v2/posts${buildParams({ include: [...new Set(comMateria)].join(','), per_page: 100, _fields: 'id,slug' })}`,
-                { revalidate: 3600 },
+                { revalidate: 3600, tags: [WP_CACHE_TAGS.events] },
             ) ?? []
             : []
         const slugDe = new Map(materias.map(m => [m.id, m.slug]))

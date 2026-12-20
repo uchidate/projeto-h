@@ -20,6 +20,8 @@ export const WP_CACHE_TAGS = {
     quizQuestions: 'quiz-questions',
     // Índice e páginas "em movimento" (arquivos no WordPress). Tag de coleção para poder revalidar pelo /api/revalidate.
     movimento: 'movimento',
+    // Base de eventos (agenda do fã). Gravada por script, sem webhook: o script revalida esta tag ao terminar.
+    events: 'events',
 } as const
 
 export type WPPostType = 'post' | 'production' | 'artist' | 'group' | 'agency' | 'food' | 'company' | 'music_release' | 'quiz_question'

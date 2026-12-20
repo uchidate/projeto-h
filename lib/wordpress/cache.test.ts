@@ -45,3 +45,11 @@ describe('tag movimento', () => {
         expect(isKnownWPTag('movimento')).toBe(true)
     })
 })
+
+describe('tag events', () => {
+    // A agenda do fã é gravada por script, sem webhook: sem ser tag conhecida, o /api/revalidate recusaria (400) e as datas novas esperariam o cache de 1 h.
+    it('é tag de coleção conhecida, para o script de eventos poder revalidar a agenda', () => {
+        expect(WP_CACHE_TAGS.events).toBe('events')
+        expect(isKnownWPTag('events')).toBe(true)
+    })
+})
