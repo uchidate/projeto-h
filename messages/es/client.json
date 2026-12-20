@@ -1331,6 +1331,8 @@
       "breve": "Venta próximamente",
       "aberta": "Entradas a la venta",
       "esgotada": "Agotado"
-    }
+    },
+    "onlyMine": "Solo mis grupos",
+    "allGroups": "Todos los grupos"
   }
 }

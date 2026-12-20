@@ -1331,6 +1331,8 @@
       "breve": "Sales open soon",
       "aberta": "Tickets on sale",
       "esgotada": "Sold out"
-    }
+    },
+    "onlyMine": "Only my groups",
+    "allGroups": "All groups"
   }
 }

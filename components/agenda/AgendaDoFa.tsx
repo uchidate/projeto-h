@@ -9,6 +9,7 @@ import { intlLocale } from '@/lib/i18n/format'
 import { arquivoDeCalendario, faltam, hojeNoBrasil, porVir, quandoDe, type EventoDaAgenda, type GrupoDaAgenda } from '@/lib/events/agenda'
 import { dataCurta, dataLonga, diasDaSemana, mesCurto, mesEAno } from '@/lib/events/datas'
 import { lugarNoIdioma } from '@/lib/events/lugares'
+import { CHAVE_GRUPOS_VISTOS, lerGruposVistos, ordenarPorVisita } from '@/lib/events/meus-grupos'
 
 interface Props {
     eventos: EventoDaAgenda[]
@@ -21,6 +22,15 @@ interface Props {
 // Cor do grupo dentro da agenda: pela ordem de chegada, sempre a mesma na página.
 const CORES = ['#c4123f', '#2f6fed', '#a8650a', '#7b3fd0', '#0f8a6b']
 const semAssinatura = () => () => {}
+
+/** Os grupos que o leitor visitou ficam só neste navegador; o evento `storage` avisa quando outra aba muda a lista. */
+function assinarVisitas(aviso: () => void) {
+    const ouvir = (e: StorageEvent) => { if (e.key === CHAVE_GRUPOS_VISTOS) aviso() }
+    window.addEventListener('storage', ouvir)
+    return () => window.removeEventListener('storage', ouvir)
+}
+const visitasBrutas = () => window.localStorage.getItem(CHAVE_GRUPOS_VISTOS) ?? ''
+const semVisitas = () => ''
 
 function baixarNoCalendario(e: EventoDaAgenda, grupo: string, cidadeCurta: string, em: string) {
     const url = URL.createObjectURL(new Blob([arquivoDeCalendario({ ...e, cidade: cidadeCurta }, grupo, em)], { type: 'text/calendar' }))
@@ -47,10 +57,19 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
     // A página fica em cache: quem conta os dias é o relógio de quem lê.
     const hoje = useSyncExternalStore(semAssinatura, () => hojeNoBrasil(), () => hojeDoServidor)
     const futuros = porVir(eventos, hoje)
-    const comData = grupos.filter(g => futuros.some(e => e.grupoId === g.id))
-        .sort((a, b) => futuros.findIndex(e => e.grupoId === a.id) - futuros.findIndex(e => e.grupoId === b.id))
-    // Abre em quem tem show no Brasil.
-    const preferido = comData.find(g => futuros.some(e => e.grupoId === g.id && e.brasil)) ?? comData[0]
+    const visitasTexto = useSyncExternalStore(assinarVisitas, visitasBrutas, semVisitas)
+    const vistos = lerGruposVistos(visitasTexto ? { getItem: () => visitasTexto } : null)
+    const [soMeus, setSoMeus] = useState(false)
+    const todosComData = ordenarPorVisita(
+        grupos.filter(g => futuros.some(e => e.grupoId === g.id))
+            .sort((a, b) => futuros.findIndex(e => e.grupoId === a.id) - futuros.findIndex(e => e.grupoId === b.id)),
+        vistos,
+    )
+    const meus = todosComData.filter(g => vistos.includes(g.id))
+    const filtrando = soMeus && meus.length > 0
+    const comData = filtrando ? meus : todosComData
+    // Abre em quem o leitor já visitou; sem histórico, em quem tem show no Brasil.
+    const preferido = comData.find(g => vistos.includes(g.id)) ?? comData.find(g => futuros.some(e => e.grupoId === g.id && e.brasil)) ?? comData[0]
     const [escolhido, setEscolhido] = useState<number | null>(null)
     const [aberto, setAberto] = useState<number | null>(null)
     const [mesEscolhido, setMes] = useState('')
@@ -107,6 +126,11 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                 {!completa && <Link href="/calendario" className="text-[13px] font-extrabold" style={{ color: cor }}>{t('fullLink')}</Link>}
             </div>
 
+            {meus.length > 0 && meus.length < todosComData.length && (
+                <button type="button" aria-pressed={filtrando} onClick={() => setSoMeus(!filtrando)} className="mt-2 min-h-9 rounded-full border border-border-strong px-3 text-[12px] font-extrabold" style={filtrando ? { background: cor, color: '#fff', borderColor: cor } : undefined}>
+                    {filtrando ? t('allGroups') : t('onlyMine')}
+                </button>
+            )}
             <div className="mt-3 flex gap-4 overflow-x-auto p-1" role="group" aria-label={t('chooseGroup')}>
                 {comData.map(g => {
                     const ativo = g.id === grupo.id
