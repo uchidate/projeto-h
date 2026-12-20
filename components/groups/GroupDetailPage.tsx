@@ -31,6 +31,7 @@ import { GroupFichaC } from '@/components/groups/GroupFichaC'
 import { ChamadaEmMovimento } from '@/components/movimento/ChamadaEmMovimento'
 import type { ItemDoIndice } from '@/lib/movimento/paginas'
 import { ProximosShows } from '@/components/agenda/ProximosShows'
+import { MarcarGrupoVisto } from '@/components/agenda/MarcarGrupoVisto'
 import { isInterstitial } from '@/components/profiles/ProfileSection'
 import { RegistrarVisita } from '@/components/artists/lista/RegistrarVisita'
 import { LojaDestaque } from '@/components/ui/LojaDestaque'
@@ -247,7 +248,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
             />
 
             <GroupFichaC
-                agenda={<ProximosShows grupoId={group.id} locale={locale} />}
+                agenda={<><MarcarGrupoVisto grupoId={group.id} /><ProximosShows grupoId={group.id} locale={locale} /></>}
                 group={group} model={model} activeMembers={activeMembers} formerMembers={formerMembers} formerSemFicha={formerSemFicha} memberPositions={memberPositions}
                 relatedGroups={relatedGroups} relatedPosts={relatedPosts} discography={discography} soloReleases={soloReleases}
                 agencyName={agencyName} generation={generation} magra={magra}
