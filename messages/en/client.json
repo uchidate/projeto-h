@@ -1333,6 +1333,15 @@
       "esgotada": "Sold out"
     },
     "onlyMine": "Only my groups",
-    "allGroups": "All groups"
+    "allGroups": "All groups",
+    "types": {
+      "show": "Concert",
+      "estreia": "Premiere",
+      "premiacao": "Awards",
+      "lancamento": "Release",
+      "fanmeeting": "Fan meeting",
+      "programa": "TV appearance",
+      "outro": "Event"
+    }
   }
 }

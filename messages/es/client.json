@@ -1333,6 +1333,15 @@
       "esgotada": "Agotado"
     },
     "onlyMine": "Solo mis grupos",
-    "allGroups": "Todos los grupos"
+    "allGroups": "Todos los grupos",
+    "types": {
+      "show": "Concierto",
+      "estreia": "Estreno",
+      "premiacao": "Premios",
+      "lancamento": "Lanzamiento",
+      "fanmeeting": "Fan meeting",
+      "programa": "Programa",
+      "outro": "Evento"
+    }
   }
 }

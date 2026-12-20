@@ -1333,6 +1333,15 @@
       "esgotada": "Esgotado"
     },
     "onlyMine": "Só os meus grupos",
-    "allGroups": "Todos os grupos"
+    "allGroups": "Todos os grupos",
+    "types": {
+      "show": "Show",
+      "estreia": "Estreia",
+      "premiacao": "Premiação",
+      "lancamento": "Lançamento",
+      "fanmeeting": "Fan meeting",
+      "programa": "Programa",
+      "outro": "Evento"
+    }
   }
 }

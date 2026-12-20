@@ -4,7 +4,7 @@ import type { Locale } from '@/lib/i18n/config'
 import { intlLocale } from '@/lib/i18n/format'
 import { dataCurta } from '@/lib/events/datas'
 import { lugarNoIdioma } from '@/lib/events/lugares'
-import { eventosDoArtigo, hojeNoBrasil, porVir, type EventoDaAgenda } from '@/lib/events/agenda'
+import { eDeShow, eventosDoArtigo, hojeNoBrasil, porVir, type EventoDaAgenda } from '@/lib/events/agenda'
 import { getEventos } from '@/lib/wordpress/events'
 
 const NA_LISTA = 5
@@ -49,7 +49,7 @@ export function ListaDeShows({ eventos, locale, t, semMateria, escolhidos = fals
 /** Sem data por vir, a ficha do grupo não ganha seção nenhuma. */
 /** No fim de um artigo: as datas ligadas a ele ou, num artigo de um grupo só, as próximas daquele grupo. */
 export async function AgendaDoArtigo({ slug, grupoIds, locale }: { slug: string; grupoIds: number[]; locale: Locale }) {
-    const eventos = eventosDoArtigo(await getEventos(), slug, grupoIds, hojeNoBrasil())
+    const eventos = eventosDoArtigo((await getEventos()).filter(eDeShow), slug, grupoIds, hojeNoBrasil())
     if (eventos.length === 0) return null
     const t = await getTranslations({ locale, namespace: 'client.agenda' })
     return <ListaDeShows eventos={eventos} locale={locale} t={t as unknown as Traduz} semMateria={slug} escolhidos />
@@ -57,5 +57,5 @@ export async function AgendaDoArtigo({ slug, grupoIds, locale }: { slug: string;
 
 export async function ProximosShows({ grupoId, locale }: { grupoId: number; locale: Locale }) {
     const t = await getTranslations({ locale, namespace: 'client.agenda' })
-    return <ListaDeShows eventos={porVir(await getEventos(), hojeNoBrasil()).filter(e => e.grupoId === grupoId)} locale={locale} t={t as unknown as Traduz} />
+    return <ListaDeShows eventos={porVir(await getEventos(), hojeNoBrasil()).filter(e => e.grupoId === grupoId && eDeShow(e))} locale={locale} t={t as unknown as Traduz} />
 }

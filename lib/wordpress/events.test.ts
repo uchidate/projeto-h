@@ -43,4 +43,17 @@ describe('getEventos', () => {
         expect(b.ingressos).toBeUndefined()
         expect(b.venda).toBeUndefined()
     })
+    it('lançamento sem cidade entra com o nome; show sem cidade continua de fora', async () => {
+        wpBuscarOpcional.mockReset()
+        wpBuscarOpcional.mockResolvedValue([
+            { id: 6, title: { rendered: 'BTS: Novo &#8211; &amp; álbum' }, meta: { ev_tipo: 'lancamento', ev_inicio: '2099-02-01', ev_grupo_ids: [47] } },
+            { id: 7, title: { rendered: 'BTS: Sem cidade' }, meta: { ev_tipo: 'show', ev_inicio: '2099-02-02', ev_grupo_ids: [47] } },
+            { id: 8, title: { rendered: '' }, meta: { ev_tipo: 'lancamento', ev_inicio: '2099-02-03', ev_grupo_ids: [47] } },
+            { id: 9, title: { rendered: 'BTS: Seul' }, meta: { ev_inicio: '2099-02-04', ev_cidade: 'Seul', ev_grupo_ids: [47] } },
+        ])
+        const r = await getEventos()
+        expect(r.map(e => e.id)).toEqual([6, 9])
+        expect(r[0]).toMatchObject({ tipo: 'lancamento', titulo: 'Novo – & álbum', cidade: '' })
+        expect(r[1].tipo).toBe('show')
+    })
 })

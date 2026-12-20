@@ -1,10 +1,21 @@
 import { buildParams, wpBuscarOpcional } from './client'
 import { WP_CACHE_TAGS } from './cache'
-import { eNoBrasil, type EventoDaAgenda } from '@/lib/events/agenda'
+import { eNoBrasil, TIPOS_DO_EVENTO, type EventoDaAgenda } from '@/lib/events/agenda'
 
-type Registro = { id: number; meta?: Record<string, unknown> }
+type Registro = { id: number; title?: { rendered?: string }; meta?: Record<string, unknown> }
 
 const texto = (v: unknown) => (typeof v === 'string' ? v : '')
+
+/** "BTS: Novo álbum &#8211; X" vira "Novo álbum – X": sem o grupo e sem entidade HTML. */
+const ENTIDADES: Record<string, string> = { '&amp;': '&', '&lt;': '<', '&gt;': '>', '&quot;': '"', '&#039;': "'" }
+export function textoDoTitulo(bruto: string | undefined): string {
+    const limpo = (bruto ?? '')
+        .replace(/&#(\d+);/g, (_, n: string) => String.fromCodePoint(Number(n)))
+        .replace(/&(amp|lt|gt|quot);|&#039;/g, m => ENTIDADES[m] ?? m)
+        .trim()
+    const i = limpo.indexOf(': ')
+    return i > 0 ? limpo.slice(i + 2).trim() : limpo
+}
 
 const POR_PAGINA = 100
 const MAX_PAGINAS = 5
@@ -14,7 +25,7 @@ async function buscarTodos(): Promise<Registro[]> {
     const todos: Registro[] = []
     for (let pagina = 1; pagina <= MAX_PAGINAS; pagina++) {
         const lote = await wpBuscarOpcional<Registro[]>(
-            `/wp/v2/events${buildParams({ per_page: POR_PAGINA, page: pagina, status: 'publish', _fields: 'id,meta' })}`,
+            `/wp/v2/events${buildParams({ per_page: POR_PAGINA, page: pagina, status: 'publish', _fields: 'id,title,meta' })}`,
             { revalidate: 3600, tags: [WP_CACHE_TAGS.events] },
         ) ?? []
         if (!Array.isArray(lote)) break
@@ -42,14 +53,17 @@ export async function getEventos(): Promise<EventoDaAgenda[]> {
             ) ?? []
             : []
         const slugDe = new Map(materias.map(m => [m.id, m.slug]))
-        return registros.flatMap(({ id, meta = {} }) => {
+        return registros.flatMap(({ id, title, meta = {} }) => {
             const inicio = texto(meta.ev_inicio)
             const grupoId = Number((meta.ev_grupo_ids as number[] | undefined)?.[0]) || 0
             if (!/^\d{4}-\d{2}-\d{2}$/.test(inicio) || !grupoId || texto(meta.ev_situacao) === 'cancelado' || texto(meta.ev_situacao) === 'adiado') return []
+            const tipo = TIPOS_DO_EVENTO.find(t => t === meta.ev_tipo) ?? 'show'
             const cidade = texto(meta.ev_cidade)
-            if (!cidade) return []
+            // Show sem cidade não tem o que mostrar; lançamento e estreia vivem do nome.
+            const nome = textoDoTitulo(title?.rendered)
+            if (!cidade && (tipo === 'show' || tipo === 'fanmeeting' || !nome)) return []
             return [{
-                id, grupoId, inicio, fim: texto(meta.ev_fim) || inicio, cidade, local: texto(meta.ev_local),
+                id, grupoId, inicio, fim: texto(meta.ev_fim) || inicio, cidade, local: texto(meta.ev_local), tipo, titulo: nome,
                 brasil: eNoBrasil(cidade, texto(meta.ev_pais)), fonte: texto(meta.ev_fonte_nome),
                 materia: slugDe.get(Number(meta.ev_post_id)),
                 ingressos: linkSeguro(meta.ev_ingressos_url),
