@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { trackQuizComplete, trackSearch, trackScrollDepth, trackBlogRead, trackProductClick, trackVitrineVista } from './analytics'
+import { trackQuizComplete, trackSearch, trackScrollDepth, trackBlogRead, trackProductClick, trackVitrineVista, trackAgendaAcao } from './analytics'
 
 describe('envio duplo (Google Analytics + Umami)', () => {
     let gtag: ReturnType<typeof vi.fn<(...args: unknown[]) => void>>
@@ -126,6 +126,14 @@ describe('slot de descoberta da vitrine', () => {
         expect(umamiTrack).toHaveBeenLastCalledWith('vitrine_view', { click_context: 'loja', product_ids: '1,2,3' })
         trackVitrineVista({ contexto: 'loja', produtoIds: [1, 2, 3], descobertaIds: [3] })
         expect(umamiTrack).toHaveBeenLastCalledWith('vitrine_view', { click_context: 'loja', product_ids: '1,2,3', discovery_ids: '3' })
+    })
+
+    it('ação na agenda leva só o que existe: grupo e tipo são opcionais', () => {
+        trackAgendaAcao({ acao: 'so_meus', onde: 'calendario' })
+        expect(umamiTrack).toHaveBeenLastCalledWith('agenda_action', { action: 'so_meus', place: 'calendario' })
+        trackAgendaAcao({ acao: 'ingressos', onde: 'ficha', grupo: 'txt', tipo: 'show' })
+        expect(umamiTrack).toHaveBeenLastCalledWith('agenda_action', { action: 'ingressos', place: 'ficha', group: 'txt', event_type: 'show' })
+        expect(gtag).toHaveBeenLastCalledWith('event', 'agenda_action', { action: 'ingressos', place: 'ficha', group: 'txt', event_type: 'show' })
     })
 })
 

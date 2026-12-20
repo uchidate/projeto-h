@@ -9,6 +9,8 @@ import { intlLocale } from '@/lib/i18n/format'
 import { arquivoDeCalendario, eDeShow, faltam, hojeNoBrasil, porVir, quandoDe, type EventoDaAgenda, type GrupoDaAgenda } from '@/lib/events/agenda'
 import { dataCurta, dataLonga, diasDaSemana, mesCurto, mesEAno } from '@/lib/events/datas'
 import { lugarNoIdioma } from '@/lib/events/lugares'
+import { trackAgendaAcao } from '@/lib/analytics'
+import { horaParaOLeitor } from '@/lib/events/hora'
 import { CHAVE_GRUPOS_VISTOS, lerGruposVistos, ordenarPorVisita } from '@/lib/events/meus-grupos'
 
 interface Props {
@@ -31,6 +33,8 @@ function assinarVisitas(aviso: () => void) {
 }
 const visitasBrutas = () => window.localStorage.getItem(CHAVE_GRUPOS_VISTOS) ?? ''
 const semVisitas = () => ''
+const fusoDoLeitor = () => Intl.DateTimeFormat().resolvedOptions().timeZone
+const fusoDoServidor = () => ''
 
 function baixarNoCalendario(e: EventoDaAgenda, grupo: string, cidadeCurta: string, em: string) {
     const url = URL.createObjectURL(new Blob([arquivoDeCalendario({ ...e, cidade: cidadeCurta }, grupo, em)], { type: 'text/calendar' }))
@@ -48,6 +52,15 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
     const curta = (d: string) => dataCurta(d, intl)
     const longa = (d: string) => dataLonga(d, intl)
     // Lançamento e estreia não têm cidade: no lugar dela vai o nome do evento (ou o tipo, se não houver nome).
+    const fusoLeitor = useSyncExternalStore(semAssinatura, fusoDoLeitor, fusoDoServidor)
+    // "18:00 em Seul": a hora do local; e, se for outra no relógio do leitor, a dele também.
+    const horaDe = (e: EventoDaAgenda) => {
+        if (!e.hora || !e.fuso) return ''
+        const h = horaParaOLeitor(e.inicio, e.hora, e.fuso, fusoLeitor, intl)
+        if (!h || h.igual) return e.hora
+        const dia = h.dia === 0 ? '' : ` ${t(h.dia < 0 ? 'dayBefore' : 'dayAfter')}`
+        return `${e.hora} · ${t('inYourTime', { hora: h.leitor })}${dia}`
+    }
     const rotuloSemCidade = (e: EventoDaAgenda) => e.titulo || t(`types.${e.tipo ?? 'outro'}`)
     const cidadeCurta = (e: EventoDaAgenda) => e.cidade ? lugarNoIdioma(e.cidade.split(',')[0], locale) : rotuloSemCidade(e)
     const cidadeInteira = (e: EventoDaAgenda) => e.cidade ? lugarNoIdioma(e.cidade, locale) : rotuloSemCidade(e)
@@ -89,15 +102,18 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
     const mes = mesEscolhido || (parada ?? proxima).inicio.slice(0, 7)
     const dias = faltam(destaque.inicio, hoje)
 
+    const onde = completa ? 'calendario' : 'blog'
+    const medir = (acao: Parameters<typeof trackAgendaAcao>[0]['acao'], e?: EventoDaAgenda) => trackAgendaAcao({ acao, onde, grupo: grupo.slug, tipo: e?.tipo ?? 'show' })
     const acoes = (e: EventoDaAgenda, escuro: boolean) => (
         <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={() => baixarNoCalendario(e, grupo.nome, cidadeCurta(e), t('calendarIn'))} className="min-h-10 rounded-full px-4 text-[12.5px] font-extrabold text-white" style={{ background: cor }}>{t('myCalendar')}</button>
-            {e.ingressos && e.venda !== 'esgotada' && <a href={e.ingressos} target="_blank" rel="noopener noreferrer nofollow" className={`flex min-h-10 items-center rounded-full border px-4 text-[12.5px] font-extrabold ${escuro ? 'border-white/30 text-white' : 'border-border-strong'}`}>{t('tickets')}</a>}
-            {e.materia && <Link href={`/blog/${e.materia}`} className={`flex min-h-10 items-center rounded-full border px-4 text-[12.5px] font-extrabold ${escuro ? 'border-white/30 text-white' : 'border-border-strong'}`}>{t('readArticle')}</Link>}
+            <button type="button" onClick={() => { medir('calendario', e); baixarNoCalendario(e, grupo.nome, cidadeCurta(e), t('calendarIn')) }} className="min-h-10 rounded-full px-4 text-[12.5px] font-extrabold text-white" style={{ background: cor }}>{t('myCalendar')}</button>
+            {e.ingressos && e.venda !== 'esgotada' && <a href={e.ingressos} onClick={() => medir('ingressos', e)} target="_blank" rel="noopener noreferrer nofollow" className={`flex min-h-10 items-center rounded-full border px-4 text-[12.5px] font-extrabold ${escuro ? 'border-white/30 text-white' : 'border-border-strong'}`}>{t('tickets')}</a>}
+            {e.materia && <Link href={`/blog/${e.materia}`} onClick={() => medir('materia', e)} className={`flex min-h-10 items-center rounded-full border px-4 text-[12.5px] font-extrabold ${escuro ? 'border-white/30 text-white' : 'border-border-strong'}`}>{t('readArticle')}</Link>}
         </div>
     )
 
     function trocar(id: number) {
+        trackAgendaAcao({ acao: 'trocar_grupo', onde, grupo: comData.find(g => g.id === id)?.slug })
         setEscolhido(id)
         setAberto(null)
         setMes('')
@@ -129,7 +145,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
             </div>
 
             {meus.length > 0 && meus.length < todosComData.length && (
-                <button type="button" aria-pressed={filtrando} onClick={() => setSoMeus(!filtrando)} className="mt-2 min-h-9 rounded-full border border-border-strong px-3 text-[12px] font-extrabold" style={filtrando ? { background: cor, color: '#fff', borderColor: cor } : undefined}>
+                <button type="button" aria-pressed={filtrando} onClick={() => { medir(filtrando ? 'todos_os_grupos' : 'so_meus'); setSoMeus(!filtrando) }} className="mt-2 min-h-9 rounded-full border border-border-strong px-3 text-[12px] font-extrabold" style={filtrando ? { background: cor, color: '#fff', borderColor: cor } : undefined}>
                     {filtrando ? t('allGroups') : t('onlyMine')}
                 </button>
             )}
@@ -156,7 +172,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                     <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-white/70">{grupo.nome}</p>
                     <p className="mt-1.5 font-[family-name:var(--font-playfair)] text-[30px] font-black leading-tight sm:text-[36px]">{cidadeCurta(destaque)}</p>
                     <p className="text-[13px] text-white/70">{eDeShow(destaque) ? destaque.local : t(`types.${destaque.tipo ?? 'outro'}`)}</p>
-                    <p className="my-3 text-[15px] font-extrabold">{longa(destaque.inicio)}</p>
+                    <p className="my-3 text-[15px] font-extrabold">{longa(destaque.inicio)}{horaDe(destaque) && ` · ${horaDe(destaque)}`}</p>
                     {acoes(destaque, true)}
                 </div>
                 <div className="flex items-center justify-center gap-3 border-t-[3px] border-dashed border-[var(--color-bg)] p-2 md:flex-col md:gap-1 md:border-l-[3px] md:border-t-0" style={{ background: `linear-gradient(160deg, ${cor}, #2a0f52)` }}>
@@ -205,7 +221,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                 <div className="mt-2.5 flex flex-wrap items-center justify-between gap-3 rounded-2xl border-l-4 bg-surface p-4" style={{ borderColor: cor }}>
                     <div className="min-w-0">
                         <p className="text-[18px] font-black">{cidadeInteira(parada)}{!eDeShow(parada) && <span className="ml-2 rounded-full border border-border-strong px-2 py-0.5 align-middle text-[11px] font-bold">{t(`types.${parada.tipo ?? 'outro'}`)}</span>}</p>
-                        <p className="text-[12.5px] text-muted">{parada.local}{parada.local ? ' · ' : ''}{longa(parada.inicio)}{parada.fim !== parada.inicio ? ` ${t('until')} ${longa(parada.fim)}` : ''}</p>
+                        <p className="text-[12.5px] text-muted">{parada.local}{parada.local ? ' · ' : ''}{longa(parada.inicio)}{horaDe(parada) && ` · ${horaDe(parada)}`}{parada.fim !== parada.inicio ? ` ${t('until')} ${longa(parada.fim)}` : ''}</p>
                         <p className="text-[12.5px] text-muted">{quando(parada, hoje)}{parada.venda ? ` · ${t(`sales.${parada.venda}`)}` : ''}{parada.fonte ? ` · ${t('source', { nome: parada.fonte })}` : ''}</p>
                     </div>
                     {acoes(parada, false)}
