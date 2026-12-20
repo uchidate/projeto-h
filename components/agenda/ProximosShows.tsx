@@ -4,7 +4,7 @@ import type { Locale } from '@/lib/i18n/config'
 import { intlLocale } from '@/lib/i18n/format'
 import { dataCurta } from '@/lib/events/datas'
 import { lugarNoIdioma } from '@/lib/events/lugares'
-import { hojeNoBrasil, porVir, type EventoDaAgenda } from '@/lib/events/agenda'
+import { eventosDoArtigo, hojeNoBrasil, porVir, type EventoDaAgenda } from '@/lib/events/agenda'
 import { getEventos } from '@/lib/wordpress/events'
 
 const NA_LISTA = 5
@@ -20,14 +20,14 @@ export function escolherShows(eventos: EventoDaAgenda[], quantos = NA_LISTA): Ev
     return eventos.filter(e => brasil.includes(e) || fora.includes(e))
 }
 
-export function ListaDeShows({ eventos, locale, t }: { eventos: EventoDaAgenda[]; locale: Locale; t: Traduz }) {
+export function ListaDeShows({ eventos, locale, t, semMateria, escolhidos = false }: { eventos: EventoDaAgenda[]; locale: Locale; t: Traduz; semMateria?: string; escolhidos?: boolean }) {
     const intl = intlLocale(locale)
     if (eventos.length === 0) return null
     return (
-        <section id="shows" className="page-wrap scroll-mt-28 py-8 max-md:py-5" data-bloco="grupo-shows">
-            <h2 className="font-[family-name:var(--font-playfair)] text-[28px] font-semibold leading-[1.05] sm:text-[38px]">{t('upcomingShows')}</h2>
+        <section id={escolhidos ? undefined : 'shows'} className={escolhidos ? 'mt-10' : 'page-wrap scroll-mt-28 py-8 max-md:py-5'} data-bloco={escolhidos ? 'artigo-shows' : 'grupo-shows'}>
+            <h2 className={`font-[family-name:var(--font-playfair)] font-semibold leading-[1.05] ${escolhidos ? "text-[24px] sm:text-[28px]" : "text-[28px] sm:text-[38px]"}`}>{t("upcomingShows")}</h2>
             <ul className="mt-4 divide-y divide-border border-y border-border">
-                {escolherShows(eventos).map(e => (
+                {(escolhidos ? eventos : escolherShows(eventos)).map(e => (
                     <li key={e.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3">
                         <span className="w-32 shrink-0 font-mono text-xs font-black uppercase">{dia(e.inicio, intl)}</span>
                         <span className="font-semibold">{lugarNoIdioma(e.cidade, locale)}</span>
@@ -35,6 +35,7 @@ export function ListaDeShows({ eventos, locale, t }: { eventos: EventoDaAgenda[]
                         {e.ingressos && e.venda !== 'esgotada' && <a href={e.ingressos} target="_blank" rel="noopener noreferrer nofollow" className="text-[12px] font-bold underline">{t('tickets')}</a>}
                         {e.brasil && <span className="rounded-full bg-foreground px-2 py-0.5 text-[11px] font-bold text-background">{t('inBrazilShort')}</span>}
                         <span className="text-sm text-muted-foreground">{[e.local, e.fonte && t('source', { nome: e.fonte })].filter(Boolean).join(' · ')}</span>
+                        {e.materia && e.materia !== semMateria && <Link href={`/blog/${e.materia}`} className="text-[12px] font-bold underline">{t('readArticle')}</Link>}
                     </li>
                 ))}
             </ul>
@@ -46,6 +47,14 @@ export function ListaDeShows({ eventos, locale, t }: { eventos: EventoDaAgenda[]
 }
 
 /** Sem data por vir, a ficha do grupo não ganha seção nenhuma. */
+/** No fim de um artigo: as datas ligadas a ele ou, num artigo de um grupo só, as próximas daquele grupo. */
+export async function AgendaDoArtigo({ slug, grupoIds, locale }: { slug: string; grupoIds: number[]; locale: Locale }) {
+    const eventos = eventosDoArtigo(await getEventos(), slug, grupoIds, hojeNoBrasil())
+    if (eventos.length === 0) return null
+    const t = await getTranslations({ locale, namespace: 'client.agenda' })
+    return <ListaDeShows eventos={eventos} locale={locale} t={t as unknown as Traduz} semMateria={slug} escolhidos />
+}
+
 export async function ProximosShows({ grupoId, locale }: { grupoId: number; locale: Locale }) {
     const t = await getTranslations({ locale, namespace: 'client.agenda' })
     return <ListaDeShows eventos={porVir(await getEventos(), hojeNoBrasil()).filter(e => e.grupoId === grupoId)} locale={locale} t={t as unknown as Traduz} />

@@ -62,3 +62,15 @@ export function arquivoDeCalendario(e: EventoDaAgenda, grupo: string, em = 'em')
         'END:VEVENT', 'END:VCALENDAR',
     ].join('\r\n')
 }
+
+/**
+ * Datas que cabem num artigo: as que a base liga a ele (`materia`) vêm primeiro e sozinhas; sem nenhuma, vale o
+ * artigo de um grupo só, que ganha as próximas datas daquele grupo. Artigo de vários grupos sem data ligada não ganha nada.
+ */
+export function eventosDoArtigo(eventos: EventoDaAgenda[], slug: string, grupoIds: number[], hoje: string, limite = 3): EventoDaAgenda[] {
+    const vindouros = porVir(eventos, hoje)
+    const ligados = vindouros.filter(e => e.materia === slug)
+    if (ligados.length) return ligados.slice(0, 5)
+    const unicos = [...new Set(grupoIds)]
+    return unicos.length === 1 ? vindouros.filter(e => e.grupoId === unicos[0]).slice(0, limite) : []
+}
