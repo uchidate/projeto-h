@@ -1291,5 +1291,40 @@
   },
   "leiaMais": {
     "botao": "続きを読む"
+  },
+  "agenda": {
+    "label": "ファンのスケジュール",
+    "heading": "まもなく",
+    "fullLink": "スケジュールをすべて見る →",
+    "chooseGroup": "グループを選ぶ",
+    "inBrazil": "🇧🇷 ブラジル公演",
+    "inBrazilShort": "ブラジル公演",
+    "nextStop": "次の公演地",
+    "left1": "あと",
+    "leftN": "あと",
+    "day1": "日",
+    "dayN": "日",
+    "today": "本日開催",
+    "onTheRoad": "ツアー日程 · {count}公演",
+    "back": "ルートを戻る",
+    "forward": "ルートを進む",
+    "until": "〜",
+    "source": "出典: {nome}",
+    "prevMonth": "前の月",
+    "nextMonth": "次の月",
+    "allDates": "すべての日程 · {count}",
+    "seeAllDates": "{count}件の日程をすべて見る",
+    "myCalendar": "＋ マイカレンダーに追加",
+    "readArticle": "記事を読む",
+    "upcomingShows": "今後のライブ",
+    "seeFullAgenda": "スケジュールをすべて見る",
+    "seeFullAgendaMany": "スケジュールをすべて見る（このグループの{count}件）",
+    "calendarIn": "@",
+    "when": {
+      "today": "本日",
+      "ongoing": "開催中",
+      "tomorrow": "明日",
+      "inDays": "{n}日後"
+    }
   }
 }

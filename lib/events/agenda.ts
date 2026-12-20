@@ -27,10 +27,21 @@ export const faltam = (data: string, hoje: string) => Math.round((Date.parse(dat
 export const porVir = (eventos: EventoDaAgenda[], hoje: string) =>
     eventos.filter(e => e.fim >= hoje).sort((a, b) => a.inicio.localeCompare(b.inicio) || a.cidade.localeCompare(b.cidade))
 
-export function quando(e: EventoDaAgenda, hoje: string): string {
+/** Quanto falta, sem texto: quem desenha escolhe a frase no idioma do leitor. */
+export type Quando = { tipo: 'hoje' } | { tipo: 'andamento' } | { tipo: 'amanha' } | { tipo: 'dias'; n: number }
+
+export function quandoDe(e: EventoDaAgenda, hoje: string): Quando {
     const n = faltam(e.inicio, hoje)
-    if (n <= 0) return n === 0 ? 'é hoje' : 'acontecendo'
-    return n === 1 ? 'amanhã' : `em ${n} dias`
+    if (n < 0) return { tipo: 'andamento' }
+    if (n === 0) return { tipo: 'hoje' }
+    return n === 1 ? { tipo: 'amanha' } : { tipo: 'dias', n }
+}
+
+export function quando(e: EventoDaAgenda, hoje: string): string {
+    const q = quandoDe(e, hoje)
+    if (q.tipo === 'hoje') return 'é hoje'
+    if (q.tipo === 'andamento') return 'acontecendo'
+    return q.tipo === 'amanha' ? 'amanhã' : `em ${q.n} dias`
 }
 
 const semDia = (data: string) => data.replace(/-/g, '')
@@ -38,12 +49,12 @@ const diaSeguinte = (data: string) => semDia(new Date(Date.parse(data) + 86_400_
 const escapar = (t: string) => t.replace(/([\\;,])/g, '\\$1').replace(/\r?\n/g, ' ')
 
 /** Arquivo .ics de dia inteiro; o fim do iCalendar é exclusivo. */
-export function arquivoDeCalendario(e: EventoDaAgenda, grupo: string): string {
+export function arquivoDeCalendario(e: EventoDaAgenda, grupo: string, em = 'em'): string {
     return [
         'BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//HallyuHub//Agenda//PT', 'BEGIN:VEVENT',
         `UID:evento-${e.id}@hallyuhub.com.br`, `DTSTAMP:${semDia(e.inicio)}T000000Z`,
         `DTSTART;VALUE=DATE:${semDia(e.inicio)}`, `DTEND;VALUE=DATE:${diaSeguinte(e.fim)}`,
-        `SUMMARY:${escapar(`${grupo} em ${e.cidade}`)}`, `LOCATION:${escapar([e.local, e.cidade].filter(Boolean).join(', '))}`,
+        `SUMMARY:${escapar(`${grupo} ${em} ${e.cidade}`)}`, `LOCATION:${escapar([e.local, e.cidade].filter(Boolean).join(', '))}`,
         'END:VEVENT', 'END:VCALENDAR',
     ].join('\r\n')
 }

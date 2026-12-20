@@ -1291,5 +1291,40 @@
   },
   "leiaMais": {
     "botao": "Leia mais"
+  },
+  "agenda": {
+    "label": "Agenda do fã",
+    "heading": "Vem aí",
+    "fullLink": "Ver agenda completa →",
+    "chooseGroup": "Escolher o grupo",
+    "inBrazil": "🇧🇷 NO BRASIL",
+    "inBrazilShort": "No Brasil",
+    "nextStop": "PRÓXIMA PARADA",
+    "left1": "FALTA",
+    "leftN": "FALTAM",
+    "day1": "DIA",
+    "dayN": "DIAS",
+    "today": "É hoje",
+    "onTheRoad": "Na estrada · {count} {count, plural, one {parada} other {paradas}}",
+    "back": "Voltar no trajeto",
+    "forward": "Avançar no trajeto",
+    "until": "até",
+    "source": "fonte: {nome}",
+    "prevMonth": "Mês anterior",
+    "nextMonth": "Próximo mês",
+    "allDates": "Todas as datas · {count}",
+    "seeAllDates": "Ver as {count} datas",
+    "myCalendar": "＋ Meu calendário",
+    "readArticle": "Ler a matéria",
+    "upcomingShows": "Próximos shows",
+    "seeFullAgenda": "Ver a agenda completa",
+    "seeFullAgendaMany": "Ver a agenda completa ({count} datas deste grupo)",
+    "calendarIn": "em",
+    "when": {
+      "today": "é hoje",
+      "ongoing": "acontecendo",
+      "tomorrow": "amanhã",
+      "inDays": "em {n} dias"
+    }
   }
 }
