@@ -1325,6 +1325,12 @@
       "ongoing": "happening now",
       "tomorrow": "tomorrow",
       "inDays": "in {n} days"
+    },
+    "tickets": "Tickets",
+    "sales": {
+      "breve": "Sales open soon",
+      "aberta": "Tickets on sale",
+      "esgotada": "Sold out"
     }
   }
 }

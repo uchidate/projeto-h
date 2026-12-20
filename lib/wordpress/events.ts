@@ -6,16 +6,34 @@ type Registro = { id: number; meta?: Record<string, unknown> }
 
 const texto = (v: unknown) => (typeof v === 'string' ? v : '')
 
+const POR_PAGINA = 100
+const MAX_PAGINAS = 5
+
+/** A base passou de 100 eventos em 20/12/2026: uma página só deixava datas de fora. */
+async function buscarTodos(): Promise<Registro[]> {
+    const todos: Registro[] = []
+    for (let pagina = 1; pagina <= MAX_PAGINAS; pagina++) {
+        const lote = await wpBuscarOpcional<Registro[]>(
+            `/wp/v2/events${buildParams({ per_page: POR_PAGINA, page: pagina, status: 'publish', _fields: 'id,meta' })}`,
+            { revalidate: 3600, tags: [WP_CACHE_TAGS.events] },
+        ) ?? []
+        if (!Array.isArray(lote)) break
+        todos.push(...lote)
+        if (lote.length < POR_PAGINA) break
+    }
+    return todos
+}
+
+const VENDAS = ['breve', 'aberta', 'esgotada'] as const
+const linkSeguro = (v: unknown) => (typeof v === 'string' && /^https?:\/\//i.test(v) ? v : undefined)
+
 /**
  * Base de eventos (`oc_event`). Só entra o confirmado, com data inteira e grupo. Sem eventos ou com o
  * WordPress fora, a lista vem vazia e a agenda não aparece.
  */
 export async function getEventos(): Promise<EventoDaAgenda[]> {
     try {
-        const registros = await wpBuscarOpcional<Registro[]>(
-            `/wp/v2/events${buildParams({ per_page: 100, status: 'publish', _fields: 'id,meta' })}`,
-            { revalidate: 3600, tags: [WP_CACHE_TAGS.events] },
-        ) ?? []
+        const registros = await buscarTodos()
         const comMateria = registros.map(r => Number(r.meta?.ev_post_id) || 0).filter(Boolean)
         const materias = comMateria.length
             ? await wpBuscarOpcional<{ id: number; slug: string }[]>(
@@ -34,6 +52,8 @@ export async function getEventos(): Promise<EventoDaAgenda[]> {
                 id, grupoId, inicio, fim: texto(meta.ev_fim) || inicio, cidade, local: texto(meta.ev_local),
                 brasil: eNoBrasil(cidade, texto(meta.ev_pais)), fonte: texto(meta.ev_fonte_nome),
                 materia: slugDe.get(Number(meta.ev_post_id)),
+                ingressos: linkSeguro(meta.ev_ingressos_url),
+                venda: VENDAS.find(v => v === meta.ev_venda),
             }]
         })
     } catch {

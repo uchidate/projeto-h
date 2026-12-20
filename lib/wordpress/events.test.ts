@@ -22,4 +22,25 @@ describe('getEventos', () => {
         ])
         expect(await getEventos()).toEqual([])
     })
+    it('lê todas as páginas quando a base passa de 100 eventos', async () => {
+        const um = (id: number) => ({ id, meta: { ev_inicio: '2099-01-05', ev_cidade: 'X', ev_grupo_ids: [1] } })
+        wpBuscarOpcional.mockReset()
+        wpBuscarOpcional
+            .mockResolvedValueOnce(Array.from({ length: 100 }, (_, i) => um(i + 1)))
+            .mockResolvedValueOnce(Array.from({ length: 9 }, (_, i) => um(i + 101)))
+        expect(await getEventos()).toHaveLength(109)
+        expect(wpBuscarOpcional).toHaveBeenCalledTimes(2)
+        expect(String(wpBuscarOpcional.mock.calls[1][0])).toContain('page=2')
+    })
+    it('traz o link de ingressos e o estado da venda, e ignora link que não é http', async () => {
+        wpBuscarOpcional.mockReset()
+        wpBuscarOpcional.mockResolvedValue([
+            { id: 4, meta: { ev_inicio: '2099-01-05', ev_cidade: 'X', ev_grupo_ids: [1], ev_ingressos_url: 'https://tickets.example/x', ev_venda: 'aberta' } },
+            { id: 5, meta: { ev_inicio: '2099-01-06', ev_cidade: 'Y', ev_grupo_ids: [1], ev_ingressos_url: 'javascript:alert(1)', ev_venda: 'qualquer' } },
+        ])
+        const [a, b] = await getEventos()
+        expect(a).toMatchObject({ ingressos: 'https://tickets.example/x', venda: 'aberta' })
+        expect(b.ingressos).toBeUndefined()
+        expect(b.venda).toBeUndefined()
+    })
 })

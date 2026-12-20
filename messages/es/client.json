@@ -1325,6 +1325,12 @@
       "ongoing": "en curso",
       "tomorrow": "mañana",
       "inDays": "en {n} días"
+    },
+    "tickets": "Entradas",
+    "sales": {
+      "breve": "Venta próximamente",
+      "aberta": "Entradas a la venta",
+      "esgotada": "Agotado"
     }
   }
 }

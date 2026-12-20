@@ -10,6 +10,10 @@ export type EventoDaAgenda = {
     brasil: boolean
     fonte: string
     materia?: string
+    /** Link oficial de ingressos (só http/https). */
+    ingressos?: string
+    /** Estado da venda: abre em breve, aberta ou esgotada. Vazio = sem informação. */
+    venda?: 'breve' | 'aberta' | 'esgotada'
 }
 
 export type GrupoDaAgenda = { id: number; slug: string; nome: string; foto: string }

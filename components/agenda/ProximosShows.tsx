@@ -31,6 +31,8 @@ export function ListaDeShows({ eventos, locale, t }: { eventos: EventoDaAgenda[]
                     <li key={e.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3">
                         <span className="w-32 shrink-0 font-mono text-xs font-black uppercase">{dia(e.inicio, intl)}</span>
                         <span className="font-semibold">{lugarNoIdioma(e.cidade, locale)}</span>
+                        {e.venda && <span className="rounded-full border border-border-strong px-2 py-0.5 text-[11px] font-bold">{t(`sales.${e.venda}`)}</span>}
+                        {e.ingressos && e.venda !== 'esgotada' && <a href={e.ingressos} target="_blank" rel="noopener noreferrer nofollow" className="text-[12px] font-bold underline">{t('tickets')}</a>}
                         {e.brasil && <span className="rounded-full bg-foreground px-2 py-0.5 text-[11px] font-bold text-background">{t('inBrazilShort')}</span>}
                         <span className="text-sm text-muted-foreground">{[e.local, e.fonte && t('source', { nome: e.fonte })].filter(Boolean).join(' · ')}</span>
                     </li>
