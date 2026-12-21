@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { buildCsp, buildReportingEndpoints } from './csp.mjs'
+import { buildCsp, buildCspBloqueio, buildCspSemEval, buildReportingEndpoints } from './csp.mjs'
 import { SECURITY_HEADERS } from './headers.mjs'
 
 const diretivas = new Map(
@@ -12,9 +12,23 @@ const diretivas = new Map(
 const cabecalho = (chave: string) => SECURITY_HEADERS.find(h => h.key === chave)?.value
 
 describe('CSP', () => {
-    it('segue só reportando: bloquear de verdade é decisão, não efeito de uma edição', () => {
-        expect(cabecalho('Content-Security-Policy-Report-Only')).toBe(buildCsp())
-        expect(cabecalho('Content-Security-Policy')).toBeUndefined()
+    it('a política completa segue só reportando: bloquear script e anúncio é decisão, não efeito de uma edição', () => {
+        expect(cabecalho('Content-Security-Policy-Report-Only')).toBe(`${buildCsp()}, ${buildCspSemEval()}`)
+    })
+
+    it('só bloqueia de verdade o que não toca em anúncio, script nem embed', () => {
+        expect(cabecalho('Content-Security-Policy')).toBe(buildCspBloqueio())
+        const nomes = buildCspBloqueio().split('; ').map(p => p.split(' ')[0]).sort()
+        expect(nomes).toEqual(['base-uri', 'frame-ancestors', 'object-src'])
+    })
+
+    it('a política de teste é a atual sem unsafe-eval, com relatório próprio', () => {
+        const sem = buildCspSemEval()
+        expect(sem).not.toContain('unsafe-eval')
+        expect(buildCsp()).toContain("'unsafe-eval'")
+        expect(sem).toContain('report-uri /api/csp-report?politica=sem-eval')
+        expect(sem).toContain('report-to csp-sem-eval')
+        expect(buildReportingEndpoints()).toContain('csp-sem-eval="/api/csp-report?politica=sem-eval"')
     })
 
     it('não repete diretiva, porque o navegador ignora a segunda', () => {
@@ -63,7 +77,7 @@ describe('CSP', () => {
     it('manda o relatório para uma rota que existe, pelos dois mecanismos', () => {
         expect(diretivas.get('report-uri')).toEqual(['/api/csp-report'])
         expect(diretivas.get('report-to')).toEqual(['csp'])
-        expect(buildReportingEndpoints()).toBe('csp="/api/csp-report"')
+        expect(buildReportingEndpoints()).toMatch(/^csp="\/api\/csp-report", /)
         expect(cabecalho('Reporting-Endpoints')).toBe(buildReportingEndpoints())
         expect(existsSync('app/api/csp-report/route.ts')).toBe(true)
     })
