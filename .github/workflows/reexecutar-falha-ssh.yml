@@ -1,0 +1,47 @@
+name: 🔁 Reexecutar falha de conexão SSH
+
+# O servidor deixa, de forma intermitente, de responder na porta 22 para alguns runners do GitHub
+# (2026-12-20/21: deploy do #843, exporta-deploy e os ensaios). O pacote nem chega ao sshd, e o que resolve
+# é cair em outro runner, ou seja, refazer o job. Este workflow faz isso uma vez, sozinho, só quando o log
+# traz a assinatura da action conectar-servidor ("SSH falhou nas 8 tentativas").
+#
+# Fora de propósito: 🚀 Producao e 🧪 Staging (deploy só com ordem do dono; quem decide é a pessoa, e esses
+# dois já avisam no ntfy), qualquer falha que não seja a conexão, e a segunda tentativa em diante.
+on:
+  workflow_run:
+    workflows:
+      - 🧪 Ensaio de build no GitHub
+      - 🧪 Ensaio do deploy
+      - 📦 Exporta saúde do deploy
+      - 📊 Notas do acervo
+      - Sync Artist/Group Discography (Spotify)
+      - 🔗 Vigia de links
+      - ⏳ Vigia de fila
+    types: [completed]
+
+permissions:
+  actions: write
+  contents: read
+
+jobs:
+  reexecutar:
+    name: Refazer o job que não conectou
+    if: ${{ github.event.workflow_run.conclusion == 'failure' && github.event.workflow_run.run_attempt == 1 }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      # id numérico do run: nada de título, branch ou texto livre entra em comando
+      RUN_ID: ${{ github.event.workflow_run.id }}
+      NOME: ${{ github.event.workflow_run.name }}
+    steps:
+      - name: Confirmar que foi a conexão e refazer uma vez
+        run: |
+          set -euo pipefail
+          if gh run view "$RUN_ID" --log-failed 2>/dev/null | grep -q 'SSH falhou nas 8 tentativas'; then
+            gh run rerun "$RUN_ID" --failed
+            echo "Refeito uma vez: $NOME (run $RUN_ID), porque o SSH não conectou." | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            echo "Falha de $NOME (run $RUN_ID) não é de conexão SSH; nada refeito." | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
