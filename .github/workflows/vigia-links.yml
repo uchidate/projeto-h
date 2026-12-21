@@ -50,7 +50,7 @@ jobs:
     # completa so manual (workflow_dispatch com amostra=0).
     timeout-minutes: 90
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Preparar operacao
         uses: ./.github/actions/preparar-operacao
         with:
@@ -58,7 +58,7 @@ jobs:
           repositorio: ${{ vars.OPS_REPOSITORY }}
           chave: ${{ secrets.OPS_DEPLOY_KEY }}
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
 
@@ -137,7 +137,7 @@ jobs:
 
       - name: Guardar o relatorio
         if: always()
-        uses: actions/upload-artifact@v7
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7
         with:
           name: relatorio-links
           path: |
@@ -147,7 +147,7 @@ jobs:
 
       - name: Abrir issue com as paginas quebradas
         if: failure()
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const fs = require('fs')
@@ -207,7 +207,7 @@ jobs:
 
       - name: Fechar a issue quando limpar
         if: success()
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const titulo = '🔗 Paginas em 404 no site'

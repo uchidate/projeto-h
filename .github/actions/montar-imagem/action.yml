@@ -54,7 +54,7 @@ runs:
     # guardar valores de identidade, e o cache de um repositorio publico e legivel
     # por PRs.
     - name: Restaurar cache das consultas
-      uses: actions/cache@v6
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
       with:
         path: ${{ runner.temp }}/cache-fetch
         key: build-fetch-${{ github.run_id }}-${{ github.run_attempt }}
