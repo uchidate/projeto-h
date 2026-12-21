@@ -123,8 +123,9 @@ jobs:
         uses: ./.github/actions/conectar-servidor
         with:
           host: ${{ secrets.DEPLOY_HOST }}
-          usuario: ${{ secrets.DEPLOY_USER }}
-          chave: ${{ secrets.DEPLOY_SSH_KEY }}
+          usuario: ${{ secrets.CI_TELEMETRIA_SSH_USER }}
+          chave: ${{ secrets.CI_TELEMETRIA_SSH_KEY }}
+          sonda: ping
 
       - name: Enviar ao textfile collector
         if: always()
@@ -132,8 +133,7 @@ jobs:
         run: |
           set -euo pipefail
           [ -s /tmp/acervo.prom ] || exit 0
-          scp -q /tmp/acervo.prom oc:/tmp/acervo.prom.novo
-          ssh oc "install -m 0644 /tmp/acervo.prom.novo /var/lib/node-exporter-textfile/acervo.prom && rm -f /tmp/acervo.prom.novo"
+          ssh -o BatchMode=yes oc "prom acervo" < /tmp/acervo.prom
 
       - name: Guardar o relatorio
         if: always()

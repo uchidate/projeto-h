@@ -51,13 +51,13 @@ jobs:
         uses: ./.github/actions/conectar-servidor
         with:
           host: ${{ secrets.DEPLOY_HOST }}
-          usuario: ${{ secrets.DEPLOY_USER }}
-          chave: ${{ secrets.DEPLOY_SSH_KEY }}
+          usuario: ${{ secrets.CI_TELEMETRIA_SSH_USER }}
+          chave: ${{ secrets.CI_TELEMETRIA_SSH_KEY }}
+          sonda: ping
 
       - name: Publicar
         env:
           ORIGEM: ${{ runner.temp }}/deploy.prom
         run: |
           set -euo pipefail
-          scp -q "$ORIGEM" oc:/tmp/deploy.prom.novo
-          ssh oc "install -m 0644 /tmp/deploy.prom.novo /var/lib/node-exporter-textfile/deploy.prom && rm -f /tmp/deploy.prom.novo"
+          ssh -o BatchMode=yes oc "prom deploy" < "$ORIGEM"
