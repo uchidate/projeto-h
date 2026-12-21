@@ -100,15 +100,18 @@ export async function POST(req: NextRequest) {
             /* valores como 'inline', 'eval' ou 'data' não são URL */
         }
 
-        const { registrar, suprimidas } = deveRegistrar(`${diretiva}|${origem}`)
+        // `?politica=sem-eval` marca a política de teste sem 'unsafe-eval'.
+        const politica = new URL(req.url).searchParams.get('politica') === 'sem-eval' ? 'sem-eval' : 'atual'
+
+        const { registrar, suprimidas } = deveRegistrar(`${politica}|${diretiva}|${origem}`)
         if (suprimidas > 0) {
             console.warn('[csp] violacoes suprimidas na janela anterior', {
-                suprimidas, diretiva: paraLog(diretiva), origem: paraLog(origem),
+                suprimidas, politica, diretiva: paraLog(diretiva), origem: paraLog(origem),
             })
         }
         if (registrar) {
             console.warn('[csp] violacao', {
-                diretiva: paraLog(diretiva), origem: paraLog(origem), pagina: paraLog(pagina),
+                politica, diretiva: paraLog(diretiva), origem: paraLog(origem), pagina: paraLog(pagina),
             })
         }
     }
