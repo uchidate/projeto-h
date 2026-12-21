@@ -67,11 +67,15 @@ jobs:
         uses: ./.github/actions/conectar-servidor
         with:
           host: ${{ secrets.DEPLOY_HOST }}
-          usuario: ${{ secrets.DEPLOY_USER }}
-          chave: ${{ secrets.DEPLOY_SSH_KEY }}
+          # pull_request nunca recebe a chave de root: usa a de ensaio (so verbos fixos no servidor).
+          # Agendado e manual seguem com a do deploy, para testar o caminho real.
+          usuario: ${{ github.event_name == 'pull_request' && secrets.ENS_SSH_USER || secrets.DEPLOY_USER }}
+          chave: ${{ github.event_name == 'pull_request' && secrets.ENS_SSH_KEY || secrets.DEPLOY_SSH_KEY }}
+          sonda: ${{ github.event_name == 'pull_request' && 'ping' || '' }}
       - name: Ensaio (somente leitura)
         id: ensaio
         env:
+          ENSAIO_RESTRITO: ${{ github.event_name == 'pull_request' && '1' || '' }}
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SONDA_TOKEN: ${{ secrets.SONDA_TOKEN }}
           HOSTINGER_API_TOKEN: ${{ secrets.HOSTINGER_API_TOKEN }}

@@ -32,6 +32,8 @@ runs:
         SONDA: ${{ inputs.sonda }}
       run: |
         set -euo pipefail
+        # input vazio (workflow que escolhe a chave por evento) vale o padrao
+        [ -n "$SONDA" ] || SONDA='echo "conexao ok: $(hostname)"'
         install -d -m 700 ~/.ssh
         # A chave vem por variavel de ambiente, nunca como argumento: argumento
         # aparece em `ps` e pode vazar no log do runner.

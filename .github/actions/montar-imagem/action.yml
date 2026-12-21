@@ -98,7 +98,9 @@ runs:
         contexto="$(mktemp -d "$RUNNER_TEMP/contexto.XXXXXX")"
         git archive HEAD | tar -x -C "$contexto"
 
-        identidade="$(ssh -o BatchMode=yes oc 'cat /data/hallyuhub/identidade.env')"
+        # A chave restrita do ensaio so aceita o verbo `identidade`; a chave de
+        # root (producao e staging) nao o conhece e cai no `cat`.
+        identidade="$(ssh -o BatchMode=yes oc identidade 2>/dev/null || ssh -o BatchMode=yes oc 'cat /data/hallyuhub/identidade.env')"
         args=(--build-arg "WORDPRESS_API_URL=${WORDPRESS_API_URL}" --build-arg "NEXT_PUBLIC_SENTRY_RELEASE=${GITHUB_SHA}")
         lidos=0
         # Le linha a linha, sem `source`: o arquivo e dado, nao script. O log e
