@@ -11,7 +11,6 @@ on:
     paths:
       - '.github/workflows/ensaio-build.yml'
       - '.github/actions/montar-imagem/**'
-      - '.github/ensaio/**'
       - 'lib/imagem/**'
   workflow_dispatch:
 
@@ -34,8 +33,9 @@ jobs:
         uses: ./.github/actions/conectar-servidor
         with:
           host: ${{ secrets.DEPLOY_HOST }}
-          usuario: ${{ secrets.DEPLOY_USER }}
-          chave: ${{ secrets.DEPLOY_SSH_KEY }}
+          usuario: ${{ secrets.ENS_SSH_USER }}
+          chave: ${{ secrets.ENS_SSH_KEY }}
+          sonda: ping
 
       - name: Montar a imagem
         uses: ./.github/actions/montar-imagem
@@ -69,18 +69,17 @@ jobs:
       # fim do passo, mesmo se a comparação falhar.
       - name: Enviar ao servidor, comparar e remover
         env:
-          IMAGE_REPO: ${{ vars.IMAGE_REPO }}
           MARCA: ensaio-medida:${{ github.run_id }}-${{ github.run_attempt }}
         run: |
           set -euo pipefail
-          trap 'ssh -o BatchMode=yes oc "docker image rm ${MARCA}" >/dev/null 2>&1 || echo "::warning::a imagem de ensaio ficou no servidor: ${MARCA}"' EXIT
-          carga() { ssh -o BatchMode=yes oc 'cut -d" " -f1-3 /proc/loadavg'; }
+          trap 'ssh -o BatchMode=yes oc "imagem remover ${MARCA}" >/dev/null 2>&1 || echo "::warning::a imagem de ensaio ficou no servidor: ${MARCA}"' EXIT
+          carga() { ssh -o BatchMode=yes oc carga; }
           echo "carga antes do envio: $(carga)"
           echo "envio: início (UTC) $(date -u +%H:%M:%S)"
           inicio="$(date +%s)"
-          docker save "$MARCA" | ssh -o BatchMode=yes oc 'docker load'
+          docker save "$MARCA" | ssh -o BatchMode=yes oc "imagem carregar"
           segundos="$(( $(date +%s) - inicio ))"
           echo "envio: fim (UTC) $(date -u +%H:%M:%S)"
           echo "carga depois do envio: $(carga)"
           echo "- envio e carga no servidor: \`${segundos}s\`" | tee -a "$GITHUB_STEP_SUMMARY"
-          ssh -o BatchMode=yes oc "bash -s -- ${MARCA} ${IMAGE_REPO}:latest" < .github/ensaio/comparar-imagens.sh | tee -a "$GITHUB_STEP_SUMMARY"
+          ssh -o BatchMode=yes oc "imagem comparar ${MARCA}" | tee -a "$GITHUB_STEP_SUMMARY"
