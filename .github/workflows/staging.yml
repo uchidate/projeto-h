@@ -59,7 +59,7 @@ jobs:
     steps:
       # fetch-tags porque o NEXT_PUBLIC_APP_VERSION vem de `git describe`; sem
       # as tags o deploy cairia no package.json, que nao e mais versionado.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-tags: true
           fetch-depth: 0
@@ -70,7 +70,7 @@ jobs:
           repositorio: ${{ vars.OPS_REPOSITORY }}
           chave: ${{ secrets.OPS_DEPLOY_KEY }}
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
       # O build e executado dentro do Docker no servidor. Com --skip-gates,
@@ -114,7 +114,7 @@ jobs:
         # Só mede fila e duração para o resumo. Timeout da API do GitHub aqui não pode
         # reprovar um deploy que deu certo nem pular a fumaça e o release (19/12).
         continue-on-error: true
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const run = await github.rest.actions.getWorkflowRun({
@@ -180,7 +180,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Preparar operacao
         uses: ./.github/actions/preparar-operacao
         with:
@@ -189,7 +189,7 @@ jobs:
           chave: ${{ secrets.OPS_DEPLOY_KEY }}
 
       # Sem `cache: npm`: runner de CI e o Mac, com ~/.npm persistente.
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
 

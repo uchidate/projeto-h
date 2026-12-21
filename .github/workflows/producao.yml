@@ -83,8 +83,8 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-node@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
           cache: npm
@@ -124,7 +124,7 @@ jobs:
     steps:
       # fetch-depth: 0 porque o semantic-release precisa do historico inteiro
       # de tags para calcular a proxima versao.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
       - name: Preparar operacao
@@ -144,7 +144,7 @@ jobs:
             exit 1
           fi
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
       # O deploy roda o build dentro do Docker no servidor e, com --skip-gates,
@@ -162,7 +162,7 @@ jobs:
       - name: Resolver SHA de origem (PR head)
         if: github.event_name == 'push'
         id: origem
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const pulls = await github.request('GET /repos/{owner}/{repo}/commits/{commit_sha}/pulls', {
@@ -394,7 +394,7 @@ jobs:
         # Só mede fila e duração para o resumo. Timeout da API do GitHub aqui não pode
         # reprovar um deploy que deu certo nem pular a fumaça e o release (19/12).
         continue-on-error: true
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const run = await github.rest.actions.getWorkflowRun({
@@ -520,7 +520,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Preparar operacao
         uses: ./.github/actions/preparar-operacao
         with:
@@ -529,7 +529,7 @@ jobs:
           chave: ${{ secrets.OPS_DEPLOY_KEY }}
 
       # Sem `cache: npm`: runner de CI e o Mac, com ~/.npm persistente.
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
 
@@ -627,13 +627,13 @@ jobs:
     steps:
       # fetch-depth: 0 porque o semantic-release precisa do histórico inteiro e das tags
       # para calcular a próxima versão.
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
           persist-credentials: false
       # Faixa explícita porque o semantic-release 26 exige >=26.13, e o `26` do .nvmrc
       # aceitaria um 26 mais antigo já guardado no runner.
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version: ^26.13.0
           cache: npm

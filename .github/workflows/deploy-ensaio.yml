@@ -53,7 +53,7 @@ jobs:
     runs-on: ${{ fromJSON(vars.PRODUCAO_RUNNERS_JSON || '["ubuntu-latest"]') }}
     timeout-minutes: 10
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
           fetch-depth: 0
       - name: Preparar operacao
@@ -81,7 +81,7 @@ jobs:
       # ninguem le vira ruido; a issue fica aberta ate o ensaio voltar a passar.
       - name: Abrir ou atualizar alerta (só agendado/manual)
         if: failure() && github.event_name != 'pull_request'
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const titulo = '🧪 Ensaio do deploy reprovou'
@@ -110,7 +110,7 @@ jobs:
 
       - name: Fechar alerta quando voltar a passar
         if: success() && github.event_name != 'pull_request'
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const titulo = '🧪 Ensaio do deploy reprovou'
@@ -137,7 +137,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 5
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Preparar operacao
         uses: ./.github/actions/preparar-operacao
         with:

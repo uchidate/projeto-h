@@ -33,7 +33,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
       - name: Preparar operacao
         uses: ./.github/actions/preparar-operacao
         with:
@@ -41,7 +41,7 @@ jobs:
           repositorio: ${{ vars.OPS_REPOSITORY }}
           chave: ${{ secrets.OPS_DEPLOY_KEY }}
 
-      - uses: actions/setup-node@v7
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
         with:
           node-version-file: .nvmrc
       # npm na versao do `packageManager` do package.json: o setup-node traz o npm
@@ -61,7 +61,7 @@ jobs:
       # erro apareceria longe daqui.
       - name: Cache do node_modules
         id: cache-modulos
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: node_modules
           key: modulos-node26-noble-${{ hashFiles('package-lock.json') }}
@@ -75,7 +75,7 @@ jobs:
       # falha de formas obscuras, entao a chave tem que amarrar as duas.
       - name: Cache do navegador
         id: cache-navegador
-        uses: actions/cache@v6
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6
         with:
           path: ~/.cache/ms-playwright
           key: playwright-noble-${{ hashFiles('package-lock.json') }}
@@ -115,7 +115,7 @@ jobs:
 
       - name: Abrir issue se a medicao quebrou
         if: failure()
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const titulo = '📊 Medicao de audiencia quebrada em producao'
@@ -167,7 +167,7 @@ jobs:
 
       - name: Fechar a issue quando voltar
         if: success()
-        uses: actions/github-script@v9
+        uses: actions/github-script@3a2844b7e9c422d3c10d287c895573f7108da1b3 # v9
         with:
           script: |
             const titulo = '📊 Medicao de audiencia quebrada em producao'
