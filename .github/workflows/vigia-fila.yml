@@ -79,8 +79,9 @@ jobs:
         uses: ./.github/actions/conectar-servidor
         with:
           host: ${{ secrets.DEPLOY_HOST }}
-          usuario: ${{ secrets.DEPLOY_USER }}
-          chave: ${{ secrets.DEPLOY_SSH_KEY }}
+          usuario: ${{ secrets.CI_TELEMETRIA_SSH_USER }}
+          chave: ${{ secrets.CI_TELEMETRIA_SSH_KEY }}
+          sonda: ping
 
       - name: Avisar no ntfy
         if: steps.fila.outputs.presas != ''
@@ -88,13 +89,4 @@ jobs:
           PRESAS: ${{ steps.fila.outputs.presas }}
         run: |
           set -euo pipefail
-          ssh oc "set -euo pipefail
-            . ${{ vars.CONFIG_AVISOS }}
-            [ -n \"\${NTFY_URL:-}\" ] && [ -r \"\${NTFY_PASS_FILE:-/nao-existe}\" ] || {
-              echo 'canal ntfy nao configurado no servidor'; exit 0; }
-            curl -sS --max-time 15 -u \"\$NTFY_USER:\$(cat \"\$NTFY_PASS_FILE\")\" \
-              -H 'Title: Execucao presa em fila ha mais de 20min' \
-              -H 'Priority: high' \
-              -H 'Tags: hourglass' \
-              -d $(printf '%q' "$PRESAS") \
-              \"\$NTFY_URL\" >/dev/null && echo 'aviso enviado'"
+          printf '%s\n' "$PRESAS" | ssh -o BatchMode=yes oc "aviso fila-presa"

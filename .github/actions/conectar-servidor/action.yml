@@ -13,6 +13,12 @@ inputs:
   chave:
     description: Chave privada SSH
     required: true
+  sonda:
+    description: >-
+      Comando que prova a conexao. As chaves restritas (comando forcado no
+      servidor) so aceitam verbos fixos, entao passam `ping`.
+    required: false
+    default: 'echo "conexao ok: $(hostname)"'
 
 runs:
   using: composite
@@ -23,6 +29,7 @@ runs:
         SSH_HOST: ${{ inputs.host }}
         SSH_USER: ${{ inputs.usuario }}
         SSH_KEY: ${{ inputs.chave }}
+        SONDA: ${{ inputs.sonda }}
       run: |
         set -euo pipefail
         install -d -m 700 ~/.ssh
@@ -68,7 +75,7 @@ runs:
         # o IP de saida deste runner, para cruzar com o journal do sshd.
         conectado=0
         for tentativa in 1 2 3 4 5 6 7 8; do
-          if ssh -o BatchMode=yes -o ConnectTimeout=20 oc 'echo "conexao ok: $(hostname)"'; then
+          if ssh -o BatchMode=yes -o ConnectTimeout=20 oc "$SONDA"; then
             [ "$tentativa" -gt 1 ] && echo "(conectou na tentativa $tentativa)"
             conectado=1
             break
