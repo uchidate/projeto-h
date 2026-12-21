@@ -1,0 +1,56 @@
+name: 📡 Sonda de conectividade SSH
+
+# Diagnostico: de quais IPs de runner a porta 22 do servidor responde.
+# Nao usa chave nem faz login; so abre e fecha a conexao TCP.
+# Disparo manual. O endereco do servidor vem de segredo e fica mascarado no log.
+
+on:
+  workflow_dispatch:
+    inputs:
+      tentativas:
+        description: Tentativas por runner na porta 22
+        required: false
+        default: '3'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sonda-conectividade
+  cancel-in-progress: false
+
+jobs:
+  sonda:
+    name: Runner ${{ matrix.n }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      fail-fast: false
+      matrix:
+        n: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    steps:
+      - name: Testar porta 22 e 443
+        env:
+          HOST: ${{ secrets.DEPLOY_HOST }}
+          TENTATIVAS: ${{ inputs.tentativas }}
+        run: |
+          set -u
+          echo "::add-mask::$HOST"
+          case "$TENTATIVAS" in ''|*[!0-9]*) TENTATIVAS=3 ;; esac
+          [ "$TENTATIVAS" -gt 10 ] && TENTATIVAS=10
+          IP="$(curl -s --max-time 5 https://api.ipify.org || echo desconhecido)"
+          ORG="$(curl -s --max-time 5 "https://ipinfo.io/${IP}/org" || echo desconhecido)"
+          sonda() {
+            local porta="$1"
+            timeout 10 bash -c "exec 3<>/dev/tcp/${HOST}/${porta}" 2>/dev/null && echo ok || echo timeout
+          }
+          ok22=0
+          for _ in $(seq 1 "$TENTATIVAS"); do
+            [ "$(sonda 22)" = ok ] && ok22=$((ok22 + 1))
+            sleep 2
+          done
+          r443="$(sonda 443)"
+          {
+            echo "| ${{ matrix.n }} | ${IP} | ${ORG} | ${ok22}/${TENTATIVAS} | ${r443} |"
+          } >> "$GITHUB_STEP_SUMMARY"
+          echo "runner ${{ matrix.n }} ip=${IP} org=${ORG} porta22=${ok22}/${TENTATIVAS} porta443=${r443}"
