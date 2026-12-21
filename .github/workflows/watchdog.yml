@@ -38,10 +38,8 @@ jobs:
             // Folga de 1 dia sobre a periodicidade real, para um atraso
             // pontual do agendador do GitHub nao virar issue.
             const limites = {
-              // As notas do acervo (streaming, atualidade, em alta, popularidade, relevâncias,
-              // visualizações) rodam desde 2026-11-21 num workflow só, em sequência: um limite cobre todas.
-              // Cada passo grava algo que o site lê: ver ops/servidor/agenda.json no repositório de operação.
-              'notas.yml': 2,              // diario   (0 6 * * *); semanais às segundas no mesmo run
+              // As notas do acervo rodam no servidor desde 2026-12-21 (cron hallyuhub-notas, via hh-rodar,
+              // com aviso no ntfy quando um passo falha): não há mais run do GitHub para cobrar aqui.
               // A discografia (music_release) roda no servidor, sem agendamento aqui:
               // quem cobra o resultado é o vigia (alerta DiscografiaParada).
               'exporta-deploy.yml': 2,     // diario + a cada deploy (deploy.prom)

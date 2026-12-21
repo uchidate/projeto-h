@@ -20,8 +20,9 @@ name: 📊 Notas do acervo
 # (lib/wp.mjs) e o socket do Docker saiu do runner self-hosted em 2026-09-09.
 
 on:
-  schedule:
-    - cron: '0 6 * * *' # 03:00 em Brasília (o GitHub costuma atrasar horas)
+  # Sem agendamento desde 2026-12-21: a rotina roda no servidor (cron hallyuhub-notas, 03:00 de Brasília;
+  # repositório de operação, ops/notas-acervo). Este disparo manual fica como reserva e usa a chave de root:
+  # não use enquanto a rotina do servidor estiver ligada, para não rodar em dobro.
   workflow_dispatch:
     inputs:
       semanais:
