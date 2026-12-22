@@ -360,6 +360,7 @@ const nextConfig = {
             { source: '/artists/kang-mi-na-gugudan', destination: '/artists/kang-mi-na', permanent: true },
             { source: '/artists/sung-ji-yeon-momoland', destination: '/artists/sung-ji-yeon-1875827', permanent: true },
             { source: '/artists/oh-ah-in', destination: '/artists/lee-ah-in', permanent: true },
+            { source: '/artists/park-jun-hee', destination: '/artists/kim-jun-hee-ace', permanent: true },
             { source: '/artists/lim-na-young', destination: '/artists/im-na-young', permanent: true },
             { source: '/artists/park-si-eun-stayc', destination: '/artists/sieun', permanent: true },
             { source: '/productions/agent-kim-reactivated', destination: '/productions/manager-kim', permanent: true },
