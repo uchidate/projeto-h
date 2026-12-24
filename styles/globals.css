@@ -2542,6 +2542,38 @@ ins.adsbygoogle[data-ad-status^="unfill"] { display: none !important; }
   min-height: 120px;
 }
 .wp-article-content figure.oc-social blockquote { margin: 0; }
+/* Antes do script da rede entrar (e se ele falhar), a citação vira um cartão com o link do post em vez de um texto solto. */
+.wp-article-content figure.oc-social blockquote.instagram-media,
+.wp-article-content figure.oc-social blockquote.tiktok-embed {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 120px;
+  padding: 1.25rem 1.4rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.75rem;
+  background: var(--color-surface);
+  text-align: center;
+  box-sizing: border-box;
+}
+.wp-article-content figure.oc-social blockquote.instagram-media a,
+.wp-article-content figure.oc-social blockquote.tiktok-embed a {
+  font-weight: 700;
+  line-height: 1.4;
+  color: var(--color-accent);
+  text-decoration: none;
+}
+.wp-article-content figure.oc-social blockquote.instagram-media a::after { content: " · Ver no Instagram"; font-weight: 500; opacity: 0.75; }
+.wp-article-content figure.oc-social blockquote.tiktok-embed a::after { content: " · Ver no TikTok"; font-weight: 500; opacity: 0.75; }
+/* Post já renderizado pelo Instagram: cantos e borda no mesmo traço dos demais cartões do artigo e largura da coluna. */
+.wp-article-content figure.oc-social iframe.instagram-media-rendered {
+  width: 100% !important;
+  min-width: 0 !important;
+  border: 1px solid var(--color-border) !important;
+  border-radius: 0.75rem !important;
+  box-shadow: none !important;
+  background: #fff !important;
+}
 .wp-article-content figure.oc-social iframe { max-width: 100% !important; margin: 0 auto !important; }
 .wp-article-content figure.oc-social--reel { container-type: inline-size; max-width: 400px; }
 /* Reel é 9:16 mais o cabeçalho e o rodapé do Instagram (~130px): a altura acompanha a largura e nunca corta o vídeo. */
