@@ -37,6 +37,7 @@ import { fichaMagra } from '@/lib/artists/fichaMagra'
 import { buildArtistProfileEntries } from '@/components/profiles/ArtistProfileBlocks'
 import { ProfileProseStyles } from '@/components/profiles/ProfileProseStyles'
 import { LojaDestaque } from '@/components/ui/LojaDestaque'
+import { CompreEnMexico } from '@/components/ui/CompreEnMexico'
 import { LojaLateral } from '@/components/ui/LojaLateral'
 import { LojaDeslizante } from '@/components/ui/LojaDeslizante'
 import { repartirSemRepetir } from '@/lib/wordpress/store-pagina'
@@ -327,6 +328,7 @@ export function ArtistDetailPage({
             )}
             <LojaDeslizante product={(shopProducts.length > 0 ? shopProducts : groupShopProducts)[2]} bloco="ficha-artista-loja-deslizante" contexto={`artista:${artist.slug}:deslizante`} />
             <ListaProxima slug={artist.slug} />
+            <CompreEnMexico locale={locale} contexto={`artista:${artist.slug}:mx`} />
 
             {/* Guias só existem em português. */}
             {locale === DEFAULT_LOCALE && relatedHubs.length > 0 && (
