@@ -1,7 +1,7 @@
 'use client'
 import { useSyncExternalStore } from 'react'
 import { ShoppingBag } from 'lucide-react'
-import { SHOPEE_MX_LINKS, ehMexico } from '@/lib/loja/shopeeMx'
+import { SHOPEE_MX_LINKS, SHOPEE_MX_MAIS, ROTULO_CATEGORIA_MX, ehMexico, type CategoriaMx } from '@/lib/loja/shopeeMx'
 import { trackProductClick } from '@/lib/analytics'
 
 /**
@@ -33,6 +33,27 @@ export function CompreEnMexico({ locale, contexto }: { locale: string; contexto:
                     </li>
                 ))}
             </ul>
+            <details className="mt-4 border border-border bg-surface">
+                <summary className="touch-target cursor-pointer px-4 py-3 text-[14px] font-black">Ver más búsquedas ({SHOPEE_MX_MAIS.length})</summary>
+                <div className="space-y-5 px-4 pb-4">
+                    {(Object.keys(ROTULO_CATEGORIA_MX) as CategoriaMx[]).map((cat) => (
+                        <section key={cat}>
+                            <h3 className="mb-2 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">{ROTULO_CATEGORIA_MX[cat]}</h3>
+                            <ul className="flex flex-wrap gap-2">
+                                {SHOPEE_MX_MAIS.filter((l) => l.categoria === cat).map((l, i) => (
+                                    <li key={l.sub}>
+                                        <a href={l.url} target="_blank" rel="noopener noreferrer sponsored nofollow"
+                                            onClick={() => trackProductClick({ productId: 0, store: 'shopee_mx', contexto: `${contexto}:${l.sub}`, posicao: i + 1 })}
+                                            className="touch-target inline-block border border-border px-3 py-2 text-[13px] font-bold transition-colors hover:border-accent/60 hover:bg-accent/5">
+                                            {l.titulo}
+                                        </a>
+                                    </li>
+                                ))}
+                            </ul>
+                        </section>
+                    ))}
+                </div>
+            </details>
             <p className="mt-3 text-[12px] text-foreground-subtle">Enlaces de afiliado: HallyuHub puede recibir una comisión por las compras realizadas a través de ellos, sin costo adicional para ti.</p>
         </aside>
     )

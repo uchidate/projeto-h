@@ -34,6 +34,7 @@ import { ProximosShows } from '@/components/agenda/ProximosShows'
 import { MarcarGrupoVisto } from '@/components/agenda/MarcarGrupoVisto'
 import { isInterstitial } from '@/components/profiles/ProfileSection'
 import { RegistrarVisita } from '@/components/artists/lista/RegistrarVisita'
+import { CompreEnMexico } from '@/components/ui/CompreEnMexico'
 import { LojaDestaque } from '@/components/ui/LojaDestaque'
 import { repartirSemRepetir } from '@/lib/wordpress/store-pagina'
 import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
@@ -257,6 +258,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
             <ShopRelatedSection bloco="ficha-grupo-loja" title={shopFallback ? 'Para sua coleção' : `${name} na sua coleção`} products={prateleiraGrupo}
                 href={shopFallback ? '/loja' : `/loja/grupo/${group.slug}`} verTudoLabel={shopFallback ? 'Ver toda a loja' : `Ver tudo de ${name}`}
                 contexto={shopFallback ? 'grupo:fallback' : `grupo:${group.slug}`} />
+            <CompreEnMexico locale={locale} contexto={`grupo:${group.slug}:mx`} />
             {locale === 'en' && (
                 <div className="page-wrap py-6">
                     <AmazonForaDoBrasil tipo="grupo" slug={group.slug} nome={name} />
