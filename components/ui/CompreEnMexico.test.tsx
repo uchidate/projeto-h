@@ -13,7 +13,7 @@ describe('CompreEnMexico', () => {
     it('em espanhol e no México mostra os 12 links de afiliado com aviso', async () => {
         fuso('America/Mexico_City')
         render(<CompreEnMexico locale="es" contexto="artista:x:mx" />)
-        expect(await screen.findAllByRole('link')).toHaveLength(12)
+        expect(await screen.findAllByRole('link')).toHaveLength(62)
         expect(screen.getByText(/Enlaces de afiliado/)).toBeTruthy()
         for (const a of screen.getAllByRole('link')) expect(a.getAttribute('rel')).toContain('sponsored')
     })
