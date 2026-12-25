@@ -14,6 +14,7 @@ vi.mock('@/lib/blog/produtosDosBlocos', () => ({ getProdutosDosBlocos: async () 
 vi.mock('@/components/seo/JsonLd', () => ({ JsonLd: (p: { data: unknown }) => <script data-jsonld="">{JSON.stringify(p.data)}</script> }))
 vi.mock('@/components/blog/GutenbergArticleRenderer', () => ({ GutenbergArticleRenderer: () => null }))
 vi.mock('@/components/analytics/RastreioDeLeitura', () => ({ RastreioDeLeitura: () => null }))
+vi.mock('@/components/ui/CompreEnMexico', () => ({ CompreEnMexico: (p: { locale: string; contexto: string }) => <aside data-mx={p.locale} data-contexto={p.contexto} /> }))
 
 import { LocalizedPost, buildLocalizedPostMetadata } from './LocalizedPost'
 
@@ -46,5 +47,14 @@ describe('LocalizedPost — datas', () => {
             publishedTime: '2026-11-27T01:30:00-03:00',
             modifiedTime: '2026-11-27T02:00:00-03:00',
         })
+    })
+})
+
+describe('LocalizedPost — Compra en México', () => {
+    it('leva o bloco com o contexto do artigo original (o componente decide se é México e espanhol)', async () => {
+        const { container } = render(await LocalizedPost({ post, locale: 'es' }))
+        const bloco = container.querySelector('[data-mx]')
+        expect(bloco?.getAttribute('data-mx')).toBe('es')
+        expect(bloco?.getAttribute('data-contexto')).toBe('artigo:artigo:mx')
     })
 })
