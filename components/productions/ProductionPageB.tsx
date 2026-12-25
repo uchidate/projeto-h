@@ -35,6 +35,7 @@ import { ProductionSidebar, FichaLinhas } from '@/components/productions/Product
 import { QuizFacts } from '@/components/ui/QuizFacts'
 import { EmAltaNoStreaming } from '@/components/productions/EmAltaNoStreaming'
 import { AtribuicaoJustWatch } from '@/components/productions/AtribuicaoJustWatch'
+import { CompreEnMexico } from '@/components/ui/CompreEnMexico'
 import type { ShowsByPlatform } from '@/lib/tmdb/streaming'
 
 interface Props {
@@ -282,6 +283,7 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                     </div>
                 )}
             </div>
+            <CompreEnMexico locale={locale} contexto={`producao:${production.slug}:mx`} />
         </>
     )
 }

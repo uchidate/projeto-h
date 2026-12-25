@@ -18,6 +18,7 @@ import { GutenbergArticleRenderer } from '@/components/blog/GutenbergArticleRend
 import { getProdutosDosBlocos } from '@/lib/blog/produtosDosBlocos'
 import { dataComFuso, instanteDoPost } from '@/lib/blog/tempoRelativo'
 import { RastreioDeLeitura } from '@/components/analytics/RastreioDeLeitura'
+import { CompreEnMexico } from '@/components/ui/CompreEnMexico'
 import type { StoreProduct } from '@/lib/wordpress/store'
 
 /**
@@ -117,6 +118,7 @@ export async function LocalizedPost({ post: postOriginal, locale }: { post: WPPo
                     )}
                 </footer>
             </article>
+            <CompreEnMexico locale={locale} contexto={`artigo:${slugPt ?? post.slug}:mx`} />
             {/* Sem isto a leitura em /en e /ja nunca contava: o placar caía conforme
                 crescia o tráfego traduzido. O slug é o do original, para a leitura e
                 a recomendação somarem com a versão em português. */}
