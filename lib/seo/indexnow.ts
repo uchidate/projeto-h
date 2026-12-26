@@ -79,6 +79,38 @@ export function buildLocalizedIndexNowUrls(type: WPPostType, slug: string, publi
         .map((locale) => `${SITE_URL}${caminhoDaFicha(type as TipoTraduzivel, slug, locale)}`)
 }
 
+/**
+ * Valor de `translations` de um post no REST: `{pt: slug, es: slug}`. Hoje cada idioma é só o
+ * slug (string); aceita também objeto com `stale`, para ignorar tradução desatualizada se o
+ * campo passar a informar isso.
+ */
+export type PostTranslationsMap = Record<string, string | { slug?: string; stale?: boolean } | null | undefined>
+
+function slugDaVersao(valor: PostTranslationsMap[string]): string | null {
+    if (typeof valor === 'string') return valor || null
+    if (valor && typeof valor === 'object' && !valor.stale && typeof valor.slug === 'string' && valor.slug) return valor.slug
+    return null
+}
+
+/** Slug do original em português no mapa `translations` do post, ou null se o grupo não tem PT. */
+export function slugPtDoPost(translations: PostTranslationsMap | null | undefined): string | null {
+    return slugDaVersao(translations?.[DEFAULT_LOCALE])
+}
+
+/**
+ * URLs do blog a submeter: a do português e `/<idioma>/blog/<slug do PT>` de cada tradução publicada
+ * e ativa. O slug próprio da tradução no WordPress nunca entra na URL pública (dá 404), por isso
+ * o slug usado é sempre o do português. Sem slug do PT válido devolve [] em vez de uma URL errada.
+ */
+export function buildPostIndexNowUrls(slugPt: string, translations: PostTranslationsMap | null | undefined): string[] {
+    const base = buildIndexNowUrl('post', slugPt)
+    if (!base) return []
+    const traduzidos = ACTIVE_LOCALES
+        .filter((locale): locale is Locale => locale !== DEFAULT_LOCALE && slugDaVersao(translations?.[locale]) !== null)
+        .map((locale) => `${SITE_URL}${href('post', { slug: slugPt }, locale)}`)
+    return [base, ...traduzidos]
+}
+
 const LISTAGEM_DO_TIPO = Object.fromEntries(TIPOS_PUBLICOS.map((tipo) => [tipo, ENTIDADES_TRADUZIVEIS[tipo].listagem])) as Record<TipoTraduzivel, RouteName>
 
 /**

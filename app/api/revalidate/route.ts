@@ -10,7 +10,7 @@ import {
     type WPPostType,
 } from '@/lib/wordpress/cache'
 import { clientIpOrUnknown } from '@/lib/http/clientIp'
-import { buildIndexNowUrl, buildLocalizedIndexNowUrls, buildPurgeUrls, INDEXNOW_LOCALIZED_TYPES, submitToIndexNow } from '@/lib/seo/indexnow'
+import { buildIndexNowUrl, buildLocalizedIndexNowUrls, buildPostIndexNowUrls, buildPurgeUrls, INDEXNOW_LOCALIZED_TYPES, slugPtDoPost, submitToIndexNow, type PostTranslationsMap } from '@/lib/seo/indexnow'
 import { purgarCloudflare } from '@/lib/cloudflare-purge'
 import { wpBuscarOpcional, buildParams } from '@/lib/wordpress/client'
 import { ACTIVE_LOCALES, DEFAULT_LOCALE } from '@/lib/i18n/config'
@@ -80,6 +80,38 @@ async function idiomasPublicados(type: WPPostType, slug: string): Promise<string
     return availableLocales({ translations: itens[0]?.translations }).filter((locale) => locale !== DEFAULT_LOCALE)
 }
 
+/**
+ * URLs do blog para o IndexNow. O slug do webhook pode ser o do original em português ou o da
+ * tradução (post próprio no WordPress, com slug próprio): a URL pública de qualquer versão usa o
+ * slug do português, então o grupo é resolvido pelo campo `translations`, que o WP devolve igual
+ * para todas as versões. O WP esconde traduções da consulta padrão: primeiro o slug é buscado
+ * como original; se não achar, em cada idioma ativo (`lang`). Sem slug do PT, não submete nada.
+ */
+async function urlsDoPost(slug: string): Promise<string[]> {
+    const buscar = async (lang?: string) => {
+        const itens = await wpBuscarOpcional<Array<{ translations?: PostTranslationsMap | null }>>(
+            `/wp/v2/posts${buildParams({ slug, status: 'publish', _fields: 'translations', lang })}`,
+            { revalidate: 0 },
+        )
+        return Array.isArray(itens) ? itens[0] : undefined
+    }
+
+    // Achado sem `lang`, o post é um original em português por definição (traduções ficam de fora).
+    const original = await buscar()
+    if (original) return buildPostIndexNowUrls(slugPtDoPost(original.translations) ?? slug, original.translations)
+
+    for (const locale of ACTIVE_LOCALES) {
+        if (locale === DEFAULT_LOCALE) continue
+        const traduzido = await buscar(locale)
+        if (!traduzido) continue
+        const slugPt = slugPtDoPost(traduzido.translations)
+        if (!slugPt) break
+        return buildPostIndexNowUrls(slugPt, traduzido.translations)
+    }
+    console.warn(`[indexnow] slug do português não encontrado para o post — nada submetido: ${paraLog(slug, 200)}`)
+    return []
+}
+
 function avisarIndexNow(type: WPPostType, slug: unknown): void {
     if (typeof slug !== 'string' || slug.length === 0) return
     const url = buildIndexNowUrl(type, slug)
@@ -90,7 +122,10 @@ function avisarIndexNow(type: WPPostType, slug: unknown): void {
         // ciclo da requisição: uma rejeição escapando aqui vira unhandled
         // rejection no processo do servidor, não um 500 visível.
         try {
-            const urls = [url, ...buildLocalizedIndexNowUrls(type, slug, await idiomasPublicados(type, slug))]
+            const urls = type === 'post'
+                ? await urlsDoPost(slug)
+                : [url, ...buildLocalizedIndexNowUrls(type, slug, await idiomasPublicados(type, slug))]
+            if (urls.length === 0) return
             const desfecho = await submitToIndexNow(urls)
             if (desfecho.ok) {
                 console.log(`[indexnow] ok — ${paraLog(desfecho.submitted.join(', '), 300)} status=${desfecho.status}`)
