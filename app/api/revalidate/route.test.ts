@@ -1,4 +1,4 @@
-import { describe, it, expect, vi, beforeEach } from 'vitest'
+import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
 import { NextRequest } from 'next/server'
 
 const revalidateTagMock = vi.fn()
@@ -183,6 +183,78 @@ describe('POST /api/revalidate', () => {
             await POST(makeRequest({ type: 'artist', slug: 'nayeon' }))
             await vi.waitFor(() => expect(submitMock).toHaveBeenCalled())
             expect(submitMock).toHaveBeenCalledWith(['https://www.example.com/pt/artists/nayeon', 'https://www.example.com/en/artists/nayeon'])
+        })
+
+        describe('posts do blog (slug da tradução não é URL pública)', () => {
+            const PT = 'teach-you-a-lesson-netflix'
+            const EN = 'teach-you-a-lesson-netflix-en'
+            const urlPt = `https://www.example.com/pt/blog/${PT}`
+            const urlEn = `https://www.example.com/en/blog/${PT}`
+
+            // Simula o WP: sem `lang` só acha o original; com `lang=en` só a tradução.
+            function wpComGrupo(translations: Record<string, unknown>) {
+                traducoesMock.mockImplementation(async (path: string) => {
+                    const lang = new URL(`http://x${path}`).searchParams.get('lang')
+                    const slug = new URL(`http://x${path}`).searchParams.get('slug')
+                    if (!lang && slug === PT) return [{ translations }]
+                    if (lang === 'en' && slug === EN) return [{ translations }]
+                    return []
+                })
+            }
+
+            afterEach(() => { traducoesMock.mockReset(); traducoesMock.mockResolvedValue([]) })
+
+            it('webhook do original: PT e traduções publicadas', async () => {
+                wpComGrupo({ pt: PT, en: EN })
+                await POST(makeRequest({ type: 'post', slug: PT }))
+                await vi.waitFor(() => expect(submitMock).toHaveBeenCalled())
+                expect(submitMock).toHaveBeenCalledWith([urlPt, urlEn])
+            })
+
+            it('webhook da tradução: submete o PT e /en com o slug do PT, nunca /pt/blog/<slug-da-tradução>', async () => {
+                wpComGrupo({ pt: PT, en: EN })
+                await POST(makeRequest({ type: 'post', slug: EN }))
+                await vi.waitFor(() => expect(submitMock).toHaveBeenCalled())
+                expect(submitMock).toHaveBeenCalledWith([urlPt, urlEn])
+                expect(submitMock.mock.calls.flat(2).join(' ')).not.toContain(EN)
+            })
+
+            it('tradução stale é ignorada', async () => {
+                wpComGrupo({ pt: PT, en: { slug: EN, stale: true } })
+                await POST(makeRequest({ type: 'post', slug: PT }))
+                await vi.waitFor(() => expect(submitMock).toHaveBeenCalled())
+                expect(submitMock).toHaveBeenCalledWith([urlPt])
+            })
+
+            it('original sem grupo (translations vazio) submete só o próprio PT', async () => {
+                wpComGrupo({})
+                await POST(makeRequest({ type: 'post', slug: PT }))
+                await vi.waitFor(() => expect(submitMock).toHaveBeenCalled())
+                expect(submitMock).toHaveBeenCalledWith([urlPt])
+            })
+
+            it('tradução cujo grupo não tem PT: não submete e avisa', async () => {
+                wpComGrupo({ en: EN })
+                const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+                try {
+                    await POST(makeRequest({ type: 'post', slug: EN }))
+                    await vi.waitFor(() => expect(warn).toHaveBeenCalled())
+                    expect(submitMock).not.toHaveBeenCalled()
+                } finally {
+                    warn.mockRestore()
+                }
+            })
+
+            it('slug que o WP não acha: não submete e avisa', async () => {
+                const warn = vi.spyOn(console, 'warn').mockImplementation(() => {})
+                try {
+                    await POST(makeRequest({ type: 'post', slug: 'nao-existe' }))
+                    await vi.waitFor(() => expect(warn).toHaveBeenCalled())
+                    expect(submitMock).not.toHaveBeenCalled()
+                } finally {
+                    warn.mockRestore()
+                }
+            })
         })
 
         it('não submete quando o tipo não tem página pública', async () => {
