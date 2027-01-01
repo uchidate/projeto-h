@@ -7,7 +7,9 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { TrailerModal } from '@/components/ui/TrailerModal'
 import { NOTA_DE_DESTAQUE, type ObraNaTela } from '@/lib/artists/naTela'
-import { alternarMarca, assinarMarcas, marcas as lerMarcas, marcasNoServidor, type Marca, type Marcas } from '@/lib/obras/marcadas'
+import { alternarMarca, assinarMarcas, marcas as lerMarcas, marcasNoServidor, type Marca } from '@/lib/obras/marcadas'
+import { Marcadores } from '@/components/artists/na-tela/Marcadores'
+import { GradeDeCapas } from '@/components/artists/na-tela/GradeDeCapas'
 import { trackConteudoMarcado } from '@/lib/analytics'
 
 interface Props {
@@ -22,7 +24,6 @@ type Filtro = 'tudo' | 'naoVi' | 'quero' | 'series' | 'filmes'
 
 /** Obras mostradas antes do "ver mais"; as outras já estão no HTML, só escondidas. */
 const INICIAIS = 5
-const BOTAO = 'inline-flex min-h-10 items-center justify-center gap-1 whitespace-nowrap border px-3 text-[12px] font-extrabold transition-colors'
 
 /**
  * "Na tela" (2026-12-05): linha do tempo e filmografia numa seção só — antes eram uma faixa que rolava de
@@ -241,21 +242,7 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
                     ))}
                 </ol>
             ) : (
-                <ul className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-4 sm:gap-3 lg:grid-cols-5">
-                    {ordenadas.map((o, i) => (
-                        <li key={o.slug} className={`min-w-0 ${i >= limite ? 'hidden' : ''}`}>
-                            <Link href={`/productions/${o.slug}`} className="block">
-                                <span className="relative block aspect-[2/3] overflow-hidden bg-surface">
-                                    {o.capa && <Image src={o.capa} alt="" fill sizes="(min-width: 1024px) 200px, 33vw" className="object-cover" />}
-                                    {o.nota > 0 && <span className="absolute left-1.5 top-1.5 bg-black/80 px-1.5 py-0.5 text-[12px] font-extrabold text-white">{nota(o)}</span>}
-                                </span>
-                                <span className="mt-1.5 line-clamp-2 min-h-[2.6em] text-[12px] font-extrabold leading-snug">{o.titulo}</span>
-                                <span className="block text-[12px] text-muted">{o.ano || ''}</span>
-                            </Link>
-                            <div className="mt-1.5 grid gap-1.5">{botoes(o)}</div>
-                        </li>
-                    ))}
-                </ul>
+                <GradeDeCapas obras={ordenadas} limite={limite} nota={nota} botoes={botoes} />
             )}
 
             {ordenadas.length > limite && (
@@ -264,30 +251,5 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
                 </button>
             )}
         </section>
-    )
-}
-
-function Marcadores({ obra, marcas, marcar, claro, accent, vi, quero }: {
-    obra: ObraNaTela
-    marcas: Marcas
-    marcar: (slug: string, marca: Marca) => void
-    claro: boolean
-    accent: string
-    vi: string
-    quero: string
-}) {
-    return (
-        <div className="contents">
-            {([['vi', `✓ ${vi}`], ['quero', `＋ ${quero}`]] as const).map(([marca, texto]) => {
-                const ligado = marcas[obra.slug] === marca
-                return (
-                    <button key={marca} type="button" aria-pressed={ligado} aria-label={`${texto.slice(2)}: ${obra.titulo}`} onClick={() => marcar(obra.slug, marca)}
-                        className={`${BOTAO} ${ligado ? 'text-[#0d0b0f]' : claro ? 'border-white/50 text-white' : 'border-border-strong'}`}
-                        style={ligado ? { background: accent, borderColor: accent } : undefined}>
-                        {texto}
-                    </button>
-                )
-            })}
-        </div>
     )
 }
