@@ -1,15 +1,12 @@
 import { AmazonForaDoBrasil } from '@/components/amazon/AmazonForaDoBrasil'
 import Link from '@/components/i18n/LocalizedLink'
-import { juntarSameAs, urlWikipedia } from '@/lib/seo/entidade'
 import { useLocale, useTranslations } from 'next-intl'
 import { href } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import type { WPGroup, WPArtist, WPPost, WPAgency } from '@/lib/wordpress/types'
 import type { ArchiveHub } from '@/lib/guias/types'
-import { getWPImage, stripHtml, parseAcfDate } from '@/lib/utils'
-import { formatDate } from '@/lib/i18n/format'
+import { getWPImage, stripHtml } from '@/lib/utils'
 import { labelsFor } from '@/lib/i18n/labels'
-import { firstSentence } from '@/lib/seo/firstSentence'
 import { SITE_URL } from '@/lib/constants/site'
 import { JsonLd } from '@/components/seo/JsonLd'
 import type { DiscographyAlbum } from '@/components/groups/GroupDiscography'
@@ -20,7 +17,6 @@ import { ReadingBar } from '@/components/ui/ReadingBar'
 import type { Aba } from '@/lib/artists/abas'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizFacts } from '@/components/ui/QuizFacts'
-import type { EntityFAQItem } from '@/components/seo/EntityFAQ'
 import { renderProfileEntries } from '@/components/profiles/ProfileSection'
 import { buildGroupProfileModel, countActiveMembers } from '@/lib/profiles/groupProfile'
 import { buildGroupProfileEntries } from '@/components/profiles/GroupProfileBlocks'
@@ -42,6 +38,7 @@ import type { StoreProduct } from '@/lib/wordpress/store'
 import type { MencaoAcervo } from '@/lib/wordpress/mentions'
 import { MencionadoAcervo } from '@/components/companies/MencionadoAcervo'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
+import { montarFaqDoGrupo, montarJsonLdDoGrupo } from '@/components/groups/detalhe/dados'
 
 interface Props {
     /** Página em movimento deste grupo, se houver. */
@@ -92,49 +89,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
     // Respostas diretas às buscas reais do GSC ("em que ano o meovv debutou",
     // "empresa do meovv", "quantos integrantes"). O texto antigo de "quem é"
     // ("é apresentado no site em um perfil...") não respondia nada.
-    const bioLead = firstSentence(stripHtml(group.content.rendered))
-    const debutDate = acf.debut_date && /^\d{8}$|^\d{4}-\d{2}-\d{2}$/.test(acf.debut_date)
-        ? formatDate(parseAcfDate(acf.debut_date), undefined, locale)
-        : null
-    const activeNames = activeMembers.map(member => stripHtml(member.title.rendered))
-    const faqItems = [
-        {
-            question: t('group.faq.whoQ', { name }),
-            answer: bioLead || (hasBio ? t('group.faq.whoABio', { name }) : t('group.faq.whoANoBio', { name })),
-        },
-        year
-            ? {
-                question: t('group.faq.debutQ', { name }),
-                answer: t('group.faq.debutA', { name, year: debutDate ?? String(year), agency: agencyName ? t('group.faq.debutAgency', { agency: agencyName }) : '' }),
-            }
-            : null,
-        activeCount > 0
-            ? {
-                question: t('group.faq.membersQ', { name }),
-                // Nomes só quando todas as integrantes ativas têm ficha: lista
-                // parcial numa resposta de "quantos" induziria ao erro.
-                answer: activeNames.length === activeCount
-                    ? t('group.faq.membersANames', { name, count: activeCount, names: activeNames.join(', ') })
-                    : t('group.faq.membersA', {
-                        name,
-                        count: activeCount,
-                        former: formerEntries.length > 0 ? t('group.faq.membersFormer', { count: formerEntries.length }) : '',
-                    }),
-            }
-            : null,
-        agencyName
-            ? {
-                question: t('group.faq.agencyQ', { name }),
-                answer: t('group.faq.agencyA', { name, agency: agencyName }),
-            }
-            : null,
-        acf.fandom_name
-            ? {
-                question: t('group.faq.fandomQ', { name }),
-                answer: t('group.faq.fandomA', { name, fandom: acf.fandom_name }),
-            }
-            : null,
-    ].filter(Boolean).slice(0, 5) as EntityFAQItem[]
+    const faqItems = montarFaqDoGrupo({ t, locale, group, acf, name, year, hasBio, agencyName, activeCount, activeMembers, formerCount: formerEntries.length })
 
     /* ── Registro único de blocos (mesma arquitetura do perfil de artista) ────
     // Nav (ReadingBar) e ordem de render derivam DESTA lista — antes eram duas
@@ -188,32 +143,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
         <>
             <div hidden data-variante="grupo-c" />
             <RegistrarVisita item={{ slug: group.slug, nome: name, foto: image?.src ?? null, papel: acf.type ? labelsFor(locale).groupType(acf.type) : null, tipo: 'grupo' }} />
-            <JsonLd
-                data={{
-                    '@context': 'https://schema.org',
-                    '@type': 'MusicGroup',
-                    name,
-                    alternateName: acf.name_hangul,
-                    url: groupUrl,
-                    image: image?.src,
-                    foundingDate: year ? `${year}` : undefined,
-                    genre: 'K-Pop',
-                    sameAs: juntarSameAs(
-                        [urlWikipedia((acf as { wikipedia_title?: string }).wikipedia_title, group.content?.rendered)],
-                        socialEntries.map(s => s.href),
-                        acf.website ? [acf.website] : [],
-                    ),
-                    member: activeMembers.length > 0 ? activeMembers.map(member => {
-                        const positions = memberPositions[member.slug] ?? []
-                        return {
-                            '@type': 'Person',
-                            name: stripHtml(member.title.rendered),
-                            url: `${SITE_URL}${href('artist', { slug: member.slug }, locale)}`,
-                            ...(positions.length > 0 ? { jobTitle: positions.map(rotuloPosicao).join(', ') } : {}),
-                        }
-                    }) : undefined,
-                }}
-            />
+            <JsonLd data={montarJsonLdDoGrupo({ group, acf, name, year, image: image?.src, groupUrl, socialEntries, activeMembers, memberPositions, locale, rotuloPosicao })} />
             <style dangerouslySetInnerHTML={{ __html: `
                 .group-accent-text { color: ${accent}; }
                 .group-accent-border { border-color: ${toRgba(accent, 0.4)}; }
