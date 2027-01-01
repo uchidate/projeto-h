@@ -1,9 +1,11 @@
+import { useLocale } from 'next-intl'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Star } from 'lucide-react'
 import type { WPProduction } from '@/lib/wordpress/types'
 import { getWPImage, stripHtml } from '@/lib/utils'
 import { SectionTitleBar } from '@/components/ui/SectionTitleBar'
+import { formatarNota } from '@/lib/productions/nota'
 
 interface Props {
     items: WPProduction[]
@@ -18,6 +20,7 @@ interface Props {
  * Os três primeiros viram cartas largas, com a nota e o porquê; o resto, uma fileira curta.
  */
 export function HubDestaques({ items, eyebrow, title }: Props) {
+    const locale = useLocale()
     if (items.length < 3) return null
     const [primeiros, resto] = [items.slice(0, 3), items.slice(3, 6)]
     return (
@@ -36,7 +39,7 @@ export function HubDestaques({ items, eyebrow, title }: Props) {
                                     className="flex items-center justify-between gap-3 border border-border bg-surface px-4 py-3 text-[13px] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
                                     <span className="line-clamp-1">{nome}</span>
                                     {p.acf?.rating != null && (
-                                        <span className="flex shrink-0 items-center gap-1 text-gold"><Star size={11} fill="currentColor" />{Number(p.acf.rating).toFixed(1)}</span>
+                                        <span className="flex shrink-0 items-center gap-1 text-gold"><Star size={11} fill="currentColor" />{formatarNota(p.acf.rating, locale)}</span>
                                     )}
                                 </Link>
                             </li>
@@ -49,6 +52,7 @@ export function HubDestaques({ items, eyebrow, title }: Props) {
 }
 
 function Destaque({ producao, posicao }: { producao: WPProduction; posicao: number }) {
+    const locale = useLocale()
     const acf = producao.acf ?? {}
     const img = getWPImage(producao._embedded, producao.featured_image_url)
     const nome = stripHtml(producao.title.rendered)
@@ -68,7 +72,7 @@ function Destaque({ producao, posicao }: { producao: WPProduction; posicao: numb
                     {detalhes && <p className="mt-1 text-[12px] text-muted">{detalhes}</p>}
                     {acf.rating != null && (
                         <p className="mt-2 flex items-center gap-1 text-[13px] font-bold text-gold">
-                            <Star size={12} fill="currentColor" />{Number(acf.rating).toFixed(1)}<span className="font-normal text-muted">/10</span>
+                            <Star size={12} fill="currentColor" />{formatarNota(acf.rating, locale)}<span className="font-normal text-muted">/10</span>
                         </p>
                     )}
                 </div>

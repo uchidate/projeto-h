@@ -9,6 +9,7 @@ import { STATUS_LABELS } from '@/lib/productions/labels'
 import { labelsFor } from '@/lib/i18n/labels'
 import { getWPImage, stripHtml } from '@/lib/utils'
 import Image from 'next/image'
+import { formatarNota } from '@/lib/productions/nota'
 
 interface Props {
     rating: number | null | undefined
@@ -124,6 +125,7 @@ export function ProductionSidebar({
     cast = [], castRoles, compacto = false, extra,
 }: Props) {
     const t = useTranslations('profile.ui')
+    const locale = useLocale()
 
     const hasMeta = !!(type || year || episodes || durationMinutes || network || director || writer || statusProduction || ageRating)
 
@@ -136,7 +138,7 @@ export function ProductionSidebar({
                     <div className="flex items-end gap-3">
                         <div className="flex items-center gap-1.5 text-amber-400">
                             <Star size={20} fill="currentColor" />
-                            <span className="text-[42px] font-black leading-none">{Number(rating).toFixed(1)}</span>
+                            <span className="text-[42px] font-black leading-none">{formatarNota(rating, locale)}</span>
                         </div>
                         <span className="text-[13px] text-muted mb-1">/&nbsp;10</span>
                     </div>

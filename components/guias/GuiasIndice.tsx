@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server'
+import { DivisorNumerado } from '@/components/ui/DivisorNumerado'
 import { urlPublica } from '@/lib/i18n/url-publica'
 import { comPt } from '@/lib/i18n/alternates'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
@@ -41,17 +42,6 @@ const KIND_COR: Record<string, string> = { productions: '#c61153', artists: '#0e
 const MOSTRAR = 6
 
 const lista = <T,>(fn: () => Promise<T>, vazio: T) => fn().catch(() => vazio)
-
-function Capitulo({ n, titulo, sub, cor, id }: { n: number; titulo: string; sub: string; cor: string; id: string }) {
-    return (
-        <div id={id} className="flex scroll-mt-24 items-center gap-3">
-            <span aria-hidden className="h-3 w-3 shrink-0" style={{ backgroundColor: cor }} />
-            <h2 className="whitespace-nowrap font-mono text-[11px] font-black uppercase tracking-[0.18em] text-foreground">{`0${n} · ${titulo}`}</h2>
-            <span aria-hidden className="h-0.5 min-w-4 flex-1 opacity-35" style={{ backgroundColor: cor }} />
-            <span className="hidden whitespace-nowrap text-[12px] text-muted lg:block">{sub}</span>
-        </div>
-    )
-}
 
 type Rotulos = { mais: (count: number) => string; menos: string }
 
@@ -210,7 +200,7 @@ export async function GuiasIndice({ kind, locale = DEFAULT_LOCALE }: { kind?: st
                                 </div>
                             )}
                             <section aria-label={rotuloDoTipo(k)} className="space-y-5">
-                                <Capitulo n={++n} id={k} titulo={rotuloDoTipo(k)} sub={t('chapterSub', { count: totalByKind[k], sub: t(`kindSub.${k}`) })} cor={cor} />
+                                <DivisorNumerado n={++n} id={k} titulo={rotuloDoTipo(k)} sub={t('chapterSub', { count: totalByKind[k], sub: t(`kindSub.${k}`) })} cor={cor} />
                                 <div className="grid gap-x-6 gap-y-7 sm:grid-cols-2 lg:grid-cols-4">
                                     {grupos.map(g => <GrupoDeGuias mapa={mapa} key={g.id} titulo={t(`groups.${g.id as IdGrupo}`)} hubs={g.hubs} cor={cor} locale={locale} rotulos={rotulos} />)}
                                     {/* Grupos tem só duas colunas de guias; o espaço sobrando vira o atalho para o que mais se lê. */}

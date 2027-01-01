@@ -18,6 +18,7 @@ import { homeCatName } from '@/lib/home/catStyle'
 import { HeroCarousel } from '@/components/home/HeroCarousel'
 import { HeroAlbum } from '@/components/home/HeroAlbum'
 import type { CapaAlbum } from '@/lib/home/capa-album'
+import { formatarNota } from '@/lib/productions/nota'
 
 async function HeroPost({ post, locale, primeiro = true, album }: { post: WPPost; locale: Locale; primeiro?: boolean; album?: CapaAlbum }) {
     const t = await getTranslations({ locale, namespace: 'home.hero' })
@@ -201,7 +202,7 @@ async function HeroProduction({ production, locale }: { production: WPProduction
                     <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-[13px]">
                         <span className="inline-flex items-center gap-1.5 font-bold text-foreground">
                             <Star size={13} className="text-amber-400" fill="currentColor" aria-hidden />
-                            {notaConfiavel.nota.toFixed(1).replace('.', ',')}<span className="font-normal text-muted">/10</span>
+                            {formatarNota(notaConfiavel.nota, locale)}<span className="font-normal text-muted">/10</span>
                         </span>
                         <span className="font-mono text-[11px] text-muted">{t('notaVotos', { count: notaConfiavel.votos })}</span>
                     </p>
