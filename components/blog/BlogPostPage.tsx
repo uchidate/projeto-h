@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { BrandDot } from '@/components/ui/BrandDot'
 import Link from '@/components/i18n/LocalizedLink'
 import type { ReactNode } from 'react'
-import { Clock, Calendar, Eye, Tag } from 'lucide-react'
+import { Clock, Calendar, Eye } from 'lucide-react'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizEmbedLoader } from '@/components/blog/QuizEmbedLoader'
 import type { QuizCategory } from '@/lib/wordpress/quiz'
@@ -41,6 +41,9 @@ import { BlogTextShare } from '@/components/blog/BlogTextShare'
 import { BlogMobileReadMore } from '@/components/blog/BlogMobileReadMore'
 import { BlogDaysUntil } from '@/components/blog/BlogDaysUntil'
 import { ExploreTambem } from './ExploreTambem'
+import { TemasDoArtigo } from './TemasDoArtigo'
+import { CompartilharArtigo } from './CompartilharArtigo'
+import { CaixaDoAutor } from './CaixaDoAutor'
 import { buildArticleModel, POSICAO_LOJA_MEIO } from '@/lib/blog/articleModel'
 import { GutenbergArticleRenderer } from '@/components/blog/GutenbergArticleRenderer'
 import { toRgba } from '@/lib/agencies/presentation'
@@ -435,39 +438,13 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                                 {agenda}
 
                                 {/* Tags / Explorar por tema */}
-                                {tags.length > 0 && (
-                                    <div className="mt-10 pt-8 border-t border-border">
-                                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted mb-3">Explorar por tema</p>
-                                        <div className="flex flex-wrap gap-2">
-                                            {tags.map(tag => {
-                                                const ts = catStyle(tag.slug)
-                                                return (
-                                                    <Link key={tag.id} href={`/blog?tag=${tag.slug}`}
-                                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] transition-opacity hover:opacity-80"
-                                                        style={{ color: ts.color, backgroundColor: ts.bg }}>
-                                                        <Tag size={9} />
-                                                        {tag.name}
-                                                    </Link>
-                                                )
-                                            })}
-                                        </div>
-                                    </div>
-                                )}
+                                <TemasDoArtigo tags={tags} />
 
                                 {/* Entidades relacionadas / Explore também */}
                                 <ExploreTambem entities={post.related_entities} />
 
                                 {/* CTA compartilhamento */}
-                                <div className="mt-4 rounded-md border border-border bg-surface p-5">
-                                    <p className="font-bold text-foreground mb-1">Gostou? Compartilhe com outros fãs.</p>
-                                    <p className="text-[12px] text-muted mb-4">Cada compartilhamento ajuda a comunidade a descobrir mais conteúdo sobre cultura coreana.</p>
-                                    <EntityActionBar>
-                                        <CompartilharBotao url={postUrl} title={title} menuSide="up" />
-                                        <span className="text-border/50 text-[11px] hidden sm:inline">·</span>
-                                        <ContentStateButton objectId={post.id} objectType="post" state="saved" label="Salvar leitura" activeLabel="Salvo" />
-                                        <ContentStateButton objectId={post.id} objectType="post" state="read" label="Marcar como lido" activeLabel="Lido" />
-                                    </EntityActionBar>
-                                </div>
+                                <CompartilharArtigo postId={post.id} postUrl={postUrl} title={title} />
                             </BlogMobileReadMore>
                         </article>
 
@@ -552,17 +529,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                         )}
 
                         {/* Author box */}
-                        <div id="blog-suggested-stop" className="mt-10 flex items-start gap-4 rounded-md border border-border bg-surface p-5">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-foreground text-[15px] font-black text-background">
-                                {assinatura.charAt(0)}
-                            </div>
-                            <div className="min-w-0">
-                                <p className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted mb-0.5">Escrito por</p>
-                                <p className="font-bold text-foreground text-[14px]">{assinatura}</p>
-                                {coluna && <p className="text-[12px] text-muted mt-0.5">Coluna: texto de opinião.</p>}
-                                <p className="text-[12px] text-muted mt-0.5">Publicado em {formatDateTime(post.date)}{wasUpdated ? ` · Atualizado em ${formatDateTime(post.modified)}` : ''}</p>
-                            </div>
-                        </div>
+                        <CaixaDoAutor assinatura={assinatura} coluna={coluna} date={post.date} modified={post.modified} wasUpdated={wasUpdated} />
 
                     </div>
 
