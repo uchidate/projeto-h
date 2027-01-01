@@ -1,25 +1,15 @@
-import { intlLocale } from '@/lib/i18n/format'
 import { urlPublica } from '@/lib/i18n/url-publica'
-import Image from 'next/image'
-import { BrandDot } from '@/components/ui/BrandDot'
 import Link from '@/components/i18n/LocalizedLink'
 import type { ReactNode } from 'react'
-import { Clock, Calendar, Eye } from 'lucide-react'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizEmbedLoader } from '@/components/blog/QuizEmbedLoader'
 import type { QuizCategory } from '@/lib/wordpress/quiz'
 import { quizCategoryFromBlog } from '@/lib/quiz/categoryMeta'
 import type { WPPost } from '@/lib/wordpress/types'
-import { formatDateTime, getWPImage, getWPTerms, stripHtml, readingTime } from '@/lib/utils'
+import { getWPImage, getWPTerms, stripHtml, readingTime } from '@/lib/utils'
 import { assinaturaDoPost, ehColuna } from '@/lib/blog/assinaturas'
-import { dataComFuso } from '@/lib/blog/tempoRelativo'
 import { catStyleTema as catStyle } from '@/lib/blog/catStyle'
-import { SITE_URL, SITE_NAME, buildOgImageUrl } from '@/lib/constants/site'
 import { splitContentForAd, splitContentForAds } from '@/lib/utils/injectAd'
-import { JsonLd } from '@/components/seo/JsonLd'
-import { buildArticleSchema, buildVideoSchema, extractYoutubeIds } from '@/lib/seo/jsonld'
-import { CompartilharBotao } from '@/components/ui/CompartilharBotao'
-import { EntityActionBar } from '@/components/ui/EntityActionBar'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import { BlogReadingProgress } from '@/components/blog/BlogReadingProgress'
@@ -28,13 +18,10 @@ import { AgendaViva } from '@/components/blog/AgendaViva'
 import { BlogEntityCard, type EntidadeDoCard } from '@/components/blog/BlogEntityCard'
 import { BlogPerfilPrincipal } from '@/components/blog/BlogPerfilPrincipal'
 import { RegistrarVisita } from '@/components/artists/lista/RegistrarVisita'
-import { ContentStateButton } from '@/components/features/ContentStateButton'
 import { BlogBackToTop } from '@/components/blog/BlogBackToTop'
 import { BlogSuggestedNext } from '@/components/blog/BlogSuggestedNext'
 import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
-import { LojaDeslizante } from '@/components/ui/LojaDeslizante'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
-import { StoreCard } from '@/components/ui/StoreCard'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { BlogContinuar } from '@/components/blog/BlogContinuar'
 import { BlogTextShare } from '@/components/blog/BlogTextShare'
@@ -47,10 +34,14 @@ import { CaixaDoAutor } from './CaixaDoAutor'
 import { LeiaTambem } from './LeiaTambem'
 import { buildArticleModel, POSICAO_LOJA_MEIO } from '@/lib/blog/articleModel'
 import { GutenbergArticleRenderer } from '@/components/blog/GutenbergArticleRenderer'
-import { toRgba } from '@/lib/agencies/presentation'
-import { ArticleSidebarAd } from '@/components/blog/ArticleSidebarAd'
-import { metaDescription } from '@/lib/seo/metaDescription'
 import { buildRelatedPreviewMap, enhanceArticleHtml } from '@/lib/blog/htmlDoArtigo'
+
+import { CabecalhoDesktopDoPost } from './post/CabecalhoDesktopDoPost'
+import { CabecalhoMobileDoPost } from './post/CabecalhoMobileDoPost'
+import { DadosEstruturadosDoPost } from './post/DadosEstruturadosDoPost'
+import { ImagemDesktopDoPost } from './post/ImagemDesktopDoPost'
+import { BarraLateralDoArtigo } from './post/BarraLateralDoArtigo'
+import { BlocosDoFim } from './post/BlocosDoFim'
 
 interface Props {
     post: WPPost
@@ -62,14 +53,6 @@ interface Props {
     produtosNoTexto?: StoreProduct[]
     /** Datas de shows ligadas ao artigo (agenda do fã), montadas no servidor. */
     agenda?: ReactNode
-}
-
-function SeloColuna() {
-    return (
-        <span className="rounded-sm bg-foreground px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-background">
-            Coluna
-        </span>
-    )
 }
 
 export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProductsDaPagina = [], origemLoja = null, produtosNoTexto = [], agenda = null }: Props) {
@@ -157,77 +140,13 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
     // exibição e clique dão a taxa de clique de cada um.
     const fechamentoNovo = post.id % 2 === 0
 
-    const blocosFinais = (
-        <>
-                            {shopProducts.length > 0 && (
-                                <div className="overflow-hidden rounded-xl border border-border bg-surface">
-                                    <div className="flex items-center justify-between border-b border-border/60 px-3 py-2.5">
-                                        <p className="text-caption font-black uppercase tracking-widest text-muted">Achados</p>
-                                        <Link href="/loja" className="text-caption flex items-center gap-0.5 font-bold text-accent hover:underline">Ver tudo →</Link>
-                                    </div>
-                                    <div className="flex flex-col gap-2 p-2.5">
-                                        {shopProducts.slice(0, 3).map((p, i) => <StoreCard key={p.id} product={p} posicao={i + 1} compact contexto={`blog:${post.slug}`} />)}
-                                    </div>
-                                    <p className="border border-x-0 border-t-0 border-accent/20 bg-accent/4 px-3 py-2 text-[10px] leading-relaxed text-muted">
-                                        <strong className="text-foreground">Publicidade afiliada:</strong> podemos receber comissão por compras feitas por links desta vitrine, sem custo extra para você.
-                                    </p>
-                                </div>
-                            )}
-
-                            {categories.length > 1 && (
-                                <div className="rounded-md border border-border bg-surface p-4">
-                                    <p className="mb-3 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">Categorias</p>
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {categories.map(c => {
-                                            const cs2 = catStyle(c.slug)
-                                            return (
-                                                <Link key={c.id} href={`/blog?category=${c.slug}`}
-                                                    className="px-2 py-0.5 text-[11px] font-semibold transition-colors hover:brightness-95"
-                                                    style={{ color: cs2.color, backgroundColor: cs2.bg }}>
-                                                    {c.name}
-                                                </Link>
-                                            )
-                                        })}
-                                    </div>
-                                </div>
-                            )}
-        </>
-    )
+    const blocosFinais = <BlocosDoFim shopProducts={shopProducts} categories={categories} slug={post.slug} />
 
     return (
         <>
             <div hidden data-variante="artigo-b" />
             <RegistrarVisita item={{ slug: post.slug, nome: title, foto: image?.src ?? null, papel: categories[0]?.name ?? null, tipo: 'artigo', ...(categories[0] ? { categoria: categories[0].slug } : {}) }} />
-            <JsonLd
-                data={buildArticleSchema({
-                    type: coluna ? 'OpinionNewsArticle' : isNewsPost ? 'NewsArticle' : 'BlogPosting',
-                    headline: title,
-                    description: metaDescription(summary),
-                    url: postUrl,
-                    datePublished: dataComFuso(post.date),
-                    dateModified: dataComFuso(post.modified),
-                    image: image?.src
-                        ? [image.src, buildOgImageUrl({ title, subtitle: metaDescription(summary), image: image.src, type: 'post' })]
-                        : undefined,
-                    // A assinatura é nome editorial: para o buscador, o autor é o site.
-                    author: { type: 'Organization', name: SITE_NAME, url: urlPublica('/about') },
-                    publisher: { name: SITE_NAME, url: SITE_URL },
-                    articleSection,
-                    keywords: tags.map(t => t.name),
-                    wordCount: stripHtml(post.content.rendered).split(/\s+/).filter(Boolean).length,
-                })}
-            />
-            {extractYoutubeIds(post.content.rendered).slice(0, 3).map(id => (
-                <JsonLd
-                    key={id}
-                    data={buildVideoSchema({
-                        id,
-                        name: title,
-                        description: metaDescription(summary),
-                        uploadDate: dataComFuso(post.date),
-                    })}
-                />
-            ))}
+            <DadosEstruturadosDoPost post={post} title={title} summary={summary} postUrl={postUrl} coluna={coluna} isNewsPost={isNewsPost} image={image} articleSection={articleSection} tags={tags} />
             <BlogBackToTop />
             <BlogTextShare shareUrl={postUrl} />
             <BlogDaysUntil />
@@ -245,53 +164,10 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
             {/* A faixa de categoria e tags saiu do topo (2026-11-01): empilhava 36px de cromo antes do título e repetia o
               * "Explorar por tema" do fim do artigo. As tags continuam lá, no fim. */}
 
+
             {/* ── Mobile hero estilo Globo: texto acima, foto full-width abaixo ── */}
-            <div className="lg:hidden bg-background px-4 pt-4 pb-3 border-b border-border">
-                {cat && (
-                    <span className="mb-2 inline-block font-mono text-[10px] font-black uppercase tracking-[0.14em]"
-                        style={{ color: cs.color }}>
-                        {cat.name}
-                    </span>
-                )}
-                {/* Título mobile: mesmo texto do <h1> desktop, em outro bloco do DOM
-                    (o CSS mostra um por breakpoint). Como <h1>, o par virava "múltiplos
-                    H1" para crawler — que não aplica breakpoint e enxerga os dois; o
-                    Bing acusou 45 páginas assim. Aqui vai role/aria-level: leitor de
-                    tela em mobile continua anunciando um cabeçalho nível 1, e o
-                    documento tem uma única tag <h1>, a do cabeçalho desktop. */}
-                <p role="heading" aria-level={1}
-                    className="min-w-0 wrap-anywhere font-black text-[clamp(1.75rem,8vw,2.2rem)] leading-[1.06] tracking-[-0.035em] text-foreground mb-3">
-                    {title}<BrandDot />
-                </p>
-                {summary && (
-                    <p className="text-[14px] leading-relaxed text-muted mb-3">{summary}</p>
-                )}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted border-t border-border pt-2">
-                    {coluna && <SeloColuna />}
-                    <span className="font-semibold text-foreground">{assinatura}</span>
-                    <time dateTime={dataComFuso(post.date)} className="flex items-center gap-1">
-                        <Calendar size={10} /> {formatDateTime(post.date)}
-                    </time>
-                    {wasUpdated && (
-                        <time dateTime={dataComFuso(post.modified)} className="flex items-center gap-1">
-                            Atualizado em {formatDateTime(post.modified)}
-                        </time>
-                    )}
-                    <span className="flex items-center gap-1"><Clock size={10} /> {mins} min</span>
-                </div>
-            </div>
-            {image && (
-                <div
-                    className="oc-hero-media lg:hidden relative w-full aspect-4/3 overflow-hidden bg-surface"
-                    style={primaryGroupColor ? { boxShadow: `0 24px 48px -24px ${toRgba(primaryGroupColor, 0.5)}` } : undefined}
-                >
-                    <Image src={image.src} alt={title} fill priority
-                        sizes="100vw" className="object-cover" />
-                </div>
-            )}
-            {image && structuredModel?.creditoCapaHtml && (
-                <p className="lg:hidden px-4 pt-1.5 text-[11px] leading-snug text-muted [&_a]:underline" dangerouslySetInnerHTML={{ __html: structuredModel.creditoCapaHtml }} />
-            )}
+            <CabecalhoMobileDoPost post={post} cat={cat} cs={cs} title={title} summary={summary} coluna={coluna} assinatura={assinatura} wasUpdated={wasUpdated} mins={mins}
+                image={image} primaryGroupColor={primaryGroupColor} creditoCapaHtml={structuredModel?.creditoCapaHtml} />
 
             <div className="page-wrap py-0 sm:py-5 lg:py-6">
                 <div className="oc-article-shell sm:border sm:border-border bg-background">
@@ -305,73 +181,16 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                         </ol>
                     </nav>
 
-                    {/* Cabeçalho ocupa a largura editorial inteira; a sidebar começa abaixo. */}
-                    <header className="hidden px-8 pt-10 lg:block">
-                        {cat && (
-                            <span className="mb-3 inline-block font-mono text-[10px] font-black uppercase tracking-[0.16em]"
-                                style={{ color: cs.color }}>
-                                {cat.name}
-                            </span>
-                        )}
-                        <h1 className="mb-5 min-w-0 max-w-[1120px] wrap-anywhere text-[clamp(3.25rem,4.2vw,4rem)] font-black leading-[0.98] tracking-[-0.055em] text-foreground">
-                            {title}<BrandDot />
-                        </h1>
-                        {summary && (
-                            <p className="mb-7 max-w-[900px] text-[17px] leading-[1.6] text-muted xl:text-[19px]">
-                                {summary.slice(0, 240)}
-                            </p>
-                        )}
 
-                        {/* Byline — logo abaixo do subtítulo, antes da imagem */}
-                        <div className="hidden lg:flex flex-wrap items-center justify-between gap-3 border-b border-border py-3 mb-6">
-                            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-muted">
-                                {coluna && <SeloColuna />}
-                                <span className="flex items-center gap-2 font-semibold text-foreground">
-                                    <span className="font-mono text-[10px] font-black text-accent">{assinatura.charAt(0)}</span>
-                                    {assinatura}
-                                </span>
-                                <time dateTime={dataComFuso(post.date)} className="flex items-center gap-1.5">
-                                    <Calendar size={12} /> {formatDateTime(post.date)}
-                                </time>
-                                {wasUpdated && (
-                                    <time dateTime={dataComFuso(post.modified)} className="flex items-center gap-1.5">
-                                        Atualizado em {formatDateTime(post.modified)}
-                                    </time>
-                                )}
-                                <span className="flex items-center gap-1.5">
-                                    <Clock size={12} /> {mins} min
-                                </span>
-                                {(post.acf?.views ?? 0) >= 100 && (
-                                    <span className="flex items-center gap-1.5">
-                                        <Eye size={12} /> {post.acf!.views!.toLocaleString(intlLocale())} visualizações
-                                    </span>
-                                )}
-                            </div>
-                            <EntityActionBar>
-                                <ContentStateButton objectId={post.id} objectType="post" state="saved" label="Salvar leitura" activeLabel="Salvo" />
-                                <CompartilharBotao url={postUrl} title={title} size="sm" />
-                            </EntityActionBar>
-                        </div>
-                    </header>
+                    {/* Cabeçalho ocupa a largura editorial inteira; a sidebar começa abaixo. */}
+                    <CabecalhoDesktopDoPost post={post} cat={cat} cs={cs} title={title} summary={summary} coluna={coluna} assinatura={assinatura} wasUpdated={wasUpdated} mins={mins} postUrl={postUrl} />
 
                     <div className="grid grid-cols-1 gap-10 px-3 py-4 sm:px-6 sm:py-6 lg:px-8 lg:pb-8 lg:pt-0 xl:grid-cols-[minmax(0,1fr)_300px] xl:items-stretch xl:gap-10">
 
                     {/* ── Coluna principal ── */}
                     <div className="min-w-0">
                         {/* Desktop image — depois da autoria, antes do conteúdo */}
-                        {image && (
-                            <figure
-                                className={`oc-hero-media hidden lg:block relative w-full overflow-hidden bg-surface aspect-video ${structuredModel?.creditoCapaHtml ? 'mb-2' : 'mb-10'}`}
-                                style={primaryGroupColor ? { boxShadow: `0 32px 64px -28px ${toRgba(primaryGroupColor, 0.5)}` } : undefined}
-                            >
-                                <Image src={image.src} alt={image.alt || title} fill priority
-                                    sizes="(max-width: 1280px) 100vw, calc(100vw - 360px)"
-                                    className="object-cover" />
-                            </figure>
-                        )}
-                        {image && structuredModel?.creditoCapaHtml && (
-                            <p className="hidden lg:block -mt-8 mb-8 text-[11px] leading-snug text-muted [&_a]:underline" dangerouslySetInnerHTML={{ __html: structuredModel.creditoCapaHtml }} />
-                        )}
+                        {image && <ImagemDesktopDoPost image={image} title={title} primaryGroupColor={primaryGroupColor} creditoCapaHtml={structuredModel?.creditoCapaHtml} />}
 
                         {/* Leaderboard após o bloco título–autoria–imagem: mantém alta
                             viewability sem separar a capa do título nem disputar o LCP. */}
@@ -487,35 +306,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                     </div>
 
                     {/* ── Sidebar ── */}
-                    <aside aria-label="Informações do artigo" className="hidden xl:flex xl:flex-col">
-                        {/* Só o índice e o anúncio acompanham a rolagem, sem caixa com rolagem interna; o índice vem primeiro. */}
-                        {/* O invólucro `flex-1` é o limite da parte fixa: um sticky só para no fim do seu pai, e com o pai
-                            sendo a coluna inteira o anúncio descia por cima da vitrine de achados do rodapé da lateral
-                            (até 170px de sobreposição medidos em 1440×900). Com o invólucro, ele para onde o bloco final começa. */}
-                        <div className="flex-1">
-                        <div className="flex flex-col gap-4" style={{ position: 'sticky', top: 'calc(var(--site-sticky-top, 92px) + var(--section-bar-h, 44px) + 36px + 8px)' }}>
-                            {/* O topo fixo do site ocupa ~284px: índice (~210) + 300×250 só cabem com janela de 800px ou mais.
-                                Abaixo disso o índice desce e o anúncio fica sozinho na parte fixa. */}
-                            {enhancedContent.headings.length > 2 && (
-                                <div className="rounded-md border border-border bg-surface p-4 [@media(max-height:799px)]:hidden">
-                                    <BlogToc headings={enhancedContent.headings} minutos={mins} />
-                                </div>
-                            )}
-                            {ADSENSE.slots.article_sidebar && (
-                                <ArticleSidebarAd slot={ADSENSE.slots.article_sidebar} readingMinutes={mins} alturaAlta={1150} />
-                            )}
-                        </div>
-                        </div>
-                        <div className="mt-auto flex flex-col gap-4 pt-10">
-                            {enhancedContent.headings.length > 2 && (
-                                <div className="hidden rounded-md border border-border bg-surface p-4 [@media(max-height:799px)]:block">
-                                    <BlogToc headings={enhancedContent.headings} minutos={mins} />
-                                </div>
-                            )}
-                            {blocosFinais}
-                            <LojaDeslizante product={deslizante} bloco="artigo-loja-deslizante" contexto={`blog:${post.slug}:deslizante`} />
-                        </div>
-                    </aside>
+                    <BarraLateralDoArtigo headings={enhancedContent.headings} mins={mins} blocosFinais={blocosFinais} deslizante={deslizante} slug={post.slug} />
                     </div>
 
                 {/* Quiz CTA — categoria do artigo */}
