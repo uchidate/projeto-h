@@ -11,6 +11,7 @@ import type { CompanyIndustry } from '@/lib/wordpress/types'
 import { baseOG, baseTwitter } from '@/lib/constants/site'
 import { stripHtml } from '@/lib/utils'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
+import { EmptyState } from '@/components/ui/EmptyState'
 
 
 type SearchParams = Promise<{ search?: string; page?: string; industry?: string; chaebol?: string }>
@@ -84,12 +85,7 @@ export default async function EmpresasPage({ searchParams }: { searchParams: Sea
             {/* Grid */}
             <div className="page-wrap py-8">
                 {companies.length === 0 ? (
-                    <div className="flex flex-col items-center py-20 text-center">
-                        <p className="text-[48px] mb-4">🏢</p>
-                        <p className="text-[16px] font-bold mb-1">Nenhuma empresa encontrada</p>
-                        <p className="text-[13px] text-muted mb-4">Em breve mais empresas no catálogo.</p>
-                        <Link href="/empresas" className="text-[13px] font-semibold text-accent hover:underline">← Ver todas as empresas</Link>
-                    </div>
+                    <EmptyState icon={<span className="text-[48px] text-foreground">🏢</span>} title="Nenhuma empresa encontrada" description="Em breve mais empresas no catálogo." actionHref="/empresas" actionLabel="← Ver todas as empresas" />
                 ) : (
                     <>
                         <p className="font-mono text-[11px] text-muted mb-6">

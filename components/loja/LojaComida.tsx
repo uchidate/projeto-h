@@ -10,6 +10,7 @@ import { getVitrineVinculada } from '@/lib/wordpress/vitrine'
 import { StoreCard } from '@/components/ui/StoreCard'
 import { SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
 import { stripHtml, getWPImage } from '@/lib/utils'
+import { EmptyState } from '@/components/ui/EmptyState'
 
 type Params = Promise<{ slug: string }>
 
@@ -66,11 +67,7 @@ export default async function LojaComidaPage({ params }: { params: Params }) {
 
             <div className="page-wrap py-6">
                 {produtos.length === 0 ? (
-                    <div className="flex flex-col items-center justify-center gap-3 py-20 text-muted">
-                        <ShoppingBag className="h-12 w-12 opacity-20" />
-                        <p className="text-sm">Ainda não temos produtos para {name} na loja.</p>
-                        <Link href="/loja" className="text-[13px] font-semibold text-accent hover:underline">Ver a loja inteira →</Link>
-                    </div>
+                    <EmptyState icon={<ShoppingBag className="h-12 w-12" />} description={<>Ainda não temos produtos para {name} na loja.</>} actionHref="/loja" actionLabel="Ver a loja inteira →" />
                 ) : (
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
                         {produtos.map((p, i) => <StoreCard key={p.id} product={p} posicao={i + 1} vitrine contexto={contexto} />)}
