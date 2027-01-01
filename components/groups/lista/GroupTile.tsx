@@ -1,4 +1,4 @@
-import type { CSSProperties } from 'react'
+import type { CSSProperties, ReactNode } from 'react'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Users } from 'lucide-react'
@@ -23,15 +23,18 @@ export interface TextosDoCartao {
     status?: { ativo: string; inativo: string }
     /** Quem passa `desde` troca a linha "tipo · ano" por "desde {ano}". */
     desde?: (ano: number) => string
+    /** Quem passa `periodo` troca a linha de meta por "estreia – fim" (`fim` nulo = ainda em atividade). */
+    periodo?: (inicio: number, fim: number | null) => string
 }
 
 /** Card de diretório: foto quadrada, nome e uma linha de meta (tipo · ano). */
-export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaVisivel = false, cor }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: TextosDoCartao; emAltaVisivel?: boolean; cor?: string | null }) {
+export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaVisivel = false, cor, nota }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: TextosDoCartao; emAltaVisivel?: boolean; cor?: string | null; nota?: ReactNode }) {
     const image = getWPImage(group._embedded, group.featured_image_url)
     const name = stripHtml(group.title.rendered)
     const acf = group.acf ?? {}
     const ano = getYear(acf.debut_date)
-    const meta = textos.desde ? (ano ? textos.desde(ano) : '') : metaTipoAno(acf, tipos)
+    const meta = textos.periodo ? (ano ? textos.periodo(ano, getYear(acf.disbandment_date) || null) : '')
+        : textos.desde ? (ano ? textos.desde(ano) : '') : metaTipoAno(acf, tipos)
     const membros = acf.members?.length ?? 0
     const fandom = fandomValido(acf.fandom_name)
     // Selo de quem está nas notícias: só nas páginas que pedem (`emAltaVisivel`, ex.: /trending).
@@ -74,6 +77,7 @@ export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaV
             </span>
             <span className="mt-2 flex items-baseline justify-between gap-2"><span className="truncate text-[14px] font-bold leading-tight group-hover:text-accent sm:text-[15px]">{name}</span>{textos.hangul && acf.name_hangul && <span className="shrink-0 font-mono text-[10px] text-muted">{acf.name_hangul}</span>}</span>
             {meta && <span className="mt-0.5 block truncate text-[12px] text-muted">{meta}</span>}
+            {nota && <span className="mt-2 block max-w-[34ch] text-[13px] leading-6 text-foreground-subtle">{nota}</span>}
             {((geracao && textos.geracao) || (membros > 0 && textos.integrantes)) && (
                 <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
                     {geracao && textos.geracao && (
