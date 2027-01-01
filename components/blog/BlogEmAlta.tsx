@@ -5,7 +5,7 @@ import { getWPImage, stripHtml } from '@/lib/utils'
 import { dataComFuso, tempoRelativo, type TextosTempo } from '@/lib/blog/tempoRelativo'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
-import { BlogAbas } from '@/components/blog/BlogAbas'
+import { AbasDeConteudo } from '@/components/ui/AbasDeConteudo'
 
 type Marcador = 'numero' | 'data'
 
@@ -56,7 +56,7 @@ export function BlogEmAlta({ posts, ultimas = [], locale = DEFAULT_LOCALE, texto
     ]
     return (
         <section data-bloco="blog-em-alta" aria-label={textos.both}>
-            <BlogAbas abas={abas} rotuloDoGrupo={textos.both} />
+            <AbasDeConteudo abas={abas} rotuloDoGrupo={textos.both} />
         </section>
     )
 }
