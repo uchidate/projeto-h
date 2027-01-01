@@ -1,6 +1,6 @@
 /**
  * Abas da ficha de artista (2026-12-05): ficha se consulta, então cada aba diz o que há e quanto. A ordem
- * segue a atividade principal e é a MESMA ordem dos blocos na página, senão o destaque pula na rolagem.
+ * segue a atividade principal e é a MESMA ordem dos blocos na página (ver `ordemDaFicha.ts`), senão o destaque pula na rolagem.
  * Aba sem conteúdo não existe.
  */
 
