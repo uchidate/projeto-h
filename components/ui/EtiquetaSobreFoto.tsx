@@ -22,6 +22,6 @@ interface Props {
 export function EtiquetaSobreFoto({ variante = 'rotulo', href, title, className = '', children }: Props) {
     const classe = `${BASE} ${VARIANTES[variante]} ${className}`.trim()
     return href
-        ? <a href={href} title={title} className={classe}>{children}</a>
-        : <span title={title} className={classe}>{children}</span>
+        ? <a href={href} title={title} data-etiqueta={variante} className={classe}>{children}</a>
+        : <span title={title} data-etiqueta={variante} className={classe}>{children}</span>
 }

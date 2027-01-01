@@ -195,7 +195,7 @@ describe('HomeHero — produção em destaque', () => {
 
     it('plataformas: usa a lista, cai na plataforma única e limita a 3', async () => {
         const a = await montar({ production: producao({ platforms: ['Netflix', 'Viki', 'Disney+', 'Prime', ''] }) })
-        const lista = [...a.container.querySelectorAll('.border-white\\/40')].map((n) => n.textContent)
+        const lista = [...a.container.querySelectorAll('[data-etiqueta="nome"]')].map((n) => n.textContent)
         expect(lista).toEqual(['Netflix', 'Viki', 'Disney+'])
         cleanup()
         const b = await montar({ production: producao({ platform: 'Viki' }) })
