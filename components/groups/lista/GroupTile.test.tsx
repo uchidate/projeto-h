@@ -1,0 +1,28 @@
+// @vitest-environment jsdom
+import { describe, it, expect, vi } from 'vitest'
+import { render, screen } from '@testing-library/react'
+import type { WPGroup } from '@/lib/wordpress/types'
+import { GroupTile } from './GroupTile'
+
+vi.mock('@/components/i18n/LocalizedLink', () => ({
+    default: ({ href, children, ...r }: { href: string; children: React.ReactNode }) => <a href={href} {...r}>{children}</a>,
+}))
+vi.mock('next/image', () => ({ default: (p: { alt: string }) => <span data-img={p.alt} /> }))
+vi.mock('@/lib/constants/em-alta', () => ({ estaEmAlta: (n?: number) => (n ?? 0) >= 5 }))
+
+const grupo = (acf: Record<string, unknown>) => ({ id: 1, slug: 'x', title: { rendered: 'X' }, acf } as unknown as WPGroup)
+const base = { tipos: {}, textos: { fandom: 'Fandom', ended: 'encerrado', hot: 'em alta' } }
+
+describe('GroupTile — selo em alta', () => {
+    it('mostra o selo quando há notícias recentes e o texto foi passado', () => {
+        render(<GroupTile group={grupo({ noticias_14d: 9 })} {...base} />)
+        expect(screen.getByText('em alta')).toBeInTheDocument()
+    })
+    it('não mostra sem o texto (diretório) nem para grupo encerrado', () => {
+        const { rerender } = render(<GroupTile group={grupo({ noticias_14d: 9 })} tipos={{}} textos={{ fandom: 'F', ended: 'encerrado' }} />)
+        expect(screen.queryByText('em alta')).toBeNull()
+        rerender(<GroupTile group={grupo({ noticias_14d: 9, active: false })} {...base} />)
+        expect(screen.queryByText('em alta')).toBeNull()
+        expect(screen.getByText('encerrado')).toBeInTheDocument()
+    })
+})

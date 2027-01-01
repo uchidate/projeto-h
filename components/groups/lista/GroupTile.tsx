@@ -3,7 +3,8 @@ import Link from '@/components/i18n/LocalizedLink'
 import { Users } from 'lucide-react'
 import type { WPGroup } from '@/lib/wordpress/types'
 import { getWPImage, getYear, stripHtml } from '@/lib/utils'
-import { nameToGradient } from './GroupCard'
+import { nameToGradient } from '@/lib/ui/gradienteDoNome'
+import { estaEmAlta } from '@/lib/constants/em-alta'
 import { SERIF } from './comum'
 
 /** Nome do fandom só quando é um nome: vazio, "N/A" e textos longos não viram gancho. */
@@ -18,13 +19,15 @@ export function metaTipoAno(acf: NonNullable<WPGroup['acf']>, tipos: Record<stri
 }
 
 /** Card de diretório: foto quadrada, nome e uma linha de meta (tipo · ano). */
-export function GroupTile({ group, priority, integrantes, tipos, textos }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: { fandom: string; ended: string } }) {
+export function GroupTile({ group, priority, integrantes, tipos, textos }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: { fandom: string; ended: string; hot?: string } }) {
     const image = getWPImage(group._embedded, group.featured_image_url)
     const name = stripHtml(group.title.rendered)
     const acf = group.acf ?? {}
     const meta = metaTipoAno(acf, tipos)
     const membros = acf.members?.length ?? 0
     const fandom = fandomValido(acf.fandom_name)
+    // Selo de quem está nas notícias: só nas páginas que passam o texto (ex.: /trending).
+    const emAlta = Boolean(textos.hot) && acf.active !== false && estaEmAlta(acf.noticias_14d)
     return (
         <Link href={`/groups/${group.slug}`} className="group block">
             <span className="relative block aspect-square overflow-hidden bg-surface">
@@ -56,6 +59,7 @@ export function GroupTile({ group, priority, integrantes, tipos, textos }: { gro
                         ))}
                     </span>
                 )}
+                {emAlta && <span className="absolute right-1.5 top-1.5 bg-accent-a11y px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">{textos.hot}</span>}
                 {acf.active === false && <span className="absolute right-1.5 top-1.5 bg-black/70 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/80">{textos.ended}</span>}
             </span>
             <span className="mt-2 block truncate text-[14px] font-bold leading-tight group-hover:text-accent sm:text-[15px]">{name}</span>

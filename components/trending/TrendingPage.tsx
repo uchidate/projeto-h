@@ -10,7 +10,7 @@ import { getTrendingGroups } from '@/lib/wordpress/groups'
 import { exigirListagemComConteudo } from '@/lib/wordpress/client'
 import { metadataDaRota } from '@/lib/i18n/metadata-pagina'
 import { ArtistCard } from '@/components/artists/ArtistCard'
-import { GroupCard } from '@/components/groups/GroupsPage'
+import { GroupTile } from '@/components/groups/lista/GroupTile'
 import { getVitrineGeral } from '@/lib/wordpress/vitrine'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
 import { QuizWidget } from '@/components/ui/QuizWidget'
@@ -24,6 +24,8 @@ export async function metadataDaPagina(locale: Locale = DEFAULT_LOCALE): Promise
 
 export default async function TrendingPage({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
     const t = await getTranslations({ locale, namespace: 'client.trendingPage' })
+    const tGrupos = await getTranslations({ locale, namespace: 'client.groupsLista' })
+    const tiposDeGrupo: Record<string, string> = { girl_group: tGrupos('types.girl_group'), boy_group: tGrupos('types.boy_group'), co_ed: tGrupos('types.co_ed'), solo: tGrupos('types.solo') }
     const loja = temRecurso('loja', locale)
     const quiz = temRecurso('quiz', locale)
     const shopProducts = loja ? await getVitrineGeral('trending', 6, 'kpop') : []
@@ -75,7 +77,7 @@ export default async function TrendingPage({ locale = DEFAULT_LOCALE }: { locale
                     <p className="mt-1 text-xs text-muted">{t('groupsDesc')}</p>
                     <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-6">
                         {trendingGroups.map(group => (
-                            <GroupCard key={group.id} group={group} locale={locale} />
+                            <GroupTile key={group.id} group={group} tipos={tiposDeGrupo} textos={{ fandom: tGrupos('fandom'), ended: tGrupos('ended'), hot: tGrupos('hot') }} />
                         ))}
                     </div>
                 </section>

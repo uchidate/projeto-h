@@ -27,7 +27,6 @@ import { temRecurso } from '@/lib/i18n/recursos'
 import { EM_ALTA_QTD } from '@/lib/constants/em-alta'
 import { SERIF, H2, KICKER } from './lista/comum'
 import { metaTipoAno, GroupTile } from './lista/GroupTile'
-export { GroupCard } from './lista/GroupCard'
 export { fandomValido } from './lista/GroupTile'
 
 const TYPE_FILTERS = ['girl_group', 'boy_group', 'co_ed'] as const
