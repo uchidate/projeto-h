@@ -313,7 +313,7 @@ export type WPGroup = {
         }>
     }
     videos_rest?: Array<{ title: string; url: string }>
-    stats?: Array<{ label: string; value: string; description?: string }>
+    stats?: Array<{ label: string; value: string; description?: string; source_url?: string; as_of?: string }>
     editorial_analysis?: string | null
     former_member_slugs?: string[]
     member_roles?: Record<string, string>

@@ -9,6 +9,8 @@ interface Stat {
     label: string
     value: string
     description?: string
+    source_url?: string
+    as_of?: string
 }
 
 function useCountUp(target: number, shouldStart: boolean) {
@@ -52,6 +54,17 @@ function useVisible() {
     return { ref, visible }
 }
 
+/** Fonte do número, só para leitores de tela e rastreadores: não altera o visual. */
+function FonteOculta({ stat }: { stat: Stat }) {
+    if (!stat.source_url) return null
+    return (
+        <span className="sr-only">
+            {stat.as_of ? `ref. ${stat.as_of}. ` : ''}
+            <a href={stat.source_url} target="_blank" rel="noopener noreferrer">Fonte</a>
+        </span>
+    )
+}
+
 function StatCard({ stat, accent, size }: { stat: Stat; accent: string; size: 'hero' | 'normal' }) {
     const { ref, visible } = useVisible()
     const { numericVal, isAnimatable } = parseStatValue(stat.value)
@@ -85,6 +98,7 @@ function StatCard({ stat, accent, size }: { stat: Stat; accent: string; size: 'h
                         {stat.description}
                     </p>
                 )}
+                <FonteOculta stat={stat} />
             </div>
         )
     }
@@ -103,6 +117,7 @@ function StatCard({ stat, accent, size }: { stat: Stat; accent: string; size: 'h
                     {stat.description}
                 </p>
             )}
+            <FonteOculta stat={stat} />
         </div>
     )
 }
