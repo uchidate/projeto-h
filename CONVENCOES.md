@@ -44,14 +44,18 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 
 | Família | Endereço | Lógica que mora junto |
 |---|---|---|
-| Cartão de produção | `components/productions/ProductionCard.tsx` | `ganchoProducao` |
-| Cartão de artista | `components/artists/ArtistCard.tsx` | `lista/GanchoArtista` (`destaqueDe`, `grupoDe`) |
-| Cartão de grupo | `components/groups/lista/GroupTile.tsx` | `metaTipoAno`, `fandomValido` |
+| Cartão de produção | `components/productions/ProductionCard.tsx` | `lib/productions/cartao.ts` (`ganchoProducao`), `lib/productions/nota.ts` (`formatarNota`) |
+| Cartão de artista | `components/artists/ArtistCard.tsx` | `lib/artists/cartao.ts` (`destaqueDe`, `grupoDe`) |
+| Cartão de grupo | `components/groups/lista/GroupTile.tsx` (opção: `emAltaVisivel`) | `lib/groups/cartao.ts` (`metaTipoAno`, `fandomValido`) |
+| Cartão de integrante | `components/groups/integrante/CartaoDeIntegrante.tsx` (`completo`, `ficha`, `formacao`) | — |
+| Selo "em alta" | `components/ui/SeloEmAlta.tsx` | `lib/constants/em-alta` |
+| Estado vazio | `components/ui/EmptyState.tsx` | — |
+| Player do Spotify | `components/groups/GroupSpotifyEmbed.tsx` | `toSpotifyEmbedUrl` |
 | Cartão da loja | `components/ui/StoreCard.tsx` + `ui/store-card/` | preço e queda |
 | Cabeçalho de seção | `components/ui/BlockHeader.tsx` | — |
 | Divisor numerado | `components/ui/DivisorNumerado.tsx` | — |
 | Paginação | `components/ui/Pagination.tsx` | `janelaDePaginas` |
-| Chip de filtro | `lib/ui/listagem.ts` (`chipListagem`, `chipCompacto`) | — |
+| Chip e pílula de filtro | `lib/ui/listagem.ts` (`chipListagem`, `chipCompacto`, `pilulaFiltro`) | — |
 | Métricas de grupo | `components/groups/GroupKeyMetrics.tsx` | — |
 | Breadcrumb (JSON-LD) | `components/seo/BreadcrumbJsonLd.tsx` | `lib/seo/jsonld` |
 | Degradê sem foto | `lib/ui/gradienteDoNome.ts` | — |
