@@ -30,3 +30,14 @@ describe('blocos de fim de artigo', () => {
         expect(completo).toContain('Atualizado em')
     })
 })
+
+describe('LeiaTambem', () => {
+    it('lista as matérias com link e aponta "ver mais" para a categoria, ou para o blog sem categoria', async () => {
+        const { LeiaTambem } = await import('./LeiaTambem')
+        const posts = [1, 2].map(id => ({ id, slug: `p${id}`, title: { rendered: `T${id}` }, excerpt: { rendered: '' }, featured_image_url: null })) as never
+        const com = renderToStaticMarkup(<LeiaTambem posts={posts} categoriaSlug="k-pop" />)
+        expect(com).toContain('/blog/p1')
+        expect(com).toContain('/blog?category=k-pop')
+        expect(renderToStaticMarkup(<LeiaTambem posts={posts} />)).toMatch(/href="[^"]*\/blog"/)
+    })
+})
