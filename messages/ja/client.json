@@ -679,7 +679,6 @@
     "emptyAction": "すべて見る",
     "seeMore": "{count, plural, other {さらに#グループを見る}}",
     "ended": "解散",
-    "hot": "急上昇",
     "trendingBadge": "急上昇",
     "since": "{year}年から",
     "members": "{count, plural, other {#人}}",

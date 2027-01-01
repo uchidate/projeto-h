@@ -679,7 +679,6 @@
     "emptyAction": "Ver todos",
     "seeMore": "{count, plural, one {Ver mais # grupo} other {Ver mais # grupos}}",
     "ended": "encerrado",
-    "hot": "em alta",
     "trendingBadge": "em alta",
     "since": "desde {year}",
     "members": "{count, plural, one {# integrante} other {# integrantes}}",
