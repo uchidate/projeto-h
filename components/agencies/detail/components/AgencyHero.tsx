@@ -2,6 +2,7 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { ExternalLink, Globe, Users, Calendar, Star, Music2 } from 'lucide-react'
 import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
+import { EtiquetaSobreFoto } from '@/components/ui/EtiquetaSobreFoto'
 
 export function AgencyHero({ view }: { view: AgencyView }) {
     const t = useTranslations('entity.agency.ui')
@@ -58,9 +59,7 @@ export function AgencyHero({ view }: { view: AgencyView }) {
                         <div className="flex-1 min-w-0">
                             {/* Badges */}
                             <div className="flex flex-wrap items-center gap-2 mb-3">
-                                <span className="border border-white/25 bg-black/40 px-2.5 py-1 font-mono text-[10px] font-bold uppercase tracking-widest text-white/80 backdrop-blur-xs">
-                                    {entityLabel}
-                                </span>
+                                <EtiquetaSobreFoto>{entityLabel}</EtiquetaSobreFoto>
                                 {tierLabel && (
                                     <span className="inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-white backdrop-blur-xs [background:var(--ac-brand)]">
                                         {isBig4 && <Star size={9} fill="currentColor" />}
@@ -68,9 +67,7 @@ export function AgencyHero({ view }: { view: AgencyView }) {
                                     </span>
                                 )}
                                 {originYear && (
-                                    <span className="border border-white/20 bg-black/30 px-2.5 py-1 font-mono text-[10px] text-white/60 backdrop-blur-xs">
-                                        {t('hero.origin', { year: originYear })}
-                                    </span>
+                                    <EtiquetaSobreFoto>{t('hero.origin', { year: originYear })}</EtiquetaSobreFoto>
                                 )}
                             </div>
 

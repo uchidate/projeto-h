@@ -6,6 +6,7 @@ import { getWPImage, stripHtml } from '@/lib/utils'
 import { agencyMark, optionalAccent, type CSSVariableProperties } from '@/lib/agencies/presentation'
 import type { WPArtist, WPGroup } from '@/lib/wordpress/types'
 import { BIG4_SLUGS } from './comum'
+import { EtiquetaSobreFoto } from '@/components/ui/EtiquetaSobreFoto'
 
 type AgencyCardProps = {
     agency: Awaited<ReturnType<typeof getAgencies>>['items'][number]
@@ -84,10 +85,10 @@ export function AgencyCard({ agency, agencyGroups, agencyArtists, featured }: Ag
 
                 <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-black/10" />
                 {classification && (
-                    <span className="absolute left-3 top-3 inline-flex items-center gap-1 border border-white/20 bg-black/55 px-2 py-1 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-white/80 backdrop-blur-xs">
+                    <EtiquetaSobreFoto className="absolute left-3 top-3 inline-flex items-center gap-1">
                         {classification === 'Big 4' && <Star size={8} fill="currentColor" />}
                         {classification}
-                    </span>
+                    </EtiquetaSobreFoto>
                 )}
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 max-sm:p-2.5">
                     <div className="min-w-0">
