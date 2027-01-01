@@ -10,9 +10,8 @@ import { metadataDeListagem } from '@/lib/listagem'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { getFoods, FOOD_CATEGORY_LABELS, FOOD_CATEGORY_EMOJI, KOREA_REGIONS } from '@/lib/wordpress/foods'
+import { getFoods, KOREA_REGIONS } from '@/lib/wordpress/foods'
 import type { FoodCategory } from '@/lib/wordpress/types'
 import { SITE_URL } from '@/lib/constants/site'
 import { stripHtml } from '@/lib/utils'
@@ -20,7 +19,6 @@ import { KoreaRegionMap } from '@/components/food/KoreaRegionMap'
 import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
 import { buildVitrineMatcher } from '@/lib/wordpress/vitrine'
 import { getPosts, getCategories } from '@/lib/wordpress/posts'
-import { BlogGuiaCard } from '@/components/blog/BlogGuiaCard'
 import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
 import { CATEGORIAS_COM_LOJA } from '@/lib/blog/categoriaLoja'
 import { carregarLojaDoTema } from '@/lib/blog/lojaDoTema'
@@ -29,37 +27,18 @@ import { receitasEmDestaque } from '@/lib/comidas/receitasEmDestaque'
 import { todasReceitas } from '@/lib/receitas'
 import { produtosIcones } from '@/lib/comidas/iconesDaLoja'
 import { ComidasDestaques } from '@/components/comidas/ComidasDestaques'
-
+import { buildComidasPath, CURATED_COLLECTIONS, VALID_CATEGORIES, type ComidasParams } from '@/components/comidas/lista/comum'
+import { FiltrosDeComida } from '@/components/comidas/lista/FiltrosDeComida'
+import { CartaoDeComida } from '@/components/comidas/lista/CartaoDeComida'
+import { PaginacaoDeComidas } from '@/components/comidas/lista/PaginacaoDeComidas'
+import { ReceitasEmDestaque } from '@/components/comidas/lista/ReceitasEmDestaque'
+import { ArtigosDoTema } from '@/components/comidas/lista/ArtigosDoTema'
 export type SearchParams = Promise<{ search?: string; page?: string; category?: string; vegetarian?: string; occasion?: string; season?: string; maxSpicy?: string; region?: string }>
 
-type ComidasParams = { category?: string; vegetarian?: string; page?: string; occasion?: string; season?: string; maxSpicy?: string; region?: string }
-
-function buildComidasPath(sp: ComidasParams) {
-    const ps = new URLSearchParams()
-    if (sp.category) ps.set('category', sp.category)
-    if (sp.vegetarian) ps.set('vegetarian', sp.vegetarian)
-    if (sp.occasion) ps.set('occasion', sp.occasion)
-    if (sp.season) ps.set('season', sp.season)
-    if (sp.maxSpicy) ps.set('maxSpicy', sp.maxSpicy)
-    if (sp.region) ps.set('region', sp.region)
-    if (sp.page && sp.page !== '1') ps.set('page', sp.page)
-    return `/comidas${ps.toString() ? `?${ps}` : ''}`
-}
 
 function buildComidasUrl(sp: ComidasParams, locale: Locale = DEFAULT_LOCALE) {
     return `${SITE_URL}${localizarCaminho(buildComidasPath(sp), locale)}`
 }
-
-const VALID_CATEGORIES = Object.keys(FOOD_CATEGORY_LABELS) as FoodCategory[]
-
-const CURATED_COLLECTIONS: Array<{ id: 'winter' | 'festival' | 'comfort' | 'hangover' | 'vegetarian' | 'noSpice'; emoji: string; params: { occasion?: string; season?: string; vegetarian?: string; maxSpicy?: string } }> = [
-    { id: 'winter', emoji: '❄️', params: { season: 'winter' } },
-    { id: 'festival', emoji: '🎉', params: { occasion: 'celebration' } },
-    { id: 'comfort', emoji: '🤗', params: { occasion: 'comfort' } },
-    { id: 'hangover', emoji: '🍶', params: { occasion: 'hangover' } },
-    { id: 'vegetarian', emoji: '🥦', params: { vegetarian: 'true' } },
-    { id: 'noSpice', emoji: '✅', params: { maxSpicy: '0' } },
-]
 
 export async function metadataComidas({ searchParams, locale = DEFAULT_LOCALE }: { searchParams: SearchParams; locale?: Locale }): Promise<Metadata> {
     const [sp, t] = await Promise.all([searchParams, getTranslations({ locale, namespace: 'entity.foodsList' })])
@@ -154,61 +133,8 @@ export async function ComidasListagem({ searchParams, locale = DEFAULT_LOCALE }:
                 </div>
             </div>
 
-            {/* Filtros por categoria */}
-            <div className="border-b border-border/40 bg-surface/30">
-                <div className="page-wrap py-3 flex flex-wrap gap-2">
-                    <Link
-                        href={buildComidasPath({ ...sp, category: undefined })}
-                        scroll={false}
-                        className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors border ${
-                            !category
-                                ? 'bg-accent-a11y text-white border-accent-a11y'
-                                : 'border-border text-muted hover:text-foreground hover:border-border-strong'
-                        }`}
-                    >
-                        {t('all')}
-                    </Link>
-                    {VALID_CATEGORIES.map(cat => (
-                        <Link
-                            key={cat}
-                            href={buildComidasPath({ ...sp, category: cat, page: undefined })}
-                            scroll={false}
-                            className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors border ${
-                                category === cat
-                                    ? 'bg-accent-a11y text-white border-accent-a11y'
-                                    : 'border-border text-muted hover:text-foreground hover:border-border-strong'
-                            }`}
-                        >
-                            <span>{FOOD_CATEGORY_EMOJI[cat]}</span>
-                            {rotuloCategoria(cat)}
-                        </Link>
-                    ))}
-                </div>
-            </div>
+            <FiltrosDeComida sp={sp} category={category} activeCollection={activeCollection} rotuloCategoria={rotuloCategoria} t={t} />
 
-            {/* Coleções curadas */}
-            <div className="border-b border-border/40">
-                <div className="page-wrap py-3 flex flex-wrap gap-2">
-                    {CURATED_COLLECTIONS.map(col => {
-                        const isActive = col === activeCollection
-                        return (
-                            <Link
-                                key={col.id}
-                                href={buildComidasPath(col.params)}
-                                scroll={false}
-                                className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors border ${
-                                    isActive
-                                        ? 'bg-accent-a11y text-white border-accent-a11y'
-                                        : 'border-border text-muted hover:text-foreground hover:border-border-strong'
-                                }`}
-                            >
-                                <span>{col.emoji}</span>
-                                {t(`curated.${col.id}`)}
-                            </Link>
-                        )
-                    })}
-                </div>
-            </div>
 
             {/* Pratos mais famosos: gancho de curiosidade logo no topo, só na primeira página sem filtro. */}
             {semFiltro && (
@@ -232,18 +158,9 @@ export async function ComidasListagem({ searchParams, locale = DEFAULT_LOCALE }:
 
             {/* Guias e artigos do tema: quem chega pelo catálogo encontra também a leitura e a loja. */}
             {artigos && artigos.posts.length >= 3 && (
-                <section data-bloco="comidas-artigos" className="border-b border-border/40">
-                    <div className="page-wrap py-8">
-                        <div className="mb-4 flex items-baseline gap-3">
-                            <h2 className="font-serif text-[24px] font-semibold leading-tight sm:text-[28px]">{t('articlesTitle')}</h2>
-                            <Link href="/blog?category=comida" className="ml-auto shrink-0 font-mono text-[11px] text-muted transition-colors hover:text-accent">{t('articlesAll')}</Link>
-                        </div>
-                        <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
-                            {artigos.posts.map(p => <BlogGuiaCard key={p.id} post={p} categoryMap={artigos.categoryMap} locale={locale} />)}
-                        </div>
-                    </div>
-                </section>
+                <ArtigosDoTema artigos={artigos} locale={locale} t={t} />
             )}
+
 
             {lojaDoTema && lojaDoTema.marcas.length >= 4 && (
                 <div className="page-wrap border-b border-border/40 pb-6">
@@ -276,63 +193,10 @@ export async function ComidasListagem({ searchParams, locale = DEFAULT_LOCALE }:
                             {category ? t('countIn', { category: rotuloCategoria(category) }) : ''}
                         </p>
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
-                            {foods.map(food => {
-                                const name = stripHtml(food.title.rendered)
-                                const acf = food.acf ?? {}
-                                const img = food.featured_image_url
-                                const catLabel = acf.category ? rotuloCategoria(acf.category) : null
-                                const catEmoji = acf.category ? FOOD_CATEGORY_EMOJI[acf.category] : '🍽️'
-                                const spicy = acf.spicy_level ?? 0
-                                const naLoja = temRecurso('loja', locale) && temVitrine([name, ...(acf.main_ingredients ?? [])])
-
-                                return (
-                                    <Link
-                                        key={food.id}
-                                        href={`/comidas/${food.slug}`}
-                                        className="group flex flex-col rounded-xl border border-border hover:border-accent transition-colors bg-background hover:bg-surface/60 overflow-hidden"
-                                    >
-                                        <div className="relative aspect-square overflow-hidden bg-surface">
-                                            {img ? (
-                                                <Image
-                                                    src={img} alt={name} fill
-                                                    className="object-cover group-hover:scale-[1.05] transition-transform duration-500"
-                                                    sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw"
-                                                />
-                                            ) : (
-                                                <div className="w-full h-full flex items-center justify-center">
-                                                    <span className="text-[40px]">{catEmoji}</span>
-                                                </div>
-                                            )}
-                                            {spicy > 0 && (
-                                                <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-xs rounded-full px-1.5 py-0.5">
-                                                    <span className="text-[10px]">{'🌶️'.repeat(Math.min(spicy, 3))}</span>
-                                                </div>
-                                            )}
-                                            {(acf.is_vegetarian || acf.is_vegan) && (
-                                                <div className="absolute top-2 left-2 bg-green-600/80 backdrop-blur-xs rounded-full px-1.5 py-0.5">
-                                                    <span className="font-mono text-[10px] text-white font-bold">
-                                                        {acf.is_vegan ? 'VEGAN' : 'VEG'}
-                                                    </span>
-                                                </div>
-                                            )}
-                                        </div>
-                                        <div className="p-3">
-                                            <p className="text-[13px] font-bold leading-tight group-hover:text-accent transition-colors line-clamp-2">
-                                                {name}
-                                            </p>
-                                            {acf.name_korean && (
-                                                <p className="text-[11px] text-muted mt-0.5">{acf.name_korean}</p>
-                                            )}
-                                            {catLabel && (
-                                                <p className="font-mono text-[10px] text-muted/60 mt-1">{catLabel}</p>
-                                            )}
-                                            {naLoja && (
-                                                <p className="font-mono text-[10px] font-semibold text-accent mt-1">{t('inStore')}</p>
-                                            )}
-                                        </div>
-                                    </Link>
-                                )
-                            })}
+                            {foods.map(food => (
+                                <CartaoDeComida key={food.id} food={food} rotuloCategoria={rotuloCategoria}
+                                    naLoja={temRecurso('loja', locale) && temVitrine([stripHtml(food.title.rendered), ...(food.acf?.main_ingredients ?? [])])} t={t} />
+                            ))}
                         </div>
 
                         {/* Página sem anúncio nenhum até 2026-09-17 (inventário de todas as rotas no celular). */}
@@ -344,49 +208,14 @@ export async function ComidasListagem({ searchParams, locale = DEFAULT_LOCALE }:
 
                         {/* Paginação */}
                         {totalPages > 1 && (
-                            <div className="flex items-center gap-3 mt-10 pt-6 border-t border-border">
-                                {page > 1 && (
-                                    <Link href={buildComidasPath({ ...sp, page: String(page - 1) })}
-                                        className="font-mono text-[12px] font-semibold text-muted hover:text-foreground transition-colors">
-                                        {t('prev')}
-                                    </Link>
-                                )}
-                                <span className="font-mono text-[11px] text-muted ml-auto">
-                                    {t('pageOf', { page, total: totalPages })}
-                                </span>
-                                {page < totalPages && (
-                                    <Link href={buildComidasPath({ ...sp, page: String(page + 1) })}
-                                        className="font-mono text-[12px] font-semibold text-accent hover:underline">
-                                        {t('next')}
-                                    </Link>
-                                )}
-                            </div>
+                            <PaginacaoDeComidas sp={sp} page={page} totalPages={totalPages} t={t} />
                         )}
                     </>
                 )}
             </div>
 
             {receitas.length > 0 && (
-                <section data-bloco="comidas-receitas" className="border-b border-border/40">
-                    <div className="page-wrap py-8">
-                        <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-accent">{t('recipesKicker')}</p>
-                        <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-                            {receitas.map(r => (
-                                <li key={r.slug}>
-                                    <Link href={`/comidas/${r.slug}`} className="group flex items-center gap-3 border border-border bg-background p-2.5 transition-colors hover:border-foreground">
-                                        <span className="relative h-14 w-14 shrink-0 overflow-hidden bg-surface">
-                                            <Image src={r.imagem} alt="" fill sizes="56px" className="object-cover" />
-                                        </span>
-                                        <span className="min-w-0">
-                                            <span className="block text-[14px] font-bold leading-tight text-foreground [overflow-wrap:anywhere] group-hover:text-accent">{r.nome}</span>
-                                            {r.tempo && <span className="mt-1 block font-mono text-[10px] text-muted">{r.tempo}</span>}
-                                        </span>
-                                    </Link>
-                                </li>
-                            ))}
-                        </ul>
-                    </div>
-                </section>
+                <ReceitasEmDestaque receitas={receitas} t={t} />
             )}
 
             {lojaDoTema && lojaDoTema.produtos.length >= 4 && (
