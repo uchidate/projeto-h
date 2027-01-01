@@ -17,9 +17,10 @@ import { ProductionHeroB, ProductionHeroBMobile } from '@/components/productions
 import type { Disponibilidade } from '@/lib/tmdb/watchProviders'
 import { OndeAssistirForaDoBrasil } from '@/components/productions/OndeAssistirForaDoBrasil'
 import { ProductionResumo } from '@/components/productions/ProductionResumo'
-import { MapaConexoes, type NoMapa } from '@/components/artists/MapaConexoes'
+import type { NoMapa } from '@/components/artists/MapaConexoes'
 import { ProductionElencoB } from '@/components/productions/ProductionElencoB'
-import { EpisodiosPainel } from '@/components/productions/EpisodiosPainel'
+import { SecaoEpisodios } from '@/components/productions/detalhe/SecaoEpisodios'
+import { SecaoConexoes } from '@/components/productions/detalhe/SecaoConexoes'
 import type { Episodio } from '@/lib/tmdb/episodios'
 import type { Avaliacao } from '@/lib/tmdb/avaliacao'
 import { LojaDestaque } from '@/components/ui/LojaDestaque'
@@ -58,7 +59,7 @@ interface Props {
     emAlta?: ShowsByPlatform
 }
 
-const ANCORA = 'scroll-mt-(--scroll-anchor-offset,134px)'
+import { ANCORA } from '@/components/productions/detalhe/comum'
 
 /**
  * Página de produção, estrutura "apresentação" (id par no teste).
@@ -146,36 +147,9 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
 
                         <EmAltaNoStreaming porPlataforma={emAlta} credito={<AtribuicaoJustWatch />} />
 
-                        {episodios.length > 0 && (
-                            <section id="episodios" className={ANCORA} data-bloco="producao-episodios">
-                                <BlockHeader title={t('production.episodesTitle', { title })} eyebrow={t('production.episodesKicker')} tone="muted" size="lg" />
-                                <EpisodiosPainel
-                                    episodios={episodios}
-                                    accent="#ff2d78"
-                                    ariaLabel={t('production.episodesAria', { title })}
-                                    textos={{
-                                        episodio: t('production.episodeLabel', { n: '{n}' }),
-                                        votos: t('production.episodeVotes', { n: '{n}' }),
-                                        posicao: t('production.episodeRank', { n: '{n}', total: '{total}' }),
-                                        semSinopse: t('production.episodeNoSynopsis'),
-                                        fonte: t('production.episodeSource'),
-                                        pico: t('production.episodePeak', { n: '{n}', nota: '{nota}' }),
-                                        menor: t('production.episodeLow', { n: '{n}', nota: '{nota}' }),
-                                        estreia: t('production.episodeStart'),
-                                        final: t('production.episodeEnd'),
-                                        minutos: t('production.episodeMinutes', { min: '{min}' }),
-                                    }}
-                                />
-                            </section>
-                        )}
+                        <SecaoEpisodios title={title} episodios={episodios} />
 
-                        {nosMapa.length >= 4 && (
-                            <section id="conexoes" className={ANCORA} data-bloco="producao-conexoes">
-                                <BlockHeader title={t('production.mapTitle', { title })} eyebrow={t('production.mapKicker')} tone="muted" size="lg" />
-                                <MapaConexoes centro={{ label: title, img: poster?.src ?? null, href: `/productions/${production.slug}`, tipo: 'production' }} nos={nosMapa} accent="#ff2d78" ariaLabel={t('production.mapAria', { title })} textos={{ voltar: t('artistC.mapBack'), abrir: t('artistC.mapOpen', { name: '{name}' }) }} />
-                                <p className="mx-auto mt-4 max-w-[560px] text-center text-[13px] text-muted">{t('production.mapHint')}</p>
-                            </section>
-                        )}
+                        <SecaoConexoes title={title} slug={production.slug} poster={poster?.src ?? null} nos={nosMapa} />
 
                         {temFicha && (
                             <section aria-labelledby="h-ficha" className="xl:hidden">
