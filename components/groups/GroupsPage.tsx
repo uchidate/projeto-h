@@ -1,7 +1,7 @@
 import { formatNumber } from '@/lib/i18n/format'
 import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { DestaqueListagem } from '@/components/ui/DestaqueListagem'
-import { chipListagem } from '@/lib/ui/listagem'
+import { chipCompacto, chipListagem } from '@/lib/ui/listagem'
 import { getTranslations } from 'next-intl/server'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import Image from 'next/image'
@@ -129,10 +129,10 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                     <span className={`${KICKER} mr-1.5 shrink-0 text-muted`}>{t('generation')}</span>
                     {GENERATIONS.map(g => (
                         <Link key={g.slug} href={buildHref({ generation: generation === g.slug ? undefined : g.slug, page: '1' })}
-                            className={`flex h-8 shrink-0 items-center rounded-full border px-3 text-[12px] font-bold ${generation === g.slug ? 'border-foreground bg-foreground text-background' : 'border-border-strong text-foreground hover:border-accent/60'}`}>{siglaGeracao(g)}</Link>
+                            className={chipCompacto(generation === g.slug)}>{siglaGeracao(g)}</Link>
                     ))}
                     <Link href={buildHref({ active: active === 'true' ? undefined : 'true', page: '1' })}
-                        className={`ml-auto flex h-8 shrink-0 items-center rounded-full border px-3 text-[12px] font-bold ${active === 'true' ? 'border-foreground bg-foreground text-background' : 'border-border-strong text-foreground hover:border-accent/60'}`}>{t('onlyActive')}</Link>
+                        className={`ml-auto ${chipCompacto(active === 'true')}`}>{t('onlyActive')}</Link>
                 </div>
             </section>
 
