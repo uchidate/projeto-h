@@ -30,7 +30,7 @@ import { ComidasDestaques } from '@/components/comidas/ComidasDestaques'
 import { buildComidasPath, CURATED_COLLECTIONS, VALID_CATEGORIES, type ComidasParams } from '@/components/comidas/lista/comum'
 import { FiltrosDeComida } from '@/components/comidas/lista/FiltrosDeComida'
 import { CartaoDeComida } from '@/components/comidas/lista/CartaoDeComida'
-import { PaginacaoDeComidas } from '@/components/comidas/lista/PaginacaoDeComidas'
+import { Pagination } from '@/components/ui/Pagination'
 import { ReceitasEmDestaque } from '@/components/comidas/lista/ReceitasEmDestaque'
 import { ArtigosDoTema } from '@/components/comidas/lista/ArtigosDoTema'
 export type SearchParams = Promise<{ search?: string; page?: string; category?: string; vegetarian?: string; occasion?: string; season?: string; maxSpicy?: string; region?: string }>
@@ -208,7 +208,7 @@ export async function ComidasListagem({ searchParams, locale = DEFAULT_LOCALE }:
 
                         {/* Paginação */}
                         {totalPages > 1 && (
-                            <PaginacaoDeComidas sp={sp} page={page} totalPages={totalPages} t={t} />
+                            <Pagination currentPage={page} totalPages={totalPages} buildHref={p => buildComidasPath({ ...sp, page: String(p) })} labels={{ prev: t('prev'), next: t('next') }} resumo={t('pageOf', { page, total: totalPages })} />
                         )}
                     </>
                 )}

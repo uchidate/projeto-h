@@ -21,7 +21,8 @@ import { TopoDoBlog } from '@/components/blog/lista/TopoDoBlog'
 import { HeroDoBlog } from '@/components/blog/lista/HeroDoBlog'
 import { AbasDoBlog } from '@/components/blog/lista/AbasDoBlog'
 import { DescobertaDoBlog } from '@/components/blog/lista/DescobertaDoBlog'
-import { PaginacaoDoBlog } from '@/components/blog/lista/PaginacaoDoBlog'
+import { Pagination } from '@/components/ui/Pagination'
+import { formatNumber } from '@/lib/i18n/format'
 
 type Props = {
     posts: WPPost[]
@@ -212,9 +213,8 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                                 </div>
                             )}
 
-                            {totalPages > 1 && (
-                                <PaginacaoDoBlog currentPage={currentPage} totalPages={totalPages} total={total} buildHref={buildHref} locale={locale} t={t} />
-                            )}
+                            <Pagination currentPage={currentPage} totalPages={totalPages} buildHref={p => buildHref({ page: String(p) })} ariaLabel={t('paginationAria')}
+                                resumo={t('summary', { total: formatNumber(total, undefined, locale), page: currentPage, pages: totalPages })} />
                         </div>
 
                         <aside aria-label={t('asideAria')} className="hidden lg:flex lg:flex-col lg:self-stretch">
