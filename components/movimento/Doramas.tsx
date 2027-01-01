@@ -7,9 +7,9 @@
 import { useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { formatNumber } from '@/lib/i18n/format'
 import { ProductionTrailer } from '@/components/productions/ProductionTrailer'
 import type { Dorama, Vinculos } from '@/lib/movimento/doramas'
+import { formatarNota } from '@/lib/productions/nota'
 
 const CHAVE = 'hh-doramas-vistos'
 const AVISO = 'hh-doramas-mudou'
@@ -80,7 +80,7 @@ export function CartaoDorama({ dorama, olho, titulo, texto, vinculos }: { dorama
                         <div className="min-w-0 flex-1 self-end">
                             <p className="font-serif text-[24px] font-bold leading-tight sm:text-[36px]">{dorama.titulo}</p>
                             <p className="mt-1.5 text-[13px] text-white/65">{ficha(dorama)}</p>
-                            {!!dorama.nota && <p className="mt-1.5 text-[16px] font-black text-[#ffcf6b]">★ {formatNumber(dorama.nota)}</p>}
+                            {!!dorama.nota && <p className="mt-1.5 text-[16px] font-black text-[#ffcf6b]">★ {formatarNota(dorama.nota)}</p>}
                         </div>
                     </div>
                     {dorama.onde.length > 0 && (
