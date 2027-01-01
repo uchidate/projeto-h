@@ -41,6 +41,7 @@ import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { MencaoAcervo } from '@/lib/wordpress/mentions'
 import { MencionadoAcervo } from '@/components/companies/MencionadoAcervo'
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 
 interface Props {
     /** Página em movimento deste grupo, se houver. */
@@ -273,10 +274,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
             {/* Guias só existem em português. */}
             {locale === DEFAULT_LOCALE && relatedHubs.length > 0 && (
                 <div className="page-wrap py-8 border-t border-border/40">
-                    <div className="mb-4">
-                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">{t('explore')}</p>
-                        <h2 className="text-[18px] font-black tracking-[-0.03em]">{t('relatedGuides')}</h2>
-                    </div>
+                    <BlockHeader size="sm" tone="muted" eyebrow={t('explore')} title={t('relatedGuides')} />
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {relatedHubs.map(hub => (
                             <Link key={hub.slug} href={`/guias/${hub.slug}`}

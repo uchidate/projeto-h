@@ -6,6 +6,7 @@ import { stripHtml } from '@/lib/utils'
 import { FOOD_CATEGORY_EMOJI } from '@/lib/wordpress/foods'
 import type { WPFood } from '@/lib/wordpress/types'
 import type { Ui } from './comum'
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 
 interface Props {
     relatedFoods: WPFood[]
@@ -18,7 +19,7 @@ interface Props {
 export function ComidasRelacionadas({ relatedFoods, loja, naLojaMatcher, locale, ui }: Props) {
     return (
         <>
-            <h2 className="text-[18px] font-black tracking-tight mb-5">{ui('related')}</h2>
+            <BlockHeader size="sm" title={ui('related')} />
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
                 {relatedFoods.map(f => {
                     const fname = stripHtml(f.title.rendered)
