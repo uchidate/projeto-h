@@ -348,7 +348,8 @@
     "asOf": "al {date}",
     "fandomFollows": "Una historia seguida por el fandom",
     "quoteSource": "Leer la cita en la fuente",
-    "dossier": "Dosier"
+    "dossier": "Dosier",
+    "groupUntilNow": "presente"
   },
   "artistC": {
     "mapBack": "← Volver",

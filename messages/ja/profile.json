@@ -348,7 +348,8 @@
     "asOf": "{date}時点",
     "fandomFollows": "ファンが追いかけてきた物語",
     "quoteSource": "引用を原文で読む",
-    "dossier": "特集"
+    "dossier": "特集",
+    "groupUntilNow": "現在"
   },
   "artistC": {
     "mapBack": "← 戻る",
