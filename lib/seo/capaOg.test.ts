@@ -10,6 +10,10 @@ describe('capaLimpaParaOg', () => {
         expect(capaLimpaParaOg(media(1200, 800))).toEqual({ url: 'https://x/capa.jpg', width: 1200, height: 800 })
         expect(capaLimpaParaOg(media(1080, 1315))).toBeNull()
     })
+    it('entrega a URL do www, sem o redirecionamento do domínio puro', () => {
+        expect(capaLimpaParaOg(media(1200, 800, 'https://hallyuhub.com.br/wp-content/uploads/a.jpg'))?.url).toBe('https://www.hallyuhub.com.br/wp-content/uploads/a.jpg')
+        expect(capaLimpaParaOg(media(1200, 800, 'https://cdn.exemplo.com/a.jpg'))?.url).toBe('https://cdn.exemplo.com/a.jpg')
+    })
     it('recusa capa pequena, sem medidas ou sem mídia', () => {
         expect(capaLimpaParaOg(media(900, 600))).toBeNull()
         expect(capaLimpaParaOg(media(undefined, undefined))).toBeNull()
