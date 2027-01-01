@@ -1,4 +1,5 @@
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
+import { formatarNota } from '@/lib/productions/nota'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPProduction } from '@/lib/wordpress/types'
@@ -32,6 +33,7 @@ const INITIAL_COUNT = 10
 
 export function ArtistFilmography({ productions, label, accent, artistName, alternativas = [] }: Props) {
     const tc = useTranslations('client')
+    const locale = useLocale()
     const TYPE_LABEL: Record<string, string> = {
         drama: tc('filmography.type.drama'),
         movie: tc('filmography.type.movie'),
@@ -66,7 +68,7 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
         { label: tc('filmography.inCatalog'), value: tc('filmography.worksCount', { count: productions.length }) },
         latestYear && { label: tc('filmography.latest'), value: latestYear },
         dominantType && { label: tc('filmography.focus'), value: dominantType },
-        avgRating && { label: tc('filmography.average'), value: `★ ${avgRating.toFixed(1)}` },
+        avgRating && { label: tc('filmography.average'), value: `★ ${formatarNota(avgRating, locale)}` },
     ].filter(Boolean) as FactItem[]
 
     const dados = (prod: WPProduction) => ({
@@ -100,7 +102,7 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
                     </span>
                 </span>
                 <span className="text-right font-mono font-semibold text-[13px]">
-                    {rating > 0 ? rating.toFixed(1) : '-'}
+                    {rating > 0 ? formatarNota(rating, locale) : '-'}
                 </span>
             </Link>
         )
@@ -121,7 +123,7 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
                     <p className="font-semibold text-[14px] text-foreground group-hover:text-accent transition-colors truncate">{title}</p>
                     <p className="font-mono text-[11px] text-muted">
                         {year} · {typeLabel}
-                        {rating > 0 ? ` · ★ ${rating.toFixed(1)}` : ''}
+                        {rating > 0 ? ` · ★ ${formatarNota(rating, locale)}` : ''}
                     </p>
                 </div>
             </Link>
