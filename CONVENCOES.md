@@ -35,6 +35,30 @@ A dependência só desce. **(lint)** O `npm run quality:boundaries` confere de n
 Regra de decisão: comece pela pasta da rota. Só suba para `components/<entidade>/`
 ou `lib/<dominio>/` quando uma segunda rota precisar.
 
+## Uma família, um endereço
+
+Componente parecido não se copia: vira **uma família** com um só endereço, onde ficam o componente, as
+variantes e a **lógica que só ele usa** (formatação, escolha de destaque, textos). Mudou a regra? Muda num
+lugar só. Quem precisa de algo a mais passa uma opção (prop ou textos opcionais); nunca se corta
+informação de uma página para padronizar. Sem a opção, o componente fica enxuto.
+
+| Família | Endereço | Lógica que mora junto |
+|---|---|---|
+| Cartão de produção | `components/productions/ProductionCard.tsx` | `ganchoProducao` |
+| Cartão de artista | `components/artists/ArtistCard.tsx` | `lista/GanchoArtista` (`destaqueDe`, `grupoDe`) |
+| Cartão de grupo | `components/groups/lista/GroupTile.tsx` | `metaTipoAno`, `fandomValido` |
+| Cartão da loja | `components/ui/StoreCard.tsx` + `ui/store-card/` | preço e queda |
+| Cabeçalho de seção | `components/ui/BlockHeader.tsx` | — |
+| Divisor numerado | `components/ui/DivisorNumerado.tsx` | — |
+| Paginação | `components/ui/Pagination.tsx` | `janelaDePaginas` |
+| Chip de filtro | `lib/ui/listagem.ts` (`chipListagem`, `chipCompacto`) | — |
+| Métricas de grupo | `components/groups/GroupKeyMetrics.tsx` | — |
+| Breadcrumb (JSON-LD) | `components/seo/BreadcrumbJsonLd.tsx` | `lib/seo/jsonld` |
+| Degradê sem foto | `lib/ui/gradienteDoNome.ts` | — |
+
+Antes de criar um componente novo, procure a família aqui. Ao unificar, liste o que o antigo mostra e confira
+no novo (`node scripts/olhar.mjs --comparar` ajuda), e inclua a família nesta tabela.
+
 ## Padrão de página de detalhe
 
 Modelo: `app/(site)/agencies/[slug]/`.
