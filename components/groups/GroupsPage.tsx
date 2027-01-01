@@ -28,6 +28,7 @@ import { EM_ALTA_QTD } from '@/lib/constants/em-alta'
 import { SERIF, H2, KICKER } from './lista/comum'
 import { GroupTile } from './lista/GroupTile'
 import { metaTipoAno } from '@/lib/groups/cartao'
+import { abaListagem } from '@/lib/ui/listagem'
 
 const TYPE_FILTERS = ['girl_group', 'boy_group', 'co_ed'] as const
 
@@ -58,9 +59,6 @@ interface Props {
     shopProducts?: StoreProduct[]
     locale?: Locale
 }
-
-const aba = (ativo: boolean) =>
-    `flex h-11 shrink-0 items-center border-b-2 text-[14px] font-semibold transition-colors ${ativo ? 'border-accent text-accent' : 'border-transparent text-foreground-subtle hover:text-foreground'}`
 
 export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, totalPages, currentPage, search, type, active, letter, generation, order, letterCounts, emAlta = [], geracoes = [], debutaram = [], mesNome, integrantes = {}, shopProducts = [] }: Props) {
     const t = await getTranslations({ locale, namespace: 'client.groupsLista' })
@@ -224,9 +222,9 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                 <div className="flex flex-col gap-1 border-b border-border sm:flex-row sm:items-end sm:justify-between">
                     <h2 className={`${H2} sm:order-2 sm:pb-3`}>{t('allGroups')}</h2>
                     <div className="-mx-4 flex gap-6 overflow-x-auto px-4 sm:order-1 sm:mx-0 sm:px-0" role="group" aria-label={t('sortAria')}>
-                        <Link href={buildHref({ order: undefined, letter: undefined, page: '1' })} className={aba(!order)}>{t('popular')}</Link>
-                        <Link href={buildHref({ order: 'az', page: '1' })} className={aba(order === 'az')}>A–Z</Link>
-                        <Link href={buildHref({ order: 'novos', letter: undefined, page: '1' })} className={aba(order === 'novos')}>{t('newest')}</Link>
+                        <Link href={buildHref({ order: undefined, letter: undefined, page: '1' })} className={abaListagem(!order)}>{t('popular')}</Link>
+                        <Link href={buildHref({ order: 'az', page: '1' })} className={abaListagem(order === 'az')}>A–Z</Link>
+                        <Link href={buildHref({ order: 'novos', letter: undefined, page: '1' })} className={abaListagem(order === 'novos')}>{t('newest')}</Link>
                     </div>
                 </div>
 

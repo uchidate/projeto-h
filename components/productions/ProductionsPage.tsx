@@ -25,6 +25,7 @@ import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { formatarNota } from '@/lib/productions/nota'
+import { abaListagem } from '@/lib/ui/listagem'
 
 interface GeneroResumo { slug: string; nome: string; fotos: WPProduction[] }
 
@@ -50,9 +51,6 @@ interface Props {
 const SERIF = 'font-[family-name:var(--font-playfair)]'
 const H2 = `${SERIF} ${marcaSecao} text-[22px] font-semibold leading-tight sm:text-[32px]`
 const TIPOS = ['drama', 'movie', 'special', 'variety'] as const
-
-const aba = (ativo: boolean) =>
-    `flex h-11 shrink-0 items-center border-b-2 text-[14px] font-semibold transition-colors ${ativo ? 'border-accent text-accent' : 'border-transparent text-foreground-subtle hover:text-foreground'}`
 
 export async function ProductionsPage({ locale = DEFAULT_LOCALE,
     productions, total, totalPages, genres, platforms,
@@ -191,9 +189,9 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
                 <div className="flex flex-col gap-1 border-b border-border sm:flex-row sm:items-end sm:justify-between">
                     <h2 className={`${H2} sm:order-2 sm:pb-3`}>{t('allProductions')}</h2>
                     <div className="-mx-4 flex gap-6 overflow-x-auto px-4 sm:order-1 sm:mx-0 sm:px-0" role="group" aria-label={t('sortAria')}>
-                        <Link href={buildHref({ order: 'trending', page: '1' })} className={aba(currentOrder === 'trending')}>{t('trending')}</Link>
-                        <Link href={buildHref({ order: 'recent', page: '1' })} className={aba(currentOrder === 'recent')}>{t('recent')}</Link>
-                        <Link href={buildHref({ order: 'az', page: '1' })} className={aba(currentOrder === 'az')}>A–Z</Link>
+                        <Link href={buildHref({ order: 'trending', page: '1' })} className={abaListagem(currentOrder === 'trending')}>{t('trending')}</Link>
+                        <Link href={buildHref({ order: 'recent', page: '1' })} className={abaListagem(currentOrder === 'recent')}>{t('recent')}</Link>
+                        <Link href={buildHref({ order: 'az', page: '1' })} className={abaListagem(currentOrder === 'az')}>A–Z</Link>
                     </div>
                 </div>
                 <div className="py-6 sm:py-7">

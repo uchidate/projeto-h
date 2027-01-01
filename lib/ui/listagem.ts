@@ -13,3 +13,7 @@ export const marcaSecao = "flex items-center gap-2.5 before:h-[0.85em] before:w-
 export const PILULA_FILTRO = 'min-h-9 whitespace-nowrap rounded-full border px-3.5 text-[12.5px] font-bold transition-colors'
 export const pilulaFiltro = (ativo: boolean) =>
     `${PILULA_FILTRO} ${ativo ? 'border-foreground bg-foreground text-[var(--color-bg)]' : 'border-border text-muted'}`
+
+/** Aba sublinhada das listagens (Grupos, Produções, Blog): texto com traço de cor embaixo da ativa. */
+export const abaListagem = (ativa: boolean) =>
+    `flex h-11 shrink-0 items-center border-b-2 text-[14px] font-semibold transition-colors ${ativa ? 'border-accent text-accent' : 'border-transparent text-foreground-subtle hover:text-foreground'}`
