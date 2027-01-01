@@ -1,8 +1,7 @@
 import { useTranslations } from 'next-intl'
-import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPGroup } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { GroupTile } from '@/components/groups/lista/GroupTile'
 import { GroupSectionHeading } from '@/components/groups/GroupSectionHeading'
 
 interface Props {
@@ -13,6 +12,7 @@ interface Props {
 
 export function GroupRelatedGroups({ groups, accent, agencyName }: Props) {
     const t = useTranslations('profile.ui')
+    const tl = useTranslations('client.groupsLista')
     if (groups.length === 0) return null
 
     const visible = groups.slice(0, 6)
@@ -25,36 +25,12 @@ export function GroupRelatedGroups({ groups, accent, agencyName }: Props) {
 
             {/* Mobile: scroll horizontal; desktop: grid — mesma linguagem de capa quadrada da era rail */}
             <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">
-                {visible.map(rg => {
-                    const rgImg = getWPImage(rg._embedded, rg.featured_image_url)
-                    const rgName = stripHtml(rg.title.rendered)
-                    const rgColor = rg.acf?.color ?? accent
-
-                    return (
-                        <Link key={rg.id} href={`/groups/${rg.slug}`}
-                            className="group/rg relative w-[148px] shrink-0 snap-start overflow-hidden border border-border bg-surface transition-colors hover:border-foreground/30 sm:w-auto">
-                            <figure className="relative aspect-square overflow-hidden bg-black">
-                                {rgImg ? (
-                                    <Image src={rgImg.src} alt={rgName} fill sizes="(max-width: 640px) 148px, 33vw"
-                                        className="object-cover object-top grayscale transition-all duration-500 group-hover/rg:scale-105 group-hover/rg:grayscale-0" />
-                                ) : (
-                                    <div className="flex h-full items-center justify-center" style={{ background: `${rgColor}22` }}>
-                                        <span className="text-3xl font-black text-muted">{rgName[0]}</span>
-                                    </div>
-                                )}
-                                <div className="absolute inset-x-0 bottom-0 bg-black/60 p-3 backdrop-blur-xs">
-                                    <p className="line-clamp-2 text-[13px] font-black leading-snug text-white">{rgName}</p>
-                                    {rg.acf?.fandom_name && (
-                                        <p className="mt-0.5 truncate font-mono text-[10px] uppercase tracking-[0.08em]" style={{ color: rgColor }}>
-                                            {rg.acf.fandom_name}
-                                        </p>
-                                    )}
-                                </div>
-                                <span aria-hidden="true" className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full opacity-0 transition-opacity group-hover/rg:opacity-100" style={{ background: rgColor }} />
-                            </figure>
-                        </Link>
-                    )
-                })}
+                {visible.map(rg => (
+                    <div key={rg.id} className="w-[148px] shrink-0 snap-start sm:w-auto">
+                        <GroupTile group={rg} tipos={{}} cor={rg.acf?.color ?? accent} cinza
+                            textos={{ fandom: tl('fandom'), ended: tl('ended') }} />
+                    </div>
+                ))}
             </div>
 
             {hasMore && (

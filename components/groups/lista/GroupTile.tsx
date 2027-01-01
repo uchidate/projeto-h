@@ -26,7 +26,7 @@ export interface TextosDoCartao {
 }
 
 /** Card de diretório: foto quadrada, nome e uma linha de meta (tipo · ano). */
-export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaVisivel = false, cor }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: TextosDoCartao; emAltaVisivel?: boolean; cor?: string | null }) {
+export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaVisivel = false, cor, cinza = false }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: TextosDoCartao; emAltaVisivel?: boolean; cor?: string | null; cinza?: boolean }) {
     const image = getWPImage(group._embedded, group.featured_image_url)
     const name = stripHtml(group.title.rendered)
     const acf = group.acf ?? {}
@@ -41,7 +41,7 @@ export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaV
         <Link href={`/groups/${group.slug}`} className={`group block ${cor ? 'border-t-2 border-[var(--gc)]' : ''}`} style={cor ? ({ '--gc': cor } as CSSProperties) : undefined}>
             <span className="relative block aspect-square overflow-hidden bg-surface">
                 {image
-                    ? <Image src={image.src} alt={image.alt || name} fill priority={priority} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
+                    ? <Image src={image.src} alt={image.alt || name} fill priority={priority} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw" className={`object-cover object-top transition duration-500 group-hover:scale-[1.04] motion-reduce:transition-none ${cinza ? 'grayscale group-hover:grayscale-0' : ''}`} />
                     : <span className="flex h-full w-full items-center justify-center" style={{ background: nameToGradient(name) }}><Users size={30} className="text-white/20" /></span>}
                 {/* Gancho sobre a foto: nome do fandom (o que o público do grupo se chama) e quantos integrantes. */}
                 {membros > 0 && (
