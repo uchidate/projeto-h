@@ -17,7 +17,7 @@ import { postsTraduzidosPorSlugPt } from '@/lib/cultura/guias-traduzidos'
 import { carregarGuiasPorTema, carregarPassos } from '@/lib/home/guias'
 import { getSiteSettings } from '@/lib/wordpress/site-settings'
 import { compartilhamento } from '@/lib/constants/site'
-import { PageBreadcrumb as BreadcrumbSchemaLd } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd as BreadcrumbSchemaLd } from '@/components/seo/BreadcrumbJsonLd'
 
 export async function buildGuiasMetadata(): Promise<Metadata> {
     const mapa = await getMapaDeGuias()

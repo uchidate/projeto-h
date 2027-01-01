@@ -7,7 +7,7 @@ type Crumb = { name: string; path: string }
 
 // BreadcrumbList das páginas de listagem: o Google troca a URL do resultado
 // pela trilha (Início › Seção) na busca. `path` é relativo ao site.
-export function PageBreadcrumb({ items }: { items: Crumb[] }) {
+export function BreadcrumbJsonLd({ items }: { items: Crumb[] }) {
     return (
         <JsonLd
             data={buildBreadcrumbSchema([

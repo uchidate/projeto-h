@@ -14,7 +14,7 @@ import { GroupCard } from '@/components/groups/GroupsPage'
 import { getVitrineGeral } from '@/lib/wordpress/vitrine'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
 import { QuizWidget } from '@/components/ui/QuizWidget'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 
 export async function metadataDaPagina(locale: Locale = DEFAULT_LOCALE): Promise<Metadata> {
@@ -39,7 +39,7 @@ export default async function TrendingPage({ locale = DEFAULT_LOCALE }: { locale
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: t('crumb'), path: '/trending' }]} />
+            <BreadcrumbJsonLd items={[{ name: t('crumb'), path: '/trending' }]} />
         <div className="mx-auto max-w-6xl px-4 py-10">
             <nav className="mb-2 font-mono text-[10px] text-muted">
                 <Link href="/" className="hover:text-foreground">{t('crumbHome')}</Link> / {t('crumb')}

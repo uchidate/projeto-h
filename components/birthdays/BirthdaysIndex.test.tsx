@@ -25,7 +25,7 @@ vi.mock('@/components/i18n/LocalizedLink', () => ({
 vi.mock('@/lib/wordpress/artists', () => ({ getArtists: m.getArtists }))
 vi.mock('@/lib/wordpress/vitrine', () => ({ getVitrineGeral: m.vitrine }))
 vi.mock('@/components/seo/JsonLd', () => ({ JsonLd: (p: { data: unknown }) => <script data-jsonld>{JSON.stringify(p.data)}</script> }))
-vi.mock('@/components/seo/PageBreadcrumb', () => ({ PageBreadcrumb: () => <nav data-crumb /> }))
+vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => <nav data-crumb /> }))
 vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: (p: { analyticsPlacement: string }) => <div data-anuncio={p.analyticsPlacement} /> }))
 vi.mock('@/components/ui/LojaEmLinha', () => ({ LojaEmLinha: (p: { products: unknown[] }) => <div data-loja data-n={p.products.length} /> }))
 vi.mock('@/components/ui/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
