@@ -25,6 +25,7 @@ export async function metadataDaPagina(locale: Locale = DEFAULT_LOCALE): Promise
 export default async function TrendingPage({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
     const t = await getTranslations({ locale, namespace: 'client.trendingPage' })
     const tGrupos = await getTranslations({ locale, namespace: 'client.groupsLista' })
+    const emPt = locale === DEFAULT_LOCALE
     const tiposDeGrupo: Record<string, string> = { girl_group: tGrupos('types.girl_group'), boy_group: tGrupos('types.boy_group'), co_ed: tGrupos('types.co_ed'), solo: tGrupos('types.solo') }
     const loja = temRecurso('loja', locale)
     const quiz = temRecurso('quiz', locale)
@@ -77,7 +78,7 @@ export default async function TrendingPage({ locale = DEFAULT_LOCALE }: { locale
                     <p className="mt-1 text-xs text-muted">{t('groupsDesc')}</p>
                     <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-3 sm:gap-3 md:grid-cols-4 lg:grid-cols-6">
                         {trendingGroups.map(group => (
-                            <GroupTile key={group.id} group={group} tipos={tiposDeGrupo} textos={{ fandom: tGrupos('fandom'), ended: tGrupos('ended'), hot: tGrupos('hot') }} />
+                            <GroupTile key={group.id} group={group} tipos={tiposDeGrupo} textos={{ fandom: tGrupos('fandom'), ended: tGrupos('ended'), hot: tGrupos('hot'), geracao: g => ({ curta: emPt ? g.shortLabel : tGrupos('genShort', { n: g.slug }), longa: emPt ? g.label : tGrupos('genLong', { n: g.slug }) }), hangul: true, integrantes: n => tGrupos('members', { count: n }) }} />
                         ))}
                     </div>
                 </section>

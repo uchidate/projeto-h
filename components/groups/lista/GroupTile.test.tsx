@@ -26,3 +26,19 @@ describe('GroupTile — selo em alta', () => {
         expect(screen.getByText('encerrado')).toBeInTheDocument()
     })
 })
+
+describe('GroupTile — detalhes da trending', () => {
+    const textos = { ...base.textos, geracao: () => ({ curta: '5ª gen.', longa: '5ª geração' }), integrantes: (n: number) => `${n} integrantes`, hangul: true }
+    const comMembros = grupo({ debut_date: '2024-01-01', name_hangul: '엑스', members: [{}, {}, {}] })
+    it('mostra geração, contagem escrita e hangul quando a página pede', () => {
+        render(<GroupTile group={comMembros} tipos={{}} textos={textos} />)
+        expect(screen.getByText('5ª gen.')).toBeInTheDocument()
+        expect(screen.getByText('3 integrantes')).toBeInTheDocument()
+        expect(screen.getByText('엑스')).toBeInTheDocument()
+    })
+    it('o diretório (sem esses textos) continua enxuto', () => {
+        render(<GroupTile group={comMembros} tipos={{}} textos={{ fandom: 'F', ended: 'e' }} />)
+        expect(screen.queryByText('5ª gen.')).toBeNull()
+        expect(screen.queryByText('엑스')).toBeNull()
+    })
+})
