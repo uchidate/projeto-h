@@ -10,9 +10,7 @@ import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
-import Link from '@/components/i18n/LocalizedLink'
-import { getFoodBySlug, getFoods, getRelatedFoods, FOOD_CATEGORY_EMOJI, KOREA_REGIONS } from '@/lib/wordpress/foods'
+import { getFoodBySlug, getFoods, getRelatedFoods, FOOD_CATEGORY_EMOJI } from '@/lib/wordpress/foods'
 import { getProductionsByIds } from '@/lib/wordpress/productions'
 import { SITE_URL } from '@/lib/constants/site'
 import { stripHtml, getWPImage } from '@/lib/utils'
@@ -23,6 +21,10 @@ import { WpEditSetter } from '@/components/ui/WpEditContext'
 import { metaDescriptionComida } from '@/lib/seo/metaDescription'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
 import { CitadoNoBlog } from '@/components/ui/CitadoNoBlog'
+import { CabecalhoComida } from '@/components/comidas/ficha/CabecalhoComida'
+import { DramasDaComida } from '@/components/comidas/ficha/DramasDaComida'
+import { BarraLateralComida } from '@/components/comidas/ficha/BarraLateralComida'
+import { ComidasRelacionadas } from '@/components/comidas/ficha/ComidasRelacionadas'
 import { ProfileSection } from '@/components/profiles/ProfileSection'
 import { getVitrineVinculada, buildVitrineMatcher } from '@/lib/wordpress/vitrine'
 import { getPostsQueCitam } from '@/lib/wordpress/posts'
@@ -146,90 +148,8 @@ export default async function FoodPage({ params }: { params: Params }) {
             <JsonLd data={breadcrumbSchema} />
             {receita && <JsonLd data={recipeSchema} />}
 
-            {/* Hero */}
-            <div className="border-b border-border/40">
-                <div className="page-wrap py-6 sm:py-10">
-                    <div className="flex flex-col sm:flex-row gap-6 sm:gap-10">
-                        {/* Imagem */}
-                        <div className="w-full sm:w-64 shrink-0">
-                            <div className="relative w-full aspect-square rounded-2xl overflow-hidden bg-surface border border-border">
-                                {img ? (
-                                    <Image src={img.src} alt={name} fill className="object-cover" sizes="(max-width: 640px) 100vw, 256px" />
-                                ) : (
-                                    <div className="w-full h-full flex items-center justify-center">
-                                        <span className="text-[80px]">{catEmoji}</span>
-                                    </div>
-                                )}
-                            </div>
-                            {img && imageCredit && (
-                                <p className="font-mono text-[10px] text-muted/60 mt-1.5 leading-snug">{imageCredit}</p>
-                            )}
-                        </div>
-
-                        {/* Info */}
-                        <div className="flex-1 min-w-0">
-                            {catLabel && (
-                                <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-2">
-                                    {catEmoji} {catLabel}
-                                </p>
-                            )}
-                            <h1 className="text-[32px] sm:text-[44px] font-black tracking-[-0.03em] leading-none">
-                                {name}
-                            </h1>
-                            {acf.name_korean && (
-                                <p className="text-[20px] text-muted mt-1">{acf.name_korean}</p>
-                            )}
-                            {acf.name_romanized && acf.name_romanized !== name && (
-                                <p className="font-mono text-[13px] text-muted/70 mt-0.5 italic">{acf.name_romanized}</p>
-                            )}
-
-                            {food.excerpt?.rendered && (
-                                <div className="text-[15px] leading-relaxed text-foreground/80 mt-4 max-w-xl"
-                                    dangerouslySetInnerHTML={{ __html: food.excerpt.rendered }} />
-                            )}
-
-                            {/* Badges rápidos */}
-                            <div className="flex flex-wrap gap-2 mt-5">
-                                {spicy >= 0 && (
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px]">
-                                        {spicy === 0 ? '✅' : '🌶️'.repeat(Math.min(spicy, 3))}
-                                        <span className="text-muted">{ui(`spicy${Math.min(spicy, 5)}` as 'spicy2')}</span>
-                                    </span>
-                                )}
-                                {acf.is_vegan && (
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-green-600/40 bg-green-600/10 font-mono text-[11px] text-green-600">
-                                        🌱 {ui('vegan')}
-                                    </span>
-                                )}
-                                {!acf.is_vegan && acf.is_vegetarian && (
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-green-600/40 bg-green-600/10 font-mono text-[11px] text-green-600">
-                                        🥦 {ui('vegetarian')}
-                                    </span>
-                                )}
-                                {acf.price_range && (
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-muted">
-                                        {acf.price_range}
-                                    </span>
-                                )}
-                                {acf.region && (
-                                    (KOREA_REGIONS as readonly string[]).includes(acf.region) ? (
-                                        <Link
-                                            href={`${href('foods', undefined, locale)}?region=${acf.region}`}
-                                            className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-muted hover:text-foreground hover:border-border-strong transition-colors"
-                                        >
-                                            📍 {acf.region}
-                                        </Link>
-                                    ) : (
-                                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-muted">
-                                            📍 {acf.region}
-                                        </span>
-                                    )
-                                )}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <CabecalhoComida name={name} img={img} imageCredit={imageCredit} catEmoji={catEmoji} catLabel={catLabel}
+                spicy={spicy} acf={acf} excerpt={food.excerpt?.rendered} locale={locale} ui={ui} />
 
             <ProfileSection id="conteudo" indented={false}>
                 <div className="grid grid-cols-1 lg:grid-cols-[1fr_300px] gap-10">
@@ -252,154 +172,21 @@ export default async function FoodPage({ params }: { params: Params }) {
                     )}
 
                     {/* Dramas que mencionam este prato */}
+                    {/* Dramas que mencionam este prato */}
                     {dramasInFood.length > 0 && (
-                        <section className="mt-10 pt-8 border-t border-border">
-                            <h2 className="text-[18px] font-black tracking-tight mb-5">{ui('inDramas')}</h2>
-                            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                                {dramasInFood.map(prod => {
-                                    const title = stripHtml(prod.title.rendered)
-                                    const prodImg = prod.featured_image_url
-                                    return (
-                                        <Link key={prod.id} href={href('production', { slug: prod.slug }, locale)}
-                                            className="group flex items-center gap-3 p-3 rounded-xl border border-border hover:border-accent transition-colors bg-surface/40">
-                                            {prodImg && (
-                                                <div className="relative w-12 h-12 shrink-0 rounded-lg overflow-hidden bg-surface">
-                                                    <Image src={prodImg} alt={title} fill className="object-cover" sizes="48px" />
-                                                </div>
-                                            )}
-                                            <p className="text-[12px] font-semibold leading-tight group-hover:text-accent transition-colors line-clamp-2">
-                                                {title}
-                                            </p>
-                                        </Link>
-                                    )
-                                })}
-                            </div>
-                        </section>
+                        <DramasDaComida dramasInFood={dramasInFood} locale={locale} ui={ui} />
                     )}
                 </div>
 
                 {/* Sidebar */}
-                <aside className="space-y-6">
-                    {/* Ingredientes */}
-                    {acf.main_ingredients && acf.main_ingredients.length > 0 && (
-                        <div className="rounded-xl border border-border bg-surface/40 p-5">
-                            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted mb-3">{ui('ingredients')}</h3>
-                            <ul className="space-y-1">
-                                {acf.main_ingredients.map(ing => (
-                                    <li key={ing} className="text-[13px] text-foreground/80">• {ing}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
-
-                    {/* Onde comer */}
-                    {acf.where_to_find && (
-                        <div className="rounded-xl border border-border bg-surface/40 p-5">
-                            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted mb-3">{ui('whereToEat')}</h3>
-                            <p className="text-[13px] text-foreground/80 leading-relaxed">{acf.where_to_find}</p>
-                            <a
-                                href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${acf.region ?? ui('defaultPlace')}`)}`}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                className="inline-flex items-center gap-1.5 mt-3 text-[12px] font-semibold text-accent hover:underline"
-                            >
-                                📍 {ui('viewOnMap')}
-                            </a>
-                        </div>
-                    )}
-
-                    {/* Ocasiões e estações */}
-                    {!!(acf.occasion?.length || acf.season?.length) && (
-                        <div className="rounded-xl border border-border bg-surface/40 p-5 space-y-4">
-                            {acf.occasion && acf.occasion.length > 0 && (
-                                <div>
-                                    <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted mb-2">{ui('occasion')}</h3>
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {acf.occasion.map(occ => (
-                                            <span key={occ} className="px-2 py-0.5 rounded-full border border-border font-mono text-[10px] text-muted">{occ}</span>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-                            {acf.season && acf.season.length > 0 && (
-                                <div>
-                                    <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted mb-2">{ui('season')}</h3>
-                                    <div className="flex flex-wrap gap-1.5">
-                                        {acf.season.map(s => (
-                                            <span key={s} className="px-2 py-0.5 rounded-full border border-border font-mono text-[10px] text-muted">{s}</span>
-                                        ))}
-                                    </div>
-                                </div>
-                            )}
-                        </div>
-                    )}
-
-                    {/* Curiosidades */}
-                    {acf.curiosidades && acf.curiosidades.length > 0 && (
-                        <div className="rounded-xl border border-surface-editorial bg-surface-editorial/30 p-5">
-                            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-accent mb-3">{ui('trivia')}</h3>
-                            <ul className="space-y-2">
-                                {acf.curiosidades.map((c, i) => (
-                                    <li key={i} className="text-[13px] text-foreground/80 leading-relaxed">💡 {c}</li>
-                                ))}
-                            </ul>
-                        </div>
-                    )}
-
-                    {/* Alérgenos */}
-                    {acf.allergens && acf.allergens.length > 0 && (
-                        <div className="rounded-xl border border-border bg-surface/40 p-5">
-                            <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted mb-2">{ui('allergens')}</h3>
-                            <div className="flex flex-wrap gap-1.5">
-                                {acf.allergens.map(a => (
-                                    <span key={a} className="px-2 py-0.5 rounded-full border border-border font-mono text-[10px] text-muted">⚠️ {a}</span>
-                                ))}
-                            </div>
-                        </div>
-                    )}
-                </aside>
+                <BarraLateralComida acf={acf} name={name} ui={ui} />
                 </div>
             </ProfileSection>
 
             {/* Comidas relacionadas */}
             {relatedFoods.length > 0 && (
                 <ProfileSection id="relacionadas" indented={false}>
-                    <h2 className="text-[18px] font-black tracking-tight mb-5">{ui('related')}</h2>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
-                        {relatedFoods.map(f => {
-                            const fname = stripHtml(f.title.rendered)
-                            const fImg = f.featured_image_url
-                            const fCatEmoji = f.acf?.category ? FOOD_CATEGORY_EMOJI[f.acf.category] : '🍽️'
-                            return (
-                                <Link key={f.id} href={href('food', { slug: f.slug }, locale)}
-                                    className="group flex flex-col rounded-xl border border-border hover:border-accent transition-colors overflow-hidden">
-                                    <div className="relative aspect-square bg-surface overflow-hidden">
-                                        {fImg ? (
-                                            <Image src={fImg} alt={fname} fill className="object-cover group-hover:scale-105 transition-transform duration-500" sizes="(max-width: 640px) 50vw, 16vw" />
-                                        ) : (
-                                            <div className="w-full h-full flex items-center justify-center">
-                                                <span className="text-[32px]">{fCatEmoji}</span>
-                                            </div>
-                                        )}
-                                    </div>
-                                    <div className="p-2.5">
-                                        <p className="text-[12px] font-bold leading-tight group-hover:text-accent transition-colors line-clamp-2">{fname}</p>
-                                        {f.acf?.name_korean && (
-                                            <p className="text-[10px] text-muted mt-0.5">{f.acf.name_korean}</p>
-                                        )}
-                                        {loja && naLojaMatcher([fname, ...(f.acf?.main_ingredients ?? [])]) && (
-                                            <p className="font-mono text-[10px] font-semibold text-accent mt-0.5">🛍️ {ui('inStore')}</p>
-                                        )}
-                                    </div>
-                                </Link>
-                            )
-                        })}
-                    </div>
-                    <div className="mt-6">
-                        <Link href={href('foods', undefined, locale)} className="font-mono text-[12px] font-semibold text-muted hover:text-foreground transition-colors">
-                            {ui('seeAll')}
-                        </Link>
-                    </div>
+                    <ComidasRelacionadas relatedFoods={relatedFoods} loja={loja} naLojaMatcher={naLojaMatcher} locale={locale} ui={ui} />
                 </ProfileSection>
             )}
 
