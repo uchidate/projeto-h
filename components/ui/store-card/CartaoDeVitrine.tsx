@@ -8,6 +8,7 @@ import { CORES_DA_LOJA as COR } from '@/lib/loja/cores'
 import type { ProductLink } from '@/lib/wordpress/productLinks'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { DadosDoCartao } from './comum'
+import { SeloDesconto } from './SeloDesconto'
 
 interface Props {
     product: StoreProduct
@@ -52,7 +53,7 @@ export function CartaoDeVitrine({ product, dados, url, registrarClique, vitrine,
                             </div>
                         )}
                         <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
-                            {(desconto ?? queda?.percentual) != null && <span style={{ backgroundColor: COR.desconto }} className="rounded-sm px-2 py-1 text-[12px] font-black tabular-nums leading-none text-white">-{desconto ?? queda?.percentual}%</span>}
+                            {(desconto ?? queda?.percentual) != null && <SeloDesconto percentual={(desconto ?? queda?.percentual) as number} tamanho="lg" tom="vitrine" />}
                             {badgeTexto && <span style={{ backgroundColor: COR.frete }} className="rounded-sm px-1.5 py-1 text-[10px] font-black uppercase leading-none tracking-wide text-white">{badgeTexto}</span>}
                             {novo && <span className="rounded-md bg-accent-a11y px-1.5 py-0.5 text-[10px] font-black uppercase tracking-wide text-white">Novo</span>}
                         </div>

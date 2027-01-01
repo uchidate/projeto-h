@@ -7,6 +7,7 @@ import { Preco } from '@/components/ui/Preco'
 import { chamadaDaLoja } from '@/lib/wordpress/chamada-da-loja'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { DadosDoCartao } from './comum'
+import { SeloDesconto } from './SeloDesconto'
 
 interface Props {
     product: StoreProduct
@@ -32,7 +33,7 @@ export function CartaoEmLinha({ product, dados, url, registrarClique }: Props) {
                         </div>
                     )}
                     {desconto !== null && (
-                        <span className="absolute left-1 top-1 bg-foreground px-1.5 py-0.5 font-mono text-[10px] font-black tabular-nums text-background">-{desconto}%</span>
+                        <SeloDesconto percentual={desconto} tom="contraste" className="absolute left-1 top-1" />
                     )}
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col">

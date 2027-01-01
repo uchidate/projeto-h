@@ -8,6 +8,7 @@ import { stripHtml } from '@/lib/utils'
 import { trackLojaDeslizanteFechada, trackProductClick } from '@/lib/analytics'
 import { chamadaDaLoja } from '@/lib/wordpress/chamada-da-loja'
 import { Preco } from '@/components/ui/Preco'
+import { SeloDesconto } from '@/components/ui/store-card/SeloDesconto'
 
 const LOJAS: Record<string, string> = { shopee: 'Shopee', amazon: 'Amazon', mercadolivre: 'Mercado Livre', magalu: 'Magalu', shein: 'Shein' }
 const CHAVE = 'hh_loja_deslizante_fechada'
@@ -92,7 +93,7 @@ export function LojaDeslizante({ product, bloco, contexto }: { product?: StorePr
                         <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-foreground">{nome}</span>
                         <span className="flex flex-wrap items-baseline gap-x-1.5">
                             {acf.price && <span className="text-[24px] font-black leading-none text-accent"><Preco valor={acf.price} /></span>}
-                            {desconto !== null && <span className="rounded bg-accent px-1.5 py-0.5 text-[11px] font-black text-white">-{desconto}%</span>}
+                            {desconto !== null && <SeloDesconto percentual={desconto} tamanho="md" />}
                             {acf.original_price && desconto !== null && <span className="text-[11px] text-muted line-through">{acf.original_price}</span>}
                         </span>
                     </span>

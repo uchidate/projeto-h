@@ -6,6 +6,7 @@ import { calcularDesconto } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
 import { LojaClique } from '@/components/ui/LojaClique'
 import { Preco } from '@/components/ui/Preco'
+import { SeloDesconto } from '@/components/ui/store-card/SeloDesconto'
 
 const LOJAS: Record<string, string> = { shopee: 'Shopee', amazon: 'Amazon', mercadolivre: 'Mercado Livre', magalu: 'Magalu', shein: 'Shein' }
 
@@ -42,7 +43,7 @@ export function LojaDestaque({ product, bloco, contexto, title = 'Da nossa Loja'
                     <>
                         <span className="relative block aspect-video overflow-hidden bg-background">
                             {acf.image_url && <Image src={acf.image_url} alt={nome} fill sizes="(min-width: 1024px) 420px, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />}
-                            {desconto !== null && <span className="absolute left-0 top-3 bg-accent px-2.5 py-1 text-[12px] font-black text-white">-{desconto}%</span>}
+                            {desconto !== null && <SeloDesconto percentual={desconto} tamanho="lg" className="absolute left-0 top-3" />}
                         </span>
                         <span className="mt-3 line-clamp-2 block text-[15px] font-semibold leading-snug">{nome}</span>
                         <span className="mt-2 flex items-baseline gap-2">
@@ -54,7 +55,7 @@ export function LojaDestaque({ product, bloco, contexto, title = 'Da nossa Loja'
                     <span className="flex gap-3">
                         <span className="relative h-24 w-24 shrink-0 overflow-hidden bg-background">
                             {acf.image_url && <Image src={acf.image_url} alt={nome} fill sizes="96px" className="object-cover transition-transform group-hover:scale-105" />}
-                            {desconto !== null && <span className="absolute left-0 top-0 bg-accent px-1.5 py-0.5 text-[10px] font-black text-white">-{desconto}%</span>}
+                            {desconto !== null && <SeloDesconto percentual={desconto} className="absolute left-0 top-0" />}
                         </span>
                         <span className="min-w-0 flex-1">
                             <span className="line-clamp-3 block text-[13px] font-semibold leading-snug">{nome}</span>
