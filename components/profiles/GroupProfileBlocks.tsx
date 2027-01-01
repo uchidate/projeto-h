@@ -18,7 +18,7 @@ import { GroupColorIdentity } from '@/components/groups/GroupColorIdentity'
 import { GroupDiscography } from '@/components/groups/GroupDiscography'
 import { GroupEditorialAnalysis } from '@/components/groups/GroupEditorialAnalysis'
 import { GroupFactsTabbed } from '@/components/groups/GroupFactsTabbed'
-import { GroupMemberCard } from '@/components/groups/GroupMemberCard'
+import { CartaoDeIntegrante } from '@/components/groups/integrante/CartaoDeIntegrante'
 import { GroupMembersTable } from '@/components/groups/GroupMembersTable'
 import { linhasIntegrantes, listaDeNomes } from '@/lib/seo/integrantes'
 import { GroupMemberVote } from '@/components/groups/GroupMemberVote'
@@ -159,11 +159,11 @@ export function buildGroupProfileEntries({
                 {linhasAtivos.length > 0 && <p className="mb-6 max-w-[62ch] text-[0.98rem] leading-7 text-foreground-subtle">
                     {t('blocks.membersSummary', { group: name, count: linhasAtivos.length, names: listaDeNomes(linhasAtivos.map(l => l.nome), t('blocks.listConjunction')) })}
                 </p>}
-                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{activeMembers.map(member => <GroupMemberCard key={member.id} member={toMemberSummary(member)} accent={accent} positions={memberPositions[member.slug]} />)}</div>
+                <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{activeMembers.map(member => <CartaoDeIntegrante variante="completo" key={member.id} member={toMemberSummary(member)} accent={accent} positions={memberPositions[member.slug]} />)}</div>
                 <GroupMembersTable groupName={name} linhas={linhasAtivos} />
                 {totalEx > 0 && <div className="mt-6">
                     <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted mb-3">Ex-integrantes · {totalEx}</p>
-                    {formerMembers.length > 0 && <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{formerMembers.map(member => <GroupMemberCard key={member.id} member={toMemberSummary(member)} accent={accent} positions={memberPositions[member.slug]} isFormer />)}</div>}
+                    {formerMembers.length > 0 && <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{formerMembers.map(member => <CartaoDeIntegrante variante="completo" key={member.id} member={toMemberSummary(member)} accent={accent} positions={memberPositions[member.slug]} isFormer />)}</div>}
                     {formerSemFicha.length > 0 && <p className={`text-[13px] leading-relaxed text-muted ${formerMembers.length > 0 ? 'mt-4' : ''}`}>{formerSemFicha.map(e => e.name).join(' · ')}</p>}
                 </div>}
             </section>,
