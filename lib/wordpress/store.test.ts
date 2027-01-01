@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
-import { formatCategory, getStoreProducts, getStoreProductsDaLoja, leituraDePreco } from './store'
+import { aplicarPrecoVencido, formatCategory, getStoreProducts, getStoreProductsDaLoja, leituraDePreco, type StoreProduct } from './store'
 
 describe('formatCategory', () => {
     it('retorna o label conhecido pra uma categoria mapeada', () => {
@@ -113,5 +113,39 @@ describe('leituraDePreco', () => {
     it('sem preço mais baixo no histórico, conta quantos dias ele cobre', () => {
         const h = historico(Array(45).fill(60).concat([50]))
         expect(leituraDePreco('R$ 50,00', h, agora).menorHaDias).toBe(45)
+    })
+})
+
+describe('aplicarPrecoVencido', () => {
+    const agora = Date.parse('2027-01-01T12:00:00Z')
+    const produto = (store: string, ultimaData: string | null): StoreProduct => ({
+        id: 1,
+        date_gmt: '2026-10-01T00:00:00',
+        title: { rendered: 'Produto' },
+        acf: {
+            price: 'R$ 24,90', original_price: 'R$ 30,00', image_url: null, affiliate_url: 'https://x', store,
+            category: null, badge: null, rating: null, sold_count: null, featured: null, is_hidden: null,
+            position: null, related_group: null, related_artist: null,
+            price_history: ultimaData ? [{ date: ultimaData, price: 'R$ 24,90' }] : null,
+        },
+    })
+
+    it('tira o preço do Mercado Livre parado há mais de 7 dias e mantém o link', () => {
+        const r = aplicarPrecoVencido(produto('mercadolivre', '2026-11-23'), agora)
+        expect(r.acf.price).toBeNull()
+        expect(r.acf.original_price).toBeNull()
+        expect(r.acf.affiliate_url).toBe('https://x')
+        expect(r.preco_vencido).toBe(true)
+    })
+
+    it('mantém o preço atualizado dentro de 7 dias', () => {
+        const r = aplicarPrecoVencido(produto('shopee', '2026-12-28'), agora)
+        expect(r.acf.price).toBe('R$ 24,90')
+        expect(r.preco_vencido).toBeUndefined()
+    })
+
+    it('não mexe em loja sem atualização automática nem em produto sem histórico', () => {
+        expect(aplicarPrecoVencido(produto('amazon', '2026-01-01'), agora).acf.price).toBe('R$ 24,90')
+        expect(aplicarPrecoVencido(produto('mercadolivre', null), agora).acf.price).toBe('R$ 24,90')
     })
 })
