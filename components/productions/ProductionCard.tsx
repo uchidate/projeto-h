@@ -5,6 +5,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { Star, Film, Tv } from 'lucide-react'
 import type { WPProduction } from '@/lib/wordpress/types'
 import { getWPImage, stripHtml } from '@/lib/utils'
+import { formatarNota } from '@/lib/productions/nota'
 import { ganchoProducao } from '@/lib/productions/cartao'
 
 interface Props {
@@ -19,7 +20,8 @@ interface Props {
 const SERIF = 'font-[family-name:var(--font-playfair)]'
 
 export function ProductionCard({ production, priority, sizes = '(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw', aspectRatio = 'aspect-2/3', variant = 'default', genreMap = {} }: Props) {
-    const labels = labelsFor(useLocale())
+    const locale = useLocale()
+    const labels = labelsFor(locale)
     const image = getWPImage(production._embedded, production.featured_image_url)
     const title = stripHtml(production.title.rendered)
     const acf = production.acf ?? {}
@@ -39,7 +41,7 @@ export function ProductionCard({ production, priority, sizes = '(max-width: 640p
                     <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/30" />
                     {acf.rating != null && (
                         <div className="absolute right-2 top-2 flex items-center gap-0.5 bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-gold backdrop-blur-xs">
-                            <Star size={9} fill="currentColor" />{Number(acf.rating).toFixed(1)}
+                            <Star size={9} fill="currentColor" />{formatarNota(acf.rating, locale)}
                         </div>
                     )}
                     <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
@@ -86,7 +88,7 @@ export function ProductionCard({ production, priority, sizes = '(max-width: 640p
                 )}
                 {acf.rating != null && (
                     <div className="absolute bottom-2 left-2 flex items-center gap-0.5 bg-black/70 px-1.5 py-0.5 text-[10px] font-bold text-yellow-400">
-                        <Star size={8} fill="currentColor" /> {Number(acf.rating).toFixed(1)}
+                        <Star size={8} fill="currentColor" /> {formatarNota(acf.rating, locale)}
                     </div>
                 )}
                 {acf.type && (
