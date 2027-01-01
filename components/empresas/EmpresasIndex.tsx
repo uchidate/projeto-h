@@ -10,7 +10,7 @@ import { buildVitrineMatcher } from '@/lib/wordpress/vitrine'
 import type { CompanyIndustry } from '@/lib/wordpress/types'
 import { baseOG, baseTwitter } from '@/lib/constants/site'
 import { stripHtml } from '@/lib/utils'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 
 type SearchParams = Promise<{ search?: string; page?: string; industry?: string; chaebol?: string }>
@@ -45,7 +45,7 @@ export default async function EmpresasPage({ searchParams }: { searchParams: Sea
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Empresas', path: '/empresas' }]} />
+            <BreadcrumbJsonLd items={[{ name: 'Empresas', path: '/empresas' }]} />
         <div>
             {/* Header */}
             <div className="border-b border-border/40">

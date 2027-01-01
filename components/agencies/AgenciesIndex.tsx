@@ -15,7 +15,7 @@ import { ResponsiveFilterBar } from '@/components/ui/ResponsiveFilterBar'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import type { WPArtist, WPGroup } from '@/lib/wordpress/types'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { BIG4_SLUGS } from './lista/comum'
 import { CabecalhoSecao } from './lista/CabecalhoSecao'
@@ -133,7 +133,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Agências', path: '/agencies' }]} />
+            <BreadcrumbJsonLd items={[{ name: 'Agências', path: '/agencies' }]} />
             <JsonLd data={{
                 '@context': 'https://schema.org',
                 '@type': 'CollectionPage',

@@ -21,7 +21,7 @@ import { StoreCard } from '@/components/ui/StoreCard'
 import { getProductLinksMap } from '@/lib/wordpress/productLinks'
 import { VitrineVista } from '@/components/ui/VitrineVista'
 import { SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 /** Por categoria na /loja sem filtro: os mais clicados primeiro; o resto fica em "Ver todos" (a página chegava a ~31 mil px no celular). */
 const ITENS_POR_CATEGORIA = 12
@@ -145,7 +145,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Loja', path: '/loja' }]} />
+            <BreadcrumbJsonLd items={[{ name: 'Loja', path: '/loja' }]} />
         <main className="min-h-dvh bg-surface pb-20">
             {/* Topo enxuto: título, busca e uma linha de aviso; os produtos começam logo abaixo. */}
             <section className="border-b border-border bg-background">

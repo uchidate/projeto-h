@@ -36,7 +36,7 @@ vi.mock('next/navigation', () => ({ notFound: () => notFound() }))
 vi.mock('next-intl/server', () => ({
     getTranslations: async () => Object.assign((k: string) => k, { has: (k: string) => k === 'k-pop' }),
 }))
-vi.mock('@/components/seo/PageBreadcrumb', () => ({ PageBreadcrumb: () => null }))
+vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => null }))
 vi.mock('@/components/blog/BlogPage', () => ({ BlogPage: () => null }))
 
 import { BlogPage } from '@/components/blog/BlogPage'

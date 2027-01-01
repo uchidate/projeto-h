@@ -7,7 +7,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { POSITIONS } from '@/lib/constants/positions'
 import { traduzirChave } from '@/lib/i18n/chave-dinamica'
 import { rotuloDaPosicao } from '@/lib/constants/rotulo-posicao'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 
 
 export async function metadataDaPagina(locale: Locale = DEFAULT_LOCALE): Promise<Metadata> {
@@ -19,7 +19,7 @@ export default async function PositionsIndexPage({ locale = DEFAULT_LOCALE }: { 
     const t = await getTranslations({ locale, namespace: 'client.positionsPage' })
     return (
         <>
-            <PageBreadcrumb items={[{ name: t('crumb'), path: '/positions' }]} />
+            <BreadcrumbJsonLd items={[{ name: t('crumb'), path: '/positions' }]} />
         <div className="mx-auto max-w-4xl px-4 py-10">
             <h1 className="text-2xl font-black text-foreground sm:text-3xl">{t('title')}</h1>
             <p className="mt-2 max-w-2xl text-sm text-muted">
