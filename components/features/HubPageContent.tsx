@@ -1,3 +1,5 @@
+'use client'
+
 import { montarHub } from './hub/modelo'
 import type { HubProps } from './hub/tipos'
 import { JsonLd } from './hub/comum'
