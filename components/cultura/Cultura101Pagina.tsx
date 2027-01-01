@@ -19,7 +19,8 @@ import trilhasData from '@/lib/cultura/trilhas.json'
 import { postsTraduzidosPorSlugPt } from '@/lib/cultura/guias-traduzidos'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
 import { proximasFestas } from '@/lib/cultura/festas'
-import { COR_CULTURA, COR_FESTA, Capitulo, VerTodos, type Guia } from './pagina101/comum'
+import { DivisorNumerado } from '@/components/ui/DivisorNumerado'
+import { COR_CULTURA, COR_FESTA, VerTodos, type Guia } from './pagina101/comum'
 import { FestasProximas } from './pagina101/FestasProximas'
 import { GuiasDeInicio } from './pagina101/GuiasDeInicio'
 import { OutrosTemas } from './pagina101/OutrosTemas'
@@ -146,7 +147,7 @@ export default async function CulturaCoreanaPage({ locale = DEFAULT_LOCALE }: { 
             <div className="page-wrap space-y-10 py-8">
                 {guias.length > 0 && (
                     <section aria-label={t('guidesAria')} className="space-y-5">
-                        <Capitulo n={++n} id="guias" titulo={t('chapterTitle')} sub={t('chapterSub', { count: guias.length })} cor={COR_CULTURA} />
+                        <DivisorNumerado n={++n} id="guias" titulo={t('chapterTitle')} sub={t('chapterSub', { count: guias.length })} cor={COR_CULTURA} />
                         {inicio.length > 0 && <GuiasDeInicio t={t} inicio={inicio} capas={capas} resumos={resumos} />}
                         <TrilhasDeGuias t={t} trilhas={trilhas} />
                         {reportagens.length > 0 && <ReportagensDaCultura t={t} reportagens={reportagens} locale={locale} />}
@@ -165,7 +166,7 @@ export default async function CulturaCoreanaPage({ locale = DEFAULT_LOCALE }: { 
 
                 {festas.length > 0 && (
                     <section aria-label={t('festivalsAria')} className="space-y-5">
-                        <Capitulo n={++n} id="festas" titulo={t('festivalsTitle')} sub={t('festivalsSub')} cor={COR_FESTA} />
+                        <DivisorNumerado n={++n} id="festas" titulo={t('festivalsTitle')} sub={t('festivalsSub')} cor={COR_FESTA} />
                         <FestasProximas t={t} festas={festas} locale={locale} />
                     </section>
                 )}
