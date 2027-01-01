@@ -1,19 +1,20 @@
 'use client'
 
-import Link from '@/components/i18n/LocalizedLink'
-import Image from 'next/image'
-import { signOut } from 'next-auth/react'
 import { useLocale, useTranslations } from 'next-intl'
-import { BookmarkCheck, BookOpen, CalendarDays, CheckCircle2, ChevronRight, Compass, Film, Heart, LogOut, Mic2, PlayCircle, Search, Sparkles, Trophy, User, Users } from 'lucide-react'
-import { BrandDot } from '@/components/ui/BrandDot'
+import { BookmarkCheck, BookOpen, Heart, PlayCircle, Search, Users } from 'lucide-react'
 import { SecaoDoPainel, LinkDeSecao } from '@/components/conta/SecaoDoPainel'
 import { GradeDeProducoes } from '@/components/conta/GradeDeProducoes'
 import { GradeDePosts } from '@/components/conta/PostMiniCard'
 import type { WPArtist, WPGroup, WPProduction, WPPost } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
 import { buildUserAchievements } from '@/lib/userJourney'
-import { href as rota } from '@/lib/i18n/routes'
 import type { Locale } from '@/lib/i18n/config'
+import { CabecalhoDoPainel } from './painel/CabecalhoDoPainel'
+import type { DashboardAction } from './painel/comum'
+import { GradeDeNumeros } from './painel/GradeDeNumeros'
+import { PainelVazio } from './painel/PainelVazio'
+import { ProximosPassos } from './painel/ProximosPassos'
+import { ResumoDoMomento } from './painel/ResumoDoMomento'
+import { SeguidosDoPainel } from './painel/SeguidosDoPainel'
 
 interface Props {
     user: { name: string; email: string; image: string | null }
@@ -36,45 +37,6 @@ interface Props {
     latestPosts: WPPost[]
 }
 
-type DashboardAction = {
-    label: string
-    description: string
-    href: string
-    icon: typeof Heart
-    done?: boolean
-}
-
-function StatCard({ icon: Icon, label, value, href }: { icon: typeof Heart; label: string; value: number; href: string }) {
-    return (
-        <Link href={href} className="flex items-center gap-3 border border-border bg-surface p-4 hover:border-accent/50 transition-colors">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center bg-accent/10 text-accent">
-                <Icon className="h-4 w-4" />
-            </span>
-            <span>
-                <span className="block text-[22px] font-black leading-none text-foreground">{value}</span>
-                <span className="mt-0.5 block text-[10px] font-black uppercase tracking-widest text-muted">{label}</span>
-            </span>
-        </Link>
-    )
-}
-
-function FollowedMiniCard({ href, title, subtitle, imageUrl }: { href: string; title: string; subtitle?: string; imageUrl?: string | null }) {
-    return (
-        <Link href={href} className="group flex items-center gap-3 border border-border bg-surface p-3 transition-colors hover:border-accent/50">
-            <div className="relative h-12 w-12 shrink-0 overflow-hidden bg-background">
-                {imageUrl ? (
-                    <Image src={imageUrl} alt={title} fill className="object-cover object-top" sizes="48px" />
-                ) : (
-                    <div className="flex h-full w-full items-center justify-center text-[18px] font-black text-accent/50">{title[0]}</div>
-                )}
-            </div>
-            <span className="min-w-0">
-                <span className="block truncate text-[13px] font-black text-foreground group-hover:text-accent">{title}</span>
-                {subtitle && <span className="mt-0.5 block truncate text-[11px] font-semibold text-muted">{subtitle}</span>}
-            </span>
-        </Link>
-    )
-}
 
 export function DashboardClient({ user, stats, favProductions, watchProductions, watchingProductions, savedPosts, readPosts, followedArtists, followedGroups, latestPosts }: Props) {
     const t = useTranslations('client.conta.dashboard')
@@ -146,104 +108,21 @@ export function DashboardClient({ user, stats, favProductions, watchProductions,
     return (
         <div className="page-wrap py-8 lg:py-12">
             {/* Header */}
-            <div className="mb-8 flex items-start justify-between gap-4">
-                <div className="flex items-center gap-4">
-                    {user.image ? (
-                        <Image src={user.image} alt={user.name} width={56} height={56} className="shrink-0 object-cover border border-border" />
-                    ) : (
-                        <div className="flex h-14 w-14 shrink-0 items-center justify-center bg-accent-a11y text-xl font-black text-white">
-                            {user.name.charAt(0).toUpperCase()}
-                        </div>
-                    )}
-                    <div>
-                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent">{tc('wave')}</p>
-                        <h1 className="text-[28px] font-black leading-tight tracking-tight">
-                            {t('hello', { name: firstName })}<BrandDot />
-                        </h1>
-                    </div>
-                </div>
-                <div className="flex items-center gap-2 pt-2">
-                    <Link href="/perfil"
-                        className="flex items-center gap-1.5 border border-border px-3 py-2 text-[11px] font-black uppercase tracking-wider text-muted hover:border-accent hover:text-accent transition-colors">
-                        <User size={12} /> {tc('profile')}
-                    </Link>
-                    <button onClick={() => signOut({ callbackUrl: rota('home', undefined, locale) })}
-                        className="flex items-center gap-1.5 border border-border px-3 py-2 text-[11px] font-black uppercase tracking-wider text-muted hover:border-red-500 hover:text-red-500 transition-colors">
-                        <LogOut size={12} /> {t('signOut')}
-                    </button>
-                </div>
-            </div>
+            <CabecalhoDoPainel user={user} firstName={firstName} locale={locale} t={t} tc={tc} />
 
             <div className="mb-8 grid gap-4 lg:grid-cols-[minmax(0,1fr)_360px]">
-                <section className="border border-border bg-surface p-5 sm:p-6">
-                    <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-                        <div>
-                            <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent">{t('moment')}</p>
-                            <h2 className="mt-1 text-[22px] font-black tracking-tight">{profileLevel}</h2>
-                            <p className="mt-1 max-w-xl text-[14px] leading-relaxed text-muted">
-                                {isEmpty ? t('emptyIntro') : t('savedIntro', { count: collectionTotal })}
-                            </p>
-                        </div>
-                        <Link href="/productions" className="inline-flex shrink-0 items-center justify-center gap-2 bg-accent-a11y px-4 py-2.5 text-[12px] font-black uppercase tracking-wider text-white transition-opacity hover:opacity-90">
-                            {t('discover')} <Sparkles size={14} />
-                        </Link>
-                    </div>
-                    <div className="mt-5 border border-border bg-background p-4">
-                        <div className="mb-2 flex items-center justify-between gap-3">
-                            <span className="text-[12px] font-black text-foreground">
-                                {nextFavoriteGoal ? t('goal', { count: nextFavoriteGoal }) : t('goalDone')}
-                            </span>
-                            <span className="text-[11px] font-bold text-muted">{stats.favoritesCount}/{favoriteProgressGoal}</span>
-                        </div>
-                        <div className="h-2 overflow-hidden bg-surface">
-                            <div className="h-full bg-accent transition-all" style={{ width: `${favoriteProgress}%` }} />
-                        </div>
-                    </div>
-                </section>
+                <ResumoDoMomento t={t} profileLevel={profileLevel} isEmpty={isEmpty} collectionTotal={collectionTotal} nextFavoriteGoal={nextFavoriteGoal}
+                    favoriteProgressGoal={favoriteProgressGoal} favoriteProgress={favoriteProgress} favoritesCount={stats.favoritesCount} />
 
-                <section className="border border-border bg-surface p-5">
-                    <p className="mb-3 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted">{t('nextSteps')}</p>
-                    <div className="space-y-2">
-                        {nextActions.map(({ label, description, href, icon: Icon, done }) => (
-                            <Link key={label} href={href} className="group flex items-start gap-3 border border-border bg-background p-3 transition-colors hover:border-accent/50">
-                                <span className={`mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center ${done ? 'bg-accent-a11y text-white' : 'bg-surface text-muted group-hover:text-accent'}`}>
-                                    {done ? <CheckCircle2 size={15} /> : <Icon size={15} />}
-                                </span>
-                                <span className="min-w-0 flex-1">
-                                    <span className="block text-[13px] font-black text-foreground group-hover:text-accent">{label}</span>
-                                    <span className="mt-0.5 block text-[12px] leading-snug text-muted">{description}</span>
-                                </span>
-                                <ChevronRight size={14} className="mt-2 text-muted group-hover:text-accent" />
-                            </Link>
-                        ))}
-                    </div>
-                </section>
+                <ProximosPassos t={t} nextActions={nextActions} />
             </div>
 
             {/* Stats */}
-            <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
-                <StatCard icon={Heart} label={t('stat.favorites')} value={stats.favoritesCount} href="/minhas-listas?tab=favoritos" />
-                <StatCard icon={BookmarkCheck} label={t('stat.want')} value={stats.watchlistCount} href="/minhas-listas?tab=lista" />
-                <StatCard icon={PlayCircle} label={t('stat.watching')} value={watchingCount} href="/minhas-listas?tab=assistindo" />
-                <StatCard icon={Mic2} label={t('stat.following')} value={followedArtistCount + followedGroupCount} href="/perfil" />
-                <StatCard icon={BookOpen} label={t('stat.readings')} value={savedReadings + readArticles} href="#leituras-salvas" />
-                <StatCard icon={Trophy} label={t('stat.achievements')} value={unlockedAchievements} href="/conquistas" />
-                {stats.daysSinceJoin !== null && (
-                    <StatCard icon={CalendarDays} label={t('stat.days')} value={stats.daysSinceJoin} href="/perfil" />
-                )}
-            </div>
+            <GradeDeNumeros t={t} favoritesCount={stats.favoritesCount} watchlistCount={stats.watchlistCount} watchingCount={watchingCount}
+                seguidos={followedArtistCount + followedGroupCount} leituras={savedReadings + readArticles} unlockedAchievements={unlockedAchievements} daysSinceJoin={stats.daysSinceJoin} />
 
             {isEmpty ? (
-                <div className="border border-dashed border-border bg-surface p-10 text-center">
-                    <Compass className="mx-auto mb-4 h-10 w-10 text-muted" />
-                    <h2 className="text-[20px] font-black mb-2">{t('emptyTitle')}</h2>
-                    <p className="text-[14px] text-muted max-w-sm mx-auto mb-6">
-                        {t('emptyDesc')}
-                    </p>
-                    <Link href="/productions" className="inline-flex items-center gap-2 bg-accent-a11y px-5 py-2.5 text-[13px] font-black text-white hover:opacity-90 transition-opacity">
-                        <Film size={14} /> {tc('exploreProductions')}
-                    </Link>
-                </div>
+                <PainelVazio t={t} tc={tc} />
             ) : (
                 <div className="space-y-10">
                     {favProductions.length > 0 && (
@@ -265,44 +144,7 @@ export function DashboardClient({ user, stats, favProductions, watchProductions,
                     )}
 
                     {(followedArtists.length > 0 || followedGroups.length > 0) && (
-                        <SecaoDoPainel
-                            eyebrow={tc('wave')}
-                            title={t('followingTitle')}
-                            acao={(
-                                <div className="flex gap-3">
-                                    <LinkDeSecao href="/artists">{tc('artists')}</LinkDeSecao>
-                                    <LinkDeSecao href="/groups">{tc('groups')}</LinkDeSecao>
-                                </div>
-                            )}
-                        >
-                            <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                                {followedArtists.map(artist => {
-                                    const image = getWPImage(artist._embedded, artist.featured_image_url)
-                                    const roles = (artist.acf?.roles ?? []).slice(0, 1).join(', ')
-                                    return (
-                                        <FollowedMiniCard
-                                            key={`artist-${artist.id}`}
-                                            href={`/artists/${artist.slug}`}
-                                            title={stripHtml(artist.title.rendered)}
-                                            subtitle={roles || artist.acf?.name_hangul || t('artist')}
-                                            imageUrl={image?.src}
-                                        />
-                                    )
-                                })}
-                                {followedGroups.map(group => {
-                                    const image = getWPImage(group._embedded, group.featured_image_url)
-                                    return (
-                                        <FollowedMiniCard
-                                            key={`group-${group.id}`}
-                                            href={`/groups/${group.slug}`}
-                                            title={stripHtml(group.title.rendered)}
-                                            subtitle={group.acf?.fandom_name ? t('fandom', { name: group.acf.fandom_name }) : t('group')}
-                                            imageUrl={image?.src}
-                                        />
-                                    )
-                                })}
-                            </div>
-                        </SecaoDoPainel>
+                        <SeguidosDoPainel t={t} tc={tc} followedArtists={followedArtists} followedGroups={followedGroups} />
                     )}
 
                     {savedPosts.length > 0 && (
