@@ -19,6 +19,7 @@ import { HeroCarousel } from '@/components/home/HeroCarousel'
 import { HeroAlbum } from '@/components/home/HeroAlbum'
 import type { CapaAlbum } from '@/lib/home/capa-album'
 import { formatarNota } from '@/lib/productions/nota'
+import { EtiquetaSobreFoto } from '@/components/ui/EtiquetaSobreFoto'
 
 async function HeroPost({ post, locale, primeiro = true, album }: { post: WPPost; locale: Locale; primeiro?: boolean; album?: CapaAlbum }) {
     const t = await getTranslations({ locale, namespace: 'home.hero' })
@@ -138,7 +139,7 @@ async function HeroProduction({ production, locale }: { production: WPProduction
                             {[acf.type === 'movie' ? t('tipoFilme') : t('tipoSerie'), acf.year].filter(Boolean).join(' · ')}
                         </span>
                         {classificacao && (
-                            <span title={t('classificacaoIndicativa')} className="border border-white/60 bg-black/60 px-2 py-1 font-mono text-[10px] font-black text-white backdrop-blur-sm">{classificacao}</span>
+                            <EtiquetaSobreFoto title={t('classificacaoIndicativa')}>{classificacao}</EtiquetaSobreFoto>
                         )}
                     </span>
                     {trailer && (
@@ -153,7 +154,7 @@ async function HeroProduction({ production, locale }: { production: WPProduction
                                 <p className="flex flex-wrap items-center gap-2">
                                     <span className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-white/70">{t('disponivelEm')}</span>
                                     {plataformas.map(nome => (
-                                        <span key={nome} className="border border-white/40 bg-black/40 px-2.5 py-1 text-[12px] font-bold text-white backdrop-blur-sm">{nome}</span>
+                                        <EtiquetaSobreFoto key={nome} variante="nome">{nome}</EtiquetaSobreFoto>
                                     ))}
                                 </p>
                             )}

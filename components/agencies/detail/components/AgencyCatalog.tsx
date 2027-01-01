@@ -6,6 +6,7 @@ import { getWPImage, stripHtml, getYear } from '@/lib/utils'
 import { optionalAccent, toRgba, type CSSVariableProperties } from '@/lib/agencies/presentation'
 import { GroupCard } from '@/components/agencies/detail/components/GroupCard'
 import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
+import { EtiquetaSobreFoto } from '@/components/ui/EtiquetaSobreFoto'
 
 export function AgencyCatalog({ view }: { view: AgencyView }) {
     const t = useTranslations('entity.agency.ui')
@@ -67,9 +68,9 @@ export function AgencyCatalog({ view }: { view: AgencyView }) {
                                 )}
                                 <div className="absolute inset-0 bg-linear-to-t from-black/90 via-black/20 to-transparent" />
                                 {index === 0 && (
-                                    <span className="absolute left-4 top-4 border border-white/25 bg-black/45 px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-white backdrop-blur-xs">
+                                    <EtiquetaSobreFoto className="absolute left-4 top-4">
                                         {t('catalog.startHere')}
-                                    </span>
+                                    </EtiquetaSobreFoto>
                                 )}
                                 <div className={`absolute inset-x-0 bottom-0 ${index === 0 ? 'p-5 sm:p-7' : 'p-4'}`}>
                                     <div className={`inline-block px-1.5 py-0.5 font-mono text-[10px] font-black text-white mb-2 ${isActive ? '[background:var(--gc,var(--ac))]' : 'bg-muted/60'}`}>

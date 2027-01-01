@@ -6,6 +6,7 @@ import { ProductionActions } from '@/components/productions/ProductionActions'
 import { CompartilharBotao } from '@/components/ui/CompartilharBotao'
 import { classeDoTituloHero } from '@/lib/profiles/tituloHero'
 import { NotaProducao } from '@/components/productions/NotaProducao'
+import { EtiquetaSobreFoto } from '@/components/ui/EtiquetaSobreFoto'
 
 interface Props {
     productionId: number
@@ -93,7 +94,7 @@ export function ProductionHeroB({
                             <p className="mt-3 hidden flex-wrap items-center gap-2 sm:flex">
                                 <span className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-white/60">{t('production.availableOn')}</span>
                                 {platforms.slice(0, 4).map(p => (
-                                    <a key={p.id} href="#onde-assistir" className="border border-white/30 bg-black/30 px-2.5 py-1 text-[12px] font-bold text-white backdrop-blur-sm transition-colors hover:border-accent hover:text-accent">{p.name}</a>
+                                    <EtiquetaSobreFoto key={p.id} variante="nome" href="#onde-assistir" className="transition-colors hover:border-accent hover:text-accent">{p.name}</EtiquetaSobreFoto>
                                 ))}
                             </p>
                         )}
