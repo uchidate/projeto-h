@@ -27,7 +27,7 @@ function buildAgeLabel(age: number | null, isDeceased: boolean, tc: ReturnType<t
     return isDeceased ? tc('member.ageAtDeath', { age }) : tc('member.age', { age })
 }
 
-export function GroupMemberCard({ member, accent, positions, isFormer }: { member: MemberSummary; accent: string; positions?: string[]; isFormer?: boolean }) {
+export function CartaoCompleto({ member, accent, positions, isFormer }: { member: MemberSummary; accent: string; positions?: string[]; isFormer?: boolean }) {
     const tc = useTranslations('client')
     const tp = useTranslations('client.positionsPage')
     const locale = useLocale()

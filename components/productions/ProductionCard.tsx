@@ -6,6 +6,7 @@ import { Star, Film, Tv } from 'lucide-react'
 import type { WPProduction } from '@/lib/wordpress/types'
 import { getWPImage, stripHtml } from '@/lib/utils'
 import { formatarNota } from '@/lib/productions/nota'
+import { ganchoProducao } from '@/lib/productions/cartao'
 
 interface Props {
     production: WPProduction
@@ -17,20 +18,6 @@ interface Props {
 }
 
 const SERIF = 'font-[family-name:var(--font-playfair)]'
-
-/** Valores que o WordPress grava no lugar de "sem rede". */
-const SEM_VALOR = /^(none|null|n\/?a|-|—)?$/i
-
-/**
- * Gancho do cartão de catálogo: os dois primeiros nomes do elenco principal e a rede/plataforma.
- * Só dados já presentes na listagem; sem elenco não há gancho.
- */
-export function ganchoProducao(acf: WPProduction['acf'] | undefined): { elenco: string; rede?: string; noAr: boolean } | null {
-    const elenco = String(acf?.main_cast ?? '').split(',').map(n => n.replace(/\s*\([^)]*\)/g, '').trim()).filter(Boolean).slice(0, 2).join(', ')
-    if (!elenco) return null
-    const rede = String(acf?.network ?? '').trim()
-    return { elenco, rede: SEM_VALOR.test(rede) ? undefined : rede, noAr: ['airing', 'ongoing'].includes(String(acf?.status_production)) }
-}
 
 export function ProductionCard({ production, priority, sizes = '(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw', aspectRatio = 'aspect-2/3', variant = 'default', genreMap = {} }: Props) {
     const locale = useLocale()

@@ -11,6 +11,7 @@ import { stripHtml, getWPImage, getYear } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/JsonLd'
 
 import { GroupRoute, buildGroupMetadata } from '@/components/groups/GroupRoute'
+import { EmptyState } from '@/components/ui/EmptyState'
 // 6h (era 600s). O `s-maxage` da borda vem daqui, e com 600s a cauda longa quase nunca
 // acertava o cache (3 de 40 páginas, 2026-09-24; miss custa 0,8 a 2,2s contra 0,2s).
 // Seguro porque `/api/revalidate` expurga a cópia da borda deste item (lib/cloudflare-purge.ts).
@@ -164,14 +165,7 @@ export default async function GroupPage({ params }: { params: Params }) {
 
                 <div className="page-wrap py-8">
                     {groups.length === 0 ? (
-                        <div className="flex flex-col items-center py-20 text-center">
-                            <Users size={48} className="text-muted/20 mb-4" />
-                            <p className="text-[16px] font-bold mb-1">Nenhum grupo encontrado</p>
-                            <p className="text-[13px] text-muted mb-4">Ainda não temos grupos nesta categoria.</p>
-                            <Link href="/groups" className="text-[13px] font-semibold text-accent hover:underline">
-                                ← Ver todos os grupos
-                            </Link>
-                        </div>
+                        <EmptyState icon={<Users size={48} />} title="Nenhum grupo encontrado" description="Ainda não temos grupos nesta categoria." actionHref="/groups" actionLabel="← Ver todos os grupos" />
                     ) : (
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
                             {groups.map(group => {

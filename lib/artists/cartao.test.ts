@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { destaqueDe } from './GanchoArtista'
+import { destaqueDe } from '@/lib/artists/cartao'
 import type { WPArtist } from '@/lib/wordpress/types'
 
 const artista = (acf: Record<string, unknown>, translations?: unknown) => ({ id: 1, slug: 'x', title: { rendered: 'X' }, acf, translations }) as unknown as WPArtist

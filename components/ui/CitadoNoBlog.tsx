@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPPost } from '@/lib/wordpress/types'
 import { stripHtml } from '@/lib/utils'
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 
 interface Props {
     posts: WPPost[]
@@ -18,7 +19,7 @@ export function CitadoNoBlog({ posts, title = 'Citado no blog' }: Props) {
     if (posts.length === 0) return null
     return (
         <div>
-            <h2 className="mb-3 text-[18px] font-black tracking-tight">{title}</h2>
+            <BlockHeader size="sm" title={title} />
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                 {posts.map(p => (
                     <Link key={p.id} href={`/blog/${p.slug}`}
