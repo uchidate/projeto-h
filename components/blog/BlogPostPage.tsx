@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { BrandDot } from '@/components/ui/BrandDot'
 import Link from '@/components/i18n/LocalizedLink'
 import type { ReactNode } from 'react'
-import { Clock, Calendar, Eye, Tag, Film, User } from 'lucide-react'
+import { Clock, Calendar, Eye } from 'lucide-react'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizEmbedLoader } from '@/components/blog/QuizEmbedLoader'
 import type { QuizCategory } from '@/lib/wordpress/quiz'
@@ -40,8 +40,11 @@ import { BlogContinuar } from '@/components/blog/BlogContinuar'
 import { BlogTextShare } from '@/components/blog/BlogTextShare'
 import { BlogMobileReadMore } from '@/components/blog/BlogMobileReadMore'
 import { BlogDaysUntil } from '@/components/blog/BlogDaysUntil'
-import { FOOD_CATEGORY_LABELS, FOOD_CATEGORY_EMOJI } from '@/lib/wordpress/foods'
-import { COMPANY_INDUSTRY_LABELS, COMPANY_INDUSTRY_EMOJI } from '@/lib/wordpress/companies'
+import { ExploreTambem } from './ExploreTambem'
+import { TemasDoArtigo } from './TemasDoArtigo'
+import { CompartilharArtigo } from './CompartilharArtigo'
+import { CaixaDoAutor } from './CaixaDoAutor'
+import { LeiaTambem } from './LeiaTambem'
 import { buildArticleModel, POSICAO_LOJA_MEIO } from '@/lib/blog/articleModel'
 import { GutenbergArticleRenderer } from '@/components/blog/GutenbergArticleRenderer'
 import { toRgba } from '@/lib/agencies/presentation'
@@ -436,126 +439,13 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                                 {agenda}
 
                                 {/* Tags / Explorar por tema */}
-                                {tags.length > 0 && (
-                                    <div className="mt-10 pt-8 border-t border-border">
-                                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted mb-3">Explorar por tema</p>
-                                        <div className="flex flex-wrap gap-2">
-                                            {tags.map(tag => {
-                                                const ts = catStyle(tag.slug)
-                                                return (
-                                                    <Link key={tag.id} href={`/blog?tag=${tag.slug}`}
-                                                        className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] transition-opacity hover:opacity-80"
-                                                        style={{ color: ts.color, backgroundColor: ts.bg }}>
-                                                        <Tag size={9} />
-                                                        {tag.name}
-                                                    </Link>
-                                                )
-                                            })}
-                                        </div>
-                                    </div>
-                                )}
+                                <TemasDoArtigo tags={tags} />
 
                                 {/* Entidades relacionadas / Explore também */}
-                                {(() => {
-                                    const entities = post.related_entities
-                                    const uniqueArtists = (entities?.artists ?? []).filter((a, i, arr) => arr.findIndex(x => x.id === a.id) === i)
-                                    const hasArtists = uniqueArtists.length > 0
-                                    const hasProductions = (entities?.productions?.length ?? 0) > 0
-                                    const hasFoods = (entities?.foods?.length ?? 0) > 0
-                                    const hasCompanies = (entities?.companies?.length ?? 0) > 0
-                                    if (!hasArtists && !hasProductions && !hasFoods && !hasCompanies) return null
-                                    return (
-                                        <div className="mt-8 border-t border-border pt-8">
-                                            <p className="mb-4 text-xs font-black uppercase tracking-widest text-muted">Explore também</p>
-                                            <div className="grid gap-3 sm:grid-cols-2">
-                                                {uniqueArtists.map(artist => (
-                                                    <Link key={artist.id} href={`/artists/${artist.slug}`}
-                                                        className="group flex items-center gap-3 rounded-md border border-border bg-surface p-3 transition-colors hover:border-accent/40">
-                                                        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-surface-hover">
-                                                            {artist.image
-                                                                ? <Image src={artist.image} alt={artist.name} fill sizes="40px" className="object-cover object-top" />
-                                                                : <User className="h-5 w-5 text-muted m-auto mt-2.5" />
-                                                            }
-                                                        </span>
-                                                        <span className="min-w-0">
-                                                            <span className="block truncate text-sm font-black text-foreground transition-colors group-hover:text-accent">{artist.name}</span>
-                                                            <span className="font-mono text-[10px] uppercase tracking-widest text-muted">Artista</span>
-                                                        </span>
-                                                    </Link>
-                                                ))}
-                                                {(entities?.productions ?? []).map(prod => (
-                                                    <Link key={prod.id} href={`/productions/${prod.slug}`}
-                                                        className="group flex items-center gap-3 rounded-md border border-border bg-surface p-3 transition-colors hover:border-accent/40">
-                                                        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-surface-hover">
-                                                            {prod.image
-                                                                ? <Image src={prod.image} alt={prod.title} fill sizes="40px" className="object-cover" />
-                                                                : <Film className="h-5 w-5 text-muted m-auto mt-2.5" />
-                                                            }
-                                                        </span>
-                                                        <span className="min-w-0">
-                                                            <span className="block truncate text-sm font-black text-foreground transition-colors group-hover:text-accent">{prod.title}</span>
-                                                            <span className="font-mono text-[10px] uppercase tracking-widest text-muted">Produção</span>
-                                                        </span>
-                                                    </Link>
-                                                ))}
-                                                {(entities?.foods ?? []).map(food => {
-                                                    const catEmoji = food.category ? (FOOD_CATEGORY_EMOJI[food.category] ?? '🍽️') : '🍽️'
-                                                    const catLabel = food.category ? (FOOD_CATEGORY_LABELS[food.category] ?? 'Culinária') : 'Culinária'
-                                                    return (
-                                                        <Link key={food.id} href={`/comidas/${food.slug}`}
-                                                            className="group flex items-center gap-3 rounded-md border border-border bg-surface p-3 transition-colors hover:border-accent/40">
-                                                            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-surface-hover flex items-center justify-center">
-                                                                {food.image
-                                                                    ? <Image src={food.image} alt={food.title} fill sizes="40px" className="object-cover" />
-                                                                    : <span className="text-[18px]">{catEmoji}</span>
-                                                                }
-                                                            </span>
-                                                            <span className="min-w-0">
-                                                                <span className="block truncate text-sm font-black text-foreground transition-colors group-hover:text-accent">{food.title}</span>
-                                                                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
-                                                                    {catLabel}{food.spicy_level ? ` · ${'🌶'.repeat(Math.min(food.spicy_level, 3))}` : ''}
-                                                                </span>
-                                                            </span>
-                                                        </Link>
-                                                    )
-                                                })}
-                                                {(entities?.companies ?? []).map(company => {
-                                                    const indEmoji = company.industry ? (COMPANY_INDUSTRY_EMOJI[company.industry] ?? '🏢') : '🏢'
-                                                    const indLabel = company.industry ? (COMPANY_INDUSTRY_LABELS[company.industry] ?? 'Empresa') : 'Empresa'
-                                                    return (
-                                                        <Link key={company.id} href={`/empresas/${company.slug}`}
-                                                            className="group flex items-center gap-3 rounded-md border border-border bg-surface p-3 transition-colors hover:border-accent/40">
-                                                            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-surface-hover flex items-center justify-center">
-                                                                {company.image
-                                                                    ? <Image src={company.image} alt={company.title} fill sizes="40px" className="object-contain p-1" />
-                                                                    : <span className="text-[18px]">{indEmoji}</span>
-                                                                }
-                                                            </span>
-                                                            <span className="min-w-0">
-                                                                <span className="block truncate text-sm font-black text-foreground transition-colors group-hover:text-accent">{company.title}</span>
-                                                                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
-                                                                    {company.is_chaebol ? 'Chaebol · ' : ''}{indLabel}
-                                                                </span>
-                                                            </span>
-                                                        </Link>
-                                                    )
-                                                })}
-                                            </div>
-                                        </div>
-                                    )
-                                })()}
+                                <ExploreTambem entities={post.related_entities} />
 
                                 {/* CTA compartilhamento */}
-                                <div className="mt-4 rounded-md border border-border bg-surface p-5">
-                                    <p className="font-bold text-foreground mb-1">Gostou? Compartilhe com outros fãs.</p>
-                                    <p className="text-[12px] text-muted mb-4">Cada compartilhamento ajuda a comunidade a descobrir mais conteúdo sobre cultura coreana.</p>
-                                    <EntityActionBar>
-                                        <CompartilharBotao url={postUrl} title={title} menuSide="up" />
-                                        <span className="text-border/50 text-[11px] hidden sm:inline">·</span>
-                                        <ContentStateButton objectId={post.id} objectType="post" state="saved" label="Salvar leitura" activeLabel="Salvo" />
-                                        <ContentStateButton objectId={post.id} objectType="post" state="read" label="Marcar como lido" activeLabel="Lido" />
-                                    </EntityActionBar>
-                                </div>
+                                <CompartilharArtigo postId={post.id} postUrl={postUrl} title={title} />
                             </BlogMobileReadMore>
                         </article>
 
@@ -572,55 +462,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                             <BlogContinuar atual={post} candidatos={moreRelatedPosts} verMaisHref={cat ? `/blog?category=${cat.slug}` : '/blog'} />
                         )}
                         {moreRelatedPosts.length > 0 && !fechamentoNovo && (
-                            <div data-bloco="artigo-leia-tambem" className="mt-10 border-t border-border pt-8 pb-8">
-                                <div className="mb-5 flex items-end justify-between gap-4 px-4 sm:px-6 lg:px-8">
-                                    <div className="min-w-0">
-                                        <p className="mb-1 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent">Continue lendo</p>
-                                        <h2 className="min-w-0 wrap-anywhere font-serif text-[clamp(1.6rem,3vw,2.15rem)] font-semibold leading-none tracking-[-0.035em] text-foreground">Leia também<BrandDot /></h2>
-                                    </div>
-                                    <Link href={cat ? `/blog?category=${cat.slug}` : '/blog'} className="shrink-0 whitespace-nowrap font-mono text-[10px] font-black uppercase tracking-[0.12em] text-accent transition-colors hover:text-accent-strong">Ver mais →</Link>
-                                </div>
-                                <div className="grid grid-cols-1 border-t border-border px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
-                                    {moreRelatedPosts.map((rp, index) => {
-                                        const rpImg = getWPImage(rp._embedded, rp.featured_image_url)
-                                        const rpTitle = stripHtml(rp.title.rendered)
-                                        const rpExcerpt = stripHtml(rp.excerpt?.rendered ?? '').slice(0, 100)
-                                        const rpCats = getWPTerms(rp._embedded, 'category')
-                                        const rpCat = rpCats[0]
-                                        return (
-                                            <Link key={rp.id} href={`/blog/${rp.slug}`}
-                                                className="group grid min-w-0 grid-cols-[136px_minmax(0,1fr)] gap-4 border-b border-border py-4 sm:grid-cols-[176px_minmax(0,1fr)] lg:grid-cols-1 lg:px-5 lg:py-5 lg:first:pl-0 lg:last:pr-0 lg:not-last:border-r">
-                                                <div className="relative aspect-video w-full self-start overflow-hidden bg-surface">
-                                                    {rpImg ? (
-                                                        <Image src={rpImg.src} alt={rpImg.alt || rpTitle} fill
-                                                            className="object-cover"
-                                                            sizes="(max-width: 640px) 136px, (max-width: 1024px) 176px, 28vw" />
-                                                    ) : (
-                                                        <div className="flex h-full w-full items-end border border-border bg-surface p-3" aria-hidden="true">
-                                                            <span className="font-serif text-3xl leading-none text-muted/50">{String(index + 1).padStart(2, '0')}</span>
-                                                        </div>
-                                                    )}
-                                                </div>
-                                                <div className="min-w-0 self-center lg:self-start">
-                                                    {rpCat && (
-                                                        <span className="mb-1.5 block font-mono text-[10px] font-black uppercase tracking-[0.14em] text-accent">
-                                                            {rpCat.name}
-                                                        </span>
-                                                    )}
-                                                    <span className="line-clamp-3 block text-[15px] font-bold leading-tight text-foreground transition-colors group-hover:text-accent sm:text-[16px]">
-                                                        {rpTitle}
-                                                    </span>
-                                                    {rpExcerpt && (
-                                                        <span className="mt-1.5 hidden text-[12px] leading-relaxed text-muted sm:line-clamp-2">
-                                                            {rpExcerpt}
-                                                        </span>
-                                                    )}
-                                                </div>
-                                            </Link>
-                                        )
-                                    })}
-                                </div>
-                            </div>
+                            <LeiaTambem posts={moreRelatedPosts} categoriaSlug={cat?.slug} />
                         )}
 
                         {/* Loja do fim abaixo do fechamento: quase nenhum clique em 28 dias (os cliques de produto
@@ -640,17 +482,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                         )}
 
                         {/* Author box */}
-                        <div id="blog-suggested-stop" className="mt-10 flex items-start gap-4 rounded-md border border-border bg-surface p-5">
-                            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-foreground text-[15px] font-black text-background">
-                                {assinatura.charAt(0)}
-                            </div>
-                            <div className="min-w-0">
-                                <p className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted mb-0.5">Escrito por</p>
-                                <p className="font-bold text-foreground text-[14px]">{assinatura}</p>
-                                {coluna && <p className="text-[12px] text-muted mt-0.5">Coluna: texto de opinião.</p>}
-                                <p className="text-[12px] text-muted mt-0.5">Publicado em {formatDateTime(post.date)}{wasUpdated ? ` · Atualizado em ${formatDateTime(post.modified)}` : ''}</p>
-                            </div>
-                        </div>
+                        <CaixaDoAutor assinatura={assinatura} coluna={coluna} date={post.date} modified={post.modified} wasUpdated={wasUpdated} />
 
                     </div>
 
