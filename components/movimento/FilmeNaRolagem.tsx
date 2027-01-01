@@ -1,10 +1,8 @@
 'use client'
 
-import { Anton } from 'next/font/google'
 import { useEffect, useRef, useState } from 'react'
+import { anton, CabecalhoDoCapitulo, NomeDoCapitulo, Carregando } from '@/components/movimento/filme/PecasDoFilme'
 import { ordemDeCarga, usaRecorte, type Capitulo, type Filme, type Trecho } from '@/lib/movimento/paginas'
-
-const anton = Anton({ weight: '400', subsets: ['latin'], display: 'swap' })
 
 const limitar = (v: number, a = 0, b = 1) => Math.min(b, Math.max(a, v))
 const suave = (v: number) => { const x = limitar(v); return x * x * (3 - 2 * x) }
@@ -246,31 +244,8 @@ export function FilmeNaRolagem({ pagina, trecho, cheio, capitulo }: { pagina: Fi
             <div className={emQuadro ? 'sticky top-[7svh] h-[86svh] overflow-hidden rounded-2xl bg-[#0b0908] shadow-xl' : 'sticky top-0 z-[60] h-svh overflow-hidden'}>
                 <canvas ref={tela} role="img" aria-label={`Ensaio em vídeo de ${pagina.nome}, controlado pela rolagem`} className="absolute inset-0 h-full w-full" />
                 {!capitulo && <div ref={barra} aria-hidden className="absolute left-0 top-0 h-[3px] w-full origin-left scale-x-0 bg-[#ffb27a]" />}
-                {capitulo && (
-                    <div className="absolute inset-x-0 top-0 bg-gradient-to-b from-black/60 to-transparent px-4 pb-10 pt-3">
-                        <div aria-hidden className="flex gap-1">
-                            {Array.from({ length: capitulo.total }, (_, k) => (
-                                <span key={k} className="block h-[3px] flex-1 overflow-hidden rounded-full bg-white/30">
-                                    {k < capitulo.numero - 1 && <span className="block h-full bg-white" />}
-                                    {k === capitulo.numero - 1 && <span ref={barra} className="block h-full w-full origin-left scale-x-0 bg-white" />}
-                                </span>
-                            ))}
-                        </div>
-                        <div className="mt-2.5 flex items-center justify-between gap-3">
-                            <p className="truncate text-[13px] font-bold [text-shadow:0_1px_8px_rgba(0,0,0,.6)]">{capitulo.numero} de {capitulo.total} · {capitulo.nome}</p>
-                            <a href={`#cap-${capitulo.numero}-fim`} className="shrink-0 rounded-full bg-black/45 px-3.5 py-1.5 text-[12px] font-bold text-white backdrop-blur">Pular vídeo ↓</a>
-                        </div>
-                    </div>
-                )}
-                {capitulo && (
-                    <div ref={nome} className="pointer-events-none absolute bottom-[9vh] left-[7vw] right-[7vw] [text-shadow:0_2px_24px_rgba(0,0,0,.75)]">
-                        <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ffd9a8]">{capitulo.obra}</p>
-                        <h2 className={`${anton.className} mt-2 text-[clamp(60px,18vw,128px)] uppercase leading-[0.95] text-white`}>
-                            {capitulo.nome.split(' ').map((parte, k) => <span key={k} className="block whitespace-nowrap">{parte} </span>)}
-                        </h2>
-                        <p className="mt-3 font-serif text-[clamp(19px,4.6vw,28px)] italic leading-snug">{capitulo.chamada}</p>
-                    </div>
-                )}
+                {capitulo && <CabecalhoDoCapitulo capitulo={capitulo} barra={barra} />}
+                {capitulo && <NomeDoCapitulo capitulo={capitulo} nome={nome} />}
                 {pagina.legendas.map((l, n) => (l.de >= de - 0.001 && l.de < ate &&
                     <div key={l.titulo} ref={el => { legendas.current[n] = el }}
                         className="pointer-events-none absolute bottom-[9vh] left-[7vw] right-[7vw] max-w-[520px] opacity-0 [text-shadow:0_2px_24px_rgba(0,0,0,.75)]">
@@ -280,14 +255,7 @@ export function FilmeNaRolagem({ pagina, trecho, cheio, capitulo }: { pagina: Fi
                     </div>
                 ))}
                 <p ref={dica} aria-hidden className="absolute bottom-[2.5vh] left-0 right-0 text-center text-[10px] tracking-[0.35em] opacity-80">ROLE ↓</p>
-                {!pronto && (
-                    <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3.5 bg-[#0b0908] text-[12px] tracking-[0.25em]">
-                        <span>CARREGANDO</span>
-                        <span aria-hidden className="block h-0.5 w-[180px] bg-white/15">
-                            <span className="block h-full bg-[#ffb27a]" style={{ width: `${carregado * 100}%` }} />
-                        </span>
-                    </div>
-                )}
+                {!pronto && <Carregando progresso={carregado} />}
             </div>
         </section>
     )
