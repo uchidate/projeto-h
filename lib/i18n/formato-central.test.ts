@@ -7,7 +7,8 @@ const PERMITIDOS = [
     'lib/i18n/', // config e format.ts são a fonte
     'components/i18n/AvisoSemTraducao.tsx', // hrefLang do original, que é sempre português
     'lib/tmdb/', // idioma pedido à API do TMDB
-    'components/ui/StoreCard.tsx', // preço em BRL
+    'components/ui/store-card/CartaoDeVitrine.tsx', // preço em BRL
+    'components/ui/store-card/CartaoPadrao.tsx', // preço em BRL
 ]
 
 describe('formatação por idioma', () => {
