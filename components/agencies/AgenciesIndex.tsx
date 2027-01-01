@@ -17,6 +17,7 @@ import { ADSENSE } from '@/lib/config/ads'
 import type { WPArtist, WPGroup } from '@/lib/wordpress/types'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { QuizWidget } from '@/components/ui/QuizWidget'
+import { EmptyState } from '@/components/ui/EmptyState'
 import { BIG4_SLUGS } from './lista/comum'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 import { AgencyCard } from './lista/AgencyCard'
@@ -242,16 +243,13 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
             {/* ── Content ─────────────────────────────────────── */}
             <div className="page-wrap space-y-10 py-4 sm:py-8">
                 {sorted.length === 0 ? (
-                    <div className="flex flex-col items-center py-20 text-center">
-                        <Building2 size={48} className="text-muted/20 mb-4" />
-                        <p className="text-[16px] font-bold mb-1">Nenhuma agência encontrada</p>
-                        <p className="text-[13px] text-muted">
-                            {search ? <>Não encontramos resultados para “{search}”.</> : 'Tente remover os filtros selecionados.'}
-                        </p>
-                        <Link href="/agencies" className="mt-5 rounded-md border border-border px-4 py-2 text-[12px] font-bold hover:border-foreground">
-                            Ver todas as agências
-                        </Link>
-                    </div>
+                    <EmptyState
+                        icon={<Building2 size={48} />}
+                        title="Nenhuma agência encontrada"
+                        description={search ? <>Não encontramos resultados para “{search}”.</> : 'Tente remover os filtros selecionados.'}
+                        actionHref="/agencies"
+                        actionLabel="Ver todas as agências"
+                    />
                 ) : (
                     <>
                         {big4.length > 0 && type !== 'mid' && (
