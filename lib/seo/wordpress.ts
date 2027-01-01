@@ -15,7 +15,8 @@ type WordPressMetadataInput = {
         publishedTime: string
         modifiedTime: string
     }
-    ogImageOverride?: string
+    /** URL do cartão gerado (1200x630) ou imagem com as medidas reais, como a capa limpa. */
+    ogImageOverride?: string | { url: string; width: number; height: number }
     /** hreflang (ver lib/i18n/alternates.ts); omitido quando há uma só versão. */
     languages?: Record<string, string>
     /** `og:locale`; o padrão do site vale quando ausente. */
@@ -47,7 +48,9 @@ export function buildWordPressMetadata({
     const resolvedImage = seoImage
         ? { url: seoImage.url, width: seoImage.width, height: seoImage.height }
         : ogImageOverride
-            ? { url: ogImageOverride, width: 1200, height: 630 }
+            ? typeof ogImageOverride === 'string'
+                ? { url: ogImageOverride, width: 1200, height: 630 }
+                : ogImageOverride
             : image
                 ? { url: image.src, alt: image.alt || resolvedTitle }
                 : undefined
