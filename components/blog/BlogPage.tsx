@@ -1,32 +1,27 @@
-import { AgendaSecao } from '@/components/agenda/AgendaSecao'
 import Link from '@/components/i18n/LocalizedLink'
-import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
-import { chipListagem } from '@/lib/ui/listagem'
+import { AgendaSecao } from '@/components/agenda/AgendaSecao'
 import { ContinueDeOndeParou } from '@/components/artists/lista/ContinueDeOndeParou'
 import { BookOpen, Sparkles, ArrowRight } from 'lucide-react'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
 import type { ArchiveHub } from '@/lib/guias'
-import { tituloDoBlog } from '@/lib/blog-titulo'
-import { SearchInput } from '@/components/ui/SearchInput'
 import { BlogPostCard } from '@/components/blog/BlogPostCard'
 import { BlogCompactCard } from '@/components/blog/BlogCompactCard'
 import { BlogSidebar } from '@/components/blog/BlogSidebar'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { BlogDestaque } from '@/components/blog/BlogDestaque'
-import { BlogHeroCompacto } from '@/components/blog/BlogHeroCompacto'
-import { BlogEmAlta } from '@/components/blog/BlogEmAlta'
-import { BlogGuiaCard } from '@/components/blog/BlogGuiaCard'
 import { BlogListaSidebarAd } from '@/components/blog/BlogListaSidebarAd'
 import { RastreioDeFiltros } from '@/components/analytics/RastreioDeFiltros'
 import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
 import type { StoreProduct } from '@/lib/wordpress/store'
-import { BlogMarcasFaixa } from '@/components/blog/BlogMarcasFaixa'
 import type { MarcaDaCategoria } from '@/lib/blog/categoriaLoja'
-import { formatNumber } from '@/lib/i18n/format'
 import { getTranslations } from 'next-intl/server'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
+import { TopoDoBlog } from '@/components/blog/lista/TopoDoBlog'
+import { HeroDoBlog } from '@/components/blog/lista/HeroDoBlog'
+import { AbasDoBlog } from '@/components/blog/lista/AbasDoBlog'
+import { DescobertaDoBlog } from '@/components/blog/lista/DescobertaDoBlog'
+import { PaginacaoDoBlog } from '@/components/blog/lista/PaginacaoDoBlog'
 
 type Props = {
     posts: WPPost[]
@@ -117,118 +112,21 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
     const visibleIds = new Set(posts.map(p => p.id))
     const sidebarPosts = (sidebarPostsProp ?? posts).filter(p => !visibleIds.has(p.id)).slice(0, 5)
 
-    // Paginação com números: janela de 5 páginas centrada na atual
-    function pageNumbers(): (number | '…')[] {
-        if (totalPages <= 7) return Array.from({ length: totalPages }, (_, i) => i + 1)
-        const pages: (number | '…')[] = [1]
-        const start = Math.max(2, currentPage - 2)
-        const end = Math.min(totalPages - 1, currentPage + 2)
-        if (start > 2) pages.push('…')
-        for (let i = start; i <= end; i++) pages.push(i)
-        if (end < totalPages - 1) pages.push('…')
-        pages.push(totalPages)
-        return pages
-    }
 
-    /* Descoberta (guias que seguem lidos, guias por gênero, loja): entra depois do primeiro bloco de notícias.
-       Antes vinha acima da lista e, no celular, a primeira notícia da grade só aparecia depois de umas quatro telas. */
-    const descoberta = (
-        <div className="mb-10">
-                {/* Conteúdo-chave: guias que continuam sendo lidos meses depois; quem chega sem saber por onde começar entra por aqui. */}
-                {showHero && perenes.length >= 3 && (
-                    <section data-bloco="blog-comece-por-aqui" className="mt-10 border-t border-border pt-6">
-                        <div className="mb-4">
-                            <h2 className="font-serif text-[26px] font-semibold leading-tight sm:text-[32px]">{t('startHereTitle')}</h2>
-                            <p className="mt-1 text-[14px] text-muted">{t('startHereText')}</p>
-                        </div>
-                        {/* No celular os 4 cards empilhados passavam de 1.900 px de rolagem; viram uma faixa deslizável. */}
-                        <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 items-start gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:items-stretch sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
-                            {perenes.slice(0, 4).map(p => (
-                                <div key={p.id} className="flex w-[78%] shrink-0 snap-start flex-col sm:w-auto [&>a]:flex-1">
-                                    <BlogGuiaCard post={p} categoryMap={categoryMap} locale={locale} />
-                                </div>
-                            ))}
-                        </div>
-                    </section>
-                )}
-
-                {/* Guias saíram da navbar e reaparecem aqui, ao lado da intenção
-                    que já os procurava. Só na primeira página sem filtro: numa
-                    busca por artigo específico esta faixa seria ruído. */}
-                {!isFiltered && !order && !tipo && currentPage === 1 && guias.length > 0 && (
-                    <section className="mt-10 border-t border-border pt-5">
-                        <div className="mb-3 flex items-baseline gap-3">
-                            <h2 className="font-mono text-[10px] font-black uppercase tracking-[0.15em] text-foreground/60">
-                                {t('guides')}
-                            </h2>
-                            <Link href="/guias" className="-my-2.5 ml-auto py-2.5 font-mono text-[11px] text-muted transition-colors hover:text-accent">
-                                {t('allGuides')}
-                            </Link>
-                        </div>
-                        <div data-bloco="blog-guias" className="grid grid-cols-2 gap-x-6 sm:grid-cols-3">
-                            {guias.map(hub => (
-                                <Link key={hub.slug} href={`/guias/${hub.slug}`}
-                                    className="group border-t border-border py-3 transition-colors hover:border-accent">
-                                    <span className="text-[14px] font-bold leading-tight text-foreground transition-colors group-hover:text-accent">
-                                        {hub.shortTitle}
-                                    </span>
-                                </Link>
-                            ))}
-                        </div>
-                    </section>
-                )}
-
-                {emPt && showHero && shopProducts.length > 0 && (
-                    <div className="mt-10">
-                        <ShopRelatedSection title="Para sua coleção" products={shopProducts} verTudoLabel="Ver toda a loja" contexto="listagem:blog" />
-                    </div>
-                )}
-        </div>
-    )
     const temDescoberta = showHero && (perenes.length >= 3 || guias.length > 0 || (emPt && shopProducts.length > 0))
 
     return (
         <div className="bg-background">
             {/* Chaves iguais ao SearchParams de `BlogPage`. */}
             <RastreioDeFiltros listagem="blog" filtros={['category', 'tag', 'page', 'search', 'order', 'tipo']} />
-            {/* H1 só para leitor de tela e robô: o cabeçalho visual da página é o
-                breadcrumb, e um título grande aqui mexeria no layout. */}
-            <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
-                    <h1 className="whitespace-nowrap max-sm:sr-only font-[family-name:var(--font-playfair)] text-[26px] font-bold leading-none sm:text-[44px]">
-                        {currentCategoryLabel ?? t('articles')}
-                        <span className="sr-only"> {tituloDoBlog({ categoria: currentCategoryLabel, tag: currentTag, busca: currentSearch }, t)}</span>
-                        <span className="text-accent">.</span>
-                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{formatNumber(total, undefined, locale)}</span>
-                    </h1>
-                    <BuscaRecolhivel rotulo={t('searchPlaceholder')} aberta={Boolean(currentSearch)} className="min-w-[150px] flex-1 lg:contents">
-                        <SearchInput placeholder={t('searchPlaceholder')} param="search" current={currentSearch} className="!h-11 sm:!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[520px] lg:flex-1" />
-                    </BuscaRecolhivel>
-                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-[13px] lg:ml-auto lg:overflow-visible" role="group" aria-label={t('categoriesAria')}>
-                        <Link href={tipo === 'guias' ? '/blog?tipo=guias' : '/blog'} className={chipListagem(!currentCategory)}>{t('all')}</Link>
-                        {categoriasChip.map(c => (
-                            <Link key={c.id} href={`/blog?category=${c.slug}`} className={chipListagem(currentCategory === c.slug)}>{c.name}</Link>
-                        ))}
-                    </div>
-                </div>
-                {emPt && categoriaLoja && categoriaLoja.marcas.length >= 4 && (
-                    <BlogMarcasFaixa marcas={categoriaLoja.marcas} rotulo={categoriaLoja.rotulo} todasHref={`/empresas?industry=${categoriaLoja.industria}`} />
-                )}
-            </section>
+            <TopoDoBlog currentCategory={currentCategory} currentCategoryLabel={currentCategoryLabel} currentTag={currentTag}
+                currentSearch={currentSearch} total={total} tipo={tipo} categoriasChip={categoriasChip} emPt={emPt}
+                categoriaLoja={categoriaLoja} locale={locale} t={t} />
 
             <div className="page-wrap pt-3 pb-16 sm:pt-6">
 
                 {showHero && (
-                    <div className={`grid items-start gap-6 lg:gap-8 ${emAlta.length + ultimas.length > 0 ? 'md:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]' : ''}`}>
-                        {destaques.length > 1
-                            ? <BlogDestaque candidatos={destaques.map((p, i) => ({
-                                slug: p.slug,
-                                categoria: categoryMap[p.categories?.[0]]?.slug ?? null,
-                                node: <BlogHeroCompacto post={p} categoryMap={categoryMap} priority={i === 0} locale={locale} textos={{ cover: t('cover'), featured: t('featured') }} />,
-                            }))} />
-                            : <BlogHeroCompacto post={hero} categoryMap={categoryMap} priority locale={locale} textos={{ cover: t('cover'), featured: t('featured') }} />}
-                        <BlogEmAlta posts={emAlta} ultimas={ultimas} locale={locale} textos={{ latest: t('latest'), trending: t('trending'), both: t('latestAndTrending'), tempo: { now: t('now'), minutesAgo: t('minutesAgo'), hoursAgo: t('hoursAgo'), yesterday: t('yesterday') } }} />
-                    </div>
+                    <HeroDoBlog hero={hero} destaques={destaques} emAlta={emAlta} ultimas={ultimas} categoryMap={categoryMap} locale={locale} t={t} />
                 )}
                 {showHero && ADSENSE.slots.leaderboard && (
                     <div className="mt-6"><AdSlotInline slot={ADSENSE.slots.leaderboard} layout="topo" analyticsPlacement="blog_leaderboard" /></div>
@@ -252,16 +150,7 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                     <div className="mt-10 grid items-stretch gap-10 lg:grid-cols-[minmax(0,1fr)_300px] xl:gap-14">
                         <div className="min-w-0">
                             {!isFiltered && (
-                                <div className="mb-4 flex gap-6 overflow-x-auto border-b border-border" role="group" aria-label={t('listTypeAria')}>
-                                    {[
-                                        { rotulo: t('tabNews'), href: '/blog', ativa: !order && !tipo },
-                                        { rotulo: t('tabBuyingGuides'), href: '/blog?tipo=guias', ativa: tipo === 'guias' },
-                                        // Ordem por leitura usa o campo `views`, que só o original em português acumula.
-                                        ...(emPt ? [{ rotulo: t('tabMostRead'), href: '/blog?order=lidos', ativa: order === 'lidos' }] : []),
-                                    ].map(a => (
-                                        <Link key={a.href} href={a.href} aria-current={a.ativa ? 'page' : undefined} className={`flex h-11 shrink-0 items-center border-b-2 text-[14px] font-semibold transition-colors ${a.ativa ? 'border-accent text-accent' : 'border-transparent text-foreground-subtle hover:text-foreground'}`}>{a.rotulo}</Link>
-                                    ))}
-                                </div>
+                                <AbasDoBlog order={order} tipo={tipo} emPt={emPt} t={t} />
                             )}
                             <div className="flex items-center gap-3 mb-5">
                                 <Sparkles size={12} className="text-accent shrink-0" />
@@ -280,7 +169,10 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                                 </div>
                             )}
 
-                            {temDescoberta && descoberta}
+                            {temDescoberta && (
+                                <DescobertaDoBlog showHero={showHero} isFiltered={isFiltered} order={order} tipo={tipo} currentPage={currentPage}
+                                    perenes={perenes} guias={guias} emPt={emPt} shopProducts={shopProducts} categoryMap={categoryMap} locale={locale} t={t} />
+                            )}
 
                             {emPt && categoriaLoja && categoriaLoja.produtos.length >= 4 && primaryPosts.length > 0 && (
                                 <div className="my-8">
@@ -321,31 +213,7 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                             )}
 
                             {totalPages > 1 && (
-                                <nav className="mt-10 flex flex-wrap items-center justify-center gap-1.5" aria-label={t('paginationAria')}>
-                                    {currentPage > 1 && (
-                                        <Link href={buildHref({ page: String(currentPage - 1) })} scroll
-                                            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-border px-3 text-[12px] font-semibold text-muted transition-all hover:border-foreground hover:text-foreground sm:min-h-9 sm:min-w-9">
-                                            ←
-                                        </Link>
-                                    )}
-                                    {pageNumbers().map((p, i) =>
-                                        p === '…'
-                                            ? <span key={`ellipsis-${i}`} className="px-1 text-[12px] text-muted/40">…</span>
-                                            : <Link key={p} href={buildHref({ page: String(p) })} scroll
-                                                aria-current={p === currentPage ? 'page' : undefined} className={`inline-flex min-h-11 min-w-11 items-center justify-center px-3 text-center text-[12px] font-semibold transition-all sm:min-h-9 sm:min-w-9 ${p === currentPage ? 'bg-foreground text-background' : 'border border-border text-muted hover:border-foreground hover:text-foreground'}`}>
-                                                {p}
-                                            </Link>
-                                    )}
-                                    {currentPage < totalPages && (
-                                        <Link href={buildHref({ page: String(currentPage + 1) })} scroll
-                                            className="inline-flex min-h-11 min-w-11 items-center justify-center border border-border px-3 text-[12px] font-semibold text-muted transition-all hover:border-foreground hover:text-foreground sm:min-h-9 sm:min-w-9">
-                                            →
-                                        </Link>
-                                    )}
-                                    <span className="w-full text-center font-mono text-[10px] text-muted/50 mt-1">
-                                        {t('summary', { total: formatNumber(total, undefined, locale), page: currentPage, pages: totalPages })}
-                                    </span>
-                                </nav>
+                                <PaginacaoDoBlog currentPage={currentPage} totalPages={totalPages} total={total} buildHref={buildHref} locale={locale} t={t} />
                             )}
                         </div>
 
