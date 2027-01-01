@@ -5,7 +5,8 @@ import { nameToGradient } from '@/lib/ui/gradienteDoNome'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPArtist } from '@/lib/wordpress/types'
 import { getWPImage, stripHtml } from '@/lib/utils'
-import { GanchoArtista, destaqueDe } from '@/components/artists/lista/GanchoArtista'
+import { GanchoArtista } from '@/components/artists/lista/GanchoArtista'
+import { destaqueDe } from '@/lib/artists/cartao'
 import { estaEmAlta } from '@/lib/constants/em-alta'
 
 const EM_ALTA_ROTULO = { pt: 'em alta', en: 'trending', es: 'en tendencia', ja: '話題' } as const

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { ganchoProducao } from './ProductionCard'
+import { ganchoProducao } from '@/lib/productions/cartao'
 
 describe('ganchoProducao', () => {
     it('usa os dois primeiros nomes e a rede', () => {

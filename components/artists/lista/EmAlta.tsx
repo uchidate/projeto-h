@@ -2,7 +2,7 @@ import { marcaSecao } from '@/lib/ui/listagem'
 import { useTranslations } from 'next-intl'
 import type { WPArtist } from '@/lib/wordpress/types'
 import { ArtistCard } from '@/components/artists/ArtistCard'
-import { grupoDe } from '@/components/artists/lista/GanchoArtista'
+import { grupoDe } from '@/lib/artists/cartao'
 
 const SERIF = 'font-[family-name:var(--font-playfair)]'
 
