@@ -1,6 +1,7 @@
 import { useLocale } from 'next-intl'
 import { labelsFor } from '@/lib/i18n/labels'
 import Image from 'next/image'
+import { nameToGradient } from '@/lib/ui/gradienteDoNome'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPArtist } from '@/lib/wordpress/types'
 import { getWPImage, stripHtml } from '@/lib/utils'
@@ -20,13 +21,6 @@ interface Props {
     showTrendingBadge?: boolean
     /** Nome do grupo do artista (variante diretório): vira a linha "Do grupo X". */
     grupoNome?: string
-}
-
-function nameToGradient(name: string): string {
-    let h = 0
-    for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h)
-    const hue = Math.abs(h) % 360
-    return `linear-gradient(135deg, hsl(${hue},60%,18%) 0%, hsl(${(hue + 40) % 360},50%,12%) 100%)`
 }
 
 export function ArtistCard({ artist, priority, sizes = '(max-width: 640px) 33vw, 20vw', aspectRatio = 'aspect-3/4', showRole = true, variant = 'default', showTrendingBadge = true, grupoNome }: Props) {
