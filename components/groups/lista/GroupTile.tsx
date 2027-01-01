@@ -10,6 +10,7 @@ import { estaEmAlta } from '@/lib/constants/em-alta'
 import { SeloEmAlta } from '@/components/ui/SeloEmAlta'
 import { getGeneration, type Generation } from '@/lib/constants/generations'
 import { SERIF } from './comum'
+import { CartaoEmLinha, type TemaEmLinha } from './CartaoEmLinha'
 
 /** Textos do cartão. `geracao` e `integrantes` são opcionais: quem os passa ganha
  *  o chip de geração e a contagem escrita de integrantes (usados na /trending, que precisa dessas pistas). */
@@ -26,7 +27,8 @@ export interface TextosDoCartao {
 }
 
 /** Card de diretório: foto quadrada, nome e uma linha de meta (tipo · ano). */
-export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaVisivel = false, cor }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: TextosDoCartao; emAltaVisivel?: boolean; cor?: string | null }) {
+export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaVisivel = false, cor, emLinha }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: TextosDoCartao; emAltaVisivel?: boolean; cor?: string | null; emLinha?: TemaEmLinha }) {
+    if (emLinha) return <CartaoEmLinha group={group} tema={emLinha} />
     const image = getWPImage(group._embedded, group.featured_image_url)
     const name = stripHtml(group.title.rendered)
     const acf = group.acf ?? {}
