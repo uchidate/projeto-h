@@ -1,4 +1,5 @@
 'use client'
+import { pilulaFiltro } from '@/lib/ui/listagem'
 
 import { useState, useSyncExternalStore, type ReactNode } from 'react'
 import { useTranslations } from 'next-intl'
@@ -23,7 +24,6 @@ interface Props {
 type Filtro = 'tudo' | 'naoOuvi' | 'favoritas' | 'albuns'
 
 const ANOS_INICIAIS = 4
-const PILULA = 'min-h-9 whitespace-nowrap rounded-full border px-3.5 text-[12.5px] font-bold transition-colors'
 const REDONDO = 'flex h-10 w-10 shrink-0 items-center justify-center rounded-full border font-black'
 const NOME_DO_TIPO = { ALBUM: 'album', EP: 'ep', SINGLE: 'single', COMPILATION: 'coletanea' } as const
 
@@ -171,7 +171,7 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
                 </div>
                 {(['tudo', 'naoOuvi', 'favoritas', temAlbum && 'albuns'].filter(Boolean) as Filtro[]).map(f => (
                     <button key={f} type="button" aria-pressed={filtro === f} onClick={() => setFiltro(f)}
-                        className={`${PILULA} ${filtro === f ? 'border-foreground bg-foreground text-[var(--color-bg)]' : 'border-border text-muted'}`}>{t(`filtro.${f}`)}</button>
+                        className={pilulaFiltro(filtro === f)}>{t(`filtro.${f}`)}</button>
                 ))}
             </div>
 

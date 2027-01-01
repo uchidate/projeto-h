@@ -8,3 +8,8 @@ export const chipCompacto = (ativo: boolean) =>
 
 /** Marcador de seção, como nos portais: o traço rosa antes do título, igual em todas as listagens. */
 export const marcaSecao = "flex items-center gap-2.5 before:h-[0.85em] before:w-1 before:shrink-0 before:rounded-full before:bg-accent before:content-['']"
+
+/** Pílula de filtro das abas da ficha do artista (Na tela, Em música): base comum e estado ativo/inativo. */
+export const PILULA_FILTRO = 'min-h-9 whitespace-nowrap rounded-full border px-3.5 text-[12.5px] font-bold transition-colors'
+export const pilulaFiltro = (ativo: boolean) =>
+    `${PILULA_FILTRO} ${ativo ? 'border-foreground bg-foreground text-[var(--color-bg)]' : 'border-border text-muted'}`
