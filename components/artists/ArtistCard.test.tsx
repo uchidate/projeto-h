@@ -8,8 +8,8 @@ const m = vi.hoisted(() => ({ locale: 'pt', destaqueDe: vi.fn(), estaEmAlta: vi.
 
 vi.mock('next-intl', () => ({ useLocale: () => m.locale }))
 vi.mock('@/lib/i18n/labels', () => ({ labelsFor: () => ({ role: (r: string) => `papel:${r}` }) }))
+vi.mock('@/lib/artists/cartao', () => ({ destaqueDe: m.destaqueDe }))
 vi.mock('@/components/artists/lista/GanchoArtista', () => ({
-    destaqueDe: m.destaqueDe,
     GanchoArtista: ({ grupoNome }: { grupoNome?: string }) => <span data-testid="gancho">{grupoNome}</span>,
 }))
 vi.mock('@/lib/constants/em-alta', () => ({ estaEmAlta: m.estaEmAlta }))

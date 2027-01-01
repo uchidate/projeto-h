@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { fandomValido } from './GroupsPage'
+import { fandomValido } from '@/lib/groups/cartao'
 
 describe('fandomValido', () => {
     it('aceita um nome de fandom', () => expect(fandomValido(' ATINY ')).toBe('ATINY'))

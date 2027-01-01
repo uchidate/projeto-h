@@ -4,7 +4,7 @@ import { ADSENSE } from '@/lib/config/ads'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
 import { ArtistCard } from '@/components/artists/ArtistCard'
-import { grupoDe } from './GanchoArtista'
+import { grupoDe } from '@/lib/artists/cartao'
 import type { T } from './comum'
 
 interface Props {

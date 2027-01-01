@@ -5,7 +5,7 @@ import { useLocale, useTranslations } from 'next-intl'
 import type { WPArtist } from '@/lib/wordpress/types'
 import { getWPImage, stripHtml } from '@/lib/utils'
 import { labelsFor } from '@/lib/i18n/labels'
-import { grupoDe, destaqueDe } from '@/components/artists/lista/GanchoArtista'
+import { grupoDe, destaqueDe } from '@/lib/artists/cartao'
 
 const SERIF = 'font-[family-name:var(--font-playfair)]'
 
