@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { BrandDot } from '@/components/ui/BrandDot'
 import Link from '@/components/i18n/LocalizedLink'
 import type { ReactNode } from 'react'
-import { Clock, Calendar, Eye, Tag, Film, User } from 'lucide-react'
+import { Clock, Calendar, Eye, Tag } from 'lucide-react'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizEmbedLoader } from '@/components/blog/QuizEmbedLoader'
 import type { QuizCategory } from '@/lib/wordpress/quiz'
@@ -40,8 +40,7 @@ import { BlogContinuar } from '@/components/blog/BlogContinuar'
 import { BlogTextShare } from '@/components/blog/BlogTextShare'
 import { BlogMobileReadMore } from '@/components/blog/BlogMobileReadMore'
 import { BlogDaysUntil } from '@/components/blog/BlogDaysUntil'
-import { FOOD_CATEGORY_LABELS, FOOD_CATEGORY_EMOJI } from '@/lib/wordpress/foods'
-import { COMPANY_INDUSTRY_LABELS, COMPANY_INDUSTRY_EMOJI } from '@/lib/wordpress/companies'
+import { ExploreTambem } from './ExploreTambem'
 import { buildArticleModel, POSICAO_LOJA_MEIO } from '@/lib/blog/articleModel'
 import { GutenbergArticleRenderer } from '@/components/blog/GutenbergArticleRenderer'
 import { toRgba } from '@/lib/agencies/presentation'
@@ -456,94 +455,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                                 )}
 
                                 {/* Entidades relacionadas / Explore também */}
-                                {(() => {
-                                    const entities = post.related_entities
-                                    const uniqueArtists = (entities?.artists ?? []).filter((a, i, arr) => arr.findIndex(x => x.id === a.id) === i)
-                                    const hasArtists = uniqueArtists.length > 0
-                                    const hasProductions = (entities?.productions?.length ?? 0) > 0
-                                    const hasFoods = (entities?.foods?.length ?? 0) > 0
-                                    const hasCompanies = (entities?.companies?.length ?? 0) > 0
-                                    if (!hasArtists && !hasProductions && !hasFoods && !hasCompanies) return null
-                                    return (
-                                        <div className="mt-8 border-t border-border pt-8">
-                                            <p className="mb-4 text-xs font-black uppercase tracking-widest text-muted">Explore também</p>
-                                            <div className="grid gap-3 sm:grid-cols-2">
-                                                {uniqueArtists.map(artist => (
-                                                    <Link key={artist.id} href={`/artists/${artist.slug}`}
-                                                        className="group flex items-center gap-3 rounded-md border border-border bg-surface p-3 transition-colors hover:border-accent/40">
-                                                        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-surface-hover">
-                                                            {artist.image
-                                                                ? <Image src={artist.image} alt={artist.name} fill sizes="40px" className="object-cover object-top" />
-                                                                : <User className="h-5 w-5 text-muted m-auto mt-2.5" />
-                                                            }
-                                                        </span>
-                                                        <span className="min-w-0">
-                                                            <span className="block truncate text-sm font-black text-foreground transition-colors group-hover:text-accent">{artist.name}</span>
-                                                            <span className="font-mono text-[10px] uppercase tracking-widest text-muted">Artista</span>
-                                                        </span>
-                                                    </Link>
-                                                ))}
-                                                {(entities?.productions ?? []).map(prod => (
-                                                    <Link key={prod.id} href={`/productions/${prod.slug}`}
-                                                        className="group flex items-center gap-3 rounded-md border border-border bg-surface p-3 transition-colors hover:border-accent/40">
-                                                        <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-surface-hover">
-                                                            {prod.image
-                                                                ? <Image src={prod.image} alt={prod.title} fill sizes="40px" className="object-cover" />
-                                                                : <Film className="h-5 w-5 text-muted m-auto mt-2.5" />
-                                                            }
-                                                        </span>
-                                                        <span className="min-w-0">
-                                                            <span className="block truncate text-sm font-black text-foreground transition-colors group-hover:text-accent">{prod.title}</span>
-                                                            <span className="font-mono text-[10px] uppercase tracking-widest text-muted">Produção</span>
-                                                        </span>
-                                                    </Link>
-                                                ))}
-                                                {(entities?.foods ?? []).map(food => {
-                                                    const catEmoji = food.category ? (FOOD_CATEGORY_EMOJI[food.category] ?? '🍽️') : '🍽️'
-                                                    const catLabel = food.category ? (FOOD_CATEGORY_LABELS[food.category] ?? 'Culinária') : 'Culinária'
-                                                    return (
-                                                        <Link key={food.id} href={`/comidas/${food.slug}`}
-                                                            className="group flex items-center gap-3 rounded-md border border-border bg-surface p-3 transition-colors hover:border-accent/40">
-                                                            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-surface-hover flex items-center justify-center">
-                                                                {food.image
-                                                                    ? <Image src={food.image} alt={food.title} fill sizes="40px" className="object-cover" />
-                                                                    : <span className="text-[18px]">{catEmoji}</span>
-                                                                }
-                                                            </span>
-                                                            <span className="min-w-0">
-                                                                <span className="block truncate text-sm font-black text-foreground transition-colors group-hover:text-accent">{food.title}</span>
-                                                                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
-                                                                    {catLabel}{food.spicy_level ? ` · ${'🌶'.repeat(Math.min(food.spicy_level, 3))}` : ''}
-                                                                </span>
-                                                            </span>
-                                                        </Link>
-                                                    )
-                                                })}
-                                                {(entities?.companies ?? []).map(company => {
-                                                    const indEmoji = company.industry ? (COMPANY_INDUSTRY_EMOJI[company.industry] ?? '🏢') : '🏢'
-                                                    const indLabel = company.industry ? (COMPANY_INDUSTRY_LABELS[company.industry] ?? 'Empresa') : 'Empresa'
-                                                    return (
-                                                        <Link key={company.id} href={`/empresas/${company.slug}`}
-                                                            className="group flex items-center gap-3 rounded-md border border-border bg-surface p-3 transition-colors hover:border-accent/40">
-                                                            <span className="relative h-10 w-10 shrink-0 overflow-hidden rounded-md bg-surface-hover flex items-center justify-center">
-                                                                {company.image
-                                                                    ? <Image src={company.image} alt={company.title} fill sizes="40px" className="object-contain p-1" />
-                                                                    : <span className="text-[18px]">{indEmoji}</span>
-                                                                }
-                                                            </span>
-                                                            <span className="min-w-0">
-                                                                <span className="block truncate text-sm font-black text-foreground transition-colors group-hover:text-accent">{company.title}</span>
-                                                                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
-                                                                    {company.is_chaebol ? 'Chaebol · ' : ''}{indLabel}
-                                                                </span>
-                                                            </span>
-                                                        </Link>
-                                                    )
-                                                })}
-                                            </div>
-                                        </div>
-                                    )
-                                })()}
+                                <ExploreTambem entities={post.related_entities} />
 
                                 {/* CTA compartilhamento */}
                                 <div className="mt-4 rounded-md border border-border bg-surface p-5">
