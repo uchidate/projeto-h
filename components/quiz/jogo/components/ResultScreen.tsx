@@ -1,12 +1,10 @@
 'use client'
 
-import { useMemo, useState } from 'react'
+import { useMemo } from 'react'
 import Link from '@/components/i18n/LocalizedLink'
 import { useLocale, useTranslations } from 'next-intl'
 import {
-    Share2, Flame, Zap, BookOpen, ChevronDown, ChevronUp,
-    ArrowRight, RotateCcw, Clock,
-    Target, BarChart3,
+    Share2, Flame, Zap, RotateCcw,
 } from 'lucide-react'
 import { SITE_NAME } from '@/lib/constants/site'
 import type { Locale } from '@/lib/i18n/config'
@@ -14,14 +12,17 @@ import { href as rotaHref } from '@/lib/i18n/routes'
 import type { QuizQuestion } from '@/lib/wordpress/quiz'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
-import { CATEGORY_META, CONTENT_LINKS, getResult, hrefDoLink, ehTema } from '../lib/config'
+import { getResult, ehTema } from '../lib/config'
 import { AvisoConsentimento } from '@/components/consent/AvisoConsentimento'
 import { generateShareCard } from './ShareCard'
-import { QuestionText } from './QuestionText'
 import { Confetti } from './Confetti'
 import { AccuracyBar } from './AccuracyBar'
-import { TimeChart } from './TimeChart'
-import { ScoreTimeline } from './ScoreTimeline'
+import { SOMBRA } from './resultado/comum'
+import { PainelDeCategorias } from './resultado/PainelDeCategorias'
+import { GraficosDeTempo } from './resultado/GraficosDeTempo'
+import { RevisarErros } from './resultado/RevisarErros'
+import { CategoriaMaisForte } from './resultado/CategoriaMaisForte'
+import { EstudeCategoria } from './resultado/EstudeCategoria'
 
 // ─── Result Screen ────────────────────────────────────────────────────────────
 
@@ -36,7 +37,6 @@ export function ResultScreen({ questions, answers, points, timeHistory, maxTime,
 }) {
     const t = useTranslations('client.quiz')
     const locale = useLocale() as Locale
-    const [showReview, setShowReview] = useState(false)
     const nomeCat = (c: string | undefined) => (ehTema(c) ? t(`categorias.${c}`) : (c ?? ''))
 
     const score  = answers.filter((a, i) => a === questions[i]?.correct).length
@@ -135,10 +135,10 @@ export function ResultScreen({ questions, answers, points, timeHistory, maxTime,
         navigator.clipboard?.writeText(`${shareText} ${url}`)
     }
 
-    const SOMBRA = 'shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]'
     const radius = 54
     const circ   = 2 * Math.PI * radius
     const dash   = circ * pct
+
 
     return (
         <>
@@ -194,129 +194,15 @@ export function ResultScreen({ questions, answers, points, timeHistory, maxTime,
                         </div>
                     </div>
 
-                    <div className={`border-[3px] border-[#15102b] bg-surface p-6 dark:border-white/30 ${SOMBRA}`}>
-                        <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted mb-4 flex items-center gap-1.5">
-                            <BarChart3 className="w-3.5 h-3.5" />{t('res.porCategoria')}
-                        </p>
-                        <div className="space-y-4">
-                            {Object.entries(scoreByCategory).map(([cat, { correct, total }]) => {
-                                const meta = CATEGORY_META[cat]
-                                if (!meta) return null
-                                const pctCat = correct / total
-                                return (
-                                    <div key={cat}>
-                                        <div className="flex items-center justify-between mb-1.5">
-                                            <div className="flex items-center gap-2">
-                                                <meta.Icon className={`w-3.5 h-3.5 ${meta.color}`} />
-                                                <span className={`text-xs font-bold ${meta.color}`}>{nomeCat(cat)}</span>
-                                            </div>
-                                            <span className="text-xs font-bold tabular-nums">{correct}/{total}</span>
-                                        </div>
-                                        <div className="h-1.5 bg-border">
-                                            <div className="h-full transition-all duration-700" style={{ width: `${pctCat * 100}%`, background: result.color }} />
-                                        </div>
-                                    </div>
-                                )
-                            })}
-                        </div>
-                        {relatedContent.length > 0 && (
-                            <div className="mt-5 pt-4 border-t border-border">
-                                <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted mb-3 flex items-center gap-1.5">
-                                    <BookOpen className="w-3.5 h-3.5" />{t('res.saibaErrou')}
-                                </p>
-                                <div className="space-y-2">
-                                    {relatedContent.map((item, i) => {
-                                        const meta = CATEGORY_META[item.category ?? '']
-                                        return (
-                                            <Link key={i} href={item.href}
-                                                className="flex items-center gap-3 border border-border bg-background hover:border-accent/50 hover:bg-accent/5 transition-colors p-2.5 group">
-                                                {meta && (
-                                                    <div className="w-8 h-8 shrink-0 flex items-center justify-center border border-border bg-surface">
-                                                        <meta.Icon className={`w-4 h-4 ${meta.color}`} />
-                                                    </div>
-                                                )}
-                                                <span className="text-[12px] font-semibold text-foreground group-hover:text-accent transition-colors line-clamp-2 leading-snug flex-1">
-                                                    {item.label}
-                                                </span>
-                                                <ArrowRight className="w-3.5 h-3.5 shrink-0 text-muted group-hover:text-accent transition-colors" />
-                                            </Link>
-                                        )
-                                    })}
-                                </div>
-                            </div>
-                        )}
-                    </div>
+                    <PainelDeCategorias scoreByCategory={scoreByCategory} relatedContent={relatedContent} color={result.color} nomeCat={nomeCat} t={t} />
                 </div>
 
                 {/* Timeline + tempo */}
-                <div className="grid sm:grid-cols-2 gap-4 mb-4">
-                    <div className="border border-border bg-surface p-4">
-                        <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted mb-3">{t('res.mapa')}</p>
-                        <ScoreTimeline answers={answers} questions={questions} />
-                        <p className="text-[10px] text-muted mt-2">{t('res.mapaLegenda')}</p>
-                    </div>
-                    <div className="border border-border bg-surface p-4">
-                        <div className="flex items-center justify-between mb-3">
-                            <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted flex items-center gap-1.5">
-                                <Clock className="w-3.5 h-3.5" />{t('res.tempoPorPergunta')}
-                            </p>
-                            <div className="flex items-center gap-3 text-[10px] text-muted">
-                                <span>{t('res.media')} <span className="font-black text-foreground">{avgTime}s</span></span>
-                                <span>{t('res.rapidas')} <span className="font-black text-green-400">{fastAnswers}</span></span>
-                            </div>
-                        </div>
-                        <TimeChart times={timeHistory} maxTime={maxTime} />
-                        <div className="flex items-center gap-3 mt-2 text-[10px] text-muted">
-                            <span className="flex items-center gap-1"><span className="w-2 h-2 bg-green-400 inline-block" />{t('res.rapido')}</span>
-                            <span className="flex items-center gap-1"><span className="w-2 h-2 bg-amber-400 inline-block" />{t('res.medio')}</span>
-                            <span className="flex items-center gap-1"><span className="w-2 h-2 bg-red-400 inline-block" />{t('res.lento')}</span>
-                        </div>
-                    </div>
-                </div>
+                <GraficosDeTempo answers={answers} questions={questions} timeHistory={timeHistory} maxTime={maxTime} avgTime={avgTime} fastAnswers={fastAnswers} t={t} />
 
                 {/* Revisar erros */}
                 {wrongAnswers.length > 0 && (
-                    <div className="border border-border mb-4 overflow-hidden">
-                        <button type="button" onClick={() => setShowReview(v => !v)}
-                            className="w-full flex items-center justify-between px-4 py-3.5 bg-surface hover:bg-surface/80 transition-colors text-left">
-                            <div className="flex items-center gap-2">
-                                <Target className="w-4 h-4 text-red-400" />
-                                <span className="text-[13px] font-black">{t('res.revisar')}</span>
-                                <span className="font-mono text-[11px] text-red-400">{t('res.erradas', { n: wrongAnswers.length })}</span>
-                            </div>
-                            {showReview ? <ChevronUp className="w-4 h-4 text-muted" /> : <ChevronDown className="w-4 h-4 text-muted" />}
-                        </button>
-                        {showReview && (
-                            <div className="divide-y divide-border">
-                                {questions.map((q, i) => {
-                                    if (answers[i] === q.correct) return null
-                                    const meta = CATEGORY_META[q.category]
-                                    return (
-                                        <div key={q.id} className="px-4 py-4">
-                                            <div className="flex items-center gap-2 mb-2">
-                                                {meta && <meta.Icon className={`w-3 h-3 ${meta.color}`} />}
-                                                <span className="text-[10px] font-mono text-muted">Q{i+1}</span>
-                                            </div>
-                                            <p className="text-[14px] font-semibold mb-3"><QuestionText text={q.question} /></p>
-                                            <div className="grid gap-1.5 mb-3">
-                                                {q.options.map((opt, j) => (
-                                                    <div key={j} className={`px-3 py-2 text-[13px] border ${j === q.correct ? 'border-green-500/50 bg-green-500/10 text-green-400' : j === answers[i] ? 'border-red-500/50 bg-red-500/10 text-red-400' : 'border-border text-muted opacity-50'}`}>
-                                                        <span className="font-black mr-2">{String.fromCharCode(65 + j)}.</span>{opt}
-                                                    </div>
-                                                ))}
-                                            </div>
-                                            <p className="text-[12px] text-foreground-subtle border-l-2 border-green-500 pl-3"><QuestionText text={q.explanation} /></p>
-                                            {q.relatedHref && (
-                                                <Link href={q.relatedHref} className="mt-2 inline-flex items-center gap-1 text-[12px] text-accent hover:underline">
-                                                    <BookOpen className="w-3 h-3" />{q.relatedLabel ?? t('partida.saibaMais')}
-                                                </Link>
-                                            )}
-                                        </div>
-                                    )
-                                })}
-                            </div>
-                        )}
-                    </div>
+                    <RevisarErros questions={questions} answers={answers} wrongCount={wrongAnswers.length} t={t} />
                 )}
 
                 {ADSENSE.slots.inline && (
@@ -344,44 +230,12 @@ export function ResultScreen({ questions, answers, points, timeHistory, maxTime,
 
                 {/* Categoria mais forte */}
                 {strongestCat && (
-                    <div className="border-t border-border pt-8 mb-6">
-                        <div className="flex items-center justify-between mb-1">
-                            <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted">
-                                {t('res.mandaEm')}{' '}
-                                <span className={CATEGORY_META[strongestCat]?.color}>{nomeCat(strongestCat)}</span>
-                            </p>
-                            <span className="font-mono text-[10px] text-green-400 font-black">
-                                {t('res.certas', { c: scoreByCategory[strongestCat]?.correct ?? 0, t: scoreByCategory[strongestCat]?.total ?? 0 })}
-                            </span>
-                        </div>
-                        <p className="text-[12px] text-muted mb-4">{t('res.vaiFundo')}</p>
-                        <Link href={strongExploreHref}
-                            className="flex items-center gap-3 border border-green-500/30 bg-green-500/5 px-4 py-3 hover:border-green-500/60 transition-colors group">
-                            {(() => { const meta = CATEGORY_META[strongestCat]; return meta ? <meta.Icon className={`w-4 h-4 ${meta.color} shrink-0`} /> : null })()}
-                            <span className="text-[13px] font-black text-foreground group-hover:text-green-400 transition-colors flex-1">{strongExploreLabel}</span>
-                            <ArrowRight className="w-4 h-4 text-muted group-hover:text-green-400 group-hover:translate-x-0.5 transition-all" />
-                        </Link>
-                    </div>
+                    <CategoriaMaisForte strongestCat={strongestCat} scoreByCategory={scoreByCategory} nomeCat={nomeCat}
+                        strongExploreHref={strongExploreHref} strongExploreLabel={strongExploreLabel} t={t} />
                 )}
 
-                {/* Correlação com conteúdo — baseada na categoria mais fraca */}
                 {weakestCat && (
-                    <div className="border-t border-border pt-8">
-                        <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted mb-1">
-                            {t('res.estude')}{' '}
-                            <span className={CATEGORY_META[weakestCat]?.color}>{nomeCat(weakestCat)}</span>
-                        </p>
-                        <p className="text-[12px] text-muted mb-4">{t('res.dificuldade')}</p>
-                        <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
-                            {(CONTENT_LINKS[weakestCat] ?? CONTENT_LINKS['all']).map(({ chave, Icon }) => (
-                                <Link key={chave} href={hrefDoLink(chave, locale)}
-                                    className="flex items-center sm:flex-col gap-3 sm:gap-2 border border-border bg-surface px-4 py-3 sm:p-4 sm:text-center hover:border-accent/50 hover:bg-accent/5 transition-colors group">
-                                    <Icon className="w-4 h-4 sm:w-5 sm:h-5 text-muted group-hover:text-accent transition-colors shrink-0" />
-                                    <span className="text-[12px] font-bold text-foreground group-hover:text-accent transition-colors">{t(`links.${chave}`)}</span>
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
+                    <EstudeCategoria weakestCat={weakestCat} nomeCat={nomeCat} locale={locale} t={t} />
                 )}
             </div>
             </div>
