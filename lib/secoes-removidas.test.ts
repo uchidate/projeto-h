@@ -4,14 +4,16 @@ import { secaoFoiRemovida } from './secoes-removidas'
 describe('secaoFoiRemovida', () => {
     it('pega /news e o que vem abaixo, com ou sem idioma', () => {
         for (const url of ['/news', '/news/', '/news/cmmlwt1na229w01mk9cqff2t2', '/en/news/abc', '/pt/news',
-            '/admin', '/admin/productions/cmm18hw3j021j29ntvnbn1cij', '/en/admin/artists/x']) {
+            '/admin', '/admin/productions/cmm18hw3j021j29ntvnbn1cij', '/en/admin/artists/x',
+            '/store_product/gochujang-sajo-pasta-de-pimenta-coreana-hot', '/genre/22', '/platform/arte', '/en/platform/netflix']) {
             expect(secaoFoiRemovida(url)).toBe(true)
         }
     })
 
     it('não atinge páginas vivas que só parecem com news', () => {
         // O risco real é falso positivo: 410 numa página viva a tira do índice.
-        for (const url of ['/', '/newsletter', '/blog/news', '/sitemap-news.xml', '/artists/news-anchor', '/newsroom', '/feed', '/administracao', '/blog/admin']) {
+        for (const url of ['/', '/newsletter', '/blog/news', '/sitemap-news.xml', '/artists/news-anchor', '/newsroom', '/feed', '/administracao', '/blog/admin',
+            '/loja', '/loja/store_product', '/productions', '/genres', '/platforms', '/blog/genre-quiz', '/artists/platform-9']) {
             expect(secaoFoiRemovida(url)).toBe(false)
         }
     })
