@@ -18,7 +18,7 @@ import { LojaPorPreco } from '@/components/loja/LojaPorPreco'
 import { LojaCategorias } from '@/components/loja/LojaCategorias'
 import { getProductLinksMap } from '@/lib/wordpress/productLinks'
 import { SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { MINIMO_POR_GRUPO, CORES_DE_CATEGORIA, CORES_DE_PRECO } from './listagem/comum'
 import { FiltrosDaLoja } from './listagem/FiltrosDaLoja'
 import { ResultadoFiltrado } from './listagem/ResultadoFiltrado'
@@ -129,7 +129,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Loja', path: '/loja' }]} />
+            <BreadcrumbJsonLd items={[{ name: 'Loja', path: '/loja' }]} />
         <main className="min-h-dvh bg-surface pb-20">
             {/* Topo enxuto: título, busca e uma linha de aviso; os produtos começam logo abaixo. */}
             <TopoDaLoja sp={sp} totalProdutos={products.length} hasActive={!!hasActive} buscasPopulares={buscasPopulares} />

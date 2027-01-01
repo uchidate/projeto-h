@@ -11,7 +11,7 @@ import { getFeaturedStoreProducts } from '@/lib/wordpress/store'
 import { CATEGORIAS_COM_LOJA } from '@/lib/blog/categoriaLoja'
 import { carregarLojaDoTema } from '@/lib/blog/lojaDoTema'
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { idsGuiaDeCompra } from '@/lib/blog/guiasDeCompra'
 import { getTranslations } from 'next-intl/server'
 import { ACTIVE_LOCALES, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
@@ -182,7 +182,7 @@ export async function BlogListagem({ searchParams, locale = DEFAULT_LOCALE }: { 
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Notícias', path: '/blog' }]} />
+            <BreadcrumbJsonLd items={[{ name: 'Notícias', path: '/blog' }]} />
         <BlogPage
             locale={locale}
             posts={itens}

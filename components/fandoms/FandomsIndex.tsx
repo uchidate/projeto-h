@@ -7,7 +7,7 @@ import { getAllFandoms } from '@/lib/wordpress/fandoms'
 import { stripHtml } from '@/lib/utils'
 import { SITE_URL, baseOG, baseTwitter } from '@/lib/constants/site'
 import { FandomsPage } from '@/components/fandoms/FandomsPage'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 
 
@@ -40,7 +40,7 @@ export default async function FandomsListPage({ searchParams, locale = DEFAULT_L
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: t('breadcrumb'), path: href('fandoms', undefined, locale) }]} />
+            <BreadcrumbJsonLd items={[{ name: t('breadcrumb'), path: href('fandoms', undefined, locale) }]} />
             <FandomsPage fandoms={filtered} search={sp.search} locale={locale} />
             <QuizWidget category="k-pop" title={t('quizTitle')} description={t('quizDescription')} />
         </>

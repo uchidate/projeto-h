@@ -16,7 +16,7 @@ import type { FoodCategory } from '@/lib/wordpress/types'
 import { SITE_URL } from '@/lib/constants/site'
 import { stripHtml } from '@/lib/utils'
 import { KoreaRegionMap } from '@/components/food/KoreaRegionMap'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { buildVitrineMatcher } from '@/lib/wordpress/vitrine'
 import { getPosts, getCategories } from '@/lib/wordpress/posts'
 import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
@@ -118,7 +118,7 @@ export async function ComidasListagem({ searchParams, locale = DEFAULT_LOCALE }:
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: t('breadcrumb'), path: href('foods', undefined, locale) }]} />
+            <BreadcrumbJsonLd items={[{ name: t('breadcrumb'), path: href('foods', undefined, locale) }]} />
         <div>
             {/* Header */}
             <div className="border-b border-border/40">

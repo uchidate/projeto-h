@@ -14,7 +14,7 @@ import { getArtistsByIds } from '@/lib/wordpress/artists'
 import { parseFormerMembers } from '@/lib/profiles/groupProfile'
 import { getFeaturedStoreProducts } from '@/lib/wordpress/store'
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { getTranslations } from 'next-intl/server'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
@@ -174,7 +174,7 @@ export async function GroupsListagem({ searchParams, locale = DEFAULT_LOCALE }: 
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Grupos', path: '/groups' }]} />
+            <BreadcrumbJsonLd items={[{ name: 'Grupos', path: '/groups' }]} />
         <GroupsPage
             locale={locale}
             groups={items}

@@ -30,7 +30,7 @@ vi.mock('@/components/ui/StoreCard', () => ({
 vi.mock('@/components/ui/VitrineVista', () => ({
     VitrineVista: ({ children, contexto }: { children: React.ReactNode; contexto: string }) => <div data-vitrine={contexto}>{children}</div>,
 }))
-vi.mock('@/components/seo/PageBreadcrumb', () => ({ PageBreadcrumb: () => null }))
+vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => null }))
 vi.mock('next/image', () => ({
     // eslint-disable-next-line @next/next/no-img-element
     default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
