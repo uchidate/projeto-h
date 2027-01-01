@@ -29,8 +29,8 @@ vi.mock('next/image', () => ({
     ),
 }))
 vi.mock('@/components/i18n/LocalizedLink', () => ({
-    default: ({ href, children, className }: { href: string; children?: ReactNode; className?: string }) => (
-        <a href={href} className={className}>{children}</a>
+    default: ({ href, children, className, 'aria-label': ariaLabel }: { href: string; children?: ReactNode; className?: string; 'aria-label'?: string }) => (
+        <a href={href} className={className} aria-label={ariaLabel}>{children}</a>
     ),
 }))
 vi.mock('@/components/features/LocalizedCatalog', () => ({ defaultCatalogLanguages: vi.fn(() => ({ en: '/en/foods' })) }))
@@ -198,13 +198,14 @@ describe('ComidasListagem: filtros e paginação', () => {
 
     it('primeira página só tem "próxima"; última só tem "anterior"; uma página não pagina', async () => {
         configurar([prato(1)], { totalPages: 3 })
+        const seta = (c: HTMLElement, nome: string) => c.querySelector(`a[aria-label="${nome}"]`)
         const primeira = await montar()
-        expect(primeira.container.textContent).toContain('next')
-        expect(primeira.container.textContent).not.toContain('prev')
+        expect(seta(primeira.container, 'next')).not.toBeNull()
+        expect(seta(primeira.container, 'prev')).toBeNull()
         cleanup()
         const ultima = await montar({ page: '3' })
-        expect(ultima.container.textContent).toContain('prev')
-        expect(ultima.container.textContent).not.toContain('next')
+        expect(seta(ultima.container, 'prev')).not.toBeNull()
+        expect(seta(ultima.container, 'next')).toBeNull()
         cleanup()
         configurar([prato(1)], { totalPages: 1 })
         expect((await montar()).container.textContent).not.toContain('pageOf')

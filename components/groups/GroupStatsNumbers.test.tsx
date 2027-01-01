@@ -1,66 +1,34 @@
 // @vitest-environment jsdom
-import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest'
+import { describe, it, expect, vi } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { GroupStatsNumbers } from './GroupStatsNumbers'
 
+vi.mock('next-intl', () => ({
+    useTranslations: () => (k: string, v?: { date?: string }) => (v?.date ? `${k} ${v.date}` : k),
+}))
+
 describe('GroupStatsNumbers', () => {
-    beforeEach(() => {
-        // dispara visible=true imediatamente (sem esperar scroll de verdade)
-        vi.stubGlobal('IntersectionObserver', class {
-            constructor(private cb: (entries: { isIntersecting: boolean }[]) => void) {}
-            observe() { this.cb([{ isIntersecting: true }]) }
-            disconnect() {}
-        })
-        // completa a animação de count-up numa única chamada (t=1 de cara)
-        vi.stubGlobal('requestAnimationFrame', (cb: FrameRequestCallback) => {
-            cb(performance.now() + 10000)
-            return 0
-        })
-    })
-
-    afterEach(() => {
-        vi.unstubAllGlobals()
-    })
-
     it('não renderiza nada quando não há stats', () => {
         const { container } = render(<GroupStatsNumbers stats={[]} accent="#000" />)
         expect(container).toBeEmptyDOMElement()
     })
 
-    it('usa o primeiro stat como "hero" e o resto numa grid', () => {
-        const stats = [
+    it('mostra rótulo e valor de cada stat, sem animação', () => {
+        render(<GroupStatsNumbers stats={[
             { label: 'Membros', value: '7' },
             { label: 'Álbuns', value: '12' },
-            { label: 'Anos ativos', value: '10' },
-        ]
-        render(<GroupStatsNumbers stats={stats} accent="#000" />)
+            { label: 'Fãs', value: '50000' },
+        ]} accent="#000" />)
         expect(screen.getByText('Membros')).toBeInTheDocument()
-        expect(screen.getByText('Álbuns')).toBeInTheDocument()
+        expect(screen.getAllByText('12').length).toBeGreaterThan(0)
+        expect(screen.getAllByText('50000').length).toBeGreaterThan(0)
     })
 
-    // o watermark decorativo do card "hero" também mostra os dígitos do valor
-    // (ex: "50000"), então buscamos o valor só no <p> com .tabular-nums
-    function valueText(container: HTMLElement) {
-        return container.querySelector('.tabular-nums')?.textContent
-    }
-
-    it('anima (conta até) valores numéricos simples', () => {
-        const { container } = render(<GroupStatsNumbers stats={[{ label: 'Membros', value: '7' }]} accent="#000" />)
-        expect(valueText(container)).toBe('7')
-    })
-
-    it('não anima valores com sufixo (ex: "1.2M seguidores") — mostra o texto como está', () => {
-        const { container } = render(<GroupStatsNumbers stats={[{ label: 'Seguidores', value: '1.2M' }]} accent="#000" />)
-        expect(valueText(container)).toBe('1.2M')
-    })
-
-    it('não anima valores fora do range animável (>= 10000)', () => {
-        const { container } = render(<GroupStatsNumbers stats={[{ label: 'Fãs', value: '50000' }]} accent="#000" />)
-        expect(valueText(container)).toBe('50000')
-    })
-
-    it('mostra a descrição quando presente', () => {
-        render(<GroupStatsNumbers stats={[{ label: 'Membros', value: '7', description: 'Todos ativos' }]} accent="#000" />)
-        expect(screen.getByText('Todos ativos')).toBeInTheDocument()
+    it('mostra a descrição como contexto e a fonte como link', () => {
+        render(<GroupStatsNumbers stats={[
+            { label: 'Vendas', value: '5 mi', description: 'Soma de álbuns', source_url: 'https://fonte.example/x', as_of: '2026' },
+        ]} accent="#000" />)
+        expect(screen.getByText('Soma de álbuns')).toBeInTheDocument()
+        expect(document.querySelector('a[href="https://fonte.example/x"]')).not.toBeNull()
     })
 })

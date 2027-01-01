@@ -7,7 +7,7 @@ import { GENERATIONS } from '@/lib/constants/generations'
 import { SITE_URL } from '@/lib/constants/site'
 import { ADSENSE } from '@/lib/config/ads'
 import { temRecurso } from '@/lib/i18n/recursos'
-import { GroupCard, GroupsPage } from './GroupsPage'
+import { GroupsPage } from './GroupsPage'
 
 // ADSENSE.slots é somente leitura nos tipos; o mock acima o deixa mutável.
 const slots = ADSENSE.slots as { leaderboard?: string; inline?: string }
@@ -382,42 +382,3 @@ describe('GroupsPage: JSON-LD', () => {
     })
 })
 
-describe('GroupCard', () => {
-    const render1 = (g: WPGroup, locale?: 'pt' | 'en') => render(<GroupCard group={g} locale={locale} />)
-
-    it('mostra nome, tipo traduzido, ano, geração e contagem', () => {
-        const g = grupo(1, { type: 'boy_group', debut_date: '20130612', members: [1, 2], name_hangul: '방탄' })
-        const { container } = render1(g)
-        expect(container.querySelector('a')!.getAttribute('href')).toBe('/groups/grupo-1')
-        expect(container.textContent).toContain('Grupo 1')
-        expect(container.textContent).toContain('Boy Group · 2013')
-        expect(container.textContent).toContain('2 integrantes')
-        expect(container.textContent).toContain('방탄')
-    })
-
-    it('singular para 1 integrante', () => {
-        const { container } = render1(grupo(1, { members: [1] }))
-        expect(container.textContent).toContain('1 integrante')
-        expect(container.textContent).not.toContain('1 integrantes')
-    })
-
-    it('encerrado tem selo e não tem "em alta"; textos mudam por idioma', () => {
-        const pt = render1(grupo(1, { active: false, noticias_14d: 999 }))
-        expect(pt.container.textContent).toContain('encerrado')
-        expect(pt.container.textContent).not.toContain('em alta')
-        pt.unmount()
-        const en = render1(grupo(2, { active: false }), 'en')
-        expect(en.container.textContent).toContain('ended')
-    })
-
-    it('sem imagem e com cor: inicial do nome colorida', () => {
-        const { container } = render1(grupo(1, { color: '#ff0066' }, { featured_image_url: undefined }))
-        expect(container.querySelector('img')).toBeNull()
-        expect(container.textContent).toContain('G')
-    })
-
-    it('sem tipo, ano ou integrantes não quebra', () => {
-        const { container } = render1(grupo(1))
-        expect(container.querySelector('a')).not.toBeNull()
-    })
-})

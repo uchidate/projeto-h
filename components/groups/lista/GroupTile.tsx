@@ -3,7 +3,9 @@ import Link from '@/components/i18n/LocalizedLink'
 import { Users } from 'lucide-react'
 import type { WPGroup } from '@/lib/wordpress/types'
 import { getWPImage, getYear, stripHtml } from '@/lib/utils'
-import { nameToGradient } from './GroupCard'
+import { nameToGradient } from '@/lib/ui/gradienteDoNome'
+import { estaEmAlta } from '@/lib/constants/em-alta'
+import { getGeneration, type Generation } from '@/lib/constants/generations'
 import { SERIF } from './comum'
 
 /** Nome do fandom só quando é um nome: vazio, "N/A" e textos longos não viram gancho. */
@@ -17,14 +19,28 @@ export function metaTipoAno(acf: NonNullable<WPGroup['acf']>, tipos: Record<stri
     return [acf.type ? (tipos[acf.type] ?? acf.type) : '', getYear(acf.debut_date)].filter(Boolean).join(' · ')
 }
 
+/** Textos do cartão. `hot`, `geracao` e `integrantes` são opcionais: quem os passa ganha o selo "em alta",
+ *  o chip de geração e a contagem escrita de integrantes (usados na /trending, que precisa dessas pistas). */
+export interface TextosDoCartao {
+    fandom: string
+    ended: string
+    hot?: string
+    geracao?: (g: Generation) => { curta: string; longa: string }
+    integrantes?: (n: number) => string
+    hangul?: boolean
+}
+
 /** Card de diretório: foto quadrada, nome e uma linha de meta (tipo · ano). */
-export function GroupTile({ group, priority, integrantes, tipos, textos }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: { fandom: string; ended: string } }) {
+export function GroupTile({ group, priority, integrantes, tipos, textos }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: TextosDoCartao }) {
     const image = getWPImage(group._embedded, group.featured_image_url)
     const name = stripHtml(group.title.rendered)
     const acf = group.acf ?? {}
     const meta = metaTipoAno(acf, tipos)
     const membros = acf.members?.length ?? 0
     const fandom = fandomValido(acf.fandom_name)
+    // Selo de quem está nas notícias: só nas páginas que passam o texto (ex.: /trending).
+    const geracao = textos.geracao ? getGeneration(getYear(acf.debut_date)) : null
+    const emAlta = Boolean(textos.hot) && acf.active !== false && estaEmAlta(acf.noticias_14d)
     return (
         <Link href={`/groups/${group.slug}`} className="group block">
             <span className="relative block aspect-square overflow-hidden bg-surface">
@@ -56,10 +72,21 @@ export function GroupTile({ group, priority, integrantes, tipos, textos }: { gro
                         ))}
                     </span>
                 )}
+                {emAlta && <span className="absolute right-1.5 top-1.5 bg-accent-a11y px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">{textos.hot}</span>}
                 {acf.active === false && <span className="absolute right-1.5 top-1.5 bg-black/70 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/80">{textos.ended}</span>}
             </span>
-            <span className="mt-2 block truncate text-[14px] font-bold leading-tight group-hover:text-accent sm:text-[15px]">{name}</span>
+            <span className="mt-2 flex items-baseline justify-between gap-2"><span className="truncate text-[14px] font-bold leading-tight group-hover:text-accent sm:text-[15px]">{name}</span>{textos.hangul && acf.name_hangul && <span className="shrink-0 font-mono text-[10px] text-muted">{acf.name_hangul}</span>}</span>
             {meta && <span className="mt-0.5 block truncate text-[12px] text-muted">{meta}</span>}
+            {((geracao && textos.geracao) || (membros > 0 && textos.integrantes)) && (
+                <span className="mt-1.5 flex flex-wrap items-center gap-1.5">
+                    {geracao && textos.geracao && (
+                        <span title={textos.geracao(geracao).longa} className={`border px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.04em] ${geracao.className}`}>{textos.geracao(geracao).curta}</span>
+                    )}
+                    {membros > 0 && textos.integrantes && (
+                        <span className="border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-muted">{textos.integrantes(membros)}</span>
+                    )}
+                </span>
+            )}
         </Link>
     )
 }
