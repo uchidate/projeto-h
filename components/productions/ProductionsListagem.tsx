@@ -9,7 +9,7 @@ import { getSingleGenreHubSlug } from '@/lib/guias/hub-lookup'
 import { ProductionsPage } from '@/components/productions/ProductionsPage'
 import { getFeaturedStoreProducts } from '@/lib/wordpress/store'
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { getTranslations } from 'next-intl/server'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
@@ -125,7 +125,7 @@ export async function ProductionsListagem({ searchParams, locale = DEFAULT_LOCAL
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Doramas', path: '/productions' }]} />
+            <BreadcrumbJsonLd items={[{ name: 'Doramas', path: '/productions' }]} />
         <ProductionsPage
             locale={locale}
             productions={productionsResult.items}

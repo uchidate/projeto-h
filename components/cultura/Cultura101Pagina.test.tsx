@@ -40,7 +40,7 @@ vi.mock('@/components/cultura/HubBusca', () => ({
         <div data-busca={itens.map(i => i.href).join(' ; ')} />
     ),
 }))
-vi.mock('@/components/seo/PageBreadcrumb', () => ({ PageBreadcrumb: () => <div data-crumb /> }))
+vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => <div data-crumb /> }))
 vi.mock('@/components/seo/JsonLd', () => ({
     JsonLd: ({ data }: { data: unknown }) => <script data-jsonld>{JSON.stringify(data)}</script>,
 }))

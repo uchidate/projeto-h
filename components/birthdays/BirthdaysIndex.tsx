@@ -14,7 +14,7 @@ import { getArtists } from '@/lib/wordpress/artists'
 import { SITE_URL } from '@/lib/constants/site'
 import { getWPImage, stripHtml, parseAcfDate, hojeEmSaoPaulo } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { getVitrineGeral } from '@/lib/wordpress/vitrine'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
 import { QuizWidget } from '@/components/ui/QuizWidget'
@@ -113,7 +113,7 @@ export default async function BirthdaysPage({ searchParams, locale = DEFAULT_LOC
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: t('crumbArtists'), path: '/artists' }, { name: t('crumb'), path: '/artists/birthdays' }]} />
+            <BreadcrumbJsonLd items={[{ name: t('crumbArtists'), path: '/artists' }, { name: t('crumb'), path: '/artists/birthdays' }]} />
             <JsonLd data={{
                 '@context': 'https://schema.org',
                 '@type': 'CollectionPage',

@@ -58,7 +58,7 @@ vi.mock('@/lib/constants/site', () => ({ SITE_URL: 'https://site.test' }))
 vi.mock('@/components/food/KoreaRegionMap', () => ({
     KoreaRegionMap: (p: { activeRegion?: string }) => <div data-mapa={p.activeRegion ?? ''} />,
 }))
-vi.mock('@/components/seo/PageBreadcrumb', () => ({ PageBreadcrumb: () => <nav data-breadcrumb /> }))
+vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => <nav data-breadcrumb /> }))
 vi.mock('@/lib/wordpress/vitrine', () => ({ buildVitrineMatcher: vi.fn() }))
 vi.mock('@/lib/wordpress/posts', () => ({ getPosts: vi.fn(), getCategories: vi.fn() }))
 vi.mock('@/components/blog/BlogGuiaCard', () => ({

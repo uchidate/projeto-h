@@ -13,7 +13,7 @@ vi.mock('@/lib/wordpress/companies', async (original) => ({
     getCompanies: m.empresas,
 }))
 vi.mock('@/lib/wordpress/vitrine', () => ({ buildVitrineMatcher: m.vitrine }))
-vi.mock('@/components/seo/PageBreadcrumb', () => ({ PageBreadcrumb: () => null }))
+vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => null }))
 vi.mock('@/components/i18n/LocalizedLink', () => ({
     default: ({ href, children, ...rest }: { href: string; children: ReactNode }) => <a href={href} {...rest}>{children}</a>,
 }))
