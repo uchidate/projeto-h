@@ -46,7 +46,7 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 |---|---|---|
 | Cartão de produção | `components/productions/ProductionCard.tsx` | `lib/productions/cartao.ts` (`ganchoProducao`), `lib/productions/nota.ts` (`formatarNota`) |
 | Cartão de artista | `components/artists/ArtistCard.tsx` | `lib/artists/cartao.ts` (`destaqueDe`, `grupoDe`) |
-| Cartão de grupo | `components/groups/lista/GroupTile.tsx` (opção: `emAltaVisivel`) | `lib/groups/cartao.ts` (`metaTipoAno`, `fandomValido`) |
+| Cartão de grupo | `components/groups/lista/GroupTile.tsx` (opções: `emAltaVisivel`, `cor`, `textos.status`, `textos.desde`; a página da agência usa as três últimas) | `lib/groups/cartao.ts` (`metaTipoAno`, `fandomValido`) |
 | Cartão de integrante | `components/groups/integrante/CartaoDeIntegrante.tsx` (`completo`, `ficha`, `formacao`) | — |
 | Selo "em alta" | `components/ui/SeloEmAlta.tsx` | `lib/constants/em-alta` |
 | Estado vazio | `components/ui/EmptyState.tsx` | — |
