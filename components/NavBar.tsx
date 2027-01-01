@@ -5,66 +5,17 @@ import { useLocale, useTranslations } from 'next-intl'
 import { intlLocale } from '@/lib/i18n/format'
 import { dataDaEdicao, horaDeSeul } from '@/lib/i18n/hora-da-edicao'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
-import Link from '@/components/i18n/LocalizedLink'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
-import { Command, Search, ShoppingBag } from 'lucide-react'
-import { MobileMais } from '@/components/features/MobileMais'
-import { ThemeToggle } from '@/components/ui/ThemeToggle'
 import { useQuickSearch } from '@/lib/hooks/useQuickSearch'
-import { BrandMark } from '@/components/ui/BrandMark'
-import { BrandDot } from '@/components/ui/BrandDot'
 import { QuickSearchMount } from '@/components/features/QuickSearchMount'
-import { UserMenu } from '@/components/ui/UserMenu'
-import { NotificationBell } from '@/components/ui/NotificationBell'
 import { SeletorIdioma } from '@/components/i18n/SeletorIdioma'
-import { SITE_NAME } from '@/lib/constants/site'
 import type { SiteLink } from '@/lib/wordpress/site-settings'
 
+import { CabecalhoMobile } from '@/components/layout/nav/CabecalhoMobile'
+import { LogoEBotoes } from '@/components/layout/nav/LogoEBotoes'
+import { LinksDoDesktop } from '@/components/layout/nav/LinksDoDesktop'
 
-function AnimatedLogoLink({ subtitles, homeHref }: { subtitles: string[]; homeHref: string }) {
-    const [si, setSi] = useState(0)
-    const [text, setText] = useState(subtitles[0] ?? '')
-    const [deleting, setDeleting] = useState(false)
-    const pos = useRef((subtitles[0] ?? '').length)
-
-    useEffect(() => {
-        const target = subtitles[si] ?? subtitles[0] ?? ''
-        let timeout: ReturnType<typeof setTimeout>
-        if (!deleting) {
-            if (pos.current < target.length) {
-                timeout = setTimeout(() => { pos.current++; setText(target.slice(0, pos.current)) }, 40)
-            } else {
-                timeout = setTimeout(() => setDeleting(true), 8000)
-            }
-        } else {
-            if (pos.current > 0) {
-                timeout = setTimeout(() => { pos.current--; setText(target.slice(0, pos.current)) }, 22)
-            } else {
-                setDeleting(false)
-                setSi(i => (i + 1) % Math.max(subtitles.length, 1))
-            }
-        }
-        return () => clearTimeout(timeout)
-    }, [text, deleting, si, subtitles])
-
-    return (
-        <Link href={homeHref} className="flex items-end gap-5">
-            <div className="mb-1 shrink-0 text-foreground">
-                <BrandMark size={56} />
-            </div>
-            <div>
-                {/* leading-none + pb garante alinhamento sem style inline */}
-                <span className="block text-[40px] font-black leading-[0.86] tracking-[-0.055em] text-foreground">
-                    {SITE_NAME}<BrandDot />
-                </span>
-                <span className="mt-1.5 block text-[13px] font-semibold tracking-[-0.02em] text-muted min-w-[300px]">
-                    {text}<span className="opacity-60 animate-pulse">|</span>
-                </span>
-            </div>
-        </Link>
-    )
-}
 
 const NavBar = ({
     navLinks,
@@ -228,37 +179,8 @@ const NavBar = ({
                 className={`fixed inset-x-0 z-320 mx-auto w-full max-w-[1440px] bg-background transition-[transform,translate,box-shadow] duration-200 motion-reduce:transition-none lg:translate-y-(--site-header-offset,0px) ${isScrolled ? 'shadow-[0_1px_0_var(--color-border)]' : ''} ${isHidden ? 'max-lg:-translate-y-full' : ''}`}
             >
                 {/* ── Mobile: logo, busca como ícone e conta; abaixo, abas em pílulas e "Mais" ── */}
-                <div className="lg:hidden">
-                    <div className="flex h-14 items-center gap-2 pl-4 pr-2">
-                        <Link href={homeHref} className="flex shrink-0 items-center gap-1.5 text-foreground" aria-label={t('nav.home', { site: SITE_NAME })}>
-                            <BrandMark size={30} />
-                            <span className="text-[19px] font-black tracking-[-0.035em]">{SITE_NAME}<BrandDot /></span>
-                        </Link>
-                        <button
-                            type="button"
-                            onClick={handleOpenSearch}
-                            className="touch-target ml-auto flex h-11 w-11 shrink-0 items-center justify-center rounded-full text-foreground transition-colors hover:bg-surface"
-                            aria-label={t('nav.search')}
-                        >
-                            <Search className="h-5 w-5" />
-                        </button>
-                        <div className="flex h-11 w-11 shrink-0 items-center justify-center"><UserMenu /></div>
-                    </div>
-
-                    <nav aria-label={t('nav.mainNav')} className="grid h-11 grid-cols-5 border-b border-border">
-                        {abas.map(({ label, href }) => (
-                            <Link
-                                key={href}
-                                href={href}
-                                aria-current={isActive(href) ? 'page' : undefined}
-                                className={`flex min-w-0 items-center justify-center border-b-2 px-0.5 text-[12px] tracking-[-0.01em] transition-colors min-[360px]:text-[13px] ${isActive(href) ? 'border-accent-a11y font-extrabold text-accent-a11y' : 'border-transparent font-semibold text-foreground hover:text-accent'}`}
-                            >
-                                <span className="truncate">{label}</span>
-                            </Link>
-                        ))}
-                        <MobileMais links={contentLinks.filter(link => !ehInicio(link.href))} destacado={foraDasAbas} />
-                    </nav>
-                </div>
+                <CabecalhoMobile homeHref={homeHref} abas={abas} linksDoMais={contentLinks.filter(link => !ehInicio(link.href))}
+                    foraDasAbas={foraDasAbas} isActive={isActive} onOpenSearch={handleOpenSearch} t={t} />
 
                 {/* ── Desktop ── */}
                 <div className="hidden lg:block">
@@ -273,75 +195,12 @@ const NavBar = ({
                     </div>
 
                     {/* Logo + botões */}
-                    <div className="flex h-[88px] items-end justify-between border-b-2 border-foreground px-10 pb-4">
-                        <AnimatedLogoLink subtitles={logoSubtitles} homeHref={homeHref} />
-                        <div className="flex items-center gap-2 pb-2">
-                            <button
-                                type="button"
-                                className="flex h-9 min-w-[300px] items-center gap-2 border border-border bg-background px-3 text-left text-[12px] font-semibold text-muted transition-colors hover:border-foreground hover:text-foreground"
-                                onClick={handleOpenSearch}
-                                aria-label={t('nav.openSearch')}
-                            >
-                                <Search className="h-4 w-4 shrink-0 opacity-70" />
-                                <span className="min-w-0 flex-1 truncate">{t('nav.searchPlaceholder')}</span>
-                                <span className="inline-flex items-center gap-1 border-l border-border pl-2 font-mono text-[10px] font-black uppercase">
-                                    <Command className="h-2.5 w-2.5" /> K
-                                </span>
-                            </button>
-                            {isDefaultLocale && (
-                                <Link
-                                    href="/loja"
-                                    aria-current={isActive('/loja') ? 'page' : undefined}
-                                    className={`flex h-9 items-center gap-2 border px-3 text-[12px] font-black uppercase tracking-[0.06em] transition-colors ${
-                                        isActive('/loja')
-                                            ? 'border-accent text-accent'
-                                            : 'border-border text-foreground hover:border-foreground hover:bg-surface'
-                                    }`}
-                                >
-                                    <ShoppingBag className="h-4 w-4" />
-                                    {t('nav.shop')}
-                                </Link>
-                            )}
-                            <ThemeToggle />
-                            {/* Largura reservada: carregando, "Entrar" e sino + avatar ocupam o mesmo espaço,
-                                para a busca e a Loja não pularem quando a sessão chega. */}
-                            <div data-bloco-usuario className="flex min-w-24 items-center justify-end gap-2">
-                                <NotificationBell />
-                                <UserMenu />
-                            </div>
-                        </div>
-                    </div>
+                        <LogoEBotoes logoSubtitles={logoSubtitles} homeHref={homeHref} isDefaultLocale={isDefaultLocale}
+                            lojaAtiva={isActive('/loja')} onOpenSearch={handleOpenSearch} t={t} />
 
                     </div>
 
-                    {/* Nav links desktop */}
-                    <div className="navbar-dark-strip flex h-12 items-center border-b-2 border-foreground px-6 xl:px-10">
-                        <div className="flex h-full flex-1 items-center gap-3.5 overflow-x-auto xl:gap-8">
-                            {linksEsquerda.map((link) => (
-                                <Link
-                                    key={link.href}
-                                    href={link.href}
-                                    aria-current={isActive(link.href) ? 'page' : undefined}
-                                    className={`nav-link-underline flex h-full shrink-0 items-center text-[15px] font-bold tracking-[-0.02em] transition-colors ${isActive(link.href) ? 'is-active nav-link-active' : 'is-inactive nav-link-inactive'}`}
-                                >
-                                    {link.label}
-                                </Link>
-                            ))}
-                        </div>
-                        {/* Calendário e Quiz ficam à direita da barra, como no mockup */}
-                        <div className="ml-4 flex h-full shrink-0 items-center gap-3.5 xl:gap-8">
-                            {linksDireita.map((link) => (
-                                <Link
-                                    key={link.href}
-                                    href={link.href}
-                                    aria-current={isActive(link.href) ? 'page' : undefined}
-                                    className={`nav-link-underline flex h-full shrink-0 items-center text-[15px] font-bold tracking-[-0.02em] transition-colors ${isActive(link.href) ? 'is-active nav-link-active' : 'is-inactive nav-link-inactive'}`}
-                                >
-                                    {link.label}
-                                </Link>
-                            ))}
-                        </div>
-                    </div>
+                    <LinksDoDesktop linksEsquerda={linksEsquerda} linksDireita={linksDireita} isActive={isActive} />
                 </div>
 
                 <QuickSearchMount />
