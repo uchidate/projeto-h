@@ -18,7 +18,7 @@ import type { WPArtist, WPGroup } from '@/lib/wordpress/types'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { BIG4_SLUGS } from './lista/comum'
-import { CabecalhoSecao } from './lista/CabecalhoSecao'
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 import { AgencyCard } from './lista/AgencyCard'
 
 const AGENCY_DESCRIPTION = 'Conheça as principais agências de entretenimento coreanas — HYBE, SM, YG, JYP e muito mais.'
@@ -256,7 +256,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                     <>
                         {big4.length > 0 && type !== 'mid' && (
                             <section>
-                                <CabecalhoSecao forte kicker="As maiores" titulo={<>Big 4 <Star size={14} className="text-accent" fill="currentColor" /></>} />
+                                <BlockHeader size="sm" eyebrow="As maiores" title={<>Big 4 <Star size={14} className="inline text-accent" fill="currentColor" /></>} />
                                 <div className="grid grid-cols-2 gap-2 max-sm:[&_p]:hidden sm:gap-4 lg:grid-cols-4">
                                     {big4.map(agency => (
                                         <AgencyCard
@@ -277,9 +277,9 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
 
                         {rest.length > 0 && (
                             <section>
-                                {big4.length > 0 && type !== 'mid' && <CabecalhoSecao kicker="Além das Big 4" titulo="Outras agências" />}
-                                {type === 'mid' && <CabecalhoSecao kicker="Mid & Independentes" titulo={`${rest.length} agências`} />}
-                                {type === 'subsidiary' && <CabecalhoSecao kicker="Selos e empresas vinculadas" titulo={`${rest.length} subsidiárias`} />}
+                                {big4.length > 0 && type !== 'mid' && <BlockHeader size="sm" tone="muted" eyebrow="Além das Big 4" title="Outras agências" />}
+                                {type === 'mid' && <BlockHeader size="sm" tone="muted" eyebrow="Mid & Independentes" title={`${rest.length} agências`} />}
+                                {type === 'subsidiary' && <BlockHeader size="sm" tone="muted" eyebrow="Selos e empresas vinculadas" title={`${rest.length} subsidiárias`} />}
                                 {/* Grade cortada em duas, com anúncio entre elas.
                                     Medido em 2026-09-17: esta página tem 23.000px de rolagem
                                     no celular e não tinha anúncio nenhum. Cortar a grade (em
