@@ -1,29 +1,21 @@
 'use client'
 
 import { useTranslations } from 'next-intl'
-import { useEffect, useState, useCallback, useRef, useSyncExternalStore } from 'react'
+import { useEffect, useState, useCallback, useRef } from 'react'
 import type { ReactNode } from 'react'
 import Link from '@/components/i18n/LocalizedLink'
 import { useDestinoDoVoltar } from '@/components/navegacao/useDestinoDoVoltar'
 import Image from 'next/image'
 import { Check, ChevronDown, ChevronLeft, ChevronRight, Share2, X } from 'lucide-react'
-import { CompartilharBotao } from '@/components/ui/CompartilharBotao'
 import { BarraAncorada } from '@/components/ui/BarraAncorada'
+import type { Anchor, Irmaos, Passo, Sugestoes } from '@/components/ui/leitura/tipos'
+import { marcarPainelVisto, usePainelVisto } from '@/components/ui/leitura/painelVisto'
+import { PainelDeSugestoes } from '@/components/ui/leitura/PainelDeSugestoes'
+import { AbasDaBarra } from '@/components/ui/leitura/AbasDaBarra'
+import { LinhaDesktop } from '@/components/ui/leitura/LinhaDesktop'
+import { CompartilharFlutuante } from '@/components/ui/leitura/CompartilharFlutuante'
 
-interface Anchor { href: string; label: string }
-interface Passo { href: string; label: string }
-/** Páginas do mesmo nível (ex.: outros integrantes do grupo), para trocar sem voltar à lista. */
-interface Irmaos { grupo: string; itens: Passo[] }
-
-/** Quem sugerir na faixa de uma ficha e por quê: `texto` é o motivo, `motivo` serve para medir o clique. */
-export interface SugestaoDaFaixa { href: string; nome: string; foto: string | null; texto: string; motivo: string; papel?: string | null }
-export interface Sugestoes {
-    /** Lista de onde a pessoa veio, quando veio de uma. */
-    origem?: { rotulo: string; href: string } | null
-    /** Atalho › na barra: o próximo da lista de origem. */
-    proximo?: { href: string; nome: string } | null
-    itens: SugestaoDaFaixa[]
-}
+export type { SugestaoDaFaixa, Sugestoes } from '@/components/ui/leitura/tipos'
 
 interface Props {
     /** Painel ⌄ da ficha: de onde a pessoa veio e quem ver em seguida, cada um com o motivo. */
@@ -48,22 +40,6 @@ interface Props {
     irmaos?: Irmaos
 }
 
-/**
- * O botão ⌄ do painel passa batido se for só uma setinha. Enquanto a pessoa nunca o abriu neste aparelho, ele
- * leva um ponto pulsando; depois da primeira abertura fica só o rosto das sugestões, sem chamar atenção.
- */
-const CHAVE_PAINEL_VISTO = 'hh-painel-visto'
-const ouvintesPainel = new Set<() => void>()
-const assinarPainel = (f: () => void) => { ouvintesPainel.add(f); return () => { ouvintesPainel.delete(f) } }
-const painelJaVisto = () => { try { return window.localStorage.getItem(CHAVE_PAINEL_VISTO) === '1' } catch { return true } }
-const marcarPainelVisto = () => {
-    try { window.localStorage.setItem(CHAVE_PAINEL_VISTO, '1') } catch { /* sem armazenamento: o ponto some só nesta página */ }
-    ouvintesPainel.forEach(f => f())
-}
-
-/** Altura reservada no fluxo enquanto a barra fixa ainda não mediu a si mesma (evita salto de layout). */
-const ALTURA_INICIAL = 'calc(var(--reading-bar-h, 96px) - var(--reading-bar-abas-h, 44px))'
-
 export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor, tagHref, title, pageUrl, scrollThreshold = 220, pageAnchors = [], actions, guiaCelular, caminho, irmaos }: Props) {
     const fixa = !!caminho
     // Ficha com abas: a linha das abas é de vidro e a foto da ficha começa por trás dela, ganhando a altura da linha.
@@ -78,7 +54,7 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
     const [painel, setPainel] = useState(false)
     const destaque = sugestoes?.itens.find(i => i.href === sugestoes.proximo?.href) ?? sugestoes?.itens[0]
     const carrossel = (sugestoes?.itens ?? []).filter(i => i !== destaque && i.motivo === 'conexao')
-    const painelVisto = useSyncExternalStore(assinarPainel, painelJaVisto, () => true)
+    const painelVisto = usePainelVisto()
     const rostos = (sugestoes?.itens ?? []).map(i => i.foto).filter((f): f is string => !!f).slice(0, 2)
     const temPainel = fixa && ((!!irmaos && irmaos.itens.length > 0) || !!sugestoes?.itens.length)
     const navRef = useRef<HTMLDivElement>(null)
@@ -336,151 +312,23 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
             </div>
 
             {/* Desktop · linha 1: back + título + share */}
-            <div className={`page-wrap hidden touch-target w-full min-w-0 items-center gap-3 ${fixa ? '' : 'lg:flex'}`}>
-                <Link
-                    href={backHref}
-                    onClick={aoVoltar}
-                    className="touch-target flex shrink-0 items-center gap-1 font-mono text-[11px] font-bold text-muted transition-colors hover:text-foreground"
-                >
-                    <ChevronLeft size={13} />
-                    <span className="hidden max-w-[16rem] truncate sm:inline">{rotuloDoVoltar}</span>
-                </Link>
-
-                {tagLabel && (
-                    <>
-                        <span className="text-border/50 text-[11px] shrink-0 hidden sm:inline">|</span>
-                        {tagHref ? (
-                            <Link href={tagHref}
-                                className="hidden shrink-0 font-mono text-[10px] font-black uppercase tracking-widest transition-opacity hover:opacity-80 sm:inline"
-                                style={{ color: tagColor ?? 'inherit' }}>
-                                {tagLabel}
-                            </Link>
-                        ) : (
-                            <span
-                                className="hidden shrink-0 font-mono text-[10px] font-black uppercase tracking-widest sm:inline"
-                                style={{ color: tagColor ?? 'inherit' }}>
-                                {tagLabel}
-                            </span>
-                        )}
-                    </>
-                )}
-
-                <span className="text-border/50 text-[11px] shrink-0 hidden sm:inline">|</span>
-
-                <span className="min-w-0 flex-1 truncate text-[12px] font-bold tracking-[-0.01em] text-foreground/80">
-                    {title}
-                </span>
-
-                <div className="flex shrink-0 items-center gap-1">
-                    {actions}
-                    <div className="origin-right">
-                        <CompartilharBotao url={pageUrl} title={title} size="sm" menuAlign="end" />
-                    </div>
-                </div>
-            </div>
+            {/* Desktop · linha 1: back + título + share */}
+            <LinhaDesktop fixa={fixa} backHref={backHref} aoVoltar={aoVoltar} rotuloDoVoltar={rotuloDoVoltar} tagLabel={tagLabel}
+                tagHref={tagHref} tagColor={tagColor} title={title} pageUrl={pageUrl} actions={actions} />
 
             {/* Desktop · linha 2: section anchors */}
             {hasAnchors && (
-                <div
-                    ref={navRef}
-                    className={`items-center gap-1 overflow-x-auto border-t border-border/40 px-[max(1rem,calc((100vw-1200px)/2))] scrollbar-none ${fixa ? 'flex py-0.5' : 'hidden py-1 lg:flex'} ${vidro ? 'bg-white/75 backdrop-blur-md backdrop-saturate-150 dark:bg-background/70' : ''}`}
-                >
-                    {pageAnchors.map(anchor => {
-                        const isActive = activeAnchor === anchor.href
-                        return (
-                            <a
-                                key={anchor.href}
-                                href={anchor.href}
-                                data-anchor={anchor.href}
-                                className={`
-                                    touch-target flex shrink-0 items-center rounded-full px-3.5 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.12em]
-                                    border transition-colors duration-150 whitespace-nowrap
-                                    ${isActive
-                                        ? 'border-accent/35 bg-white text-accent shadow-[0_1px_0_rgba(0,0,0,0.04)] dark:bg-surface'
-                                        : `border-transparent hover:border-border/70 hover:bg-white hover:text-foreground dark:hover:bg-surface ${vidro ? 'text-foreground/70' : 'text-muted'}`}
-                                `}
-                            >
-                                {anchor.label}
-                            </a>
-                        )
-                    })}
-                </div>
+                <AbasDaBarra navRef={navRef} pageAnchors={pageAnchors} activeAnchor={activeAnchor} fixa={fixa} vidro={vidro} />
             )}
             {temPainel && painel && (
                 <>
-                    <button type="button" tabIndex={-1} aria-label={tc('common.close')} onClick={() => setPainel(false)} className="pointer-events-auto fixed inset-0 -z-10 cursor-default bg-black/40" />
-                    <div className="pointer-events-auto absolute inset-x-0 top-full max-h-[60vh] overflow-y-auto rounded-b-2xl border-b border-border bg-background p-4 shadow-xl">
-                        {sugestoes && destaque && (
-                            <div className="mb-4">
-                                <p className="flex items-center justify-between gap-3 font-mono text-[10.5px] font-black uppercase tracking-[0.14em] text-muted">
-                                    <span className="min-w-0 truncate">{sugestoes.origem ? `${t('proximoNaLista')} · ${sugestoes.origem.rotulo}` : destaque.texto}</span>
-                                    {sugestoes.origem && <Link href={sugestoes.origem.href} className="shrink-0 font-sans text-[12px] font-semibold normal-case tracking-normal text-foreground underline underline-offset-2">{t('verLista')} →</Link>}
-                                </p>
-                                <Link href={destaque.href} data-motivo={destaque.motivo} className="group mt-2.5 flex items-center gap-3.5 rounded-2xl border border-accent/30 bg-accent/10 p-3 transition-colors hover:border-accent">
-                                    {destaque.foto ? <Image src={destaque.foto} alt="" width={64} height={64} className="shrink-0 rounded-full object-cover object-top ring-2 ring-background" style={{ width: 64, height: 64 }} /> : <span aria-hidden className="h-16 w-16 shrink-0 rounded-full bg-surface ring-2 ring-background" />}
-                                    <span className="min-w-0">
-                                        <span className="block truncate font-[family-name:var(--font-playfair)] text-[20px] font-semibold leading-tight">{destaque.nome}</span>
-                                        {destaque.papel && <span className="mt-0.5 block truncate text-[12.5px] text-muted">{destaque.papel}</span>}
-                                    </span>
-                                    <span aria-hidden className="ml-auto flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-accent-a11y text-white transition-transform group-hover:translate-x-0.5"><ChevronRight size={18} /></span>
-                                </Link>
-                                {carrossel.length > 0 && (
-                                    <>
-                                        <p className="mt-4 font-mono text-[10.5px] font-black uppercase tracking-[0.14em] text-muted">{sugestoes.origem ? carrossel[0].texto : t('tambem')}</p>
-                                        <ul className="-mx-4 mt-2.5 flex gap-3.5 overflow-x-auto px-4 pb-1 [scrollbar-width:none]">
-                                            {carrossel.map(v => (
-                                                <li key={v.href} className="w-[64px] shrink-0">
-                                                    <Link href={v.href} data-motivo={v.motivo} className="block text-center">
-                                                        {v.foto ? <Image src={v.foto} alt="" width={56} height={56} className="mx-auto rounded-full object-cover object-top ring-2 ring-background outline outline-1 outline-border" style={{ width: 56, height: 56 }} /> : <span aria-hidden className="mx-auto block h-14 w-14 rounded-full bg-surface" />}
-                                                        <span className="mt-1.5 block text-[11.5px] font-semibold leading-tight [overflow-wrap:anywhere] line-clamp-2">{v.nome}</span>
-                                                    </Link>
-                                                </li>
-                                            ))}
-                                        </ul>
-                                    </>
-                                )}
-                            </div>
-                        )}
-                        {irmaos && irmaos.itens.length > 0 && (
-                            <>
-                        <p className="mb-2 font-mono text-[11px] font-black uppercase tracking-widest text-muted">{t('outrosDoGrupo', { grupo: irmaos.grupo })}</p>
-                        <ul className="flex flex-wrap gap-2">
-                            {irmaos.itens.map(i => (
-                                <li key={i.href}><Link href={i.href} className="touch-target inline-flex items-center rounded-lg border border-border px-3 text-[13px] font-semibold hover:border-accent hover:text-accent">{i.label}</Link></li>
-                            ))}
-                        </ul>
-                            </>
-                        )}
-                        <Link href={backHref} className="mt-3 inline-flex text-[13px] font-bold underline underline-offset-2">{t('verTodos', { secao: backLabel })} →</Link>
-                        <div className="mt-4 grid grid-cols-2 gap-2">
-                            <button type="button" onClick={sharePage} className="touch-target flex items-center justify-center gap-1.5 rounded-full border border-border-strong text-[13px] font-semibold text-foreground hover:border-foreground">
-                                {shared ? <Check size={14} aria-hidden /> : <Share2 size={14} aria-hidden />} {shared ? t('shared') : t('share')}
-                            </button>
-                        <button type="button" onClick={() => setPainel(false)} className="touch-target flex items-center justify-center gap-1.5 rounded-full border border-border-strong text-[13px] font-semibold text-foreground hover:border-foreground">
-                            <X size={14} aria-hidden /> {tc('common.close')}
-                        </button>
-                        </div>
-                    </div>
+                    <PainelDeSugestoes sugestoes={sugestoes} destaque={destaque} carrossel={carrossel} irmaos={irmaos} backHref={backHref}
+                        backLabel={backLabel} shared={shared} onShare={sharePage} onClose={() => setPainel(false)} t={t} tc={tc} />
                 </>
             )}
         </div>
         </BarraAncorada>
-        {fixa && (
-            // O espaçador também carrega o compartilhar: fica no canto da foto da ficha (que começa por trás das abas),
-            // logo abaixo da linha de abas, sem exigir mudança em cada hero.
-            <div className="relative" style={{ height: ALTURA_INICIAL }}>
-                <button
-                    type="button"
-                    onClick={sharePage}
-                    aria-label={shared ? t('shared') : t('share')}
-                    style={{ top: 'calc(100% + var(--reading-bar-abas-h, 44px) + 10px)' }}
-                    className="absolute right-3 z-40 flex h-9 items-center justify-center gap-1.5 rounded-full bg-white/80 pl-3 pr-3.5 text-[12px] font-semibold text-neutral-900 shadow-md ring-1 ring-black/10 backdrop-blur-md transition-colors hover:bg-white focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent dark:bg-black/55 dark:text-white dark:ring-white/20 dark:hover:bg-black/70"
-                >
-                    {shared ? <Check size={15} aria-hidden /> : <Share2 size={15} aria-hidden />}
-                    <span>{shared ? tc('share.copied') : tc('share.label')}</span>
-                </button>
-            </div>
-        )}
+        {fixa && <CompartilharFlutuante shared={shared} onShare={sharePage} t={t} tc={tc} />}
         </>
     )
 }
