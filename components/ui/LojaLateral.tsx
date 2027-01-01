@@ -5,6 +5,7 @@ import { calcularDesconto } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
 import { LojaClique } from '@/components/ui/LojaClique'
 import { Preco } from '@/components/ui/Preco'
+import { SeloDesconto } from '@/components/ui/store-card/SeloDesconto'
 
 const LOJAS: Record<string, string> = { shopee: 'Shopee', amazon: 'Amazon', mercadolivre: 'Mercado Livre', magalu: 'Magalu', shein: 'Shein' }
 
@@ -46,7 +47,7 @@ export function LojaLateral({ itens, bloco, title }: Props) {
                                 className="group flex items-center gap-3 p-3 transition-colors hover:bg-accent/5">
                                 <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-md bg-background">
                                     {acf.image_url && <Image src={acf.image_url} alt={nome} fill sizes="64px" className="object-cover transition-transform group-hover:scale-105" />}
-                                    {desconto !== null && <span className="absolute left-0 top-0 bg-accent px-1 py-0.5 text-[9px] font-black text-white">-{desconto}%</span>}
+                                    {desconto !== null && <SeloDesconto percentual={desconto} tamanho="xs" className="absolute left-0 top-0" />}
                                 </span>
                                 <span className="min-w-0 flex-1">
                                     <span className="line-clamp-2 block text-[13px] font-semibold leading-snug">{nome}</span>

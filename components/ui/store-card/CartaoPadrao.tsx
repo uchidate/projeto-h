@@ -8,6 +8,7 @@ import { Preco } from '@/components/ui/Preco'
 import type { ProductLink } from '@/lib/wordpress/productLinks'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { DadosDoCartao } from './comum'
+import { SeloDesconto } from './SeloDesconto'
 
 interface Props {
     product: StoreProduct
@@ -43,9 +44,7 @@ export function CartaoPadrao({ product, dados, url, registrarClique, link }: Pro
                 )}
                 <div className="absolute left-1.5 top-1.5 flex flex-col items-start gap-1">
                     {desconto !== null && (
-                        <span className="bg-foreground px-1.5 py-0.5 font-mono text-[10px] font-black tabular-nums text-background">
-                            -{desconto}%
-                        </span>
+                        <SeloDesconto percentual={desconto} tom="contraste" />
                     )}
                     {badgeTexto && (
                         <span className="bg-accent-a11y px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-wide text-white">

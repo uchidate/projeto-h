@@ -9,6 +9,7 @@ import { VitrineVista } from '@/components/ui/VitrineVista'
 import { garantirLoja } from '@/lib/wordpress/garantir-loja'
 import { ROTULO_MOTIVO, type MotivoPrateleira } from '@/lib/wordpress/prateleira-obra'
 import { chamadaDaLoja, nomeDaLoja } from '@/lib/wordpress/chamada-da-loja'
+import { SeloDesconto } from '@/components/ui/store-card/SeloDesconto'
 
 interface Props {
     products: StoreProduct[]
@@ -60,7 +61,7 @@ export function LojaEmLinha({ products, bloco, contexto, title = 'Da nossa Loja'
                             <span className="flex min-w-0 flex-1 flex-col gap-2 sm:flex-row sm:gap-3">
                             <span className="relative aspect-square w-full shrink-0 overflow-hidden bg-surface sm:h-24 sm:w-24">
                                 {acf.image_url && <Image src={acf.image_url} alt={nome} fill sizes="(min-width: 640px) 96px, 33vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />}
-                                {desconto !== null && <span className="absolute left-0 top-0 bg-accent px-1.5 py-0.5 text-[10px] font-black text-white">-{desconto}%</span>}
+                                {desconto !== null && <SeloDesconto percentual={desconto} className="absolute left-0 top-0" />}
                                 {selo && <span className="absolute inset-x-0 bottom-0 bg-foreground/80 px-1 py-0.5 text-center text-[10px] font-bold leading-tight text-background sm:hidden">{selo}</span>}
                             </span>
                             <span className="flex min-w-0 flex-1 flex-col px-0.5 sm:px-0">
