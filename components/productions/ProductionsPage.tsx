@@ -24,6 +24,7 @@ import { RastreioDeFiltros } from '@/components/analytics/RastreioDeFiltros'
 import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import type { StoreProduct } from '@/lib/wordpress/store'
+import { formatarNota } from '@/lib/productions/nota'
 
 interface GeneroResumo { slug: string; nome: string; fotos: WPProduction[] }
 
@@ -116,7 +117,7 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
                 <DestaqueListagem formato="capa" href={`/productions/${emAlta[0].slug}`}
                     imagem={emAlta[0].acf?.backdrop_url ? { src: emAlta[0].acf.backdrop_url, alt: '' } : getWPImage(emAlta[0]._embedded, emAlta[0].featured_image_url) ?? undefined}
                     titulo={stripHtml(emAlta[0].title?.rendered ?? String())}
-                    meta={[emAlta[0].acf?.year, Number(emAlta[0].acf?.rating) > 0 ? `★ ${Number(emAlta[0].acf?.rating).toFixed(1)}` : null].filter(Boolean).join(' · ')} />
+                    meta={[emAlta[0].acf?.year, Number(emAlta[0].acf?.rating) > 0 ? `★ ${formatarNota(emAlta[0].acf?.rating ?? 0, locale)}` : null].filter(Boolean).join(' · ')} />
             )}
 
             {/* ── Em alta ── */}

@@ -1,6 +1,7 @@
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Star } from 'lucide-react'
 import { confiancaDaNota } from '@/lib/tmdb/avaliacao'
+import { formatarNota } from '@/lib/productions/nota'
 
 interface Props {
     nota: number
@@ -18,6 +19,7 @@ interface Props {
  */
 export function NotaProducao({ nota, votos = null, tone = 'page', size = 16 }: Props) {
     const t = useTranslations('profile.production')
+    const locale = useLocale()
     const confianca = votos == null ? 'confiavel' : confiancaDaNota(votos)
     if (confianca === 'sem-votos') return null
     const poucos = confianca === 'poucos-votos'
@@ -28,7 +30,7 @@ export function NotaProducao({ nota, votos = null, tone = 'page', size = 16 }: P
         <span className="flex flex-wrap items-baseline gap-x-2 gap-y-0.5" title={poucos ? t('ratingFewVotesTitle') : undefined}>
             <span className={`flex items-center gap-1.5 font-bold ${poucos ? suave : principal}`}>
                 <Star size={size} className={poucos ? 'text-current opacity-60' : 'text-amber-400'} fill="currentColor" aria-hidden />
-                {Number(nota).toFixed(1).replace('.', ',')}<span className={`font-normal ${suave}`}>/10</span>
+                {formatarNota(nota, locale)}<span className={`font-normal ${suave}`}>/10</span>
             </span>
             {votos != null && (
                 <span className={`font-mono text-[11px] ${suave}`}>
