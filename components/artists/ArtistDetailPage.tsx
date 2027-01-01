@@ -3,23 +3,16 @@ import { abrePelasObras, lancamentosDe } from '@/lib/artists/emMusica'
 import { temLinhaUnica } from '@/lib/artists/linhaUnica'
 import { obrasNaTela } from '@/lib/artists/naTela'
 import { nomesDasAbas } from '@/lib/artists/nomes-das-abas'
-import Link from '@/components/i18n/LocalizedLink'
 import { useLocale, useTranslations } from 'next-intl'
 import { href } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import type { WPArtist, WPProduction, WPGroup, WPPost, WPAgency } from '@/lib/wordpress/types'
 import type { ArchiveHub } from '@/lib/guias/types'
-import { getWPImage, stripHtml, formatDate } from '@/lib/utils'
-import { alturaSchema, generoSchema, juntarSameAs, urlWikipedia } from '@/lib/seo/entidade'
+import { getWPImage, stripHtml } from '@/lib/utils'
 import { SITE_URL } from '@/lib/constants/site'
-import { JsonLd } from '@/components/seo/JsonLd'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
 import type { DiscographyAlbum } from '@/components/groups/GroupDiscography'
-import { toIsoDateString } from '@/lib/utils'
-import { intlLocale } from '@/lib/i18n/format'
-import { localizePlace, placeWithPreposition } from '@/lib/i18n/place'
 import { firstSentence } from '@/lib/seo/firstSentence'
-import { alternateNames, performerIn } from '@/lib/seo/person'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizFacts } from '@/components/ui/QuizFacts'
 import { buildArtistProfileModel } from '@/lib/profiles/artistProfile'
@@ -30,12 +23,9 @@ import { ListaProxima, type IdiomasDaPagina } from '@/components/artists/lista/L
 import { LanguageSwitcher } from '@/components/i18n/LanguageSwitcher'
 import { RegistrarVisita } from '@/components/artists/lista/RegistrarVisita'
 import { ArtistColophon } from '@/components/artists/ArtistColophon'
-import { ArtistNextRead } from '@/components/artists/ArtistNextRead'
-import type { EntityFAQItem } from '@/components/seo/EntityFAQ'
 import { renderProfileEntries, isInterstitial, CHAVE_DE_ANUNCIO, type ProfileEntry } from '@/components/profiles/ProfileSection'
 import { fichaMagra } from '@/lib/artists/fichaMagra'
 import { buildArtistProfileEntries } from '@/components/profiles/ArtistProfileBlocks'
-import { ProfileProseStyles } from '@/components/profiles/ProfileProseStyles'
 import { LojaDestaque } from '@/components/ui/LojaDestaque'
 import { CompreEnMexico } from '@/components/ui/CompreEnMexico'
 import { LojaLateral } from '@/components/ui/LojaLateral'
@@ -47,6 +37,11 @@ import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { MencaoAcervo } from '@/lib/wordpress/mentions'
 import { MencionadoAcervo } from '@/components/companies/MencionadoAcervo'
+import { localizePlace } from '@/lib/i18n/place'
+import { montarFaqDoArtista } from '@/components/artists/detalhe/montarFaq'
+import { DadosEstruturadosArtista } from '@/components/artists/detalhe/DadosEstruturadosArtista'
+import { GuiasRelacionados } from '@/components/artists/detalhe/GuiasRelacionados'
+import { FimDaFicha } from '@/components/artists/detalhe/FimDaFicha'
 
 interface Props {
     artist: WPArtist
@@ -124,68 +119,7 @@ export function ArtistDetailPage({
     const latestChapter = hasStoryChapters ? storyChapters[storyChapters.length - 1] : null
     const birthPlace = localizePlace(acf.birth_place, locale)
     const bioLead = firstSentence(stripHtml(artist.content.rendered))
-    const faqItems = [
-        {
-            // A primeira frase da bio responde "quem é" de verdade. O texto
-            // genérico ("aparece no site em um perfil...") virava a resposta
-            // do FAQPage no JSON-LD e não respondia nada.
-            question: t('artist.faq.whoQ', { name }),
-            answer: bioLead || t('artist.faq.whoA', {
-                name,
-                extra: (roleLabels.length > 0 ? t('artist.faq.whoARoles', { roles: roleLabels.join(', ') }) : '')
-                    + (primaryGroupName ? t('artist.faq.whoAGroup', { group: primaryGroupName }) : ''),
-            }),
-        },
-        // Pergunta que as buscas fazem ("fulana nasceu onde", "é de qual país"),
-        // no lugar de "Quais recordes...", cuja resposta era a métrica crua.
-        birthPlace
-            ? {
-                question: t('artist.faq.birthPlaceQ', { name }),
-                answer: t('artist.faq.birthPlaceA', { name, place: placeWithPreposition(birthPlace, locale) }),
-            }
-            : null,
-        latestChapter
-            ? {
-                question: t('artist.faq.latestQ', { name }),
-                answer: t('artist.faq.latestA', { period: latestChapter.period, title: latestChapter.title, description: latestChapter.description }),
-            }
-            : null,
-        acf.birth_date
-            ? {
-                question: t('artist.faq.birthQ', { name }),
-                answer: acf.death_date
-                    ? t('artist.faq.birthDeathA', {
-                        name,
-                        birth: formatDate(acf.birth_date, intlLocale(locale)),
-                        death: formatDate(acf.death_date, intlLocale(locale)),
-                        age: age != null ? t('artist.faq.ageAtDeath', { age }) : '',
-                    })
-                    : t('artist.faq.birthA', {
-                        name,
-                        birth: formatDate(acf.birth_date, intlLocale(locale)),
-                        age: age != null ? t('artist.faq.ageNow', { age }) : '',
-                    }),
-            }
-            : null,
-        primaryGroupName
-            ? {
-                question: t('artist.faq.groupQ', { name }),
-                answer: t('artist.faq.groupA', { name, groups: groups.map(group => stripHtml(group.title.rendered)).join(', ') }),
-            }
-            : null,
-        agencyName
-            ? {
-                question: t('artist.faq.agencyQ', { name }),
-                answer: t('artist.faq.agencyA', { name, agency: agencyName }),
-            }
-            : null,
-        productions.length > 0
-            ? {
-                question: t('artist.faq.filmographyQ', { name }),
-                answer: t('artist.faq.filmographyA', { name, count: productions.length }),
-            }
-            : null,
-    ].filter(Boolean).slice(0, 6) as EntityFAQItem[]
+    const faqItems = montarFaqDoArtista({ t, locale, name, acf, age, roleLabels, latestChapter, birthPlace, bioLead, primaryGroupName, agencyName, groups, productions })
 
     // Ficha "C" (venceu o teste A/B em 2026-09-27): reordena a ficha em seis grupos (visão,
     // carreira, música, obras, universo, ler), põe atalhos por intenção no topo, troca as
@@ -275,36 +209,8 @@ export function ArtistDetailPage({
 
     return (
         <>
-            <JsonLd data={{
-                '@context': 'https://schema.org', '@type': 'Person',
-                name, alternateName: alternateNames(name, acf.name_hangul), url: artistUrl,
-                image: image ? { '@type': 'ImageObject', url: image.src } : undefined,
-                birthDate: toIsoDateString(acf.birth_date), deathDate: toIsoDateString(acf.death_date),
-                // Sem `nationality`: era 'Korean' fixo para todos, inclusive
-                // artistas filipinas, japonesas e tailandesas. Nenhum campo real o sustenta.
-                birthPlace: acf.birth_place,
-                jobTitle: roleLabels.join(', ') || undefined,
-                memberOf: groups.length > 0
-                    ? groups.map(g => ({ '@type': 'MusicGroup', name: stripHtml(g.title.rendered), url: `${SITE_URL}${href('group', { slug: g.slug }, locale)}` }))
-                    : undefined,
-                // Wikipedia primeiro: é a referência que o Google usa para
-                // desambiguar a pessoa no Knowledge Graph (ver lib/seo/entidade.ts).
-                sameAs: juntarSameAs([urlWikipedia(acf.wikipedia_title, artist.content.rendered)], socialEntries.map(s => s.url)),
-                // Filmografia no schema: a busca dominante por artista é "<nome> filmes e programas de tv".
-                performerIn: performerIn(productions, slug => `${SITE_URL}${href('production', { slug }, locale)}`),
-                gender: generoSchema(acf.gender),
-                height: alturaSchema(acf.height),
-                affiliation: agencyName ? { '@type': 'Organization', name: agencyName } : undefined,
-                description: stripHtml(artist.content.rendered).slice(0, 200) || undefined,
-            }} />
-            <ProfileProseStyles scope="artist-bio" accent={accent} />
-            <JsonLd data={{
-                '@context': 'https://schema.org', '@type': 'BreadcrumbList',
-                itemListElement: [
-                    { '@type': 'ListItem', position: 1, name: tEntity('breadcrumb.artists'), item: `${SITE_URL}${href('artists', undefined, locale)}` },
-                    { '@type': 'ListItem', position: 2, name, item: artistUrl },
-                ],
-            }} />
+            <DadosEstruturadosArtista artist={artist} name={name} acf={acf} roleLabels={roleLabels} socialEntries={socialEntries} accent={accent}
+                image={image} artistUrl={artistUrl} groups={groups} productions={productions} agencyName={agencyName} locale={locale} tEntity={tEntity} />
 
 
             <ReadingBarDoArtista slug={artist.slug} conexoes={conexoes} backHref={href('artists', undefined, locale)} backLabel={tEntity('breadcrumb.artists')} tagLabel={roleLabels[0]} title={name} pageUrl={artistUrl} pageAnchors={abasDaBarra.map(a => ({ href: a.href, label: a.quantos ? `${a.label} (${a.quantos})` : a.label }))} caminho={[{ href: href('home', undefined, locale), label: tEntity('breadcrumb.home') }, { href: href('artists', undefined, locale), label: tEntity('breadcrumb.artists') }, ...(groups[0] ? [{ href: href('group', { slug: groups[0].slug }, locale), label: primaryGroupName ?? '' }] : [])]} />
@@ -332,39 +238,14 @@ export function ArtistDetailPage({
 
             {/* Guias só existem em português. */}
             {locale === DEFAULT_LOCALE && relatedHubs.length > 0 && (
-                <div className="page-wrap py-8 border-t border-border/40">
-                    <div className="mb-4">
-                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">{t('explore')}</p>
-                        <h2 className="text-[18px] font-black tracking-[-0.03em]">{t('relatedGuides')}</h2>
-                    </div>
-                    <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
-                        {relatedHubs.map(hub => (
-                            <Link key={hub.slug} href={`/guias/${hub.slug}`}
-                                className="touch-target border border-border bg-surface p-4 transition-colors hover:border-accent/60 hover:bg-accent/5">
-                                <h3 className="text-[15px] font-black leading-snug text-foreground">{hub.shortTitle}</h3>
-                                <p className="mt-1 line-clamp-2 text-[13px] leading-5 text-muted">{hub.description}</p>
-                            </Link>
-                        ))}
-                    </div>
-                </div>
+                <GuiasRelacionados relatedHubs={relatedHubs} t={t} />
             )}
 
             <ArtistColophon artist={artist} name={name} accent={accent} />
 
             <QuizWidget category="k-pop" />
 
-            {relatedArtists.length > 0 ? (
-                <ArtistNextRead artists={relatedArtists} connectionGroup={connectionGroup} agency={agency} accent={accent} />
-            ) : (
-                <div className="border-t border-border/40">
-                    <div className="page-wrap py-6">
-                        <div className="flex flex-wrap gap-4">
-                            <Link href={href('artists', undefined, locale)} className="touch-target inline-flex items-center font-mono text-[12px] text-muted transition-colors hover:text-accent">{t('artist.allArtists')}</Link>
-                            <Link href={href('groups', undefined, locale)} className="touch-target inline-flex items-center font-mono text-[12px] text-muted transition-colors hover:text-accent">{t('artist.kpopGroups')}</Link>
-                        </div>
-                    </div>
-                </div>
-            )}
+            <FimDaFicha relatedArtists={relatedArtists} connectionGroup={connectionGroup} agency={agency} accent={accent} locale={locale} t={t} />
 
             {idiomas && idiomas.links.length > 0 && <LanguageSwitcher {...idiomas} />}
             <ScrollToTop />
