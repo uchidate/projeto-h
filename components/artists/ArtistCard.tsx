@@ -8,8 +8,7 @@ import { getWPImage, stripHtml } from '@/lib/utils'
 import { GanchoArtista } from '@/components/artists/lista/GanchoArtista'
 import { destaqueDe } from '@/lib/artists/cartao'
 import { estaEmAlta } from '@/lib/constants/em-alta'
-
-const EM_ALTA_ROTULO = { pt: 'em alta', en: 'trending', es: 'en tendencia', ja: '話題' } as const
+import { SeloEmAlta } from '@/components/ui/SeloEmAlta'
 
 interface Props {
     artist: WPArtist
@@ -61,9 +60,7 @@ export function ArtistCard({ artist, priority, sizes = '(max-width: 640px) 33vw,
                     )}
                     <GanchoArtista destaque={null} grupoNome={posicao == null ? grupoNome : undefined} grupoNoTopo reservaDireita={isTrending} />
                     {isTrending && (
-                        <span className="absolute right-2 top-2 bg-accent-a11y px-1.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-md">
-                            {EM_ALTA_ROTULO[locale as keyof typeof EM_ALTA_ROTULO] ?? EM_ALTA_ROTULO.pt}
-                        </span>
+                        <SeloEmAlta className="absolute right-2 top-2 px-1.5 py-1 shadow-md" />
                     )}
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 via-60% to-transparent px-3 pb-2.5 pt-10">
                         {posicao != null && grupoNome && <span className="mb-1 block w-fit max-w-full truncate bg-accent px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-[0.08em] text-[#0d0b0f] shadow-md">♪ {grupoNome}</span>}
