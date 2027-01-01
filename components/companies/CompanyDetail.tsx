@@ -5,11 +5,9 @@ import { buildAlternates } from '@/lib/i18n/alternates'
 import { availableLocales, localizeEntity, semTraducao } from '@/lib/i18n/entity-translation'
 import { href } from '@/lib/i18n/routes'
 import { rotuloDoSetorEm } from '@/lib/i18n/rotulos-ficha'
-import { intlLocale, formatDate } from '@/lib/i18n/format'
+import { intlLocale } from '@/lib/i18n/format'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Image from 'next/image'
-import Link from '@/components/i18n/LocalizedLink'
 import { getCompanyBySlug, getCompanies, getRelatedCompanies, countCompaniesInChaebolGroup, emojiDoSetor } from '@/lib/wordpress/companies'
 import { SITE_URL } from '@/lib/constants/site'
 import { stripHtml, getWPImage, slugify, normalizeWPImageHost } from '@/lib/utils'
@@ -17,7 +15,6 @@ import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { buildBreadcrumbSchema, buildOrganizationSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { WpEditSetter } from '@/components/ui/WpEditContext'
-import { Globe, AtSign } from 'lucide-react'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
 import { CitadoNoBlog } from '@/components/ui/CitadoNoBlog'
 import { getVitrineVinculada, buildVitrineMatcher } from '@/lib/wordpress/vitrine'
@@ -30,23 +27,11 @@ import { GroupAnimatedStats } from '@/components/groups/GroupAnimatedStats'
 import { ConexoesChaebol } from '@/components/companies/ConexoesChaebol'
 import { CompanyFounderQuote } from '@/components/companies/CompanyFounderQuote'
 import { CompanyMilestonesTimeline } from '@/components/companies/CompanyMilestonesTimeline'
-import { ProdutoConhecidoTile } from '@/components/companies/ProdutoConhecidoTile'
+import { CabecalhoEmpresa } from '@/components/companies/ficha/CabecalhoEmpresa'
+import { ProdutosConhecidos } from '@/components/companies/ficha/ProdutosConhecidos'
+import { BarraLateralEmpresa } from '@/components/companies/ficha/BarraLateralEmpresa'
+import { EmpresasRelacionadas } from '@/components/companies/ficha/EmpresasRelacionadas'
 import { CompanyGallery } from '@/components/companies/CompanyGallery'
-
-function semAcento(s: string): string {
-    return s.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '')
-}
-
-/**
- * Palavras-núcleo do nome do produto (sem parênteses, sem palavras curtas) — o
- * título do anúncio na loja quase nunca é igual ao nome editorial ("Buldak (Hot
- * Chicken Ramen)" vs "Caixa Lamen Coreano Super Apimentado Buldak 140g 40
- * Pacotes"), então a correspondência exige que TODAS as palavras-núcleo
- * apareçam no título, não substring completa.
- */
-function nucleoProduto(nome: string): string[] {
-    return semAcento(nome.replace(/\(.*?\)/g, '')).split(/\s+/).filter(w => w.length >= 3)
-}
 
 
 type Params = Promise<{ slug: string; locale?: Locale }>
@@ -173,100 +158,16 @@ export default async function CompanyPage({ params }: { params: Params }) {
             <JsonLd data={breadcrumbSchema} />
             <JsonLd data={organizationSchema} />
 
-            {/* Hero */}
-            <div className="border-b border-border/40">
-                <div className="page-wrap py-6 sm:py-10">
-                    <div className="flex flex-col sm:flex-row gap-6 sm:gap-10">
-                        {/* Logo */}
-                        <div className="relative w-28 h-28 sm:w-36 sm:h-36 shrink-0 rounded-2xl overflow-hidden bg-surface border border-border flex items-center justify-center">
-                            {img ? (
-                                <Image src={img.src} alt={name} fill className="object-contain p-3" sizes="144px" />
-                            ) : (
-                                <span className="text-[56px]">{indEmoji}</span>
-                            )}
-                        </div>
-
-                        {/* Info */}
-                        <div className="flex-1 min-w-0">
-                            {indLabel && (
-                                <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-2">
-                                    {indEmoji} {indLabel}
-                                    {acf.is_chaebol && <span className="ml-2 text-accent">· {ui('chaebol')}</span>}
-                                </p>
-                            )}
-                            <h1 className="text-[32px] sm:text-[44px] font-black tracking-[-0.03em] leading-none">{name}</h1>
-                            {acf.name_korean && <p className="text-[20px] text-muted mt-1">{acf.name_korean}</p>}
-                            {acf.name_romanized && acf.name_romanized !== name && (
-                                <p className="font-mono text-[13px] text-muted/70 mt-0.5">{acf.name_romanized}</p>
-                            )}
-                            {company.excerpt?.rendered && (
-                                <div className="text-[15px] leading-relaxed text-foreground/80 mt-4 max-w-xl"
-                                    dangerouslySetInnerHTML={{ __html: company.excerpt.rendered }} />
-                            )}
-
-                            {/* Stats rápidos */}
-                            <div className="flex flex-wrap gap-3 mt-5">
-                                {acf.headquarters && (
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px]">
-                                        <span className="text-muted">📍 {acf.headquarters}</span>
-                                    </span>
-                                )}
-                                {acf.stock_ticker && (
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-muted">
-                                        {acf.stock_ticker}
-                                    </span>
-                                )}
-                                {acf.website && (
-                                    <a href={acf.website} target="_blank" rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-accent hover:border-accent transition-colors">
-                                        <Globe size={12} /> {ui('officialSite')}
-                                    </a>
-                                )}
-                                {acf.instagram && (
-                                    <a href={acf.instagram} target="_blank" rel="noopener noreferrer"
-                                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-accent hover:border-accent transition-colors">
-                                        <AtSign size={12} /> Instagram
-                                    </a>
-                                )}
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+            <CabecalhoEmpresa name={name} img={img} indEmoji={indEmoji} indLabel={indLabel} acf={acf}
+                excerpt={company.excerpt?.rendered} ui={ui} />
 
             {stats.length > 0 && <GroupAnimatedStats stats={stats} accent="var(--color-accent)" />}
 
             {/* Produtos mais conhecidos — abre as ofertas da loja sem sair da página */}
             {soPt && products.length > 0 && (
-                <div className="border-b border-border/40 bg-surface/20">
-                    <div className="page-wrap py-6">
-                        <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted mb-4">{ui('knownProducts')}</h2>
-                        <div className="flex gap-3 overflow-x-auto overflow-y-visible pb-1 scrollbar-none">
-                            {products.map(p => {
-                                const nucleo = nucleoProduto(p.name)
-                                const ofertas = vitrine
-                                    .filter(v => {
-                                        const titulo = semAcento(stripHtml(v.title.rendered))
-                                        return nucleo.length > 0 && nucleo.every(w => titulo.includes(w))
-                                    })
-                                    .filter(v => v.acf.affiliate_url)
-                                    .map(v => ({
-                                        id: v.id,
-                                        nome: stripHtml(v.title.rendered),
-                                        image: v.acf.image_url,
-                                        price: v.acf.price,
-                                        store: v.acf.store ?? 'outro',
-                                        href: v.acf.affiliate_url!,
-                                    }))
-                                return (
-                                    <ProdutoConhecidoTile key={p.name} name={p.name} image={p.image} emoji={indEmoji}
-                                        ofertas={ofertas} contexto={`empresa:${slug}`} />
-                                )
-                            })}
-                        </div>
-                    </div>
-                </div>
+                <ProdutosConhecidos products={products} vitrine={vitrine} indEmoji={indEmoji} slug={slug} ui={ui} />
             )}
+
 
             {acf.founder_quote_text && (
                 <ProfileSection id="citacao" indented={false}>
@@ -312,58 +213,7 @@ export default async function CompanyPage({ params }: { params: Params }) {
                         )}
                     </div>
 
-                    {/* Sidebar */}
-                    <aside className="space-y-5">
-
-                        {/* Dados da empresa */}
-                        {(acf.founder || acf.ceo || acf.chaebol_group) && (
-                            <div className="rounded-xl border border-border bg-surface/40 p-5">
-                                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted mb-3">{ui('fact')}</h3>
-                                <dl className="space-y-2">
-                                    {acf.founder && (
-                                        <div className="flex justify-between gap-2">
-                                            <dt className="font-mono text-[11px] text-muted">{ui('founder')}</dt>
-                                            <dd className="text-[12px] text-foreground/80 text-right">{acf.founder}</dd>
-                                        </div>
-                                    )}
-                                    {acf.ceo && (
-                                        <div className="flex justify-between gap-2">
-                                            <dt className="font-mono text-[11px] text-muted">{ui('ceo')}</dt>
-                                            <dd className="text-[12px] text-foreground/80 text-right">{acf.ceo}</dd>
-                                        </div>
-                                    )}
-                                    {acf.chaebol_group && (
-                                        <div className="flex justify-between gap-2">
-                                            <dt className="font-mono text-[11px] text-muted">{ui('group')}</dt>
-                                            <dd className="text-[12px] text-foreground/80 text-right">{acf.chaebol_group}</dd>
-                                        </div>
-                                    )}
-                                    {acf.status && acf.status !== 'active' && (
-                                        <div className="flex justify-between gap-2">
-                                            <dt className="font-mono text-[11px] text-muted">{ui('status')}</dt>
-                                            <dd className="text-[12px] text-foreground/80 text-right capitalize">{acf.status}</dd>
-                                        </div>
-                                    )}
-                                </dl>
-                            </div>
-                        )}
-
-                        {/* Curiosidades */}
-                        {acf.curiosidades && acf.curiosidades.length > 0 && (
-                            <div className="rounded-xl border border-surface-editorial bg-surface-editorial/30 p-5">
-                                <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-accent mb-3">{ui('trivia')}</h3>
-                                <ul className="space-y-2">
-                                    {acf.curiosidades.map((c, i) => (
-                                        <li key={i} className="text-[13px] text-foreground/80 leading-relaxed">💡 {c}</li>
-                                    ))}
-                                </ul>
-                            </div>
-                        )}
-
-                        {company.modified && (
-                            <p className="font-mono text-[10px] text-muted/70">{ui('updatedOn', { date: formatDate(company.modified, undefined, locale) })}</p>
-                        )}
-                    </aside>
+                    <BarraLateralEmpresa acf={acf} modified={company.modified} locale={locale} ui={ui} />
                 </div>
             </ProfileSection>
 
@@ -382,40 +232,8 @@ export default async function CompanyPage({ params }: { params: Params }) {
             {/* Relacionadas */}
             {relatedCompanies.length > 0 && (
                 <ProfileSection id="relacionadas" indented={false}>
-                    <h2 className="text-[18px] font-black tracking-tight mb-5">{ui('related')}</h2>
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-                        {relatedCompanies.map(c => {
-                            const cname = stripHtml(c.title.rendered)
-                            const cImg = c.featured_image_url
-                            const cEmoji = emojiDoSetor(c.acf?.industry)
-                            return (
-                                <Link key={c.id} href={href('company', { slug: c.slug }, locale)}
-                                    className="group flex items-center gap-3 p-3 rounded-xl border border-border hover:border-accent transition-colors">
-                                    <div className="relative w-10 h-10 shrink-0 rounded-lg overflow-hidden bg-surface border border-border flex items-center justify-center">
-                                        {cImg ? (
-                                            <Image src={cImg} alt={cname} fill className="object-contain p-1" sizes="40px" />
-                                        ) : (
-                                            <span className="text-[18px]">{cEmoji}</span>
-                                        )}
-                                    </div>
-                                    <div>
-                                        <p className="text-[13px] font-bold group-hover:text-accent transition-colors line-clamp-1">{cname}</p>
-                                        {setoresRelacionados[c.id] && (
-                                            <p className="font-mono text-[10px] text-muted">{setoresRelacionados[c.id]}</p>
-                                        )}
-                                        {soPt && naLojaMatcher([cname, ...(c.acf?.global_brands ?? [])]) && (
-                                            <p className="font-mono text-[10px] font-semibold text-accent">🛍️ {ui('inStore')}</p>
-                                        )}
-                                    </div>
-                                </Link>
-                            )
-                        })}
-                    </div>
-                    <div className="mt-6">
-                        <Link href={href('companies', undefined, locale)} className="font-mono text-[12px] font-semibold text-muted hover:text-foreground transition-colors">
-                            {ui('seeAll')}
-                        </Link>
-                    </div>
+                    <EmpresasRelacionadas relatedCompanies={relatedCompanies} setoresRelacionados={setoresRelacionados}
+                        naLojaMatcher={naLojaMatcher} soPt={soPt} locale={locale} ui={ui} />
                 </ProfileSection>
             )}
         </>
