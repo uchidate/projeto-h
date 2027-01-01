@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Users } from 'lucide-react'
@@ -18,21 +19,26 @@ export interface TextosDoCartao {
     geracao?: (g: Generation) => { curta: string; longa: string }
     integrantes?: (n: number) => string
     hangul?: boolean
+    /** Quem passa `status` ganha o selo Ativo/Inativo no lugar de "encerrado" (ex.: página da agência). */
+    status?: { ativo: string; inativo: string }
+    /** Quem passa `desde` troca a linha "tipo · ano" por "desde {ano}". */
+    desde?: (ano: number) => string
 }
 
 /** Card de diretório: foto quadrada, nome e uma linha de meta (tipo · ano). */
-export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaVisivel = false }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: TextosDoCartao; emAltaVisivel?: boolean }) {
+export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaVisivel = false, cor }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: TextosDoCartao; emAltaVisivel?: boolean; cor?: string | null }) {
     const image = getWPImage(group._embedded, group.featured_image_url)
     const name = stripHtml(group.title.rendered)
     const acf = group.acf ?? {}
-    const meta = metaTipoAno(acf, tipos)
+    const ano = getYear(acf.debut_date)
+    const meta = textos.desde ? (ano ? textos.desde(ano) : '') : metaTipoAno(acf, tipos)
     const membros = acf.members?.length ?? 0
     const fandom = fandomValido(acf.fandom_name)
     // Selo de quem está nas notícias: só nas páginas que pedem (`emAltaVisivel`, ex.: /trending).
     const geracao = textos.geracao ? getGeneration(getYear(acf.debut_date)) : null
     const emAlta = emAltaVisivel && acf.active !== false && estaEmAlta(acf.noticias_14d)
     return (
-        <Link href={`/groups/${group.slug}`} className="group block">
+        <Link href={`/groups/${group.slug}`} className={`group block ${cor ? 'border-t-2 border-[var(--gc)]' : ''}`} style={cor ? ({ '--gc': cor } as CSSProperties) : undefined}>
             <span className="relative block aspect-square overflow-hidden bg-surface">
                 {image
                     ? <Image src={image.src} alt={image.alt || name} fill priority={priority} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
@@ -43,7 +49,7 @@ export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaV
                         <Users size={11} aria-hidden /> {membros}
                     </span>
                 )}
-                {fandom && (
+                {fandom && textos.fandom && (
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 via-55% to-transparent px-3 pb-3 pt-9 text-white">
                         <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white/85 [text-shadow:0_1px_3px_rgba(0,0,0,.9)]">
                             <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />{textos.fandom}
@@ -63,7 +69,8 @@ export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaV
                     </span>
                 )}
                 {emAlta && <SeloEmAlta className="absolute right-1.5 top-1.5 px-1.5 py-0.5" />}
-                {acf.active === false && <span className="absolute right-1.5 top-1.5 bg-black/70 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/80">{textos.ended}</span>}
+                {textos.status && <span className={`absolute right-2 top-2 px-1.5 py-0.5 font-mono text-[10px] font-bold text-white ${acf.active === false ? 'bg-muted/60' : cor ? 'bg-[var(--gc)]' : 'bg-accent-a11y'}`}>{acf.active === false ? textos.status.inativo : textos.status.ativo}</span>}
+                {!textos.status && acf.active === false && <span className="absolute right-1.5 top-1.5 bg-black/70 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/80">{textos.ended}</span>}
             </span>
             <span className="mt-2 flex items-baseline justify-between gap-2"><span className="truncate text-[14px] font-bold leading-tight group-hover:text-accent sm:text-[15px]">{name}</span>{textos.hangul && acf.name_hangul && <span className="shrink-0 font-mono text-[10px] text-muted">{acf.name_hangul}</span>}</span>
             {meta && <span className="mt-0.5 block truncate text-[12px] text-muted">{meta}</span>}
