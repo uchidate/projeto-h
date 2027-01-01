@@ -6,6 +6,8 @@ export type StoreProduct = {
     id: number
     /** Marcado só pela vitrine (vitrine.ts): candidato do slot de descoberta, fora do pool ordenado. Nunca vem do WordPress. */
     descoberta?: boolean
+    /** Marcado por `aplicarPrecoVencido`: o preço existia, mas está parado há dias e foi tirado da tela (o produto e o link ficam). */
+    preco_vencido?: boolean
     /** "dd/mm" quando o preço não é relido há dias (marcarPrecoAntigo). Nunca vem do WordPress. */
     precoVistoEm?: string
     title: { rendered: string }
@@ -149,6 +151,25 @@ export const CATEGORY_LABELS: Record<string, string> = {
     outros:      'Outros',
 }
 
+/** Lojas cujo preço é atualizado todo dia pela rotina do servidor (ops/loja). Nas demais o preço é manual e nunca vence. */
+const LOJAS_COM_PRECO_AUTOMATICO = ['shopee', 'mercadolivre']
+export const DIAS_PRECO_VENCIDO = 7
+
+/**
+ * Preço que a rotina parou de atualizar (ex.: a API do Mercado Livre passou a responder 403 em nov/2026)
+ * não pode aparecer como atual: vira "sem preço" e o produto segue com o link de afiliado. Volta sozinho
+ * quando a rotina voltar a gravar o histórico do dia.
+ */
+export function aplicarPrecoVencido(p: StoreProduct, agora: number = Date.now()): StoreProduct {
+    const loja = p.acf.store ?? ''
+    if (!LOJAS_COM_PRECO_AUTOMATICO.includes(loja) || !p.acf.price) return p
+    const ultimo = p.acf.price_history?.at(-1)?.date
+    if (!ultimo) return p
+    const idade = (agora - Date.parse(`${ultimo}T12:00:00Z`)) / 86_400_000
+    if (!(idade > DIAS_PRECO_VENCIDO)) return p
+    return { ...p, preco_vencido: true, acf: { ...p.acf, price: null, original_price: null } }
+}
+
 export function formatCategory(category: string): string {
     return CATEGORY_LABELS[category] ?? category.replace(/_/g, ' ')
 }
@@ -259,7 +280,7 @@ const CATEGORIAS_POR_TIPO: Record<TipoVitrine, readonly string[]> = {
  */
 export async function getFeaturedStoreProducts(limit = 5, tipo?: TipoVitrine): Promise<StoreProduct[]> {
     const products = await getStoreProducts()
-    const validos = products.filter(p => !p.acf.is_hidden && p.acf.affiliate_url && p.acf.price)
+    const validos = products.filter(p => !p.acf.is_hidden && p.acf.affiliate_url && (p.acf.price || p.preco_vencido))
     const doTipo = tipo ? validos.filter(p => CATEGORIAS_POR_TIPO[tipo].includes(p.acf.category ?? '')) : validos
     const base = doTipo.length >= 3 ? doTipo : validos
     const peso = (p: StoreProduct) => (p.acf.featured ? 2 : 0) + (calcularDesconto(p.acf.price, p.acf.original_price) !== null ? 1 : 0)
