@@ -1,13 +1,12 @@
 import { urlPublica } from '@/lib/i18n/url-publica'
 import { comPt } from '@/lib/i18n/alternates'
 import type { Metadata } from 'next'
-import { Search, ShoppingBag } from 'lucide-react'
+import { ShoppingBag } from 'lucide-react'
 import { getGroupsByIds } from '@/lib/wordpress/groups'
 import { stripHtml } from '@/lib/utils'
-import { getStoreProductsDaLoja, STORE_LABELS, CATEGORY_LABELS, formatCategory } from '@/lib/wordpress/store'
+import { getStoreProductsDaLoja, formatCategory } from '@/lib/wordpress/store'
 import { ordenarPrateleira, ordenarCategorias } from '@/lib/wordpress/store-ranking'
 import { FAIXAS_DE_PRECO, contarOfertasEQuedas, filtrarLoja, montarHref, temFreteGratis, vendidosDe, type ChaveFiltroLoja, type ParamsLoja } from '@/lib/wordpress/store-filtro'
-import { intlLocale } from '@/lib/i18n/format'
 import { leituraDePreco, parsePrecoBR, quedaDePreco } from '@/lib/wordpress/store'
 import { LojaFaixa, TEMAS_DA_LOJA } from '@/components/loja/LojaFaixa'
 import { LojaGrupos } from '@/components/loja/LojaGrupos'
@@ -17,31 +16,16 @@ import { LojaBeneficios } from '@/components/loja/LojaBeneficios'
 import { LojaOfertaDestaque } from '@/components/loja/LojaOfertaDestaque'
 import { LojaPorPreco } from '@/components/loja/LojaPorPreco'
 import { LojaCategorias } from '@/components/loja/LojaCategorias'
-import { StoreCard } from '@/components/ui/StoreCard'
 import { getProductLinksMap } from '@/lib/wordpress/productLinks'
-import { VitrineVista } from '@/components/ui/VitrineVista'
 import { SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
+import { MINIMO_POR_GRUPO, CORES_DE_CATEGORIA, CORES_DE_PRECO } from './listagem/comum'
+import { FiltrosDaLoja } from './listagem/FiltrosDaLoja'
+import { ResultadoFiltrado } from './listagem/ResultadoFiltrado'
+import { SecaoDaCategoria } from './listagem/SecaoDaCategoria'
+import { TopoDaLoja } from './listagem/TopoDaLoja'
 
-/** Por categoria na /loja sem filtro: os mais clicados primeiro; o resto fica em "Ver todos" (a página chegava a ~31 mil px no celular). */
-const ITENS_POR_CATEGORIA = 12
-/** No celular (2 colunas) a categoria abre com 6; os outros 6 só aparecem a partir de `sm`. */
-const ITENS_POR_CATEGORIA_CELULAR = 6
-/** Grupos na faixa "Por grupo": só quem tem pelo menos este tanto de produto, para a página de destino não ficar rala. */
-const MINIMO_POR_GRUPO = 3
 
-const CABECALHO_DE_SECAO = 'mb-4 flex items-center justify-between gap-4'
-const TITULO_DE_SECAO = 'text-[20px] font-bold leading-tight tracking-[-0.01em]'
-const TITULO_DE_FILTRO = 'mb-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted'
-const CONTAGEM = 'text-[11.5px] font-medium text-muted'
-const CORES_DE_CATEGORIA = [TEMAS_DA_LOJA.rosa, TEMAS_DA_LOJA.azul, TEMAS_DA_LOJA.verde, TEMAS_DA_LOJA.roxo, TEMAS_DA_LOJA.laranja]
-const CORES_DE_PRECO: Record<string, string> = { ate30: TEMAS_DA_LOJA.verde, '30a80': TEMAS_DA_LOJA.azul, '80a200': TEMAS_DA_LOJA.roxo, mais200: TEMAS_DA_LOJA.noite }
-const GRADE = 'grid grid-cols-2 gap-3 sm:grid-cols-3 lg:gap-4 xl:grid-cols-4'
-
-/** Etiqueta que rola de lado no celular e linha da coluna de filtros no computador. */
-const filtro = (ativo: boolean) => `flex shrink-0 items-center justify-between gap-2 whitespace-nowrap border px-3.5 py-2 text-[13px] font-semibold transition-colors lg:rounded-md lg:border-0 lg:px-3 lg:py-1 lg:text-[13.5px] lg:leading-5 ${
-    ativo ? 'border-accent text-accent-a11y lg:bg-accent/10 lg:font-bold' : 'border-border-strong text-foreground hover:border-accent/50 hover:text-accent lg:hover:bg-accent/5'
-}`
 
 export const metadataLoja: Metadata = {
     title: 'Loja K-Pop',
@@ -145,87 +129,13 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Loja', path: '/loja' }]} />
+            <BreadcrumbJsonLd items={[{ name: 'Loja', path: '/loja' }]} />
         <main className="min-h-dvh bg-surface pb-20">
             {/* Topo enxuto: título, busca e uma linha de aviso; os produtos começam logo abaixo. */}
-            <section className="border-b border-border bg-background">
-                <div className="page-wrap flex flex-col gap-3 pb-4 pt-5 sm:pt-6 lg:flex-row lg:items-center lg:gap-8">
-                    <h1 className="shrink-0 font-[family-name:var(--font-playfair)] text-[34px] font-bold leading-none sm:text-[44px]">
-                        Loja<span className="text-accent">.</span>
-                        <span className="ml-3 font-sans text-[13px] font-semibold text-muted">{products.length} produtos</span>
-                    </h1>
-                <div className="min-w-0 lg:max-w-2xl lg:flex-1">
-                    <form role="search" className="flex h-[52px] items-center rounded-md border-2 border-foreground bg-background pl-4 pr-1 transition-colors focus-within:border-accent-a11y">
-                        <Search className="h-5 w-5 shrink-0 text-muted" aria-hidden />
-                        {sp.categoria && <input type="hidden" name="categoria" value={sp.categoria} />}
-                    {sp.loja && <input type="hidden" name="loja" value={sp.loja} />}
-                    {sp.ofertas === '1' && <input type="hidden" name="ofertas" value="1" />}
-                    {sp.queda === '1' && <input type="hidden" name="queda" value="1" />}
-                    {sp.ordem && <input type="hidden" name="ordem" value={sp.ordem} />}
-                    {sp.frete === '1' && <input type="hidden" name="frete" value="1" />}
-                    {sp.preco && <input type="hidden" name="preco" value={sp.preco} />}
-                        <input name="busca" type="search" aria-label="Buscar na loja" defaultValue={sp.busca ?? ''} placeholder="Busque por grupo, álbum, photocard ou skincare"
-                            className="h-full min-w-0 flex-1 rounded-none border-0 bg-transparent px-3 text-[15px] shadow-none ring-0 text-foreground placeholder:text-muted focus:outline-hidden" />
-                        {hasActive && (
-                            <a href="/pt/loja" className="mr-1.5 flex h-9 shrink-0 items-center rounded-md px-3 text-[13px] font-semibold text-muted transition-colors hover:bg-surface hover:text-accent-a11y">Limpar</a>
-                        )}
-                        <button type="submit" className="h-10 shrink-0 rounded-sm bg-accent-a11y px-6 text-[13px] font-bold uppercase tracking-[0.08em] text-white transition hover:brightness-110">Buscar</button>
-                    </form>
-                    {buscasPopulares.length > 0 && (
-                        <p className="no-scrollbar mt-2 flex items-center gap-2 overflow-x-auto whitespace-nowrap text-[12px] text-muted">
-                            <span className="shrink-0 font-semibold">Mais procurados:</span>
-                            {buscasPopulares.map(n => (
-                                <a key={n} href={`/pt/loja?busca=${encodeURIComponent(n)}`} className="shrink-0 rounded-sm border border-border bg-background px-2.5 py-0.5 font-semibold text-foreground-subtle transition-colors hover:border-accent-a11y hover:text-accent-a11y">{n}</a>
-                            ))}
-                        </p>
-                    )}
-                </div>
-                    <p className="text-[11.5px] leading-snug text-foreground-subtle lg:ml-auto lg:max-w-64 lg:text-right">
-                        Links de afiliado: o {SITE_NAME} pode receber uma comissão, sem custo extra para você.
-                    </p>
-                </div>
-            </section>
+            <TopoDaLoja sp={sp} totalProdutos={products.length} hasActive={!!hasActive} buscasPopulares={buscasPopulares} />
 
             <div className="page-wrap py-5 lg:grid lg:grid-cols-[220px_minmax(0,1fr)] lg:items-start lg:gap-6 lg:py-7">
-                <aside aria-label="Filtros" className="hidden lg:block lg:rounded-md lg:border lg:border-border lg:bg-background lg:px-4 lg:py-3 lg:sticky lg:top-[60px] lg:block lg:max-h-[calc(100dvh-72px)] lg:space-y-2 lg:overflow-y-auto lg:overscroll-contain lg:[scrollbar-width:thin]">
-                    <div className="sticky top-0 z-20 -mx-4 border-y border-border bg-background px-4 py-2.5 lg:static lg:mx-0 lg:border-0 lg:px-0 lg:pb-0 lg:pt-2.5">
-                        <p className={`${TITULO_DE_FILTRO} hidden lg:block`}>Categorias</p>
-                        <div className="no-scrollbar flex gap-2 overflow-x-auto lg:flex-col lg:gap-0" role="group" aria-label="Categorias">
-                            <a href={setParam('categoria', '')} className={filtro(!sp.categoria)}>Todos</a>
-                            {totalOfertas > 0 && (
-                                <a href={setParam('ofertas', sp.ofertas === '1' ? '' : '1')} className={filtro(sp.ofertas === '1')}>
-                                    <span>Ofertas</span><span className={CONTAGEM}>{totalOfertas}</span>
-                                </a>
-                            )}
-                            {totalQuedas > 0 && (
-                                <a href={setParam('queda', sp.queda === '1' ? '' : '1')} className={filtro(sp.queda === '1')}>
-                                    <span>Baixou de preço</span><span className={CONTAGEM}>{totalQuedas}</span>
-                                </a>
-                            )}
-                            {Object.entries(categoryCount)
-                                .sort((a, b) => (CATEGORY_LABELS[a[0]] ?? a[0]).localeCompare(CATEGORY_LABELS[b[0]] ?? b[0], intlLocale()))
-                                .map(([cat, count]) => (
-                                    <a key={cat} href={setParam('categoria', cat)} className={filtro(sp.categoria === cat)}>
-                                        <span>{formatCategory(cat)}</span><span className={CONTAGEM}>{count}</span>
-                                    </a>
-                                ))}
-                        </div>
-                    </div>
-
-                    <div className="mt-3 lg:mt-0">
-                        <p className={TITULO_DE_FILTRO}>Loja</p>
-                        <div className="no-scrollbar -mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:flex-col lg:gap-0 lg:px-0" role="group" aria-label="Loja">
-                            <a href={setParam('loja', '')} className={filtro(!sp.loja)}>Todas</a>
-                            {Object.entries(storeCount)
-                                .sort((a, b) => (STORE_LABELS[a[0]] ?? a[0]).localeCompare(STORE_LABELS[b[0]] ?? b[0], intlLocale()))
-                                .map(([loja, count]) => (
-                                    <a key={loja} href={setParam('loja', loja)} className={filtro(sp.loja === loja)}>
-                                        <span>{STORE_LABELS[loja] ?? loja}</span><span className={CONTAGEM}>{count}</span>
-                                    </a>
-                                ))}
-                        </div>
-                    </div>
-                </aside>
+                <FiltrosDaLoja sp={sp} totalOfertas={totalOfertas} totalQuedas={totalQuedas} categoryCount={categoryCount} storeCount={storeCount} setParam={setParam} />
 
 
                 <div className="mt-5 min-w-0 space-y-5 lg:mt-0 lg:space-y-6">
@@ -264,43 +174,13 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
                                 filtered.length === 0 ? (
                                     <p className="py-16 text-center text-sm text-muted">Não achamos nada com esse nome. Tente o nome do grupo.</p>
                                 ) : (
-                                    <section className="rounded-md border border-border border-t-2 border-t-foreground bg-background p-4 sm:p-5">
-                                        <div className="mb-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-2">
-                                            <p className="text-[12px] text-muted">{filtered.length} produto{filtered.length !== 1 ? 's' : ''} encontrado{filtered.length !== 1 ? 's' : ''}</p>
-                                        </div>
-                                        <VitrineVista contexto="loja:filtro" produtoIds={filtered.slice(0, 8).map(p => p.id)} className={GRADE}>
-                                            {filtered.map((p, i) => <StoreCard key={p.id} product={p} vitrine posicao={i + 1} contexto="loja:filtro" link={productLinks.get(p.id)} />)}
-                                        </VitrineVista>
-                                    </section>
+                                    <ResultadoFiltrado filtered={filtered} productLinks={productLinks} />
                                 )
                             ) : (
                                 /* Agrupado por categoria */
-                                ordenarCategorias(byCategory).map(cat => [cat, byCategory[cat]] as const).map(([cat, items], idx) => {
-                                    const cor = CORES_DE_CATEGORIA[idx % CORES_DE_CATEGORIA.length]
-                                    return (
-                                    <section key={cat} id={`categoria-${cat}`} style={{ borderTopColor: cor }} className="rounded-md border border-border border-t-4 bg-background p-4 sm:p-5">
-                                        <div className={CABECALHO_DE_SECAO}>
-                                            <h2 className={TITULO_DE_SECAO}><span className="mr-2 inline-block h-3 w-3 align-[-1px]" style={{ backgroundColor: cor }} aria-hidden />{formatCategory(cat)}</h2>
-                                            {items.length > ITENS_POR_CATEGORIA ? (
-                                                <a href={setParam('categoria', cat)} className="hidden shrink-0 whitespace-nowrap rounded-sm border border-accent-a11y/40 bg-background px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] font-bold text-accent-a11y transition-colors hover:bg-accent-a11y hover:text-white lg:block">
-                                                    Ver todos os {items.length} →
-                                                </a>
-                                            ) : (
-                                                <span className="text-[12px] font-semibold text-muted">{items.length} produto{items.length !== 1 ? 's' : ''}</span>
-                                            )}
-                                        </div>
-                                        <VitrineVista contexto={`loja:categoria:${cat}`} produtoIds={items.slice(0, 8).map(p => p.id)} className={GRADE}>
-                                            {items.slice(0, ITENS_POR_CATEGORIA).map((p, i) => <div key={p.id} className={`[&>*]:h-full ${i >= ITENS_POR_CATEGORIA_CELULAR ? 'max-sm:hidden' : ''}`}><StoreCard product={p} vitrine posicao={i + 1} contexto={`loja:categoria:${cat}`} link={productLinks.get(p.id)} /></div>)}
-                                        </VitrineVista>
-                                        {items.length > ITENS_POR_CATEGORIA_CELULAR && (
-                                            <a href={setParam('categoria', cat)}
-                                                className={`mt-4 h-11 ${items.length > ITENS_POR_CATEGORIA ? 'flex lg:hidden' : 'flex sm:hidden'} items-center justify-center rounded-full border border-border-strong text-[13px] font-bold text-foreground transition-colors hover:border-accent hover:text-accent`}>
-                                                Ver todos os {items.length} de {formatCategory(cat)} →
-                                            </a>
-                                        )}
-                                    </section>
-                                 )
-                                })
+                                ordenarCategorias(byCategory).map(cat => [cat, byCategory[cat]] as const).map(([cat, items], idx) => (
+                                    <SecaoDaCategoria key={cat} cat={cat} items={items} cor={CORES_DE_CATEGORIA[idx % CORES_DE_CATEGORIA.length]} hrefDaCategoria={setParam('categoria', cat)} productLinks={productLinks} />
+                                ))
                             )}
                         </>
                     )}

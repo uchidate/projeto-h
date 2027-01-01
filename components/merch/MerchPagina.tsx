@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { urlPublica } from '@/lib/i18n/url-publica'
 import { comPt } from '@/lib/i18n/alternates'
 import Link from '@/components/i18n/LocalizedLink'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { BlogGuiaCard } from '@/components/blog/BlogGuiaCard'
 import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
 import { getPosts, getCategories } from '@/lib/wordpress/posts'
@@ -42,7 +42,7 @@ export default async function Page() {
     const { artigos, produtos } = await carregar()
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Merch', path: '/merch' }]} />
+            <BreadcrumbJsonLd items={[{ name: 'Merch', path: '/merch' }]} />
             <div className="border-b border-border/40">
                 <div className="page-wrap py-6 sm:py-10">
                     <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1">Colecionismo</p>

@@ -8,8 +8,8 @@ const m = vi.hoisted(() => ({ locale: 'pt', destaqueDe: vi.fn(), estaEmAlta: vi.
 
 vi.mock('next-intl', () => ({ useLocale: () => m.locale }))
 vi.mock('@/lib/i18n/labels', () => ({ labelsFor: () => ({ role: (r: string) => `papel:${r}` }) }))
+vi.mock('@/lib/artists/cartao', () => ({ destaqueDe: m.destaqueDe }))
 vi.mock('@/components/artists/lista/GanchoArtista', () => ({
-    destaqueDe: m.destaqueDe,
     GanchoArtista: ({ grupoNome }: { grupoNome?: string }) => <span data-testid="gancho">{grupoNome}</span>,
 }))
 vi.mock('@/lib/constants/em-alta', () => ({ estaEmAlta: m.estaEmAlta }))
@@ -90,6 +90,14 @@ describe('ArtistCard diretório', () => {
         expect(screen.getByText('trending')).toBeTruthy()
         expect(screen.getByText('papel:singer')).toBeTruthy()
         expect(screen.getByText('아이')).toBeTruthy()
+    })
+
+    it('com posição (ranking do "Em alta"): número, data-posicao e grupo junto ao nome', () => {
+        render(<ArtistCard artist={artista(FOTO)} variant="diretorio" posicao={3} grupoNome="Grupo X" />)
+        expect(screen.getByRole('link').getAttribute('data-posicao')).toBe('3')
+        expect(screen.getByText('03')).toBeTruthy()
+        expect(screen.getByText('♪ Grupo X')).toBeTruthy()
+        expect(screen.getByTestId('gancho').textContent).toBe('')
     })
 
     it('idioma sem rótulo próprio cai no português', () => {

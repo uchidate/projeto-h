@@ -1,10 +1,12 @@
 import { useLocale } from 'next-intl'
 import { labelsFor } from '@/lib/i18n/labels'
 import Image from 'next/image'
+import { nameToGradient } from '@/lib/ui/gradienteDoNome'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPArtist } from '@/lib/wordpress/types'
 import { getWPImage, stripHtml } from '@/lib/utils'
-import { GanchoArtista, destaqueDe } from '@/components/artists/lista/GanchoArtista'
+import { GanchoArtista } from '@/components/artists/lista/GanchoArtista'
+import { destaqueDe } from '@/lib/artists/cartao'
 import { estaEmAlta } from '@/lib/constants/em-alta'
 
 const EM_ALTA_ROTULO = { pt: 'em alta', en: 'trending', es: 'en tendencia', ja: '話題' } as const
@@ -20,16 +22,11 @@ interface Props {
     showTrendingBadge?: boolean
     /** Nome do grupo do artista (variante diretório): vira a linha "Do grupo X". */
     grupoNome?: string
+    /** Posição num ranking (1, 2, 3…): vira o número vazado no rosto e o `data-posicao` do clique. Só no diretório. */
+    posicao?: number
 }
 
-function nameToGradient(name: string): string {
-    let h = 0
-    for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h)
-    const hue = Math.abs(h) % 360
-    return `linear-gradient(135deg, hsl(${hue},60%,18%) 0%, hsl(${(hue + 40) % 360},50%,12%) 100%)`
-}
-
-export function ArtistCard({ artist, priority, sizes = '(max-width: 640px) 33vw, 20vw', aspectRatio = 'aspect-3/4', showRole = true, variant = 'default', showTrendingBadge = true, grupoNome }: Props) {
+export function ArtistCard({ artist, priority, sizes = '(max-width: 640px) 33vw, 20vw', aspectRatio = 'aspect-3/4', showRole = true, variant = 'default', showTrendingBadge = true, grupoNome, posicao }: Props) {
     const locale = useLocale()
     const labels = labelsFor(locale)
     const image = getWPImage(artist._embedded, artist.featured_image_url)
@@ -43,7 +40,7 @@ export function ArtistCard({ artist, priority, sizes = '(max-width: 640px) 33vw,
     if (variant === 'diretorio') {
         const destaque = destaqueDe(artist, locale)
         return (
-            <Link href={`/artists/${artist.slug}`} className="group flex flex-col" data-slug={artist.slug}>
+            <Link href={`/artists/${artist.slug}`} className="group flex flex-col" data-slug={artist.slug} data-posicao={posicao}>
                 <div className="relative aspect-3/4 overflow-hidden bg-surface">
                     {image ? (
                         <Image src={image.src} alt={image.alt || name} fill priority={priority}
@@ -56,13 +53,20 @@ export function ArtistCard({ artist, priority, sizes = '(max-width: 640px) 33vw,
                             </span>
                         </div>
                     )}
-                    <GanchoArtista destaque={null} grupoNome={grupoNome} grupoNoTopo reservaDireita={isTrending} />
+                    {posicao != null && (
+                        <>
+                            <span aria-hidden className="absolute inset-x-0 top-0 h-1/4 bg-linear-to-b from-black/45 to-transparent" />
+                            <span aria-hidden className="absolute left-2 top-1 font-[family-name:var(--font-playfair)] text-[34px] font-bold leading-none text-transparent sm:left-2.5 sm:text-[40px]" style={{ WebkitTextStroke: '1.2px rgba(255,255,255,.95)', filter: 'drop-shadow(0 1px 4px rgba(0,0,0,.7))' }}>{String(posicao).padStart(2, '0')}</span>
+                        </>
+                    )}
+                    <GanchoArtista destaque={null} grupoNome={posicao == null ? grupoNome : undefined} grupoNoTopo reservaDireita={isTrending} />
                     {isTrending && (
                         <span className="absolute right-2 top-2 bg-accent-a11y px-1.5 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-white shadow-md">
                             {EM_ALTA_ROTULO[locale as keyof typeof EM_ALTA_ROTULO] ?? EM_ALTA_ROTULO.pt}
                         </span>
                     )}
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 via-60% to-transparent px-3 pb-2.5 pt-10">
+                        {posicao != null && grupoNome && <span className="mb-1 block w-fit max-w-full truncate bg-accent px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-[0.08em] text-[#0d0b0f] shadow-md">♪ {grupoNome}</span>}
                         <span className="line-clamp-2 block font-[family-name:var(--font-playfair)] text-[17px] font-bold leading-[1.1] text-white [text-shadow:0_1px_3px_rgba(0,0,0,.9)] sm:text-[18px]">{name}</span>
                     </div>
                 </div>

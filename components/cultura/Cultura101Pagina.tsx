@@ -3,7 +3,7 @@ import { getTranslations } from 'next-intl/server'
 import { getWPImage, stripHtml } from '@/lib/utils'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { HubBusca, type ItemBusca } from '@/components/cultura/HubBusca'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ADSENSE } from '@/lib/config/ads'
 import { SITE_URL, baseOG, baseTwitter } from '@/lib/constants/site'
@@ -124,7 +124,7 @@ export default async function CulturaCoreanaPage({ locale = DEFAULT_LOCALE }: { 
     return (
         <>
             <JsonLd data={jsonLd} />
-            <PageBreadcrumb items={[{ name: t('breadcrumb'), path: href('cultura101', undefined, locale) }]} />
+            <BreadcrumbJsonLd items={[{ name: t('breadcrumb'), path: href('cultura101', undefined, locale) }]} />
 
             {/* Topo no padrão de /artists: título, busca e atalhos numa faixa só. */}
             <section className="page-wrap pb-2 pt-6 sm:pt-7" data-bloco="lista-topo">

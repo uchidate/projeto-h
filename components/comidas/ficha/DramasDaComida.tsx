@@ -4,6 +4,7 @@ import { href } from '@/lib/i18n/routes'
 import type { Locale } from '@/lib/i18n/config'
 import { stripHtml } from '@/lib/utils'
 import type { Ui } from './comum'
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 
 type Producao = { id: number; slug: string; title: { rendered: string }; featured_image_url?: string | null }
 
@@ -17,7 +18,7 @@ interface Props {
 export function DramasDaComida({ dramasInFood, locale, ui }: Props) {
     return (
     <section className="mt-10 pt-8 border-t border-border">
-        <h2 className="text-[18px] font-black tracking-tight mb-5">{ui('inDramas')}</h2>
+        <BlockHeader size="sm" title={ui('inDramas')} />
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {dramasInFood.map(prod => {
                 const title = stripHtml(prod.title.rendered)

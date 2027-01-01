@@ -10,7 +10,7 @@ import { ArtistsPage } from '@/components/artists/ArtistsPage'
 import { aniversariosDaSemana, hojeEmSaoPaulo, mesesDaJanela } from '@/lib/artists/aniversarios'
 import { getFeaturedStoreProducts } from '@/lib/wordpress/store'
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { getTranslations } from 'next-intl/server'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
@@ -135,7 +135,7 @@ export async function ArtistsListagem({ searchParams, locale = DEFAULT_LOCALE }:
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Artistas', path: '/artists' }]} />
+            <BreadcrumbJsonLd items={[{ name: 'Artistas', path: '/artists' }]} />
         <ArtistsPage
             artists={items}
             total={total}

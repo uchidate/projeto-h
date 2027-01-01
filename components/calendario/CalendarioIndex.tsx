@@ -10,7 +10,7 @@ import type { CalendarEvent } from '@/lib/calendario/tipos'
 import { getVitrineGeral } from '@/lib/wordpress/vitrine'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
 import { QuizWidget } from '@/components/ui/QuizWidget'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { getTranslations } from 'next-intl/server'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
@@ -146,7 +146,7 @@ export default async function CalendarioPage({ locale = DEFAULT_LOCALE }: { loca
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: t('breadcrumb'), path: href('calendar', undefined, locale) }]} />
+            <BreadcrumbJsonLd items={[{ name: t('breadcrumb'), path: href('calendar', undefined, locale) }]} />
             <div className="page-wrap pt-4 empty:hidden"><AgendaSecao completa /></div>
             <CalendarPage events={events} todayStr={todayStr} />
             <div className="page-wrap pb-10">

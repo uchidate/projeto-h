@@ -42,7 +42,7 @@ vi.mock('@/lib/i18n/entity-translation', () => ({
 }))
 vi.mock('next/navigation', () => ({ notFound: () => notFound() }))
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (k: string) => k }))
-vi.mock('@/components/seo/PageBreadcrumb', () => ({ PageBreadcrumb: () => null }))
+vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => null }))
 vi.mock('@/components/artists/ArtistsPage', () => ({ ArtistsPage: () => null }))
 
 import { ArtistsPage } from '@/components/artists/ArtistsPage'

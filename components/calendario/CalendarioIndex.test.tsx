@@ -35,7 +35,7 @@ vi.mock('@/components/features/CalendarPage', () => ({
         return <div data-calendario />
     },
 }))
-vi.mock('@/components/seo/PageBreadcrumb', () => ({ PageBreadcrumb: () => <nav data-breadcrumb /> }))
+vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => <nav data-breadcrumb /> }))
 vi.mock('@/components/ui/LojaEmLinha', () => ({
     LojaEmLinha: (p: { products: { id: number }[]; bloco: string }) => <div data-loja={p.bloco} data-ids={p.products.map(x => x.id).join(',')} />,
 }))

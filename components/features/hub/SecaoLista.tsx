@@ -3,6 +3,7 @@ import { Fragment } from 'react'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { SectionTitleBar } from '@/components/ui/SectionTitleBar'
+import { Pagination } from '@/components/ui/Pagination'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ProductionCard } from '@/components/productions/ProductionCard'
 import { ArtistCard } from '@/components/artists/ArtistCard'
@@ -75,46 +76,7 @@ export function SecaoLista({ f }: { f: Hub }) {
                 })()
             )}
 
-            {totalPages > 1 && (
-                <nav className="mt-8 flex items-center justify-center gap-1" aria-label="Paginação">
-                    {page > 1 && (
-                        <Link href={buildPageHref(page - 1)}
-                            className="px-3 py-2 text-[12px] font-semibold border border-border text-muted hover:border-foreground hover:text-foreground transition-colors">
-                            ← Anterior
-                        </Link>
-                    )}
-                    {Array.from({ length: Math.min(totalPages, 7) }, (_, i) => {
-                        // Show pages around current
-                        let p: number
-                        if (totalPages <= 7) {
-                            p = i + 1
-                        } else if (page <= 4) {
-                            p = i + 1
-                        } else if (page >= totalPages - 3) {
-                            p = totalPages - 6 + i
-                        } else {
-                            p = page - 3 + i
-                        }
-                        return (
-                            <Link key={p} href={buildPageHref(p)}
-                                aria-current={p === page ? 'page' : undefined}
-                                className={`px-3 py-2 text-[12px] font-semibold transition-colors ${
-                                    p === page
-                                        ? 'bg-foreground text-background'
-                                        : 'border border-border text-muted hover:border-foreground hover:text-foreground'
-                                }`}>
-                                {p}
-                            </Link>
-                        )
-                    })}
-                    {page < totalPages && (
-                        <Link href={buildPageHref(page + 1)}
-                            className="px-3 py-2 text-[12px] font-semibold border border-border text-muted hover:border-foreground hover:text-foreground transition-colors">
-                            Próxima →
-                        </Link>
-                    )}
-                </nav>
-            )}
+            <Pagination currentPage={page} totalPages={totalPages} buildHref={buildPageHref} className="mt-8" />
         </section>}
         </>
     )

@@ -20,7 +20,7 @@ vi.mock('@/components/i18n/LocalizedLink', () => ({
     default: (p: { href: string; children?: ReactNode; 'aria-current'?: 'page' }) => <a href={p.href} aria-current={p['aria-current']}>{p.children}</a>,
 }))
 vi.mock('@/components/seo/JsonLd', () => ({ JsonLd: (p: { data: unknown }) => <script data-jsonld type="application/ld+json">{JSON.stringify(p.data)}</script> }))
-vi.mock('@/components/seo/PageBreadcrumb', () => ({ PageBreadcrumb: () => <nav data-crumb /> }))
+vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => <nav data-crumb /> }))
 vi.mock('@/components/ui/ResponsiveFilterBar', () => ({
     ResponsiveFilterBar: (p: { label: string; value?: string; children?: ReactNode }) => <div data-filterbar={p.label} data-value={p.value ?? ''}>{p.children}</div>,
 }))

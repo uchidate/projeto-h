@@ -8,7 +8,7 @@ import { getCompaniesByChaebolGroup, getAllCompaniesRaw, rotuloDoSetor, emojiDoS
 import { getVitrineVinculada } from '@/lib/wordpress/vitrine'
 import { baseOG, baseTwitter } from '@/lib/constants/site'
 import { stripHtml, slugify } from '@/lib/utils'
-import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
+import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
@@ -61,7 +61,7 @@ export default async function ChaebolGroupPage({ params }: { params: Params }) {
 
     return (
         <>
-            <PageBreadcrumb items={[{ name: 'Empresas', path: '/empresas' }, { name: groupName, path: `/empresas/grupo/${slug}` }]} />
+            <BreadcrumbJsonLd items={[{ name: 'Empresas', path: '/empresas' }, { name: groupName, path: `/empresas/grupo/${slug}` }]} />
             <JsonLd data={breadcrumbSchema} />
             <div className="border-b border-border/40">
                 <div className="page-wrap py-6 sm:py-10">

@@ -679,6 +679,7 @@
     "emptyAction": "See all",
     "seeMore": "{count, plural, one {See # more group} other {See # more groups}}",
     "ended": "ended",
+    "hot": "trending",
     "trendingBadge": "trending",
     "since": "since {year}",
     "members": "{count, plural, one {# member} other {# members}}",
