@@ -1,20 +1,17 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import Image from 'next/image'
-import Link from '@/components/i18n/LocalizedLink'
+import { getWPImage, stripHtml } from '@/lib/utils'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { HubBusca, type ItemBusca } from '@/components/cultura/HubBusca'
 import { PageBreadcrumb } from '@/components/seo/PageBreadcrumb'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ADSENSE } from '@/lib/config/ads'
 import { SITE_URL, baseOG, baseTwitter } from '@/lib/constants/site'
-import { dataRelativa } from '@/lib/home/data-relativa'
 import { getCategories, getPostBySlug, getPosts } from '@/lib/wordpress/posts'
 import { getSiteSettings } from '@/lib/wordpress/site-settings'
-import { getWPImage, stripHtml } from '@/lib/utils'
 import type { WPPost } from '@/lib/wordpress/types'
 import { metaDescription } from '@/lib/seo/metaDescription'
-import { formatDate, htmlLang } from '@/lib/i18n/format'
+import { htmlLang } from '@/lib/i18n/format'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { buildAlternatesAtivos } from '@/lib/i18n/alternates'
 import { href } from '@/lib/i18n/routes'
@@ -23,7 +20,14 @@ import { postsTraduzidosPorSlugPt } from '@/lib/cultura/guias-traduzidos'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
 import { proximasFestas } from '@/lib/cultura/festas'
 
-/** Metadados da página no idioma; o canonical e o hreflang usam a URL de cada idioma. */
+/** Metadados da página no idioma; o canonical e o hreflang usam a URL de cada idioma. */import { COR_CULTURA, COR_FESTA, Capitulo, VerTodos, type Guia } from './pagina101/comum'
+import { FestasProximas } from './pagina101/FestasProximas'
+import { GuiasDeInicio } from './pagina101/GuiasDeInicio'
+import { OutrosTemas } from './pagina101/OutrosTemas'
+import { ReportagensDaCultura } from './pagina101/ReportagensDaCultura'
+import { TrilhasDeGuias } from './pagina101/TrilhasDeGuias'
+
+
 export async function buildCulturaMetadata(locale: Locale = DEFAULT_LOCALE): Promise<Metadata> {
     const t = await getTranslations({ locale, namespace: 'entity.cultura101' })
     const url = `${SITE_URL}${href('cultura101', undefined, locale)}`
@@ -35,14 +39,6 @@ export async function buildCulturaMetadata(locale: Locale = DEFAULT_LOCALE): Pro
         twitter: { ...baseTwitter(), title: t('title'), description: t('description') },
     }
 }
-
-const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.14em]'
-const COR_CULTURA = '#6d3fc0'
-const COR_COMIDA = '#b4531a'
-const COR_MERCH = '#7c3aed'
-const COR_FESTA = '#0e7490'
-
-type Guia = { label: string; href: string; emoji: string }
 
 const INICIO: string[] = trilhasData.inicio
 
@@ -62,27 +58,8 @@ function agruparGuias(guias: Guia[]) {
     return { inicio, trilhas: trilhas.filter(t => t.guias.length > 0) }
 }
 
-const formatoData = (data: number, locale: Locale) => formatDate(data, { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }, locale)
-
 const lista = { items: [], total: 0, totalPages: 0 }
 const ou = <T,>(valor: T) => (r: PromiseSettledResult<T>) => (r.status === 'fulfilled' ? r.value : valor)
-
-function Capitulo({ n, titulo, sub, cor, id }: { n: number; titulo: string; sub: string; cor: string; id: string }) {
-    return (
-        <div id={id} className="flex scroll-mt-24 items-center gap-3">
-            <span aria-hidden className="h-3 w-3 shrink-0" style={{ backgroundColor: cor }} />
-            <h2 className="whitespace-nowrap font-mono text-[11px] font-black uppercase tracking-[0.18em] text-foreground">{`0${n} · ${titulo}`}</h2>
-            <span aria-hidden className="h-0.5 min-w-4 flex-1 opacity-35" style={{ backgroundColor: cor }} />
-            <span className="hidden whitespace-nowrap text-[12px] text-muted lg:block">{sub}</span>
-        </div>
-    )
-}
-
-function VerTodos({ href, children, cor }: { href: string; children: React.ReactNode; cor: string }) {
-    return (
-        <Link href={href} className={`inline-block border-b-2 pb-0.5 text-foreground ${MONO}`} style={{ borderColor: cor }}>{children}</Link>
-    )
-}
 
 export default async function CulturaCoreanaPage({ locale = DEFAULT_LOCALE }: { locale?: Locale }) {
     const t = await getTranslations({ locale, namespace: 'entity.cultura101' })
@@ -171,84 +148,9 @@ export default async function CulturaCoreanaPage({ locale = DEFAULT_LOCALE }: { 
                 {guias.length > 0 && (
                     <section aria-label={t('guidesAria')} className="space-y-5">
                         <Capitulo n={++n} id="guias" titulo={t('chapterTitle')} sub={t('chapterSub', { count: guias.length })} cor={COR_CULTURA} />
-                        {inicio.length > 0 && (
-                            <div className="grid gap-3 sm:grid-cols-2">
-                                {inicio.map(g => {
-                                    const capa = capas.get(g.href.replace('/blog/', ''))
-                                    const resumo = resumos.get(g.href.replace('/blog/', ''))
-                                    return (
-                                        <Link key={g.href} href={g.href} className="group block border-2 transition-colors hover:bg-surface" style={{ borderColor: COR_CULTURA }}>
-                                            {capa && (
-                                                <span className="relative block aspect-video overflow-hidden sm:aspect-[21/9] bg-surface">
-                                                    <Image src={capa} alt="" fill sizes="(max-width: 640px) 100vw, 50vw" className="object-cover transition-transform group-hover:scale-[1.02]" />
-                                                </span>
-                                            )}
-                                            <span className="flex items-center gap-4 px-5 py-4">
-                                                <span className="shrink-0 text-[36px] leading-none" aria-hidden="true">{g.emoji}</span>
-                                                <span className="min-w-0">
-                                                    <span className={`block text-[10px] ${MONO}`} style={{ color: COR_CULTURA }}>{t('startHere')}</span>
-                                                    <span className="block font-serif text-[22px] font-medium leading-tight text-foreground group-hover:text-accent">{g.label}</span>
-                                                    {resumo && <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-foreground/70">{resumo}</span>}
-                                                </span>
-                                            </span>
-                                        </Link>
-                                    )
-                                })}
-                            </div>
-                        )}
-                        <div className="grid gap-x-6 gap-y-6 sm:grid-cols-2 lg:grid-cols-4">
-                            {trilhas.map(tr => {
-                                const visiveis = tr.guias.slice(0, 5)
-                                const demais = tr.guias.slice(5)
-                                const item = (g: Guia) => (
-                                    <li key={g.href} className="border-t border-border first:border-t-0">
-                                        <Link href={g.href} className="group flex items-center gap-2.5 py-2.5">
-                                            <span className="w-6 shrink-0 text-center text-[18px] leading-none" aria-hidden="true">{g.emoji}</span>
-                                            <span className="text-[14px] font-semibold leading-snug text-foreground group-hover:text-accent">{g.label}</span>
-                                        </Link>
-                                    </li>
-                                )
-                                return (
-                                    <div key={tr.id} className="border-t-4 pt-3" style={{ borderColor: tr.cor }}>
-                                        <h3 className="mb-1 flex items-baseline justify-between gap-2 font-serif text-[20px] font-medium leading-tight text-foreground">
-                                            {t(`trails.${tr.id as 'language'}`)}
-                                            <span className={`text-[10px] text-muted ${MONO}`}>{tr.guias.length}</span>
-                                        </h3>
-                                        <ul>{visiveis.map(item)}</ul>
-                                        {demais.length > 0 && (
-                                            <details className="group/mais">
-                                                <summary className={`cursor-pointer border-t border-border py-2.5 text-[10px] text-muted hover:text-foreground ${MONO}`}>
-                                                    <span className="group-open/mais:hidden">{t('more', { count: demais.length })}</span>
-                                                    <span className="hidden group-open/mais:inline">{t('less')}</span>
-                                                </summary>
-                                                <ul>{demais.map(item)}</ul>
-                                            </details>
-                                        )}
-                                    </div>
-                                )
-                            })}
-                        </div>
-                        {reportagens.length > 0 && (
-                            <div className="border-t border-border pt-5">
-                                <p className={`mb-3 text-[10px] ${MONO}`} style={{ color: COR_CULTURA }}>{t('reports')}</p>
-                                <ul className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
-                                    {reportagens.map(post => {
-                                        const imagem = getWPImage(post._embedded, post.featured_image_url)
-                                        return (
-                                            <li key={post.id}>
-                                                <Link href={`/blog/${slugPublicoDoPost(post.translations, post.slug)}`} className="group block">
-                                                    <span className="relative block aspect-video overflow-hidden bg-surface">
-                                                        {imagem && <Image src={imagem.src} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform group-hover:scale-[1.03]" />}
-                                                    </span>
-                                                    <span className="mt-2 line-clamp-3 block font-serif text-[17px] font-medium leading-snug text-foreground group-hover:text-accent">{stripHtml(post.title.rendered)}</span>
-                                                    <span className={`mt-1 block text-[10px] text-muted ${MONO}`}>{dataRelativa(post.date, locale)}</span>
-                                                </Link>
-                                            </li>
-                                        )
-                                    })}
-                                </ul>
-                            </div>
-                        )}
+                        {inicio.length > 0 && <GuiasDeInicio t={t} inicio={inicio} capas={capas} resumos={resumos} />}
+                        <TrilhasDeGuias t={t} trilhas={trilhas} />
+                        {reportagens.length > 0 && <ReportagensDaCultura t={t} reportagens={reportagens} locale={locale} />}
                         <div className="flex flex-wrap gap-x-6 gap-y-2">
                             <VerTodos href="/guias" cor={COR_CULTURA}>{t('seeAllGuides')}</VerTodos>
                             <VerTodos href="/blog?category=cultura" cor={COR_CULTURA}>{t('moreReports')}</VerTodos>
@@ -265,53 +167,12 @@ export default async function CulturaCoreanaPage({ locale = DEFAULT_LOCALE }: { 
                 {festas.length > 0 && (
                     <section aria-label={t('festivalsAria')} className="space-y-5">
                         <Capitulo n={++n} id="festas" titulo={t('festivalsTitle')} sub={t('festivalsSub')} cor={COR_FESTA} />
-                        <ul className="-mx-4 grid auto-cols-[78%] grid-flow-col gap-3 overflow-x-auto px-4 pb-1 no-scrollbar sm:mx-0 sm:auto-cols-auto sm:grid-flow-row sm:grid-cols-2 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
-                            {festas.map(f => {
-                                const corpo = (
-                                    <>
-                                        <span className="flex items-baseline justify-between gap-2">
-                                            <span className="font-serif text-[22px] font-medium leading-none text-foreground">{f.nome}</span>
-                                            <span className="text-[15px] leading-none text-muted" lang="ko">{f.hangul}</span>
-                                        </span>
-                                        <span className="mt-3 block font-mono text-[11px] font-black uppercase tracking-[0.14em]" style={{ color: COR_FESTA }}>
-                                            {f.dias === 0 ? t('today') : f.dias === 1 ? t('tomorrow') : t('inDays', { days: f.dias })}
-                                        </span>
-                                        <span className="mt-1 block text-[13px] text-foreground/70">{formatoData(Date.parse(f.data), locale)} · {t(`festivals.${f.nota}`)}</span>
-                                    </>
-                                )
-                                const cls = 'block h-full border border-border border-t-4 bg-background p-4'
-                                return (
-                                    <li key={f.nome}>
-                                        {f.guia
-                                            ? <Link href={f.guia} className={`${cls} transition-colors hover:bg-surface`} style={{ borderTopColor: COR_FESTA }}>{corpo}</Link>
-                                            : <div className={cls} style={{ borderTopColor: COR_FESTA }}>{corpo}</div>}
-                                    </li>
-                                )
-                            })}
-                        </ul>
+                        <FestasProximas t={t} festas={festas} locale={locale} />
                     </section>
                 )}
 
                 <section aria-label={t('othersAria')} className="grid gap-4 md:grid-cols-2">
-                    <Link href="/comidas" className="group flex items-center gap-4 border-2 px-5 py-4 transition-colors hover:bg-surface" style={{ borderColor: COR_COMIDA }}>
-                        <span className="shrink-0 text-[36px] leading-none" aria-hidden="true">🍜</span>
-                        <span className="min-w-0">
-                            <span className={`block text-[10px] ${MONO}`} style={{ color: COR_COMIDA }}>{t('foodKicker')}</span>
-                            <span className="block font-serif text-[20px] font-medium leading-tight text-foreground group-hover:text-accent">{t('foodTitle')}</span>
-                            <span className={`mt-2 block text-foreground ${MONO}`}>{t('foodCta')}</span>
-                        </span>
-                    </Link>
-                    {/* Merch é vitrine da loja brasileira (somentePt no manifesto de rotas): fora do inglês. */}
-                    {emPt && (
-                    <Link href="/merch" className="group flex items-center gap-4 border-2 px-5 py-4 transition-colors hover:bg-surface" style={{ borderColor: COR_MERCH }}>
-                        <span className="shrink-0 text-[36px] leading-none" aria-hidden="true">🪄</span>
-                        <span className="min-w-0">
-                            <span className={`block text-[10px] ${MONO}`} style={{ color: COR_MERCH }}>Merch</span>
-                            <span className="block font-serif text-[20px] font-medium leading-tight text-foreground group-hover:text-accent">{t('merchTitle')}</span>
-                            <span className={`mt-2 block text-foreground ${MONO}`}>{t('merchCta')}</span>
-                        </span>
-                    </Link>
-                    )}
+                    <OutrosTemas t={t} emPt={emPt} />
                 </section>
             </div>
         </>
