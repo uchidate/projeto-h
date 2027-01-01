@@ -8,6 +8,7 @@ import { getPostBySlug, getPosts, getRelatedPosts } from '@/lib/wordpress/posts'
 import { getStoreProducts, getStoreProductsByGroupId, getStoreProductsByArtistId, type StoreProduct } from '@/lib/wordpress/store'
 import { escolherPorTema } from '@/lib/wordpress/store-contexto'
 import { SITE_URL, buildOgImageUrl } from '@/lib/constants/site'
+import { capaLimpaParaOg } from '@/lib/seo/capaOg'
 import { stripHtml, getWPImage, getWPTerms } from '@/lib/utils'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
@@ -87,7 +88,8 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
             publishedTime: dataComFuso(post.date),
             modifiedTime: dataComFuso(post.modified),
         },
-        ogImageOverride: buildOgImageUrl({ title, subtitle: description, image: image?.src, type: 'post' }),
+        ogImageOverride: capaLimpaParaOg(post._embedded)
+            ?? buildOgImageUrl({ title, subtitle: description, image: image?.src, type: 'post' }),
         languages: buildPostAlternates(post.translations, 'pt', slug).languages,
     })
 }
