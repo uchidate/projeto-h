@@ -1,4 +1,5 @@
 'use client'
+import { pilulaFiltro, PILULA_FILTRO } from '@/lib/ui/listagem'
 
 import { useState, useSyncExternalStore } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
@@ -22,7 +23,6 @@ type Filtro = 'tudo' | 'naoVi' | 'quero' | 'series' | 'filmes'
 /** Obras mostradas antes do "ver mais"; as outras já estão no HTML, só escondidas. */
 const INICIAIS = 5
 const BOTAO = 'inline-flex min-h-10 items-center justify-center gap-1 whitespace-nowrap border px-3 text-[12px] font-extrabold transition-colors'
-const PILULA = 'min-h-9 whitespace-nowrap rounded-full border px-3.5 text-[12.5px] font-bold transition-colors'
 
 /**
  * "Na tela" (2026-12-05): linha do tempo e filmografia numa seção só — antes eram uma faixa que rolava de
@@ -207,15 +207,15 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
                 </div>
                 {(['tudo', 'naoVi', 'quero', temSeries && temFilmes && 'series', temSeries && temFilmes && 'filmes'].filter(Boolean) as Filtro[]).map(f => (
                     <button key={f} type="button" aria-pressed={filtro === f} onClick={() => setFiltro(f)}
-                        className={`${PILULA} ${filtro === f ? 'border-foreground bg-foreground text-[var(--color-bg)]' : 'border-border text-muted'}`}>{t(`filtro.${f}`)}</button>
+                        className={pilulaFiltro(filtro === f)}>{t(`filtro.${f}`)}</button>
                 ))}
                 {plataformas.length > 0 && (
-                    <select value={plataforma} onChange={e => setPlataforma(e.target.value)} aria-label={t('onde')} className={`${PILULA} border-border bg-transparent`}>
+                    <select value={plataforma} onChange={e => setPlataforma(e.target.value)} aria-label={t('onde')} className={`${PILULA_FILTRO} border-border bg-transparent`}>
                         <option value="">{t('onde')}</option>
                         {plataformas.map(p => <option key={p} value={p}>{p}</option>)}
                     </select>
                 )}
-                <button type="button" onClick={() => setAntigasPrimeiro(v => !v)} className={`${PILULA} border-border text-muted sm:ml-auto`}>
+                <button type="button" onClick={() => setAntigasPrimeiro(v => !v)} className={`${PILULA_FILTRO} border-border text-muted sm:ml-auto`}>
                     {antigasPrimeiro ? t('antigas') : t('recentes')} ↕
                 </button>
             </div>
