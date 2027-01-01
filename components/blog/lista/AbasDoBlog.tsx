@@ -1,5 +1,6 @@
 import Link from '@/components/i18n/LocalizedLink'
 import type { T } from './comum'
+import { abaListagem } from '@/lib/ui/listagem'
 
 interface Props {
     order: string | undefined
@@ -17,7 +18,7 @@ export function AbasDoBlog({ order, tipo, emPt, t }: Props) {
                 // Ordem por leitura usa o campo `views`, que só o original em português acumula.
                 ...(emPt ? [{ rotulo: t('tabMostRead'), href: '/blog?order=lidos', ativa: order === 'lidos' }] : []),
             ].map(a => (
-                <Link key={a.href} href={a.href} aria-current={a.ativa ? 'page' : undefined} className={`flex h-11 shrink-0 items-center border-b-2 text-[14px] font-semibold transition-colors ${a.ativa ? 'border-accent text-accent' : 'border-transparent text-foreground-subtle hover:text-foreground'}`}>{a.rotulo}</Link>
+                <Link key={a.href} href={a.href} aria-current={a.ativa ? 'page' : undefined} className={abaListagem(a.ativa)}>{a.rotulo}</Link>
             ))}
         </div>
     )
