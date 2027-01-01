@@ -11,6 +11,7 @@ import { alternarMarca, assinarMarcas, marcas as lerMarcas, marcasNoServidor, ty
 import { Marcadores } from '@/components/artists/na-tela/Marcadores'
 import { GradeDeCapas } from '@/components/artists/na-tela/GradeDeCapas'
 import { trackConteudoMarcado } from '@/lib/analytics'
+import { formatarNota } from '@/lib/productions/nota'
 
 interface Props {
     titulo: string
@@ -93,7 +94,7 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
     const trailer = (o: ObraNaTela) => o.trailer && (
         <TrailerModal url={o.trailer} titulo={o.titulo} rotulo={t('trailer')} fechar={t('fecharTrailer')} className="inline-flex min-h-10 items-center text-[12px] font-extrabold underline underline-offset-4" />
     )
-    const nota = (o: ObraNaTela) => (o.nota > 0 ? `★ ${o.nota.toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 })}` : '')
+    const nota = (o: ObraNaTela) => (o.nota > 0 ? `★ ${formatarNota(o.nota, locale)}` : '')
 
     const cartaoGrande = (o: ObraNaTela) => (
         <article className="relative col-span-full flex items-center gap-3 overflow-hidden bg-[#0e0a10] p-3 text-white sm:gap-5 sm:p-4">

@@ -1,5 +1,7 @@
 import Image from 'next/image'
+import { useLocale } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
+import { formatarNota } from '@/lib/productions/nota'
 
 export type Marco = {
     ano: number
@@ -34,6 +36,7 @@ const ICONES: Record<Marco['tipo'], string> = { estreia: '★', fase: '◆', obr
  * Cada marco com link leva à página da obra. HTML estático, rolagem com snap no celular.
  */
 export function MarcosFaixa({ marcos, tipos, ariaLabel, accent }: Props) {
+    const locale = useLocale()
     const porAno = new Map<number, Marco[]>()
     for (const m of [...marcos].sort((a, b) => a.ano - b.ano)) {
         porAno.set(m.ano, [...(porAno.get(m.ano) ?? []), m])
@@ -60,7 +63,7 @@ export function MarcosFaixa({ marcos, tipos, ariaLabel, accent }: Props) {
                                         <span className="min-w-0">
                                             <span className="block font-mono text-[10px] font-black uppercase tracking-[0.14em] opacity-70">{tipos[m.tipo]}</span>
                                             <span className="mt-0.5 line-clamp-3 block text-[14px] font-bold leading-snug">{m.titulo}</span>
-                                            {m.nota != null && m.nota > 0 && <span className="mt-1 block font-mono text-[12px] font-bold" style={{ color: accent }}>★ {m.nota.toFixed(1)}</span>}
+                                            {m.nota != null && m.nota > 0 && <span className="mt-1 block font-mono text-[12px] font-bold" style={{ color: accent }}>★ {formatarNota(m.nota, locale)}</span>}
                                         </span>
                                     </>
                                 )

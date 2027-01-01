@@ -8,9 +8,9 @@ import { enderecoDoPlayer } from '@/lib/artists/emMusica'
 import type { Faixa, ItemDaLinha } from '@/lib/artists/linhaUnica'
 import type { MarcaMusica } from '@/lib/musica/marcadas'
 import type { Marca } from '@/lib/obras/marcadas'
-import { intlLocale } from '@/lib/i18n/format'
 import type { Locale } from '@/lib/i18n/config'
 import { BOTAO, COR, NOME_DO_TIPO } from './comum'
+import { formatarNota } from '@/lib/productions/nota'
 
 type T = ReturnType<typeof useTranslations<'client.linha'>>
 
@@ -85,7 +85,7 @@ export function CartaoDaLinha({ item, t, locale, accent, nome, tocando, setTocan
                     <Link href={`/productions/${o.slug}`} className="line-clamp-2 text-[13.5px] font-bold leading-snug hover:underline">{o.titulo}</Link>
                     <p className="text-[12px] text-muted">
                         {rotuloDaFaixa} · {t(`tipo.${o.tipo}`)}
-                        {o.nota > 0 && ` · ★ ${new Intl.NumberFormat(intlLocale(locale), { minimumFractionDigits: 1, maximumFractionDigits: 1 }).format(o.nota)}`}
+                        {o.nota > 0 && ` · ★ ${formatarNota(o.nota, locale)}`}
                     </p>
                     {o.trailer && <TrailerModal url={o.trailer} titulo={o.titulo} rotulo={t('trailer')} fechar={t('fecharTrailer')} className="inline-flex min-h-7 items-center text-[12px] font-bold underline underline-offset-2" />}
                 </div>

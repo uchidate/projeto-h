@@ -3,11 +3,11 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { href as rota } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
-import { formatNumber } from '@/lib/i18n/format'
 import { labelsFor } from '@/lib/i18n/labels'
 import { getWPImage, stripHtml, parseAcfDate } from '@/lib/utils'
 import { AbasCelular } from '@/components/home/AbasCelular'
 import type { WPArtist, WPGroup, WPProduction } from '@/lib/wordpress/types'
+import { formatarNota } from '@/lib/productions/nota'
 
 const POR_COLUNA = 5
 const ROTULO = 'font-mono text-[11px] font-black uppercase tracking-[0.12em]'
@@ -66,7 +66,6 @@ export async function HomePopulares({ artistas, grupos, producoes, hoje, locale 
     const t = await getTranslations({ locale, namespace: 'home.populares' })
     const tt = await getTranslations({ locale, namespace: 'home.tipoDeGrupo' })
     const labels = labelsFor(locale)
-    const numero = (n: number) => formatNumber(n, { maximumFractionDigits: 1 }, locale)
 
     const linhasArtistas: Linha[] = artistas.slice(0, POR_COLUNA).map(a => {
         const acf = a.acf ?? {}
@@ -95,7 +94,7 @@ export async function HomePopulares({ artistas, grupos, producoes, hoje, locale 
         return {
             chave: `p${p.id}`, href: rota('production', { slug: p.slug }, locale), imagem: getWPImage(p._embedded, p.featured_image_url)?.src ?? null,
             nome: stripHtml(p.title.rendered), sub: [acf.network, acf.year].filter(Boolean).join(' · '),
-            texto: nota ? `★ ${numero(nota)}` : '',
+            texto: nota ? `★ ${formatarNota(nota, locale)}` : '',
         }
     })
     if (linhasArtistas.length + linhasGrupos.length + linhasProducoes.length === 0) return null
