@@ -16,18 +16,20 @@ import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { SITE_URL, SITE_NAME } from '@/lib/constants/site'
-import { ArtistCard } from '@/components/artists/ArtistCard'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { RastreioDeFiltros } from '@/components/analytics/RastreioDeFiltros'
 import { ContinueDeOndeParou } from '@/components/artists/lista/ContinueDeOndeParou'
 import { EmAlta } from '@/components/artists/lista/EmAlta'
-import { grupoDe } from '@/components/artists/lista/GanchoArtista'
+import { AtalhosPorGrupo } from '@/components/artists/lista/AtalhosPorGrupo'
+import { IndiceAZ } from '@/components/artists/lista/IndiceAZ'
+import { GradeDoDiretorio } from '@/components/artists/lista/GradeDoDiretorio'
+import { ContinueExplorando } from '@/components/artists/lista/ContinueExplorando'
+import { SERIF } from '@/components/artists/lista/comum'
 import { AniversariosSemana } from '@/components/artists/lista/AniversariosSemana'
 import { SalvarContextoLista } from '@/components/artists/lista/SalvarContextoLista'
 import { labelsFor } from '@/lib/i18n/labels'
 import { getWPImage, stripHtml } from '@/lib/utils'
 import type { AniversarianteSemana } from '@/lib/artists/aniversarios'
-import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { queryAtual } from '@/lib/listagem/query-atual'
@@ -35,8 +37,6 @@ import { consumirFocoBusca, navegarListagem } from '@/lib/listagem/navegar'
 
 const SORT_VALUES = ['trending', 'popular', 'name', 'newest'] as const
 const ROLE_VALUES = ['singer', 'actor', 'rapper', 'dancer', 'model'] as const
-
-const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
 interface Props {
     artists: WPArtist[]
@@ -140,7 +140,6 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
     const emPt = locale === DEFAULT_LOCALE
     const SORT_OPTIONS = SORT_VALUES.map(value => ({ value, label: t(`sort.${value}`) }))
     const ROLE_OPTIONS = ROLE_VALUES.map(value => ({ value, label: t(`roles.${value}`) }))
-    const SERIF = 'font-[family-name:var(--font-playfair)]'
     const numero = (n: number) => formatNumber(n, undefined, locale)
 
     // Página inicial sem filtro: é onde entram as faixas de descoberta. Com busca, filtro ou letra, o leitor já sabe o que quer.
@@ -229,20 +228,9 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
             </section>
 
             {(inicio || grupoAtivo) && gruposEmAlta.length >= 4 && (
-                <nav className="page-wrap pb-1 pt-1.5" aria-label={t('byGroupAria')} data-bloco="lista-por-grupo">
-                    <div className="-mx-4 flex items-center gap-2 overflow-x-auto px-4 lg:mx-0 lg:px-0">
-                        <span className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted">{t('byGroup')}</span>
-                        {/* Filtra a própria lista (?group=slug); tocar de novo no grupo ativo volta à lista inteira. */}
-                        {[...(grupoAtivo && !gruposEmAlta.some(g => g.slug === grupoAtivo.slug) ? [grupoAtivo] : []), ...gruposEmAlta].map(g => {
-                            const ativo = grupoAtivo?.slug === g.slug
-                            return (
-                                <Link key={g.slug} href={ativo ? pathname : `${pathname}?group=${g.slug}`} aria-current={ativo ? 'true' : undefined} scroll={false}
-                                    className={`touch-target flex h-8 shrink-0 items-center rounded-full border px-3 text-[12px] font-bold transition-colors ${ativo ? 'border-accent bg-accent text-[#0d0b0f]' : 'border-border text-foreground hover:border-accent/60'}`}>{g.nome}</Link>
-                            )
-                        })}
-                    </div>
-                </nav>
+                <AtalhosPorGrupo gruposEmAlta={gruposEmAlta} grupoAtivo={grupoAtivo} pathname={pathname} t={t} />
             )}
+
 
             {inicio && <ContinueDeOndeParou preferido="artista" />}
             <EmAlta artistas={emAltaArtistas} verTodos="#diretorio" grupos={grupos} />
@@ -295,22 +283,7 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
 
                     {/* Índice A–Z: só as letras, sem contagem. No celular aparece só na aba A–Z ou com letra escolhida;
                         nas outras ordens era uma linha a mais antes da grade. */}
-                    <div className={`-mx-4 mt-4 gap-1.5 overflow-x-auto px-4 lg:mx-0 lg:flex lg:justify-between lg:gap-0 lg:px-0 ${sortVal === 'name' || letter ? 'flex' : 'hidden'}`} aria-label={t('azAria')}>
-                        {ALPHA.map(L => {
-                            const count = letterCounts[L] ?? 0
-                            const active = letter === L
-                            // Se o endpoint de contagens falhar, mantém as letras navegáveis.
-                            const disabled = hasLetterCounts && count === 0
-                            return (
-                                <Link key={L} href={disabled ? '#' : buildHref({ letter: active ? undefined : L, page: '1' })} aria-disabled={disabled}
-                                    className={`touch-target flex h-11 w-10 shrink-0 items-center justify-center border text-[14px] font-bold transition-colors lg:h-9 lg:w-8 lg:border-transparent lg:text-[15px] ${
-                                        active ? 'border-accent bg-accent text-[#0d0b0f]' : disabled ? 'border-border/60 text-muted/30 cursor-default' : 'border-border text-foreground hover:border-accent/60'
-                                    }`}>
-                                    {L}
-                                </Link>
-                            )
-                        })}
-                    </div>
+                    <IndiceAZ visivelNoCelular={sortVal === 'name' || !!letter} letter={letter} letterCounts={letterCounts} hasLetterCounts={hasLetterCounts} buildHref={buildHref} t={t} />
 
                     </>}
 
@@ -333,40 +306,7 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
                         ) : (
                             // Fatias de 12: fecham as fileiras de 2, 3, 4 e 6 colunas, então o anúncio entre elas
                             // nunca deixa célula vazia. Um invólucro só, para a posição do card não reiniciar em cada fatia.
-                            <div data-bloco="listagem-artistas" className="contents">
-                                {(() => {
-                                    const FATIA = 12
-                                    const fatias: WPArtist[][] = []
-                                    for (let i = 0; i < grade.length; i += FATIA) fatias.push(grade.slice(i, i + FATIA))
-                                    let deslocamento = emAltaArtistas.length
-                                    let anuncios = 0
-                                    return fatias.map((fatia, b) => {
-                                        const base = deslocamento
-                                        deslocamento += fatia.length
-                                        const comAnuncio = b > 0 && anuncios < 3 && !!ADSENSE.slots.inline
-                                        if (comAnuncio) anuncios++
-                                        const recolhida = b >= 2 && !gradeInteira
-                                        return (
-                                            <div key={`fatia-${b}`} className={recolhida ? 'max-sm:hidden' : undefined}>
-                                                {b === 1 && emPt && shopProducts.length > 0 && (
-                                                    <LojaEmLinha bloco="listagem-artistas-loja" products={shopProducts} title={t('shopTitle')} contexto="listagem:artistas:grade" className="my-7 sm:my-9" />
-                                                )}
-                                                {comAnuncio && (
-                                                    <div className="my-7 max-sm:hidden sm:my-9">
-                                                        <AdSlotInline slot={ADSENSE.slots.inline} layout="feed" analyticsPlacement="artists_grid" mediaQuery="(min-width: 640px)" />
-                                                    </div>
-                                                )}
-                                                <div className={`grid grid-cols-2 gap-x-3 gap-y-5 sm:grid-cols-3 sm:gap-x-5 sm:gap-y-6 md:grid-cols-4 lg:grid-cols-6 ${b > 0 ? (comAnuncio ? 'max-sm:mt-5' : 'mt-5 sm:mt-6') : ''}`}>
-                                                    {fatia.map((a, i) => (
-                                                        <ArtistCard key={a.id} artist={a} priority={base + i < 8} variant="diretorio" grupoNome={grupoDe(a, grupos)}
-                                                            sizes="(max-width: 640px) 50vw, (max-width: 768px) 33vw, (max-width: 1024px) 25vw, 16vw" />
-                                                    ))}
-                                                </div>
-                                            </div>
-                                        )
-                                    })
-                                })()}
-                            </div>
+                            <GradeDoDiretorio grade={grade} deslocamentoInicial={emAltaArtistas.length} gradeInteira={gradeInteira} emPt={emPt} shopProducts={shopProducts} grupos={grupos} t={t} />
                         )}
                     </div>
 
@@ -393,18 +333,7 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
             {inicio && emPt && <QuizWidget category="k-pop" title={t('quizTitle')} description={t('quizText')} />}
 
             {/* ── Continue explorando ─────────────────────────────── */}
-            <section className="border-t border-border bg-surface/60 py-9 sm:py-11" data-bloco="lista-explorar">
-                <div className="page-wrap">
-                    <h2 className={`${SERIF} text-[26px] font-semibold leading-tight sm:text-[34px]`}>{t('keepExploring')}</h2>
-                    <ul className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-3 sm:gap-4">
-                        {[[t('linkGroups'), '/groups'], [t('linkAgencies'), '/agencies'], [t('linkBirthdays'), '/artists/birthdays']].map(([nome, href], i) => (
-                            <li key={href}>
-                                <Link href={href} data-posicao={i + 1} className={`block border border-border px-[18px] py-5 hover:border-accent/60 sm:px-6 sm:py-7 ${SERIF} text-[22px] sm:text-[26px]`}>{nome} →</Link>
-                            </li>
-                        ))}
-                    </ul>
-                </div>
-            </section>
+            <ContinueExplorando t={t} />
         </>
     )
 }
