@@ -1,7 +1,7 @@
 import { formatNumber } from '@/lib/i18n/format'
 import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { DestaqueListagem } from '@/components/ui/DestaqueListagem'
-import { chipListagem, marcaSecao } from '@/lib/ui/listagem'
+import { chipListagem } from '@/lib/ui/listagem'
 import { getTranslations } from 'next-intl/server'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import Image from 'next/image'
@@ -14,7 +14,7 @@ import type { WPGroup } from '@/lib/wordpress/types'
 import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import type { StoreProduct } from '@/lib/wordpress/store'
-import { getWPImage, getYear, stripHtml } from '@/lib/utils'
+import { getWPImage, stripHtml } from '@/lib/utils'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { Pagination } from '@/components/ui/Pagination'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
@@ -22,119 +22,20 @@ import { ADSENSE } from '@/lib/config/ads'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { SITE_URL, SITE_NAME } from '@/lib/constants/site'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { GENERATIONS, getGeneration } from '@/lib/constants/generations'
+import { GENERATIONS } from '@/lib/constants/generations'
 import { temRecurso } from '@/lib/i18n/recursos'
-import { estaEmAlta, EM_ALTA_QTD } from '@/lib/constants/em-alta'
-
-const TEXTOS_CARTAO = {
-    pt: { ended: 'encerrado', hot: 'em alta', since: (y: number | string) => `desde ${y}` },
-    en: { ended: 'ended', hot: 'trending', since: (y: number | string) => `since ${y}` },
-}
-
-const TYPE_PT: Record<string, string> = {
-    girl_group: 'Girl Group',
-    boy_group:  'Boy Group',
-    co_ed:      'Co-Ed',
-    solo:       'Solo',
-}
+import { EM_ALTA_QTD } from '@/lib/constants/em-alta'
+import { SERIF, H2, KICKER } from './lista/comum'
+import { metaTipoAno, GroupTile } from './lista/GroupTile'
+export { GroupCard } from './lista/GroupCard'
+export { fandomValido } from './lista/GroupTile'
 
 const TYPE_FILTERS = ['girl_group', 'boy_group', 'co_ed'] as const
 
 const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 
-function nameToGradient(name: string): string {
-    let h = 0
-    for (let i = 0; i < name.length; i++) h = name.charCodeAt(i) + ((h << 5) - h)
-    const hue = Math.abs(h) % 360
-    return `linear-gradient(135deg, hsl(${hue},55%,16%) 0%, hsl(${(hue + 50) % 360},45%,10%) 100%)`
-}
-
-export function GroupCard({ group, priority, locale = DEFAULT_LOCALE }: { group: WPGroup; priority?: boolean; locale?: Locale }) {
-    const txt = TEXTOS_CARTAO[locale === DEFAULT_LOCALE ? 'pt' : 'en']
-    const image = getWPImage(group._embedded, group.featured_image_url)
-    const name = stripHtml(group.title.rendered)
-    const acf = group.acf ?? {}
-    const debutYear = getYear(acf.debut_date)
-    const generation = getGeneration(debutYear)
-    const memberCount = acf.members?.length ?? 0
-    const type = acf.type ? (TYPE_PT[acf.type] ?? acf.type) : ''
-    const isInactive = acf.active === false
-
-    return (
-        <Link
-            href={`/groups/${group.slug}`}
-            className="group grid grid-cols-[76px_minmax(0,1fr)] overflow-hidden border border-border/70 bg-background transition-[border-color,background-color,transform] duration-300 hover:-translate-y-0.5 hover:border-foreground/30 hover:bg-surface/50 sm:block"
-            style={{ borderTopColor: acf.color || undefined }}
-        >
-            <div className="relative aspect-square overflow-hidden bg-surface">
-                {image ? (
-                    <Image src={image.src} alt={image.alt || name} fill priority={priority}
-                        className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
-                        sizes="(max-width: 640px) 76px, (max-width: 1024px) 33vw, 20vw" />
-                ) : (
-                    <div className="w-full h-full flex items-center justify-center"
-                        style={{ background: acf.color ? `linear-gradient(135deg, ${acf.color}33, ${acf.color}11)` : nameToGradient(name) }}>
-                        {acf.color ? (
-                            <span className="font-black text-[30px] leading-none sm:text-[48px]" style={{ color: acf.color }}>{name[0]}</span>
-                        ) : (
-                            <Users size={30} className="text-white/15" />
-                        )}
-                    </div>
-                )}
-                <div className="absolute inset-0 hidden bg-linear-to-t from-black/75 via-black/5 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 sm:block" />
-                {isInactive && (
-                    <span className="absolute right-1.5 top-1.5 bg-black/70 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/80 sm:right-2 sm:top-2 sm:text-[10px]">
-                        {txt.ended}
-                    </span>
-                )}
-                {!isInactive && estaEmAlta(acf.noticias_14d) && (
-                    <span className="absolute left-1.5 top-1.5 bg-accent-a11y px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white sm:left-2 sm:top-2 sm:text-[10px]">
-                        {txt.hot}
-                    </span>
-                )}
-                {memberCount > 0 && (
-                    <span className="absolute bottom-1.5 left-1.5 flex items-center gap-1 bg-black/75 px-1.5 py-0.5 font-mono text-[10px] font-semibold text-white sm:bottom-2 sm:left-2 sm:text-[10px]">
-                        <Users size={10} aria-hidden="true" />
-                        {memberCount}
-                    </span>
-                )}
-                <div className="absolute inset-x-3 bottom-3 hidden translate-y-1 font-mono text-[10px] uppercase tracking-[0.06em] text-white/80 opacity-0 transition-all duration-300 group-hover:translate-y-0 group-hover:opacity-100 sm:block">
-                    {[acf.name_hangul, debutYear && txt.since(debutYear)].filter(Boolean).join(' · ')}
-                </div>
-            </div>
-            <div className="flex min-w-0 flex-col justify-center px-3 py-2.5 sm:block sm:min-h-[94px] sm:px-3 sm:py-3">
-                <div className="flex items-baseline justify-between gap-2">
-                    <span className="truncate text-[15px] font-bold leading-tight text-foreground transition-colors group-hover:text-accent">
-                        {name}
-                    </span>
-                    {acf.name_hangul && (
-                        <span className="shrink-0 font-mono text-[10px] text-muted sm:hidden">{acf.name_hangul}</span>
-                    )}
-                </div>
-                <div className="mt-1 truncate font-mono text-[10px] uppercase tracking-[0.04em] text-muted">
-                    {[type, debutYear].filter(Boolean).join(' · ')}
-                </div>
-                <div className="mt-2 flex flex-wrap items-center gap-1.5">
-                    {generation && (
-                        <span
-                            title={generation.label}
-                            className={`border px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.04em] ${generation.className}`}
-                        >
-                            {generation.shortLabel}
-                        </span>
-                    )}
-                    {memberCount > 0 && (
-                        <span className="hidden border border-border bg-surface px-1.5 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-[0.04em] text-muted sm:inline-block">
-                            {memberCount} {memberCount === 1 ? 'integrante' : 'integrantes'}
-                        </span>
-                    )}
-                </div>
-            </div>
-        </Link>
-    )
-}
-
 interface GeracaoResumo { slug: string; label: string; fotos: WPGroup[] }
+
 interface DebutDoMes { slug: string; nome: string; dia: number; ano: number }
 
 interface Props {
@@ -159,70 +60,8 @@ interface Props {
     locale?: Locale
 }
 
-const SERIF = 'font-[family-name:var(--font-playfair)]'
-const H2 = `${SERIF} ${marcaSecao} text-[22px] font-semibold leading-tight sm:text-[32px]`
-const KICKER = 'font-mono text-[10px] font-bold uppercase tracking-[0.14em]'
-
 const aba = (ativo: boolean) =>
     `flex h-11 shrink-0 items-center border-b-2 text-[14px] font-semibold transition-colors ${ativo ? 'border-accent text-accent' : 'border-transparent text-foreground-subtle hover:text-foreground'}`
-
-/** Nome do fandom só quando é um nome: vazio, "N/A" e textos longos não viram gancho. */
-export function fandomValido(valor: unknown): string | undefined {
-    const nome = String(valor ?? '').trim()
-    return nome && nome.length <= 28 && !/^(n\/?a|-|—|desconhecido|unknown|nenhum)$/i.test(nome) ? nome : undefined
-}
-
-/** Linha de meta dos cards de diretório e do "em alta": tipo traduzido · ano de estreia. */
-function metaTipoAno(acf: NonNullable<WPGroup['acf']>, tipos: Record<string, string>): string {
-    return [acf.type ? (tipos[acf.type] ?? acf.type) : '', getYear(acf.debut_date)].filter(Boolean).join(' · ')
-}
-
-/** Card de diretório: foto quadrada, nome e uma linha de meta (tipo · ano). */
-function GroupTile({ group, priority, integrantes, tipos, textos }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: { fandom: string; ended: string } }) {
-    const image = getWPImage(group._embedded, group.featured_image_url)
-    const name = stripHtml(group.title.rendered)
-    const acf = group.acf ?? {}
-    const meta = metaTipoAno(acf, tipos)
-    const membros = acf.members?.length ?? 0
-    const fandom = fandomValido(acf.fandom_name)
-    return (
-        <Link href={`/groups/${group.slug}`} className="group block">
-            <span className="relative block aspect-square overflow-hidden bg-surface">
-                {image
-                    ? <Image src={image.src} alt={image.alt || name} fill priority={priority} sizes="(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 16vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04] motion-reduce:transition-none" />
-                    : <span className="flex h-full w-full items-center justify-center" style={{ background: nameToGradient(name) }}><Users size={30} className="text-white/20" /></span>}
-                {/* Gancho sobre a foto: nome do fandom (o que o público do grupo se chama) e quantos integrantes. */}
-                {membros > 0 && (
-                    <span className="absolute left-2 top-2 flex items-center gap-1 bg-accent px-2 py-1 font-mono text-[10px] font-black uppercase tracking-[0.08em] text-[#0d0b0f] shadow-md">
-                        <Users size={11} aria-hidden /> {membros}
-                    </span>
-                )}
-                {fandom && (
-                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/80 via-black/40 via-55% to-transparent px-3 pb-3 pt-9 text-white">
-                        <span className="flex items-center gap-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white/85 [text-shadow:0_1px_3px_rgba(0,0,0,.9)]">
-                            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />{textos.fandom}
-                        </span>
-                        <span className={`mt-1 line-clamp-1 block ${SERIF} text-[18px] font-bold italic leading-[1.08] [text-shadow:0_0_8px_rgba(0,0,0,.6)]`}>{fandom}</span>
-                    </span>
-                )}
-                {/* Só onde há mouse: mostra quem está no grupo. Enfeite (aria-hidden); o clique vai para a ficha do grupo. */}
-                {integrantes && (
-                    <span aria-hidden className="pointer-events-none absolute inset-0 hidden grid-cols-2 grid-rows-2 gap-0.5 bg-background opacity-0 transition-opacity duration-200 group-hover:opacity-100 motion-reduce:transition-none [@media(hover:hover)]:grid">
-                        {integrantes.slice(0, 4).map(m => (
-                            <span key={m.nome} className="relative overflow-hidden">
-                                <Image src={m.foto} alt="" fill sizes="10vw" className="object-cover object-top" />
-                                <span className="absolute inset-x-0 bottom-0 truncate bg-linear-to-t from-black/85 to-transparent px-1.5 pb-1 pt-4 text-[11px] font-bold text-white">{m.nome}</span>
-                            </span>
-                        ))}
-                    </span>
-                )}
-                {acf.active === false && <span className="absolute right-1.5 top-1.5 bg-black/70 px-1.5 py-0.5 font-mono text-[10px] uppercase tracking-wider text-white/80">{textos.ended}</span>}
-            </span>
-            <span className="mt-2 block truncate text-[14px] font-bold leading-tight group-hover:text-accent sm:text-[15px]">{name}</span>
-            {meta && <span className="mt-0.5 block truncate text-[12px] text-muted">{meta}</span>}
-        </Link>
-    )
-}
 
 export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, totalPages, currentPage, search, type, active, letter, generation, order, letterCounts, emAlta = [], geracoes = [], debutaram = [], mesNome, integrantes = {}, shopProducts = [] }: Props) {
     const t = await getTranslations({ locale, namespace: 'client.groupsLista' })
