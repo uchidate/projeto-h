@@ -20,7 +20,14 @@
  * Diferença real de 410 para 404: pequena. O Google trata os dois de forma
  * parecida no longo prazo; o 410 costuma tirar a URL do índice um pouco antes.
  */
-const SECOES_REMOVIDAS = /^(?:\/[a-z]{2})?\/(?:news|admin)(?:\/|$)/
+const SECOES_REMOVIDAS = /^(?:\/[a-z]{2})?\/(?:news|admin|store_product|genre|platform)(?:\/|$)/
+
+/**
+ * `/store_product/<slug>`, `/genre/<id>` e `/platform/<slug>`: endereços internos do WordPress (tipo de conteúdo e
+ * taxonomias) que o site nunca serviu. O Google os indexou em algum momento e eles seguem com impressões (medido em
+ * 01/01/2027: ~230 impressões em 28 dias, todas 404). A loja pública vive em `/loja`, os gêneros e as plataformas
+ * são filtros de `/productions`.
+ */
 
 /**
  * IDs do CMS anterior no lugar do slug: `/artists/cmm178193012a01ntl8dnug9e`.
