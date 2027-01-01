@@ -19,15 +19,14 @@ import trilhasData from '@/lib/cultura/trilhas.json'
 import { postsTraduzidosPorSlugPt } from '@/lib/cultura/guias-traduzidos'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
 import { proximasFestas } from '@/lib/cultura/festas'
-
-/** Metadados da página no idioma; o canonical e o hreflang usam a URL de cada idioma. */import { COR_CULTURA, COR_FESTA, Capitulo, VerTodos, type Guia } from './pagina101/comum'
+import { COR_CULTURA, COR_FESTA, Capitulo, VerTodos, type Guia } from './pagina101/comum'
 import { FestasProximas } from './pagina101/FestasProximas'
 import { GuiasDeInicio } from './pagina101/GuiasDeInicio'
 import { OutrosTemas } from './pagina101/OutrosTemas'
 import { ReportagensDaCultura } from './pagina101/ReportagensDaCultura'
 import { TrilhasDeGuias } from './pagina101/TrilhasDeGuias'
 
-
+/** Metadados da página no idioma; o canonical e o hreflang usam a URL de cada idioma. */
 export async function buildCulturaMetadata(locale: Locale = DEFAULT_LOCALE): Promise<Metadata> {
     const t = await getTranslations({ locale, namespace: 'entity.cultura101' })
     const url = `${SITE_URL}${href('cultura101', undefined, locale)}`
