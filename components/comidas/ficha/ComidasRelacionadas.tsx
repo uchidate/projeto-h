@@ -6,7 +6,7 @@ import { stripHtml } from '@/lib/utils'
 import { FOOD_CATEGORY_EMOJI } from '@/lib/wordpress/foods'
 import type { WPFood } from '@/lib/wordpress/types'
 import type { Ui } from './comum'
-import { BlockHeader } from '@/components/blocks/BlockHeader'
+import { SecaoRelacionadas, SeloNaLoja } from '@/components/ui/SecaoRelacionadas'
 
 interface Props {
     relatedFoods: WPFood[]
@@ -18,9 +18,7 @@ interface Props {
 
 export function ComidasRelacionadas({ relatedFoods, loja, naLojaMatcher, locale, ui }: Props) {
     return (
-        <>
-            <BlockHeader size="sm" title={ui('related')} />
-            <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4">
+        <SecaoRelacionadas titulo={ui('related')} grade="grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6" verTodosHref={href('foods', undefined, locale)} verTodosRotulo={ui('seeAll')}>
                 {relatedFoods.map(f => {
                     const fname = stripHtml(f.title.rendered)
                     const fImg = f.featured_image_url
@@ -43,18 +41,12 @@ export function ComidasRelacionadas({ relatedFoods, loja, naLojaMatcher, locale,
                                     <p className="text-[10px] text-muted mt-0.5">{f.acf.name_korean}</p>
                                 )}
                                 {loja && naLojaMatcher([fname, ...(f.acf?.main_ingredients ?? [])]) && (
-                                    <p className="font-mono text-[10px] font-semibold text-accent mt-0.5">🛍️ {ui('inStore')}</p>
+                                    <SeloNaLoja className="mt-0.5">{ui('inStore')}</SeloNaLoja>
                                 )}
                             </div>
                         </Link>
                     )
                 })}
-            </div>
-            <div className="mt-6">
-                <Link href={href('foods', undefined, locale)} className="font-mono text-[12px] font-semibold text-muted hover:text-foreground transition-colors">
-                    {ui('seeAll')}
-                </Link>
-            </div>
-        </>
+        </SecaoRelacionadas>
     )
 }
