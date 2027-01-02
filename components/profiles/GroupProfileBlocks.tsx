@@ -27,7 +27,7 @@ import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
 import { GroupPosts } from '@/components/groups/GroupPosts'
 import { GroupRelatedGroups } from '@/components/groups/GroupRelatedGroups'
 import { GroupSocialPresence } from '@/components/groups/GroupSocialPresence'
-import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
+import { PlayerSpotify } from '@/components/blocks/PlayerSpotify'
 import { GroupStatsNumbers } from '@/components/groups/GroupStatsNumbers'
 import { GroupStoryChapters } from '@/components/groups/GroupStoryChapters'
 import { GroupKeyMetrics } from '@/components/groups/GroupKeyMetrics'
@@ -178,7 +178,7 @@ export function buildGroupProfileEntries({
         { id: 'numeros', nav: t('blocks.nav.numbers'), present: hasStats, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="numeros" className={anchorClass}><GroupSectionHeading id="numeros-titulo" eyebrow={t('blocks.metrics')} title={t('blocks.groupNumbersTitle')} accent={accent} /><GroupStatsNumbers stats={group.stats!} accent={accent} /></section> },
         { id: 'discografia', nav: t('blocks.nav.albums'), present: discography.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="discografia" className={anchorClass}><GroupDiscography albums={discography} accent={accent} /></section> },
         { id: 'videos', nav: t('blocks.nav.videos'), present: videoList.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="videos" className={anchorClass}><GroupMVPlayer videos={videoList} accent={accent} /></section> },
-        ...(acf.spotify ? [{ key: 'spotify', interstitial: <GroupSpotifyEmbed spotifyUrl={acf.spotify} name={name} accent={accent} /> }] : []),
+        ...(acf.spotify ? [{ key: 'spotify', interstitial: <PlayerSpotify spotifyUrl={acf.spotify} name={name} accent={accent} /> }] : []),
         { id: 'conquistas', nav: t('blocks.nav.milestones'), present: hasFacts, layout: 'self', numbered: false, render: () => <GroupFactsTabbed curiosidades={acf.curiosidades!} accent={accent} groupName={name} /> },
         { id: 'identidade', nav: t('blocks.nav.identity'), present: hasColor, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="identidade" className={anchorClass}><GroupSectionHeading id="identidade-titulo" eyebrow={t('blocks.identity')} title={t('blocks.groupColorTitle')} accent={accent} /><GroupColorIdentity officialColor={acf.color!} groupName={name} fanClubName={acf.fandom_name} /></section> },
         { id: 'redes', nav: t('blocks.nav.channels'), present: socialEntries.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="redes" className={anchorClass}><GroupSocialPresence entries={socialEntries} accent={accent} groupName={name} /></section> },

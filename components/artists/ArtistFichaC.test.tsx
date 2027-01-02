@@ -29,7 +29,7 @@ vi.mock('@/components/artists/MapaConexoes', () => ({
 }))
 vi.mock('@/components/groups/GroupMVPlayer', () => ({ GroupMVPlayer: () => <div data-mv /> }))
 vi.mock('@/components/groups/GroupDiscography', () => ({ GroupDiscography: () => <div data-disco /> }))
-vi.mock('@/components/groups/GroupSpotifyEmbed', () => ({ GroupSpotifyEmbed: () => <div data-spotify /> }))
+vi.mock('@/components/blocks/PlayerSpotify', () => ({ PlayerSpotify: () => <div data-spotify /> }))
 vi.mock('@/components/artists/ArtistCarreira', () => ({ ArtistCarreira: () => <div data-carreira-completa /> }))
 vi.mock('@/components/artists/PremiosSelos', () => ({
     PremiosSelos: (p: { awards: unknown[]; preencher?: ReactNode }) => <div data-premios={p.awards.length}>{p.preencher}</div>,
