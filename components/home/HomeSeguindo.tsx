@@ -1,6 +1,7 @@
 'use client'
 /* eslint-disable react-hooks/set-state-in-effect -- o bloco só existe depois que a sessão resolve e a API responde (a home é estática) */
 
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { useEffect, useState } from 'react'
@@ -46,10 +47,7 @@ export function HomeSeguindo() {
     if (!dados || dados.novidades.length === 0) return null
     return (
         <section aria-label={t('titulo')} className="border border-border border-t-2 border-t-accent bg-[var(--color-home-card)] px-4 py-5 sm:px-6 lg:px-5">
-            <div className="mb-3 flex flex-wrap items-center gap-3">
-                <h2 className="font-serif text-[26px] font-medium leading-none tracking-[-0.02em] text-foreground sm:text-[32px]">{t('titulo')}</h2>
-                <span className={`border border-accent px-[7px] py-1 leading-none text-accent ${MONO}`}>{t('caixa')}</span>
-            </div>
+            <BlockHeader title={t('titulo')} tag={t('caixa')} className="mb-3" />
             <ul className="mb-4 flex flex-wrap gap-2">
                 {dados.nomes.map(n => (
                     <li key={n} className="rounded-full border border-accent px-3 py-1 text-[12px] font-bold text-accent">{n} ✓</li>

@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server'
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { HomeProdutoMini } from '@/components/home/HomeProdutoMini'
@@ -52,12 +53,18 @@ export async function HomeTema({ tema, chave, cor, href, bloco, locale = DEFAULT
         <section data-bloco={bloco} aria-label={t('titulo')}
             className="border border-border px-4 py-5 sm:px-6 lg:px-5"
             style={{ backgroundColor: `color-mix(in srgb, ${cor} 7%, var(--color-home-card))` }}>
-            <div className="mb-4 flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                <h2 className="font-serif text-[26px] font-medium leading-none tracking-[-0.02em] text-foreground sm:text-[32px]">{t('titulo')}</h2>
-                <span className={`border px-[7px] py-1 leading-none ${MONO}`} style={{ color: cor, borderColor: cor }}>{t('caixa')}</span>
-                {contagens && <span className="text-[13px] text-muted">{contagens}</span>}
-                <Link href={href} className={`ml-auto border-b pb-0.5 text-foreground ${MONO}`} style={{ borderColor: cor }}>{t('abrir')}</Link>
-            </div>
+            <BlockHeader
+                title={t('titulo')}
+                tag={t('caixa')}
+                tagColor={cor}
+                action={(
+                    <span className="flex items-center gap-3">
+                        {contagens && <span className="text-[13px] text-muted">{contagens}</span>}
+                        <Link href={href} className={`border-b pb-0.5 text-foreground ${MONO}`} style={{ borderColor: cor }}>{t('abrir')}</Link>
+                    </span>
+                )}
+                className="mb-4"
+            />
 
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)]">
                 {artigos.length > 0 && (
