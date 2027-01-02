@@ -9,6 +9,7 @@ import type { QuizQuestion } from '@/lib/wordpress/quiz'
 const banner = vi.hoisted(() => ({ estado: 'oculto' as 'oculto' | 'perguntar' }))
 vi.mock('@/lib/consent', () => ({ getBannerState: () => banner.estado, getServerBannerState: () => 'oculto', subscribeBanner: () => () => {} }))
 vi.mock('next-intl', () => ({
+    useLocale: () => 'pt',
     useTranslations: () => (key: string, values?: Record<string, unknown>) => (values ? `${key}~${JSON.stringify(values)}` : key),
 }))
 vi.mock('@/components/i18n/LocalizedLink', () => ({

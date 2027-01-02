@@ -6,6 +6,7 @@ import type { QuizStats } from '../lib/stats'
 import { StartScreen } from './StartScreen'
 
 vi.mock('next-intl', () => ({
+    useLocale: () => 'pt',
     useTranslations: () => {
         const t = (chave: string, v?: Record<string, unknown>) => (v ? `${chave} ${Object.values(v).join(' ')}` : chave)
         return Object.assign(t, { rich: (chave: string) => chave })
