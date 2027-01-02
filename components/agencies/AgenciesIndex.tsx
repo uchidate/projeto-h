@@ -14,11 +14,11 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { ResponsiveFilterBar } from '@/components/ui/ResponsiveFilterBar'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
-import type { WPArtist, WPGroup } from '@/lib/wordpress/types'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { QuizWidget } from '@/components/quiz/QuizWidget'
 import { EmptyState } from '@/components/ui/EmptyState'
-import { BIG4_SLUGS } from './lista/comum'
+import { BIG4_SLUGS } from '@/lib/agencies/helpers'
+import { agruparPorAgencia, filtrarEOrdenarAgencias, lerFiltrosDeAgencias, temFiltroDeAgencias } from '@/lib/agencies/listagem'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 import { AgencyCard } from './lista/AgencyCard'
 
@@ -28,13 +28,9 @@ type RawSearchParams = { search?: string | string[]; type?: string | string[]; s
 
 type SearchParams = Promise<RawSearchParams>
 
-function firstParam(value: string | string[] | undefined) {
-    return Array.isArray(value) ? value[0] : value
-}
-
 export async function generateMetadata({ searchParams }: { searchParams: SearchParams }): Promise<Metadata> {
     const raw = await searchParams
-    const hasFilters = Boolean(firstParam(raw.search)?.trim() || firstParam(raw.type) || firstParam(raw.sortBy))
+    const hasFilters = temFiltroDeAgencias(raw)
     const languages = hasFilters ? undefined : await defaultCatalogLanguages('agencies')
 
     return {
@@ -52,11 +48,7 @@ export async function generateMetadata({ searchParams }: { searchParams: SearchP
 
 export default async function AgenciesPage({ searchParams }: { searchParams: SearchParams }) {
     const raw = await searchParams
-    const search = firstParam(raw.search)?.trim() || undefined
-    const rawType = firstParam(raw.type)
-    const rawSort = firstParam(raw.sortBy)
-    const type = rawType === 'big4' || rawType === 'mid' || rawType === 'subsidiary' ? rawType : 'all'
-    const sortBy = rawSort === 'name' || rawSort === 'founded' ? rawSort : 'roster'
+    const { search, type, sortBy } = lerFiltrosDeAgencias(raw)
 
     const [agenciesResult, artistsResult, groupsResult] = await Promise.allSettled([
         getAgencies({ perPage: 100, orderby: 'title', order: 'asc', search }),
@@ -67,44 +59,9 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
     const artists = artistsResult.status === 'fulfilled' ? artistsResult.value.items : []
     const groups = groupsResult.status === 'fulfilled' ? groupsResult.value : []
 
-    const artistsByAgency = new Map<number, WPArtist[]>()
-    const groupsByAgency = new Map<number, WPGroup[]>()
-    artists.forEach(artist => {
-        const id = artist.acf?.agency
-        if (!id) return
-        artistsByAgency.set(id, [...(artistsByAgency.get(id) ?? []), artist])
-    })
-    groups.forEach(group => {
-        const id = group.acf?.agency
-        if (!id) return
-        groupsByAgency.set(id, [...(groupsByAgency.get(id) ?? []), group])
-    })
-
-    // Filter by type
-    const filtered = agencies.filter(a => {
-        if (type === 'big4') return BIG4_SLUGS.has(a.slug)
-        if (type === 'subsidiary') return a.agency_type === 'subsidiary'
-        if (type === 'mid') return !BIG4_SLUGS.has(a.slug) && a.agency_type !== 'subsidiary'
-        return true
-    })
-
-    // Sort
-    const sorted = [...filtered].sort((a, b) => {
-        if (sortBy === 'name') return tituloDe(a).localeCompare(tituloDe(b))
-        if (sortBy === 'founded') {
-            const ay = a.acf?.founded_year ?? 9999
-            const by_ = b.acf?.founded_year ?? 9999
-            return ay - by_
-        }
-        // roster (default): Big 4 first, then by roster size
-        const aBig4 = BIG4_SLUGS.has(a.slug) ? 1 : 0
-        const bBig4 = BIG4_SLUGS.has(b.slug) ? 1 : 0
-        if (bBig4 !== aBig4) return bBig4 - aBig4
-        const aTotal = a.acf?.artists_count ?? 0
-        const bTotal = b.acf?.artists_count ?? 0
-        if (bTotal !== aTotal) return bTotal - aTotal
-        return tituloDe(a).localeCompare(tituloDe(b))
-    })
+    const artistsByAgency = agruparPorAgencia(artists)
+    const groupsByAgency = agruparPorAgencia(groups)
+    const sorted = filtrarEOrdenarAgencias(agencies, type, sortBy)
 
     const big4 = sorted.filter(a => BIG4_SLUGS.has(a.slug))
     const rest = sorted.filter(a => !BIG4_SLUGS.has(a.slug))
