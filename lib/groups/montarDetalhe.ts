@@ -1,6 +1,6 @@
 import type { useTranslations } from 'next-intl'
 import type { WPArtist, WPGroup } from '@/lib/wordpress/types'
-import type { EntityFAQItem } from '@/components/seo/EntityFAQ'
+import type { EntityFAQItem } from '@/lib/ui/tipos'
 import { juntarSameAs, urlWikipedia } from '@/lib/seo/entidade'
 import { firstSentence } from '@/lib/seo/firstSentence'
 import { formatDate } from '@/lib/i18n/format'

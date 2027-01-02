@@ -18,7 +18,7 @@ import { WpAdminBar } from '@/components/ui/WpAdminBar'
 import { WpEditProvider } from '@/components/ui/WpEditContext'
 import { getMonetizationSettings } from '@/lib/wordpress/monetization'
 import { getSiteSettings } from '@/lib/wordpress/site-settings'
-import { montarNavegacao } from './shell/montarNavegacao'
+import { montarNavegacao } from '@/lib/layout/montarNavegacao'
 import { RastreadoresDoSite } from './shell/RastreadoresDoSite'
 
 // Acima da dobra só aparecem Inter (corpo) e Playfair (título do hero). Outfit e

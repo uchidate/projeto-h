@@ -38,7 +38,7 @@ import type { StoreProduct } from '@/lib/wordpress/store'
 import type { MencaoAcervo } from '@/lib/wordpress/mentions'
 import { MencionadoAcervo } from '@/components/companies/MencionadoAcervo'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
-import { montarFaqDoGrupo, montarJsonLdDoGrupo } from '@/components/groups/detalhe/dados'
+import { montarFaqDoGrupo, montarJsonLdDoGrupo } from '@/lib/groups/montarDetalhe'
 
 interface Props {
     /** Página em movimento deste grupo, se houver. */
