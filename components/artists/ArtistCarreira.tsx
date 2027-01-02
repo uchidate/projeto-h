@@ -3,6 +3,7 @@ import { useTranslations } from 'next-intl'
 import { ExternalLink } from 'lucide-react'
 import type { WPGroup } from '@/lib/wordpress/types'
 import type { ArtistAward } from '@/lib/profiles/structuredFields'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 type Capitulo = NonNullable<NonNullable<WPGroup['acf']>['story_chapters']>[number]
 type Metrica = NonNullable<NonNullable<WPGroup['acf']>['key_metrics']>[number]
@@ -26,9 +27,9 @@ interface Props {
 export function ArtistCarreira({ id, eyebrow, titulo, tituloPremios, capitulos, metricas, premios, accent }: Props) {
     const t = useTranslations('profile.ui')
     return (
-        <section id={id} aria-labelledby={`${id}-titulo`} className="page-wrap scroll-mt-(--scroll-anchor-offset,106px) py-12 sm:py-16">
-            <div className="border-t pt-5" style={{ borderColor: accent }}>
-                <p className="rotulo" style={{ color: accent }}>{eyebrow}</p>
+        <section id={id} aria-labelledby={`${id}-titulo`} className="page-wrap scroll-mt-(--scroll-anchor-offset,106px) py-12 sm:py-16" style={comDestaque(accent)}>
+            <div className="border-t pt-5 border-(--ac)">
+                <p className="rotulo text-(--ac)">{eyebrow}</p>
                 <h2 id={`${id}-titulo`} className="mt-2 text-sz-26 font-black leading-tight tracking-[-0.03em] sm:text-[34px]">{titulo}</h2>
             </div>
 
@@ -37,7 +38,7 @@ export function ArtistCarreira({ id, eyebrow, titulo, tituloPremios, capitulos, 
                     {metricas.map(m => (
                         <div key={m.label} className="flex flex-col border-t border-border/70 pt-3">
                             <dt className="order-2 mt-2 text-sz-12 leading-4 text-muted">{m.label}</dt>
-                            <dd className="text-sz-26 font-black leading-none tracking-[-0.03em] sm:text-[30px]" style={{ color: accent }}>{m.value}</dd>
+                            <dd className="text-sz-26 font-black leading-none tracking-[-0.03em] sm:text-[30px] text-(--ac)">{m.value}</dd>
                             {(m.context || m.as_of || m.source_url) && (
                                 <p className="order-3 mt-2 text-sz-12 leading-4 text-muted">
                                     {m.context}{m.context && m.as_of ? ' · ' : ''}{m.as_of}
@@ -54,12 +55,12 @@ export function ArtistCarreira({ id, eyebrow, titulo, tituloPremios, capitulos, 
             <ol className="mt-10 border-t border-border/70">
                 {capitulos.map((c, i) => (
                     <li key={`${i}-${c.period}`} className="grid gap-x-10 gap-y-2 border-b border-border/70 py-6 lg:grid-cols-[10rem_minmax(0,44rem)]">
-                        <p className="font-mono text-sz-12 font-black tracking-[0.06em]" style={{ color: accent }}>{c.period}</p>
+                        <p className="font-mono text-sz-12 font-black tracking-[0.06em] text-(--ac)">{c.period}</p>
                         <div>
                             <h3 className="text-sz-18 font-black leading-snug tracking-[-0.02em]">{c.title}</h3>
                             <p className="mt-2 text-sz-15 leading-7 text-foreground-subtle">{c.description}</p>
                             {c.quote_text && c.quote_author && (
-                                <blockquote className="mt-3 border-l-2 pl-4 text-sz-14 italic leading-6 text-foreground-subtle" style={{ borderColor: accent }}>
+                                <blockquote className="mt-3 border-l-2 pl-4 text-sz-14 italic leading-6 text-foreground-subtle border-(--ac)">
                                     “{c.quote_text}”
                                     <footer className="mt-1 text-sz-12 not-italic text-muted">
                                         {c.quote_author}{c.quote_context ? ` · ${c.quote_context}` : ''}
@@ -88,7 +89,7 @@ export function ArtistCarreira({ id, eyebrow, titulo, tituloPremios, capitulos, 
                     <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
                         {premios.map((a, i) => (
                             <li key={i} className="flex gap-4 border-t border-border/70 py-4">
-                                <span className="w-10 shrink-0 font-mono text-sz-12 font-black" style={{ color: accent }}>{a.year}</span>
+                                <span className="w-10 shrink-0 font-mono text-sz-12 font-black text-(--ac)">{a.year}</span>
                                 <span className="min-w-0 text-sz-14 leading-snug">
                                     <span className="block font-black">{a.category}</span>
                                     {a.title && <span className="block italic text-foreground-subtle">{a.title}</span>}
