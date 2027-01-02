@@ -75,7 +75,7 @@ export function SolistaDestaque({ artist, grupo, resumo }: { artist: WPArtist; g
                 )}
 
                 <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
-                    <Link href={`/artists/${artist.slug}`} className="touch-target inline-flex h-11 items-center border border-foreground px-5 text-sz-14 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
+                    <Link href={`/artists/${artist.slug}`} className="botao-contorno">
                         Ver perfil completo →
                     </Link>
                     {porta && <p className="text-sz-13 text-muted"><span className={`mr-2 ${MONO}`}>Comece por</span><span className="font-semibold text-foreground">{porta}</span></p>}

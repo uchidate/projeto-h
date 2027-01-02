@@ -61,7 +61,7 @@ export function GrupoDestaque({ group, agencia, exIntegrantes, integrantes }: { 
                 )}
                 {exIntegrantes.length > 0 && <p className="text-sz-13 leading-6 text-muted"><span className={`mr-2 ${MONO}`}>Ex-integrantes</span>{exIntegrantes.join(', ')}</p>}
                 <div className="mt-auto pt-1">
-                    <Link href={`/groups/${group.slug}`} className="touch-target inline-flex h-11 items-center border border-foreground px-5 text-sz-14 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
+                    <Link href={`/groups/${group.slug}`} className="botao-contorno">
                         Ver página do grupo →
                     </Link>
                 </div>
