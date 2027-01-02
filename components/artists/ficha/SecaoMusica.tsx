@@ -1,5 +1,5 @@
 import type { Ficha } from './modelo'
-import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
+import { PlayerDeVideo } from '@/components/blocks/PlayerDeVideo'
 import { Discografia } from '@/components/blocks/Discografia'
 import { PlayerSpotify } from '@/components/blocks/PlayerSpotify'
 import { EmMusica } from '@/components/artists/EmMusica'
@@ -19,7 +19,7 @@ export function SecaoMusica({ f }: { f: Ficha }) {
                             accent={accent}
                             momentos={momentos}
                             premios={premiosPorAno}
-                            clipes={videos.length > 0 && <GroupMVPlayer videos={videos} accent={accent} />}
+                            clipes={videos.length > 0 && <PlayerDeVideo videos={videos} accent={accent} />}
                             rodape={spotify && <PlayerSpotify spotifyUrl={spotify} name={name} accent={accent} />}
                         />
                     </div>
@@ -30,7 +30,7 @@ export function SecaoMusica({ f }: { f: Ficha }) {
                     <div className={`${COL} space-y-10`}>
                         {(videos.length > 0 || spotify) && (
                             <div className={`grid gap-8 ${videos.length > 0 && spotify ? 'lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-6' : ''}`}>
-                                {videos.length > 0 && <GroupMVPlayer videos={videos} accent={accent} />}
+                                {videos.length > 0 && <PlayerDeVideo videos={videos} accent={accent} />}
                                 {spotify && <PlayerSpotify spotifyUrl={spotify} name={name} accent={accent} />}
                             </div>
                         )}

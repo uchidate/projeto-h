@@ -55,7 +55,7 @@ vi.mock('@/lib/wordpress/foods', () => ({
     KOREA_REGIONS: ['seoul', 'busan'],
 }))
 vi.mock('@/lib/constants/site', () => ({ SITE_URL: 'https://site.test' }))
-vi.mock('@/components/food/KoreaRegionMap', () => ({
+vi.mock('@/components/comidas/KoreaRegionMap', () => ({
     KoreaRegionMap: (p: { activeRegion?: string }) => <div data-mapa={p.activeRegion ?? ''} />,
 }))
 vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => <nav data-breadcrumb /> }))

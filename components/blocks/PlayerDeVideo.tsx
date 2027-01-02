@@ -41,7 +41,7 @@ interface Props {
     description?: string
 }
 
-export function GroupMVPlayer({ videos, accent, title: titleProp, eyebrow: eyebrowProp, description }: Props) {
+export function PlayerDeVideo({ videos, accent, title: titleProp, eyebrow: eyebrowProp, description }: Props) {
     const tc = useTranslations('client')
     const title = titleProp ?? tc('mv.title')
     const eyebrow = eyebrowProp ?? tc('mv.eyebrow')

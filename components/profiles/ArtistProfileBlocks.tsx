@@ -19,7 +19,7 @@ import { ArtistRelatedArtists } from '@/components/artists/ArtistRelatedArtists'
 import { ArtistTimeline } from '@/components/artists/ArtistTimeline'
 import { EntityFAQ } from '@/components/seo/EntityFAQ'
 import { Discografia } from '@/components/blocks/Discografia'
-import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
+import { PlayerDeVideo } from '@/components/blocks/PlayerDeVideo'
 import { PresencaNasRedes } from '@/components/blocks/PresencaNasRedes'
 import { PlayerSpotify } from '@/components/blocks/PlayerSpotify'
 import { MuralDeTrofeus } from '@/components/blocks/MuralDeTrofeus'
@@ -180,7 +180,7 @@ export function buildArtistProfileEntries({
             present: videoList.length > 0 || discography.length > 0 || !!acf.spotify,
             render: () => (
                 <div className="space-y-10">
-                    {videoList.length > 0 && <GroupMVPlayer videos={videoList} accent={accent} />}
+                    {videoList.length > 0 && <PlayerDeVideo videos={videoList} accent={accent} />}
                     {discography.length > 0 && <Discografia albums={discography} accent={accent} />}
                     {acf.spotify && <PlayerSpotify spotifyUrl={acf.spotify} name={name} accent={accent} />}
                 </div>

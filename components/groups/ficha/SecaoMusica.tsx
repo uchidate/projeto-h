@@ -1,6 +1,6 @@
 import type { Ficha } from './modelo'
 import { H2, COL } from './comum'
-import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
+import { PlayerDeVideo } from '@/components/blocks/PlayerDeVideo'
 import { Discografia } from '@/components/blocks/Discografia'
 import { PlayerSpotify } from '@/components/blocks/PlayerSpotify'
 
@@ -15,7 +15,7 @@ export function SecaoMusica({ f }: { f: Ficha }) {
                         <h2 className={H2}>{t('music')}</h2>
                         {(videoList.length > 0 || spotify) && (
                             <div className={`grid gap-8 ${videoList.length > 0 && spotify ? 'lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-6' : ''}`}>
-                                {videoList.length > 0 && <GroupMVPlayer videos={videoList} accent={accent} />}
+                                {videoList.length > 0 && <PlayerDeVideo videos={videoList} accent={accent} />}
                                 {spotify && <PlayerSpotify spotifyUrl={spotify} name={name} accent={accent} />}
                             </div>
                         )}

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { ChevronRight } from 'lucide-react'
 import { getWPImage, stripHtml } from '@/lib/utils'
-import { ExpandableArtistGrid } from '@/components/agency/ExpandableArtistGrid'
+import { ExpandableArtistGrid } from '@/components/agencies/detail/components/ExpandableArtistGrid'
 import { SectionHeader } from '@/components/agencies/detail/components/SectionHeader'
 import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
 

@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import { LocalizedCatalog, buildCatalogMetadata } from '@/components/features/LocalizedCatalog'
-import EmpresasPage, { generateMetadata as metadataEmPortugues } from '@/components/empresas/EmpresasIndex'
+import EmpresasPage, { generateMetadata as metadataEmPortugues } from '@/components/companies/EmpresasIndex'
 import { entrarNaPagina, idiomaValido } from '@/lib/i18n/pagina'
 
 export const revalidate = 600
