@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 
 import { useState } from 'react'
@@ -23,11 +24,11 @@ export function PlayerSpotify({ spotifyUrl, name, accent: _accent }: Props) {
         <section id="spotify">
             <BlockHeader title="Spotify" eyebrow={tc('common.dossier')} tone="muted"
                 icon={<Music className="h-4 w-4 text-green-500" />}
-                action={<a href={spotifyUrl} target="_blank" rel="noopener noreferrer"
+                action={<LinkExterno href={spotifyUrl}
                     className="flex items-center gap-1.5 py-2 text-[10px] font-bold text-green-500 hover:text-green-400 transition-colors">
                     {tc('spotify.open')}
                     <ExternalLink className="h-3 w-3" />
-                </a>} />
+                </LinkExterno>} />
             {/* Sem caixa: o player do Spotify já traz cantos arredondados e fundo próprio.
                 `color-scheme: normal` evita o fundo branco opaco que o navegador põe em
                 iframe quando a página é escura, que deixava pontas brancas nos cantos. */}

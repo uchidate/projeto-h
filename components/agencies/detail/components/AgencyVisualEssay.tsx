@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import { href } from '@/lib/i18n/routes'
 import Image from 'next/image'
@@ -83,9 +84,9 @@ export function AgencyVisualEssay({ view }: { view: AgencyView }) {
                                                         {story.quote_context && <span className="mt-0.5 block font-mono text-[10px] uppercase leading-4 tracking-widest text-muted">{story.quote_context}</span>}
                                                     </cite>
                                                     {story.quote_source_url && (
-                                                        <a href={story.quote_source_url} target="_blank" rel="noopener noreferrer" className="mt-2 inline-flex items-center gap-1 py-1.5 font-mono text-[10px] font-black uppercase tracking-widest text-muted underline decoration-border underline-offset-4 hover:text-(--ac)">
+                                                        <LinkExterno href={story.quote_source_url} className="mt-2 inline-flex items-center gap-1 py-1.5 font-mono text-[10px] font-black uppercase tracking-widest text-muted underline decoration-border underline-offset-4 hover:text-(--ac)">
                                                             {t('essay.readQuote')} <ExternalLink size={9} />
-                                                        </a>
+                                                        </LinkExterno>
                                                     )}
                                                 </footer>
                                             </blockquote>
@@ -101,9 +102,9 @@ export function AgencyVisualEssay({ view }: { view: AgencyView }) {
                                     </div>
                                     <div className="relative mt-6 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[10px] font-black uppercase tracking-widest">
                                         {story.visual_source_url && (
-                                            <a href={story.visual_source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1.5 text-muted hover:text-(--ac)">
+                                            <LinkExterno href={story.visual_source_url} className="inline-flex items-center gap-1 py-1.5 text-muted hover:text-(--ac)">
                                                 {t('essay.imageSource')} <ExternalLink size={10} />
-                                            </a>
+                                            </LinkExterno>
                                         )}
                                         {groupName && !story.hasCuratedVisual && (
                                             <Link href={href('group', { slug: story.group!.slug }, view.locale)} prefetch={false} className="inline-flex items-center gap-1 text-muted hover:text-(--ac)">

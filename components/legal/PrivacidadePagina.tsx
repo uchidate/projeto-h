@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import type { Metadata } from 'next'
 import { urlPublica } from '@/lib/i18n/url-publica'
 import { comPt } from '@/lib/i18n/alternates'
@@ -21,7 +22,7 @@ export default function PrivacidadePage() {
                 <section>
                     <h2 className="text-[18px] font-bold mb-2">1. Dados coletados</h2>
                     <p className="text-muted">Este site coleta dados de navegação (páginas visitadas, tempo de permanência) via Google Analytics para melhorar a experiência do usuário. Enquanto você não aceitar os cookies, essa medição roda sem armazenar identificadores no seu navegador. Não coletamos dados pessoais identificáveis sem consentimento explícito.</p>
-                    <p className="text-muted mt-3">Com o seu aceite, usamos também o Microsoft Clarity, uma ferramenta de análise de uso que registra como o site é navegado — cliques, rolagem e movimentos do cursor — em formato de gravação da sessão e de mapa de calor. O objetivo é encontrar páginas confusas ou com defeito. O conteúdo de campos de formulário é mascarado, e a ferramenta não é usada nas páginas de entrar e cadastrar. O Clarity é operado pela Microsoft, que trata esses dados conforme a própria <a href="https://privacy.microsoft.com/privacystatement" className="text-accent hover:underline" target="_blank" rel="noopener noreferrer">política de privacidade</a>.</p>
+                    <p className="text-muted mt-3">Com o seu aceite, usamos também o Microsoft Clarity, uma ferramenta de análise de uso que registra como o site é navegado — cliques, rolagem e movimentos do cursor — em formato de gravação da sessão e de mapa de calor. O objetivo é encontrar páginas confusas ou com defeito. O conteúdo de campos de formulário é mascarado, e a ferramenta não é usada nas páginas de entrar e cadastrar. O Clarity é operado pela Microsoft, que trata esses dados conforme a própria <LinkExterno href="https://privacy.microsoft.com/privacystatement" className="text-accent hover:underline">política de privacidade</LinkExterno>.</p>
                 </section>
                 <section>
                     <h2 className="text-[18px] font-bold mb-2">2. Cookies</h2>
@@ -30,7 +31,7 @@ export default function PrivacidadePage() {
                 </section>
                 <section>
                     <h2 className="text-[18px] font-bold mb-2">3. Anúncios</h2>
-                    <p className="text-muted">O {SITE_NAME} exibe anúncios através do Google AdSense. Com o seu aceite, o Google pode usar cookies para exibir anúncios relevantes com base em visitas anteriores a este e a outros sites. Saiba mais em <a href="https://policies.google.com/technologies/ads" className="text-accent hover:underline" target="_blank" rel="noopener noreferrer">políticas de anúncios do Google</a>. Visitantes do Espaço Econômico Europeu e do Reino Unido respondem ao aviso de consentimento do próprio Google, que também permite rever a escolha a qualquer momento.</p>
+                    <p className="text-muted">O {SITE_NAME} exibe anúncios através do Google AdSense. Com o seu aceite, o Google pode usar cookies para exibir anúncios relevantes com base em visitas anteriores a este e a outros sites. Saiba mais em <LinkExterno href="https://policies.google.com/technologies/ads" className="text-accent hover:underline">políticas de anúncios do Google</LinkExterno>. Visitantes do Espaço Econômico Europeu e do Reino Unido respondem ao aviso de consentimento do próprio Google, que também permite rever a escolha a qualquer momento.</p>
                 </section>
                 <section>
                     <h2 className="text-[18px] font-bold mb-2">4. Suas preferências de cookies</h2>

@@ -1,4 +1,5 @@
 'use client'
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useSyncExternalStore } from 'react'
 import { ShoppingBag } from 'lucide-react'
 import { SHOPEE_MX_LINKS, SHOPEE_MX_MAIS, ROTULO_CATEGORIA_MX, ehMexico, type CategoriaMx } from '@/lib/loja/shopeeMx'
@@ -24,12 +25,12 @@ export function CompreEnMexico({ locale, contexto }: { locale: string; contexto:
             <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {SHOPEE_MX_LINKS.map((l, i) => (
                     <li key={l.sub}>
-                        <a href={l.url} target="_blank" rel="noopener noreferrer sponsored nofollow"
+                        <LinkExterno tipo="patrocinado-nofollow" href={l.url}
                             onClick={() => trackProductClick({ productId: 0, store: 'shopee_mx', contexto: `${contexto}:${l.sub}`, posicao: i + 1 })}
                             className="touch-target flex items-center justify-between border border-border bg-surface px-4 py-3 text-[14px] font-bold transition-colors hover:border-accent/60 hover:bg-accent/5">
                             {l.titulo}
                             <span aria-hidden className="text-accent">→</span>
-                        </a>
+                        </LinkExterno>
                     </li>
                 ))}
             </ul>
@@ -42,11 +43,11 @@ export function CompreEnMexico({ locale, contexto }: { locale: string; contexto:
                             <ul className="flex flex-wrap gap-2">
                                 {SHOPEE_MX_MAIS.filter((l) => l.categoria === cat).map((l, i) => (
                                     <li key={l.sub}>
-                                        <a href={l.url} target="_blank" rel="noopener noreferrer sponsored nofollow"
+                                        <LinkExterno tipo="patrocinado-nofollow" href={l.url}
                                             onClick={() => trackProductClick({ productId: 0, store: 'shopee_mx', contexto: `${contexto}:${l.sub}`, posicao: i + 1 })}
                                             className="touch-target inline-block border border-border px-3 py-2 text-[13px] font-bold transition-colors hover:border-accent/60 hover:bg-accent/5">
                                             {l.titulo}
-                                        </a>
+                                        </LinkExterno>
                                     </li>
                                 ))}
                             </ul>

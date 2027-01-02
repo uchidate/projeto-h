@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Building2, ExternalLink, Star, Utensils } from 'lucide-react'
@@ -28,7 +29,7 @@ export function CartaoPadrao({ product, dados, url, registrarClique, link }: Pro
                     : 'border border-border/60 bg-background hover:border-accent/50'
             }`}>
         <span className={`absolute inset-y-0 left-0 w-1 ${cfg.stripe}`} aria-hidden="true" />
-        <a href={url} target="_blank" rel="noopener noreferrer sponsored"
+        <LinkExterno tipo="patrocinado" href={url}
             title={`Ver no ${cfg.label} (link externo)`}
             onClick={registrarClique}
             className="group relative flex flex-1 flex-col">
@@ -97,7 +98,7 @@ export function CartaoPadrao({ product, dados, url, registrarClique, link }: Pro
             {/* "Curadoria HallyuHub" no lugar de vendas zeradas era só enchimento: ocupava uma linha em todo cartão. */}
             {vendidos ? <span className="mt-1 truncate text-[11px] font-medium text-muted">{vendidos} vendidos</span> : null}
             </div>
-        </a>
+        </LinkExterno>
         {link && (
             <Link href={link.type === 'company' ? `/empresas/${link.slug}` : `/comidas/${link.slug}`}
                 className="mt-1 block truncate px-1 pt-1.5 text-[11px] font-semibold text-accent hover:underline">

@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import Image from 'next/image'
 import { trackProductClick } from '@/lib/analytics'
 import { stripHtml } from '@/lib/utils'
@@ -17,7 +18,7 @@ export function HomeProdutoMini({ product, contexto, posicao }: { product: Store
     if (!acf.affiliate_url || !acf.image_url) return null
     const faixa = /^a partir de (.+)$/i.exec(acf.price ?? '')
     return (
-        <a href={acf.affiliate_url} target="_blank" rel="noopener noreferrer sponsored"
+        <LinkExterno tipo="patrocinado" href={acf.affiliate_url}
             onClick={() => trackProductClick({ productId: product.id, store: acf.store ?? 'outro', contexto, posicao })}
             className="group flex h-full min-w-0 flex-col overflow-hidden rounded-lg border border-border bg-background shadow-[0_2px_10px_-4px_rgba(0,0,0,0.18)] transition-all hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)]">
             <span className="relative block aspect-square bg-white">
@@ -31,6 +32,6 @@ export function HomeProdutoMini({ product, contexto, posicao }: { product: Store
                     {chamadaDaLoja(acf.store)}
                 </span>
             </span>
-        </a>
+        </LinkExterno>
     )
 }

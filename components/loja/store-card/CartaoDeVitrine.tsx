@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Building2, ExternalLink, Star, Utensils } from 'lucide-react'
@@ -40,7 +41,7 @@ export function CartaoDeVitrine({ product, dados, url, registrarClique, vitrine,
         const era = queda && !visto ? ` (era ${queda.de.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })})` : ''
         return (
             <div className={`relative flex h-full flex-col overflow-hidden rounded-xl border bg-background shadow-[0_2px_10px_-4px_rgba(0,0,0,0.18)] transition-all duration-200 hover:-translate-y-0.5 hover:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)] ${acf.featured && !vitrine ? 'border-accent/60' : 'border-border'}`}>
-                <a href={url} target="_blank" rel="noopener noreferrer sponsored" title={`${chamada} (link externo)`} onClick={registrarClique}
+                <LinkExterno tipo="patrocinado" href={url} title={`${chamada} (link externo)`} onClick={registrarClique}
                     className="group flex flex-1 flex-col">
                     <div className="relative aspect-square overflow-hidden bg-white">
                         {acf.image_url ? (
@@ -81,7 +82,7 @@ export function CartaoDeVitrine({ product, dados, url, registrarClique, vitrine,
                             </span>
                         </div>
                     </div>
-                </a>
+                </LinkExterno>
                 {/* Sobre a foto, e não numa linha própria: numa linha ele subia o botão só nos cartões que têm marca. */}
                 {link && (
                     <Link href={link.type === 'company' ? `/empresas/${link.slug}` : `/comidas/${link.slug}`}

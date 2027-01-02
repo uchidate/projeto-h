@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { ExternalLink } from 'lucide-react'
 
 export interface NumeroDaGrade {
@@ -49,9 +50,9 @@ export function GradeDeNumeros({ id, idTitulo, eyebrow, titulo, nota, numeros, r
                             <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] font-black uppercase tracking-[0.11em]">
                                 {metric.as_of && <span className="text-muted">{rotuloData(metric.as_of)}</span>}
                                 {metric.source_url && (
-                                    <a href={metric.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1.5 text-muted underline decoration-border underline-offset-4 hover:text-(--ac)">
+                                    <LinkExterno href={metric.source_url} className="inline-flex items-center gap-1 py-1.5 text-muted underline decoration-border underline-offset-4 hover:text-(--ac)">
                                         {rotuloFonte} <ExternalLink size={9} />
-                                    </a>
+                                    </LinkExterno>
                                 )}
                             </span>
                         </dd>

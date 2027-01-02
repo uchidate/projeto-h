@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
 import type { StoreProduct } from '@/lib/wordpress/store'
@@ -21,7 +22,7 @@ export function LojaOfertaDestaque({ product }: { product: StoreProduct }) {
     const name = product.title.rendered.replace(/<[^>]+>/g, '')
     const de = queda ? brl(queda.de) : desconto !== null ? acf.original_price : null
     return (
-        <a href={acf.affiliate_url} target="_blank" rel="noopener noreferrer sponsored" data-bloco="loja:oferta-destaque"
+        <LinkExterno tipo="patrocinado" href={acf.affiliate_url} data-bloco="loja:oferta-destaque"
             onClick={() => { trackProductClick({ productId: product.id, store: acf.store ?? 'outro', contexto: 'loja:oferta-destaque', descoberta: product.descoberta }); registrarInteresse({ id: product.id, categoria: acf.category }) }}
             className="group grid overflow-hidden rounded-md border-2 border-foreground bg-background sm:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
             <span className="relative block aspect-[4/3] bg-white sm:aspect-auto sm:min-h-[220px]">
@@ -40,6 +41,6 @@ export function LojaOfertaDestaque({ product }: { product: StoreProduct }) {
                     {chamadaDaLoja(acf.store)} <ExternalLink className="h-4 w-4" aria-hidden />
                 </span>
             </span>
-        </a>
+        </LinkExterno>
     )
 }

@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 
@@ -21,12 +22,12 @@ export function CompanyGallery({ name, urls }: Props) {
                 {urls.slice(0, 9).map((url, index) => {
                     const isHero = index === 0 && urls.length > 1
                     return (
-                        <a key={`${url}-${index}`} href={url} target="_blank" rel="noopener noreferrer"
+                        <LinkExterno key={`${url}-${index}`} href={url}
                             className={`group relative overflow-hidden rounded-xl bg-surface border border-border ${isHero ? 'col-span-2 aspect-video sm:row-span-2 sm:aspect-auto' : 'aspect-video'}`}>
                             <Image src={url} alt={t('photoAlt', { name, n: index + 1 })} fill
                                 className="object-cover transition-transform duration-500 group-hover:scale-[1.03]"
                                 sizes={isHero ? '(max-width: 640px) 100vw, 66vw' : '(max-width: 640px) 50vw, 33vw'} />
-                        </a>
+                        </LinkExterno>
                     )
                 })}
             </div>

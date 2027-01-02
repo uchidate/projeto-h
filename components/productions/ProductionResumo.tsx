@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { useLocale, useTranslations } from 'next-intl'
@@ -86,12 +87,12 @@ export function ProductionResumo({ title, synopsis, genres, platforms, rostos = 
                             {platforms.map(p => {
                                 const { href: destino, direto } = linkDaPlataforma(p.slug, title)
                                 return (
-                                    <a key={p.id} href={destino} target="_blank" rel="noopener noreferrer nofollow"
+                                    <LinkExterno tipo="nofollow" key={p.id} href={destino}
                                         aria-label={t(direto ? 'summary.openOnPlatform' : 'summary.searchOnJustWatch', { platform: p.name })}
                                         className="touch-target flex items-center justify-between gap-2 rounded-full border border-border-strong bg-background px-4 py-2 transition-colors hover:border-accent/60 lg:gap-4 lg:rounded-none lg:py-3.5">
                                         <span className="text-[14px] font-bold text-foreground lg:text-[16px]">{p.name}</span>
                                         <span aria-hidden="true" className="text-[18px] text-accent">↗</span>
-                                    </a>
+                                    </LinkExterno>
                                 )
                             })}
                         </div>

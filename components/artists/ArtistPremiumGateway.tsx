@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPGroup, WPPost, WPProduction } from '@/lib/wordpress/types'
@@ -80,10 +81,10 @@ export function ArtistPremiumGateway({ name, essencia, groups, productions, disc
 
                     if (entry.external) {
                         return (
-                            <a key={`${entry.label}-${entry.title}`} href={entry.href} target="_blank" rel="noopener noreferrer"
+                            <LinkExterno key={`${entry.label}-${entry.title}`} href={entry.href}
                                 className="touch-target block transition-colors hover:bg-white dark:hover:bg-surface">
                                 {content}
-                            </a>
+                            </LinkExterno>
                         )
                     }
 

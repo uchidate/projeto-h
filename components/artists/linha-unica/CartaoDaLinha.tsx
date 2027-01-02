@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
@@ -58,7 +59,7 @@ export function CartaoDaLinha({ item, t, locale, accent, nome, tocando, setTocan
                     {player ? (
                         <button type="button" onClick={() => setTocando(aberto ? '' : m.id)} aria-expanded={aberto} aria-label={t('ouvir', { titulo: m.title })} className="relative h-[52px] w-[52px] rounded-lg sm:h-[68px] sm:w-[68px] shrink-0 overflow-hidden bg-border">{capa}</button>
                     ) : (
-                        <a href={m.spotifyUrl} target="_blank" rel="noopener noreferrer" aria-label={t('ouvir', { titulo: m.title })} className="relative h-[52px] w-[52px] rounded-lg sm:h-[68px] sm:w-[68px] shrink-0 overflow-hidden bg-border">{capa}</a>
+                        <LinkExterno href={m.spotifyUrl} aria-label={t('ouvir', { titulo: m.title })} className="relative h-[52px] w-[52px] rounded-lg sm:h-[68px] sm:w-[68px] shrink-0 overflow-hidden bg-border">{capa}</LinkExterno>
                     )}
                     <div className="min-w-0 flex-1">
                         <p className="line-clamp-2 text-[13.5px] font-bold leading-snug">{m.title}</p>

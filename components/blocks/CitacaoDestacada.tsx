@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import { SobreposicaoDeGrao } from '@/components/blocks/SobreposicaoDeGrao'
 
@@ -32,9 +33,9 @@ export function CitacaoDestacada({ quote, author, context, sourceUrl, accent }: 
                     </cite>
                     {context && <span className="font-mono text-[10px] uppercase tracking-widest text-featured-muted">{context}</span>}
                     {sourceUrl && (
-                        <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="font-mono text-[10px] font-black uppercase tracking-widest text-featured-muted underline decoration-featured-border underline-offset-4 hover:text-featured-fg">
+                        <LinkExterno href={sourceUrl} className="font-mono text-[10px] font-black uppercase tracking-widest text-featured-muted underline decoration-featured-border underline-offset-4 hover:text-featured-fg">
                             {t('readSource')}
-                        </a>
+                        </LinkExterno>
                     )}
                 </footer>
             </blockquote>

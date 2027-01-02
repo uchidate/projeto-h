@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import { X } from 'lucide-react'
@@ -40,7 +41,7 @@ export function TrailerModal({ url, titulo, rotulo, fechar, className }: Props) 
     }, [aberto])
 
     if (!id) {
-        return <a href={url} target="_blank" rel="noopener noreferrer" className={className}>▶ {rotulo}</a>
+        return <LinkExterno href={url} className={className}>▶ {rotulo}</LinkExterno>
     }
 
     return (

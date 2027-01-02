@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useSyncExternalStore } from 'react'
 import { ArrowUpRight } from 'lucide-react'
 import { href } from '@/lib/i18n/routes'
@@ -49,10 +50,10 @@ export function AmazonForaDoBrasil({ tipo, slug, nome }: Props) {
                 <ul className="mt-3 grid gap-2 sm:grid-cols-2">
                     {itens.map((item, i) => (
                         <li key={item.id}>
-                            <a
+                            <LinkExterno tipo="patrocinado"
                                 href={linkDoItem(regiao, item.busca, regiao === 'uk' ? item.asinUk : item.asin)}
-                                target="_blank"
-                                rel="sponsored noopener noreferrer"
+                               
+                               
                                 onClick={() => trackProductClick({ productId: 900000 + item.id, store: 'amazon', contexto, posicao: i + 1 })}
                                 className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-background px-3.5 py-2.5 transition hover:border-[#FF9900] hover:bg-[#FF9900]/5 focus-visible:outline-2 focus-visible:outline-[#FF9900]"
                             >
@@ -63,7 +64,7 @@ export function AmazonForaDoBrasil({ tipo, slug, nome }: Props) {
                                 <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-[#FF9900] text-black transition group-hover:bg-[#FFB84D]">
                                     <ArrowUpRight className="size-4" />
                                 </span>
-                            </a>
+                            </LinkExterno>
                         </li>
                     ))}
                 </ul>

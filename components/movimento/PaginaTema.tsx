@@ -1,4 +1,5 @@
 /* eslint-disable @next/next/no-img-element -- imagem de qualquer origem com licença, já dimensionada por quem publica */
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { PilulaLink } from '@/components/movimento/PilulaLink'
 import { comPt } from '@/lib/i18n/alternates'
 import { Fragment } from 'react'
@@ -130,7 +131,7 @@ function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { blo
                     <blockquote className="mx-auto max-w-[900px] rounded-2xl bg-[#0b0908] p-7 text-white sm:p-12">
                         <TextoQueAcende texto={`“${bloco.texto}”`} className="font-serif text-[26px] italic leading-snug sm:text-[38px]" />
                         <footer className="mt-5 text-[13px] text-white/60">
-                            <a href={bloco.fonte} target="_blank" rel="noopener noreferrer" className="underline"><b className="text-accent">{bloco.autor}</b></a>
+                            <LinkExterno href={bloco.fonte} className="underline"><b className="text-accent">{bloco.autor}</b></LinkExterno>
                         </footer>
                     </blockquote>
                 </section>
@@ -141,7 +142,7 @@ function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { blo
                     <Revelar>
                         <img src={bloco.url} alt={bloco.legenda} loading="lazy" className="mx-auto max-h-[80svh] w-auto rounded-2xl" />
                         <figcaption className="mt-3 text-center text-[13px] text-muted">
-                            {bloco.legenda} · {bloco.fonte ? <a href={bloco.fonte} target="_blank" rel="noopener noreferrer" className="underline">{bloco.credito}</a> : bloco.credito}
+                            {bloco.legenda} · {bloco.fonte ? <LinkExterno href={bloco.fonte} className="underline">{bloco.credito}</LinkExterno> : bloco.credito}
                         </figcaption>
                     </Revelar>
                 </figure>
@@ -184,7 +185,7 @@ export async function PaginaTema({ slug }: { slug: string }) {
                 <div>
                     <p className={KICKER}>Fontes</p>
                     <ul className="mt-2 space-y-1 text-[13px] text-muted">
-                        {pagina.fontes?.map(f => <li key={f.url}><a href={f.url} target="_blank" rel="noopener noreferrer" className="underline">{f.texto}</a></li>)}
+                        {pagina.fontes?.map(f => <li key={f.url}><LinkExterno href={f.url} className="underline">{f.texto}</LinkExterno></li>)}
                     </ul>
                 </div>
                 {pagina.creditos?.length > 0 && <Creditos creditos={pagina.creditos} />}

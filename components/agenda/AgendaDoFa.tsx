@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useRef, useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import { useLocale, useTranslations } from 'next-intl'
@@ -109,7 +110,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
     const acoes = (e: EventoDaAgenda, escuro: boolean) => (
         <div className="flex flex-wrap gap-2">
             <button type="button" onClick={() => { medir('calendario', e); baixarNoCalendario(e, grupo.nome, cidadeCurta(e), t('calendarIn')) }} className="min-h-10 rounded-full px-4 text-[12.5px] font-extrabold text-white" style={{ background: cor }}>{t('myCalendar')}</button>
-            {e.ingressos && e.venda !== 'esgotada' && <a href={e.ingressos} onClick={() => medir('ingressos', e)} target="_blank" rel="noopener noreferrer nofollow" className={`flex min-h-10 items-center rounded-full border px-4 text-[12.5px] font-extrabold ${escuro ? 'border-white/30 text-white' : 'border-border-strong'}`}>{t('tickets')}</a>}
+            {e.ingressos && e.venda !== 'esgotada' && <LinkExterno tipo="nofollow" href={e.ingressos} onClick={() => medir('ingressos', e)} className={`flex min-h-10 items-center rounded-full border px-4 text-[12.5px] font-extrabold ${escuro ? 'border-white/30 text-white' : 'border-border-strong'}`}>{t('tickets')}</LinkExterno>}
             {e.materia && <Link href={`/blog/${e.materia}`} onClick={() => medir('materia', e)} className={`flex min-h-10 items-center rounded-full border px-4 text-[12.5px] font-extrabold ${escuro ? 'border-white/30 text-white' : 'border-border-strong'}`}>{t('readArticle')}</Link>}
         </div>
     )

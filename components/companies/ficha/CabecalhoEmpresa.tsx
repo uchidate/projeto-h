@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import Image from 'next/image'
 import { Globe, AtSign } from 'lucide-react'
 import type { AcfEmpresa, Ui } from './comum'
@@ -57,16 +58,16 @@ export function CabecalhoEmpresa({ name, img, indEmoji, indLabel, acf, excerpt, 
                                 </span>
                             )}
                             {acf.website && (
-                                <a href={acf.website} target="_blank" rel="noopener noreferrer"
+                                <LinkExterno href={acf.website}
                                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-accent hover:border-accent transition-colors">
                                     <Globe size={12} /> {ui('officialSite')}
-                                </a>
+                                </LinkExterno>
                             )}
                             {acf.instagram && (
-                                <a href={acf.instagram} target="_blank" rel="noopener noreferrer"
+                                <LinkExterno href={acf.instagram}
                                     className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-accent hover:border-accent transition-colors">
                                     <AtSign size={12} /> Instagram
-                                </a>
+                                </LinkExterno>
                             )}
                         </div>
                     </div>

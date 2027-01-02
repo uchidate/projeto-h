@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useEffect, useState, useRef } from 'react'
 import { IconWhatsApp } from '@/components/ui/SocialIcons'
 import { trackShare } from '@/lib/analytics'
@@ -51,10 +52,10 @@ export function BlogTextShare({ shareUrl }: Props) {
             style={{ left: popup.x, top: popup.y, transform: 'translateX(-50%)' }}
         >
             <span className="text-[10px] font-semibold text-background/60 px-1 shrink-0">Compartilhar</span>
-            <a href={waUrl} target="_blank" rel="noopener noreferrer" onClick={() => trackShare({ rede: 'whatsapp_trecho', caminho: window.location.pathname })}
+            <LinkExterno href={waUrl} onClick={() => trackShare({ rede: 'whatsapp_trecho', caminho: window.location.pathname })}
                 className="flex items-center gap-1 px-2 py-1 text-[11px] font-bold text-background hover:text-green-400 transition-colors">
                 <IconWhatsApp size={12} /> WhatsApp
-            </a>
+            </LinkExterno>
             <div className="absolute -bottom-1.5 left-1/2 -translate-x-1/2 w-3 h-3 bg-foreground rotate-45" />
         </div>
     )

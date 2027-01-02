@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
 import { zoomDaFoto } from '@/lib/wordpress/fotoDeRevendedora'
@@ -18,7 +19,7 @@ interface Props {
 export function CartaoCompacto({ product, dados, url, registrarClique }: Props) {
     const { acf, name, cfg } = dados
         return (
-            <a href={url} target="_blank" rel="noopener noreferrer sponsored"
+            <LinkExterno tipo="patrocinado" href={url}
                 onClick={registrarClique}
                 className="flex gap-3 border border-border bg-background p-3 transition-colors hover:border-accent/40 group">
                 <div className="relative h-16 w-16 shrink-0 overflow-hidden bg-surface">
@@ -39,6 +40,6 @@ export function CartaoCompacto({ product, dados, url, registrarClique }: Props) 
                     </span>
                 </div>
                 <ExternalLink className="h-4 w-4 shrink-0 self-center text-muted" />
-            </a>
+            </LinkExterno>
         )
 }

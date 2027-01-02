@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 
 /**
@@ -9,9 +10,9 @@ import { useTranslations } from 'next-intl'
 export function AtribuicaoJustWatch({ className = '' }: { className?: string }) {
     const t = useTranslations('profile.ui')
     return (
-        <a href="https://www.justwatch.com" target="_blank" rel="noopener noreferrer nofollow"
+        <LinkExterno tipo="nofollow" href="https://www.justwatch.com"
             className={`font-mono text-[10px] uppercase tracking-[0.12em] text-muted hover:text-foreground ${className}`}>
             {t('sidebar.justWatch')}
-        </a>
+        </LinkExterno>
     )
 }

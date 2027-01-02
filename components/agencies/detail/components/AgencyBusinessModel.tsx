@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import { ExternalLink } from 'lucide-react'
 import { SectionHeader } from '@/components/agencies/detail/components/SectionHeader'
@@ -18,9 +19,9 @@ export function AgencyBusinessModel({ view }: { view: AgencyView }) {
                         <div className="flex items-center justify-between gap-4">
                             <span className="font-mono text-[10px] font-black tabular-nums text-(--ac)">0{index + 1}</span>
                             {pillar.source_url && (
-                                <a href={pillar.source_url} target="_blank" rel="noopener noreferrer" aria-label={t('pillarSource', { title: pillar.title })} className="text-muted transition-colors hover:text-foreground">
+                                <LinkExterno href={pillar.source_url} aria-label={t('pillarSource', { title: pillar.title })} className="text-muted transition-colors hover:text-foreground">
                                     <ExternalLink size={13} />
-                                </a>
+                                </LinkExterno>
                             )}
                         </div>
                         <h3 className="mt-8 text-xl font-black tracking-tight">{pillar.title}</h3>

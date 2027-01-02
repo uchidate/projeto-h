@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 
 import { useMemo, useState } from 'react'
@@ -108,13 +109,13 @@ export function Discografia({ albums, accent }: Props) {
                                         <Music className="h-6 w-6 text-muted/40" />
                                     </div>
                                 )}
-                                <a href={album.spotifyUrl} target="_blank" rel="noopener noreferrer"
+                                <LinkExterno href={album.spotifyUrl}
                                     className="absolute inset-0 flex items-center justify-center bg-black/0 opacity-0 transition-all duration-200 group-hover:bg-black/40 group-hover:opacity-100"
                                     title={tc('spotify.listen')}>
                                     <div className="flex h-10 w-10 items-center justify-center bg-[#1DB954] shadow-lg">
                                         <Play className="h-4 w-4 fill-white text-white ml-0.5" />
                                     </div>
-                                </a>
+                                </LinkExterno>
                             </div>
                             <div className="p-2">
                                 <p className="text-xs font-bold leading-snug line-clamp-1">{album.title}</p>
@@ -170,11 +171,11 @@ export function Discografia({ albums, accent }: Props) {
                                                     {album.tracks.length} faixa{album.tracks.length !== 1 ? 's' : ''}
                                                 </span>
                                             )}
-                                            <a href={album.spotifyUrl} target="_blank" rel="noopener noreferrer"
+                                            <LinkExterno href={album.spotifyUrl}
                                                 className="ml-auto inline-flex items-center gap-1 px-2 py-1 text-[10px] font-bold text-[#1DB954] hover:underline">
                                                 <Play className="h-3 w-3" /> Spotify
                                                 <ExternalLink className="h-2.5 w-2.5" />
-                                            </a>
+                                            </LinkExterno>
                                         </div>
                                         <h4 className="text-base font-bold leading-snug">{album.title}</h4>
                                         {album.articleHref && (
@@ -195,11 +196,11 @@ export function Discografia({ albums, accent }: Props) {
                                                         <span className="font-mono text-[10px] text-muted tabular-nums">
                                                             {formatDuration(track.durationMs)}
                                                         </span>
-                                                        <a href={track.spotifyUrl} target="_blank" rel="noopener noreferrer"
+                                                        <LinkExterno href={track.spotifyUrl}
                                                             title={tc('spotify.listenTrack', { track: track.title })}
                                                             className="text-[#1DB954] hover:text-[#1ed760]">
                                                             <Play className="h-3 w-3 fill-current" />
-                                                        </a>
+                                                        </LinkExterno>
                                                     </div>
                                                 ))}
                                                 {album.tracks.length > 4 && (

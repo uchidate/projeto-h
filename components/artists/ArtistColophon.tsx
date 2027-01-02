@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { intlLocale } from '@/lib/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import type { WPArtist } from '@/lib/wordpress/types'
@@ -61,9 +62,9 @@ export function ArtistColophon({ artist, name, accent }: { artist: WPArtist; nam
                         <ol className="mt-2 max-w-[62ch] list-decimal pl-5 text-[13px] leading-[1.7] text-muted">
                             {references.map(ref => (
                                 <li key={ref.url}>
-                                    <a href={ref.url} target="_blank" rel="noopener noreferrer nofollow" className="break-words underline underline-offset-2 hover:text-foreground">
+                                    <LinkExterno tipo="nofollow" href={ref.url} className="break-words underline underline-offset-2 hover:text-foreground">
                                         {ref.title || new URL(ref.url).hostname.replace(/^www\./, '')}
-                                    </a>
+                                    </LinkExterno>
                                 </li>
                             ))}
                         </ol>

@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import type { Metadata } from 'next'
 import { comPt } from '@/lib/i18n/alternates'
 import Image from 'next/image'
@@ -181,14 +182,14 @@ export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
                 <CarrosselNaRolagem titulo={<><p className={`${KICKER} !text-accent`}>Discografia</p><h2 className="mt-2 font-serif text-[34px] font-bold text-white sm:text-[56px]">Disco a disco</h2></>}>
                     {discos.map(d => (
                         <li key={d.id} className="w-[68vw] shrink-0 sm:w-[320px]">
-                            <a href={d.spotify_url ?? undefined} target="_blank" rel="noopener noreferrer" data-bloco="movimento-disco" className="group block">
+                            <LinkExterno href={d.spotify_url ?? undefined} data-bloco="movimento-disco" className="group block">
                                 <span className="relative block aspect-square overflow-hidden rounded-2xl bg-white/10">
                                     <Image src={d.cover_url!} alt={`Capa de ${d.title}`} fill unoptimized sizes="(min-width: 640px) 320px, 68vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />
                                 </span>
                                 <span className="mt-3 block text-[44px] font-black leading-none tracking-tight text-accent">{d.release_date?.slice(0, 4)}</span>
                                 <span className="mt-1 block truncate text-[17px] font-bold">{d.title}</span>
                                 <span className="block text-[12px] uppercase tracking-[0.14em] text-white/50">{d.release_type === 'ep' ? 'EP' : d.release_type === 'album' ? 'Álbum' : 'Single'}{d.spotify_url ? ' · ouvir ↗' : ''}</span>
-                            </a>
+                            </LinkExterno>
                         </li>
                     ))}
                 </CarrosselNaRolagem>
