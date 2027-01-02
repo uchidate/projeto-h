@@ -9,6 +9,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { enderecoDoPlayer, type Lancamento, type MomentoDoAno, type PremioDoAno } from '@/lib/artists/emMusica'
 import { alternarMarcaMusica, assinarMarcasMusica, marcasMusica, marcasMusicaNoServidor, type MarcaMusica } from '@/lib/musica/marcadas'
 import { trackConteudoMarcado } from '@/lib/analytics'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface Props {
     titulo: string
@@ -112,8 +113,8 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
     }
 
     return (
-        <div data-bloco="ficha-em-musica">
-            <div className="flex items-end justify-between gap-4 border-t-2 pt-4" style={{ borderColor: accent }}>
+        <div data-bloco="ficha-em-musica" style={comDestaque(accent)}>
+            <div className="flex items-end justify-between gap-4 border-t-2 pt-4 border-(--ac)">
                 <div className="min-w-0">
                     <p className="rotulo text-muted">{t('solo')} · {primeiro}–{ultimo}</p>
                     <h2 className="mt-1.5 font-[family-name:var(--font-playfair)] text-sz-24 font-black leading-tight sm:text-[34px]">{titulo}</h2>
@@ -190,15 +191,15 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
                         return (
                             <li key={ano} id={`em-musica-${ano}`} className={`scroll-mt-28 border-l-2 border-border pl-4 sm:grid-cols-[96px_minmax(0,1fr)] sm:border-l-0 sm:pl-0 ${escondido ? 'hidden' : 'sm:grid'}`}>
                                 <p className="relative pb-2 sm:border-r-2 sm:border-border sm:pb-0 sm:pt-1">
-                                    <span aria-hidden className="absolute -left-[22px] top-2 h-2.5 w-2.5 rounded-full sm:-right-[6px] sm:left-auto sm:top-3" style={{ background: accent }} />
-                                    <span className="font-[family-name:var(--font-playfair)] text-[23px] font-black sm:text-[30px]" style={{ color: accent }}>{ano}</span>
+                                    <span aria-hidden className="absolute -left-[22px] top-2 h-2.5 w-2.5 rounded-full sm:-right-[6px] sm:left-auto sm:top-3 bg-(--ac)" />
+                                    <span className="font-[family-name:var(--font-playfair)] text-[23px] font-black sm:text-[30px] text-(--ac)">{ano}</span>
                                 </p>
                                 <div className="min-w-0 pb-7 sm:pl-6">
                                     {historia.map(m => (
                                         <div key={m.titulo} className="mb-3">
                                             <h3 className="font-[family-name:var(--font-playfair)] text-sz-17 font-bold leading-snug sm:text-sz-22">{m.titulo}</h3>
                                             {m.fala && (
-                                                <blockquote className="mt-2 border-l-2 pl-3 text-sz-14 leading-6" style={{ borderColor: accent }}>
+                                                <blockquote className="mt-2 border-l-2 pl-3 text-sz-14 leading-6 border-(--ac)">
                                                     “{m.fala}”{m.quem && <footer className="text-sz-12 text-muted">{m.quem}</footer>}
                                                 </blockquote>
                                             )}
@@ -221,7 +222,7 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
             )}
 
             {visao === 'linha' && !tudo && !filtrando && anos.length > ANOS_INICIAIS && (
-                <button type="button" onClick={() => setTudo(true)} className="min-h-11 w-full border text-sz-13 font-extrabold" style={{ borderColor: accent }}>
+                <button type="button" onClick={() => setTudo(true)} className="min-h-11 w-full border text-sz-13 font-extrabold border-(--ac)">
                     {t('verMais', { de: anos[anos.length - 1], ate: anos[ANOS_INICIAIS] })}
                 </button>
             )}

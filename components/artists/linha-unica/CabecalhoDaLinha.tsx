@@ -8,7 +8,6 @@ interface Props {
     t: T
     titulo: string
     alternativas?: string
-    accent: string
     primeiro: number
     ultimo: number
     nomeDoArtista: string
@@ -22,10 +21,10 @@ interface Props {
 }
 
 /** Título, contadores e a barra de progresso do fã. */
-export function CabecalhoDaLinha({ t, titulo, alternativas, accent, primeiro, ultimo, nomeDoArtista, musicas, obras, premios, ouvidas, vistas, total, feitas }: Props) {
+export function CabecalhoDaLinha({ t, titulo, alternativas, primeiro, ultimo, nomeDoArtista, musicas, obras, premios, ouvidas, vistas, total, feitas }: Props) {
     return (
         <>
-        <div className="flex flex-wrap items-end justify-between gap-4 border-t-2 pt-4" style={{ borderColor: accent }}>
+        <div className="flex flex-wrap items-end justify-between gap-4 border-t-2 border-(--ac) pt-4">
             <div className="min-w-0">
                 <p className="rotulo text-muted">{t('kicker', { de: String(primeiro), ate: String(ultimo) })}</p>
                 <h2 className="mt-1.5 font-[family-name:var(--font-playfair)] text-sz-24 font-black leading-tight sm:text-[34px]">{titulo}</h2>

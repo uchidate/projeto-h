@@ -12,6 +12,7 @@ import { Marcadores } from '@/components/artists/na-tela/Marcadores'
 import { GradeDeCapas } from '@/components/artists/na-tela/GradeDeCapas'
 import { trackConteudoMarcado } from '@/lib/analytics'
 import { formatarNota } from '@/lib/productions/nota'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface Props {
     titulo: string
@@ -134,8 +135,8 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
     ordenadas.forEach((o, i) => porAno.set(o.ano, [...(porAno.get(o.ano) ?? []), { o, i }]))
 
     return (
-        <section id="filmografia" aria-labelledby="na-tela-titulo" data-bloco="ficha-na-tela" className="scroll-mt-28">
-            <div className="flex items-end justify-between gap-4 border-t-2 pt-4" style={{ borderColor: accent }}>
+        <section id="filmografia" aria-labelledby="na-tela-titulo" data-bloco="ficha-na-tela" className="scroll-mt-28" style={comDestaque(accent)}>
+            <div className="flex items-end justify-between gap-4 border-t-2 pt-4 border-(--ac)">
                 <div className="min-w-0">
                     <p className="rotulo text-muted">{kicker} · {primeiro}–{ultimo}</p>
                     <h2 id="na-tela-titulo" className="mt-1.5 font-[family-name:var(--font-playfair)] text-sz-24 font-black leading-tight sm:text-[34px]">{titulo}</h2>
@@ -229,8 +230,8 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
                     {[...porAno.entries()].map(([ano, itens]) => (
                         <li key={ano} id={`na-tela-${ano}`} className={`scroll-mt-28 border-l-2 border-border pl-4 sm:grid-cols-[96px_minmax(0,1fr)] sm:border-l-0 sm:pl-0 ${itens[0].i >= limite ? 'hidden' : 'sm:grid'}`}>
                             <p className="relative pb-2 sm:border-r-2 sm:border-border sm:pb-0 sm:pt-1">
-                                <span aria-hidden className="absolute -left-[22px] top-2 h-2.5 w-2.5 rounded-full sm:-right-[6px] sm:left-auto sm:top-3" style={{ background: accent }} />
-                                <span className="font-[family-name:var(--font-playfair)] text-[23px] font-black sm:text-[30px]" style={{ color: accent }}>{ano || '—'}</span>
+                                <span aria-hidden className="absolute -left-[22px] top-2 h-2.5 w-2.5 rounded-full sm:-right-[6px] sm:left-auto sm:top-3 bg-(--ac)" />
+                                <span className="font-[family-name:var(--font-playfair)] text-[23px] font-black sm:text-[30px] text-(--ac)">{ano || '—'}</span>
                             </p>
                             <ul className="grid min-w-0 gap-3 pb-6 sm:pl-6 lg:grid-cols-2">
                                 {itens.map(({ o, i }) => (
@@ -247,7 +248,7 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
             )}
 
             {ordenadas.length > limite && (
-                <button type="button" onClick={() => setTudo(true)} className="mt-1 min-h-11 w-full border text-sz-13 font-extrabold" style={{ borderColor: accent }}>
+                <button type="button" onClick={() => setTudo(true)} className="mt-1 min-h-11 w-full border text-sz-13 font-extrabold border-(--ac)">
                     {t('verMais', { count: ordenadas.length - limite })}
                 </button>
             )}
