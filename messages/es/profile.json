@@ -300,6 +300,8 @@
     },
     "moreNumbers": "Más cifras",
     "swipe": "Desliza →",
+    "postsAbout": "Artículos sobre {name}",
+    "seeAllPosts": "ver todos →",
     "linkedGroups": "{count, plural, one {Grupo vinculado a {name}} other {Grupos vinculados a {name}}}",
     "linkedGroupsIntro": "El contexto colectivo ayuda a leer la función, el repertorio y el público. En los perfiles de idols, este bloque es el puente natural entre la carrera individual y la dinámica de grupo.",
     "youMayLike": "También te puede gustar",

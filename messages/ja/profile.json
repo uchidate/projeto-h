@@ -300,6 +300,8 @@
     },
     "moreNumbers": "その他の数字",
     "swipe": "スワイプ →",
+    "postsAbout": "{name}に関する記事",
+    "seeAllPosts": "すべて見る →",
     "linkedGroups": "{count, plural, other {{name}に関連するグループ}}",
     "linkedGroupsIntro": "グループの文脈を知ると、役割、レパートリー、ファン層が読み解きやすくなります。アイドルの場合、このブロックはソロでのキャリアとグループでの関係性をつなぎます。",
     "youMayLike": "こちらもおすすめ",

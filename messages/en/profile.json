@@ -300,6 +300,8 @@
     },
     "moreNumbers": "More numbers",
     "swipe": "Swipe →",
+    "postsAbout": "Articles about {name}",
+    "seeAllPosts": "see all →",
     "linkedGroups": "{count, plural, one {Group linked to {name}} other {Groups linked to {name}}}",
     "linkedGroupsIntro": "The group context helps read role, repertoire and audience. For idols, this block bridges the solo career and the group dynamic.",
     "youMayLike": "You may also like",

@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { useTranslations } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
 import { getWPImage, stripHtml, formatDatePt } from '@/lib/utils'
@@ -28,6 +29,7 @@ function PostMeta({ post, accent }: { post: WPPost; accent: string }) {
 }
 
 export function PostsRelacionados({ posts, name, accent }: Props) {
+    const t = useTranslations('profile.ui')
     if (posts.length === 0) return null
 
     const [featured, ...rest] = posts
@@ -38,10 +40,10 @@ export function PostsRelacionados({ posts, name, accent }: Props) {
     return (
         <>
             <SectionTitleBar
-                title={`Artigos sobre ${name}`}
+                title={t('postsAbout', { name })}
                 eyebrow="Blog"
                 href={`/blog?search=${encodeURIComponent(name)}`}
-                linkText="ver todos →"
+                linkText={t('seeAllPosts')}
             />
 
             {/* Featured post — full width */}
