@@ -1,5 +1,5 @@
 import type { Ficha } from './modelo'
-import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
+import { PlayerDeVideo } from '@/components/blocks/PlayerDeVideo'
 import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
 import { ArtistCarreira } from '@/components/artists/ArtistCarreira'
 import { lancamentosDe } from '@/lib/artists/emMusica'
@@ -27,7 +27,7 @@ export function SecaoLinhaUnica({ f }: { f: Ficha }) {
                         premios={premiosPorAno}
                         accent={accent}
                         alternativas={grafias.length > 0 ? tc('filmography.alsoSpelled', { names: grafias.join(', ') }) : undefined}
-                        clipes={videos.length > 0 && <GroupMVPlayer videos={videos} accent={accent} />}
+                        clipes={videos.length > 0 && <PlayerDeVideo videos={videos} accent={accent} />}
                         rodape={spotify && <GroupSpotifyEmbed spotifyUrl={spotify} name={name} accent={accent} />}
                     />
                     {storyChapters.length > 0 && (
