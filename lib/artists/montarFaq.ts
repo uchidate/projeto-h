@@ -1,7 +1,7 @@
 import type { Locale } from '@/lib/i18n/config'
 import type { useTranslations } from 'next-intl'
 import type { WPGroup, WPProduction } from '@/lib/wordpress/types'
-import type { EntityFAQItem } from '@/components/seo/EntityFAQ'
+import type { EntityFAQItem } from '@/lib/ui/tipos'
 import type { buildArtistProfileModel } from '@/lib/profiles/artistProfile'
 import { formatDate, tituloDe } from '@/lib/utils'
 import { intlLocale } from '@/lib/i18n/format'
