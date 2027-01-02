@@ -55,6 +55,27 @@ página. Em `ui/` o que mais se repete é anúncio, loja e quiz, que ainda moram
 de artista e a de grupo dividem cerca de 17 blocos `Group*` (discografia, métricas, capítulos, troféus, Spotify…)
 que vivem na pasta de grupos; são os primeiros candidatos a bloco compartilhado.
 
+## Desenho dos blocos de perfil
+
+A página de ficha (artista, grupo, agência, produção) é uma **receita**: uma lista ordenada de blocos
+(`ProfileBlockDef`: `id`, `nav`, `present`, `weight`, `render`). Três peças, cada uma no seu lugar:
+
+1. **Bloco** (`components/blocks/`): componente puro. Recebe dado pronto, `accent`, rótulo e textos opcionais;
+   sem dado vazio devolve `null`; sem busca, sem texto fixo de entidade.
+2. **Adaptador** (`lib/<entidade>/`): converte o dado da entidade nas props do bloco (ex.: acervo de grupo em
+   `AlbumDaDiscografia[]`). É o único lugar que conhece os dois lados.
+3. **Receita da página** (`components/profiles/`): escolhe os blocos por `id`, na ordem e com o peso da
+   entidade. Duas entidades que mostram o mesmo bloco usam o **mesmo `id`** (âncora, navegação e medição
+   `data-bloco` iguais em todas).
+
+Variação por natureza da página entra por opção do bloco, nunca por cópia:
+- `weight` (`spine`, `pillar`, `reference`) muda o ritmo vertical; o bloco não sabe de qual entidade veio;
+- densidade e textos (`compacto`, rótulos por props ou i18n do bloco) cobrem o que muda de página para página;
+- o que só uma entidade tem entra por espaço extra (`children`, `rodape`), não por `if (entidade)` dentro do bloco.
+
+Cada bloco novo ou movido para `components/blocks/` precisa de: props tipadas, um teste de contrato (vazio devolve
+`null`; dado mínimo renderiza sem erro; as opções de cada página cobertas) e uma linha na tabela abaixo.
+
 ## Uma família, um endereço
 
 Componente parecido não se copia: vira **uma família** com um só endereço, onde ficam o componente, as
