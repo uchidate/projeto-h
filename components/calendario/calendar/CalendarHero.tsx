@@ -23,7 +23,7 @@ export function CalendarHero({ today, next }: { today: CalendarEvent[]; next: Ca
     return (
         <section className="border-t border-border pt-6">
             <div className="mb-5 flex items-baseline gap-3">
-                <h2 className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-accent">
+                <h2 className="rotulo-md text-accent">
                     {isToday ? t('hoje') : t('aSeguir')}
                 </h2>
                 <p className="font-mono text-[11px] text-muted">
@@ -53,7 +53,7 @@ export function CalendarHero({ today, next }: { today: CalendarEvent[]; next: Ca
 
                 <div className="flex flex-col lg:pt-2">
                     <Link href={lead.href} className="group block">
-                        <p className="flex items-center gap-1.5 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">
+                        <p className="flex items-center gap-1.5 rotulo text-muted">
                             <TypeMark type={lead.type} /> {typeLabel(lead, t)}
                         </p>
                         <p className="mt-2 font-serif text-[clamp(1.75rem,3.2vw,2.75rem)] font-medium leading-[1.02] tracking-[-0.02em] text-foreground transition-colors group-hover:text-accent">

@@ -13,7 +13,7 @@ export function ArtistAtalhos({ destinos, accent }: Props) {
     if (destinos.length < 2) return null
     return (
         <nav aria-label={t('startWith')} className="page-wrap pb-6 pt-6 sm:pb-10 sm:pt-8" data-bloco="ficha-artista-atalhos">
-            <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em]" style={{ color: accent }}>{t('startWith')}</p>
+            <p className="rotulo" style={{ color: accent }}>{t('startWith')}</p>
             <ul className="-mx-4 mt-3 flex gap-2.5 overflow-x-auto px-4 sm:mx-0 sm:grid sm:grid-cols-4 sm:gap-3 sm:px-0">
                 {destinos.map((d, i) => (
                     <li key={d.id} className="shrink-0 sm:shrink">

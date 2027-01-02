@@ -38,7 +38,7 @@ export function AgencyVisualEssay({ view }: { view: AgencyView }) {
                         <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-background/45">
                             {t('essay.visualChapters', { count: editorialVisualStories.length })}
                         </p>
-                        <p className="mt-2 flex items-center gap-2 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-background/55 lg:hidden">
+                        <p className="mt-2 flex items-center gap-2 rotulo text-background/55 lg:hidden">
                             {t('essay.swipe')} <span aria-hidden="true">→</span>
                         </p>
                     </div>
@@ -62,7 +62,7 @@ export function AgencyVisualEssay({ view }: { view: AgencyView }) {
                                     />
                                     <div className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent" />
                                     <figcaption className="absolute inset-x-0 bottom-0 p-4 text-[10px] leading-5 text-white/80">
-                                        <span className="block font-mono text-[10px] font-black uppercase tracking-[0.12em] text-white/55">
+                                        <span className="block rotulo text-white/55">
                                             {story.visual_credit || groupName}
                                         </span>
                                         {story.visual_caption && <span className="mt-1 block max-w-sm">{story.visual_caption}</span>}
@@ -71,7 +71,7 @@ export function AgencyVisualEssay({ view }: { view: AgencyView }) {
                                 <div className="relative flex flex-col justify-between p-5 sm:p-7">
                                     <span aria-hidden="true" className="absolute right-4 top-2 font-mono text-[58px] font-black leading-none text-foreground/[0.035]">0{index + 1}</span>
                                     <div className="relative">
-                                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.15em] text-(--ac)">{t('essay.chapterN', { n: index + 1 })}</p>
+                                        <p className="rotulo text-(--ac)">{t('essay.chapterN', { n: index + 1 })}</p>
                                         <h3 className="mt-5 text-2xl font-black leading-tight tracking-[-0.035em]">{story.title}</h3>
                                         {story.quote_text && story.quote_author && (
                                             <blockquote className="mt-5 border-l-2 pl-4" style={{ borderColor: interfaceAccent }}>

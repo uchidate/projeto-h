@@ -9,7 +9,7 @@ type T = ReturnType<typeof useTranslations<'client.conta.dashboard'>>
 export function ProximosPassos({ t, nextActions }: { t: T; nextActions: DashboardAction[] }) {
     return (
         <section className="border border-border bg-surface p-5">
-            <p className="mb-3 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted">{t('nextSteps')}</p>
+            <p className="mb-3 rotulo text-muted">{t('nextSteps')}</p>
             <div className="space-y-2">
                 {nextActions.map(({ label, description, href, icon: Icon, done }) => (
                     <Link key={label} href={href} className="group flex items-start gap-3 border border-border bg-background p-3 transition-colors hover:border-accent/50">

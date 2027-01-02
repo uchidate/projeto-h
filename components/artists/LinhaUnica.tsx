@@ -146,7 +146,7 @@ export function LinhaUnica({ titulo, nome: nomeDoArtista, anoDeNascimento, itens
 
             {clipes && (
                 <div id="musica" className="mt-10 scroll-mt-28">
-                    <p className="mb-3 font-mono text-[11px] font-black uppercase tracking-[0.14em]">{t('clipes')}</p>
+                    <p className="mb-3 rotulo-md">{t('clipes')}</p>
                     {/* Em caixa própria: solto ao lado do título, o React pede key no que vem de fora. */}
                     <div>{clipes}</div>
                 </div>

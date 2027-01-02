@@ -34,7 +34,7 @@ export function CabecalhoMobileDoPost({ post, cat, cs, title, summary, coluna, a
         <>
             <div className="lg:hidden bg-background px-4 pt-4 pb-3 border-b border-border">
                 {cat && (
-                    <span className="mb-2 inline-block font-mono text-[10px] font-black uppercase tracking-[0.14em]"
+                    <span className="mb-2 inline-block rotulo"
                         style={{ color: cs.color }}>
                         {cat.name}
                     </span>

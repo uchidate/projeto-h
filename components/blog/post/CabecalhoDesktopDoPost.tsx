@@ -31,7 +31,7 @@ export function CabecalhoDesktopDoPost({ post, cat, cs, title, summary, coluna, 
     return (
         <header className="hidden px-8 pt-10 lg:block">
             {cat && (
-                <span className="mb-3 inline-block font-mono text-[10px] font-black uppercase tracking-[0.16em]"
+                <span className="mb-3 inline-block rotulo"
                     style={{ color: cs.color }}>
                     {cat.name}
                 </span>

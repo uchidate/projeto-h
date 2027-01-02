@@ -52,7 +52,7 @@ export function ShopRelatedSection({ title, products, href = '/loja', verTudoLab
         <div data-bloco={bloco} className="border-y-2 border-accent-a11y/30 bg-linear-to-b from-accent-a11y/10 via-surface-editorial to-background py-9 sm:py-11">
             <div className="page-wrap">
                 <p className="mb-4 flex items-center gap-2 text-[11px] text-foreground-subtle">
-                    <span className="inline-flex items-center gap-1 rounded-full bg-accent-a11y px-2.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-white"><ShoppingBag className="h-3 w-3" aria-hidden />Shop</span>
+                    <span className="inline-flex items-center gap-1 rounded-full bg-accent-a11y px-2.5 py-0.5 rotulo text-white"><ShoppingBag className="h-3 w-3" aria-hidden />Shop</span>
                     Links de afiliado: o HallyuHub pode receber uma comissão, sem custo extra para você.
                 </p>
                 <div className="space-y-8">

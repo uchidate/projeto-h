@@ -66,7 +66,7 @@ export function CadastroForm({ googleAtivo = false }: { googleAtivo?: boolean })
         <div className="page-wrap flex min-h-[70vh] items-center justify-center py-16">
             <div className="w-full max-w-sm">
                 <div className="mb-8">
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent mb-2">{t('eyebrow')}</p>
+                    <p className="rotulo text-accent mb-2">{t('eyebrow')}</p>
                     <h1 className="text-[32px] font-black leading-tight tracking-[-0.03em]">
                         {t('title')}<BrandDot />
                     </h1>

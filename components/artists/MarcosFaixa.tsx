@@ -61,7 +61,7 @@ export function MarcosFaixa({ marcos, tipos, ariaLabel, accent }: Props) {
                                             <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center text-[15px]" style={m.tipo === 'estreia' ? { background: '#0d0b0f', color: accent } : { background: 'color-mix(in srgb, currentColor 10%, transparent)' }}>{ICONES[m.tipo]}</span>
                                         )}
                                         <span className="min-w-0">
-                                            <span className="block font-mono text-[10px] font-black uppercase tracking-[0.14em] opacity-70">{tipos[m.tipo]}</span>
+                                            <span className="block rotulo opacity-70">{tipos[m.tipo]}</span>
                                             <span className="mt-0.5 line-clamp-3 block text-[14px] font-bold leading-snug">{m.titulo}</span>
                                             {m.nota != null && m.nota > 0 && <span className="mt-1 block font-mono text-[12px] font-bold" style={{ color: accent }}>★ {formatarNota(m.nota, locale)}</span>}
                                         </span>

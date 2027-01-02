@@ -35,7 +35,7 @@ export function PremiosSelos({ awards, kicker, title, labels, preencher }: Props
     return (
         <section id="premios" data-bloco="ficha-premios" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
             <div className="page-wrap">
-                <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em] text-muted">{kicker}</p>
+                <p className="rotulo-md text-muted">{kicker}</p>
                 <h2 className="mt-2 font-black text-[26px] leading-tight sm:text-[32px]">{title}</h2>
                 <ul className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
                     {ordenados.map((a, i) => {
@@ -50,7 +50,7 @@ export function PremiosSelos({ awards, kicker, title, labels, preencher }: Props
                                 <span className="min-w-0">
                                     <span className="flex items-baseline gap-2">
                                         <span className={`font-mono text-[18px] font-black leading-none ${tom.texto}`}>{a.year}</span>
-                                        <span className={`font-mono text-[10px] font-black uppercase tracking-[0.12em] ${tom.texto}`}>{indicado ? labels.nominated : labels.won}</span>
+                                        <span className={`rotulo ${tom.texto}`}>{indicado ? labels.nominated : labels.won}</span>
                                     </span>
                                     <span className="mt-1.5 block text-[15px] font-black leading-snug">{a.category}</span>
                                     {!SEM_TITULO.test(a.title) && <span className="mt-0.5 block text-[13px] italic leading-snug text-foreground-subtle">{a.title}</span>}

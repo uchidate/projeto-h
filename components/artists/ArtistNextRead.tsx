@@ -36,7 +36,7 @@ export function ArtistNextRead({ artists, connectionGroup, agency, accent }: Pro
     return (
         <section className="page-wrap py-10">
             <div className="profile-measure border-t border-border/70 pt-6">
-                <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em]" style={{ color: accent }}>
+                <p className="rotulo" style={{ color: accent }}>
                     {t('next.continueHere')}
                 </p>
 
@@ -48,7 +48,7 @@ export function ArtistNextRead({ artists, connectionGroup, agency, accent }: Pro
                         )}
                     </div>
                     <div className="min-w-0">
-                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted">{reason}</p>
+                        <p className="rotulo text-muted">{reason}</p>
                         <p className="mt-1.5 text-[clamp(1.25rem,2.4vw,1.75rem)] font-black leading-[1.1] tracking-[-0.03em] text-foreground transition-colors group-hover:text-accent">
                             {name}
                         </p>

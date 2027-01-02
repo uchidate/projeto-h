@@ -65,7 +65,7 @@ export function CartaoDorama({ dorama, olho, titulo, texto, vinculos }: { dorama
     return (
         <section className="page-wrap overflow-hidden py-10 sm:py-16">
             <div className="mx-auto max-w-[860px]">
-                <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em] text-accent">{olho}</p>
+                <p className="rotulo-md text-accent">{olho}</p>
                 <h2 className="mt-2 font-serif text-[38px] font-bold leading-[1.02] sm:text-[56px]">{titulo}</h2>
                 <p className="mt-4 text-[17px] leading-8 text-foreground-subtle sm:text-[19px]">{texto}</p>
 
@@ -170,7 +170,7 @@ export function Humor({ titulo, opcoes }: { titulo: string; opcoes: { emoji: str
     return (
         <section className="page-wrap py-10 sm:py-16">
             <div className="mx-auto max-w-[860px] rounded-3xl bg-gradient-to-br from-[#3a0d24] via-[#1c0b18] to-[#0b0908] p-5 text-white sm:p-10">
-                <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em] text-[#ff9fc4]">O que ver hoje</p>
+                <p className="rotulo-md text-[#ff9fc4]">O que ver hoje</p>
                 <h2 className="mt-2 font-serif text-[32px] font-bold leading-[1.05] sm:text-[46px]">{titulo}</h2>
                 <div className="mt-6 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
                     {opcoes.map((op, i) => (
@@ -227,7 +227,7 @@ export function Maratona({ titulo, doramas }: { titulo: string; doramas: Dorama[
     return (
         <section className="page-wrap py-10 sm:py-16">
             <div className="mx-auto max-w-[860px]">
-                <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em] text-accent">Sua maratona</p>
+                <p className="rotulo-md text-accent">Sua maratona</p>
                 <h2 className="mt-2 font-serif text-[34px] font-bold leading-[1.05] sm:text-[48px]">{titulo}</h2>
                 <p className="mt-3 text-[16px] text-foreground-subtle">Toque nos que você já viu.</p>
                 <ul className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-4">

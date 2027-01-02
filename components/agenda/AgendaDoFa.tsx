@@ -141,7 +141,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
         <section data-bloco="agenda-do-fa" aria-label={t('label')} className="min-w-0">
             <div className="flex flex-wrap items-end justify-between gap-3 border-t-2 pt-3" style={{ borderColor: cor }}>
                 <div>
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted">{t('label')}</p>
+                    <p className="rotulo text-muted">{t('label')}</p>
                     <h2 className="font-[family-name:var(--font-playfair)] text-[28px] font-black leading-tight sm:text-[34px]">{t('heading')}</h2>
                 </div>
                 {!completa && <Link href="/calendario" className="text-[13px] font-extrabold" style={{ color: cor }}>{t('fullLink')}</Link>}
@@ -172,7 +172,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                     <span className="absolute left-3 top-3 rounded-full px-3 py-1.5 text-[11px] font-black" style={{ background: cor }}>{noBrasil ? t('inBrazil') : eDeShow(destaque) ? t('nextStop') : t('nextDate')}</span>
                 </div>
                 <div className="min-w-0 p-4 sm:p-5">
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-white/70">{grupo.nome}</p>
+                    <p className="rotulo text-white/70">{grupo.nome}</p>
                     <p className="mt-1.5 font-[family-name:var(--font-playfair)] text-[30px] font-black leading-tight sm:text-[36px]">{cidadeCurta(destaque)}</p>
                     <p className="text-[13px] text-white/70">{eDeShow(destaque) ? destaque.local : sobreAObra(destaque) || t(`types.${destaque.tipo ?? 'outro'}`)}</p>
                     <p className="my-3 text-[15px] font-extrabold">{longa(destaque.inicio)}{horaDe(destaque) && ` · ${horaDe(destaque)}`}</p>
@@ -190,7 +190,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
             </div>
 
             <div className="mb-2 mt-6 flex items-center justify-between">
-                <p className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-muted">{t(doGrupo.some(eDeShow) ? 'onTheRoad' : 'onTheAgenda', { count: doGrupo.length })}</p>
+                <p className="rotulo-md text-muted">{t(doGrupo.some(eDeShow) ? 'onTheRoad' : 'onTheAgenda', { count: doGrupo.length })}</p>
                 <div className="flex gap-1.5">
                     {[-1, 1].map(n => (
                         <button key={n} type="button" aria-label={n < 0 ? t('back') : t('forward')} onClick={() => trilho.current?.scrollBy({ left: n * trilho.current.clientWidth * 0.7, behavior: 'smooth' })}
@@ -253,7 +253,7 @@ export function AgendaDoFa({ eventos, grupos, hojeDoServidor, completa = false }
                         </div>
                     </div>
                     <div className="min-w-0">
-                        <p className="font-mono text-[11px] font-black uppercase tracking-[0.16em] text-muted">{t('allDates', { count: futuros.length })}</p>
+                        <p className="rotulo-md text-muted">{t('allDates', { count: futuros.length })}</p>
                         <ul className="mt-2">
                             {futuros.map((e, i) => {
                                 const indice = comData.findIndex(g => g.id === e.grupoId)

@@ -17,7 +17,7 @@ export function AgencyCatalog({ view }: { view: AgencyView }) {
                 <div className="flex items-center gap-3">
                     <div className="h-8 w-1 shrink-0 [background:var(--ac)]" />
                     <div>
-                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">{t('catalog.cast')}</p>
+                        <p className="rotulo text-muted">{t('catalog.cast')}</p>
                         <h2 className="text-xl font-black tracking-[-0.03em]">{t('catalog.title')}</h2>
                     </div>
                 </div>
@@ -96,7 +96,7 @@ export function AgencyCatalog({ view }: { view: AgencyView }) {
                     {groupsByGen.map(gen => (
                         <div key={gen.label}>
                             <div className="flex items-center gap-3 mb-4 border-b border-border/30 pb-3">
-                                <span className="font-mono text-[10px] font-black uppercase tracking-[0.12em] border border-border px-2 py-1"
+                                <span className="rotulo border border-border px-2 py-1"
                                     style={{ borderColor: toRgba(interfaceAccent, 0.4), color: interfaceAccent }}>
                                     {t(`generations.${gen.id}.short`)}
                                 </span>
@@ -118,7 +118,7 @@ export function AgencyCatalog({ view }: { view: AgencyView }) {
             {groupsWithoutGeneration.length > 0 && (
                 <div className="mt-10">
                     <div className="mb-4 flex items-center gap-3 border-b border-border/30 pb-3">
-                        <span className="border border-border px-2 py-1 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted">
+                        <span className="border border-border px-2 py-1 rotulo text-muted">
                             {t('catalog.others')}
                         </span>
                         <span className="font-mono text-[11px] text-muted">{t('catalog.noGeneration')}</span>
@@ -135,7 +135,7 @@ export function AgencyCatalog({ view }: { view: AgencyView }) {
             {inactiveGroups.length > 0 && (
                 <div className="mt-10">
                     <div className="flex items-center gap-3 mb-4 border-b border-border/20 pb-3">
-                        <span className="font-mono text-[10px] font-black uppercase tracking-[0.12em] border border-border/30 px-2 py-1 text-muted">
+                        <span className="rotulo border border-border/30 px-2 py-1 text-muted">
                             {t('catalog.legacy')}
                         </span>
                         <span className="font-mono text-[11px] text-muted">{t('catalog.inactiveGroups')}</span>

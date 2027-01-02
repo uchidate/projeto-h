@@ -43,7 +43,7 @@ export function ProductionResumo({ title, synopsis, genres, platforms, rostos = 
         <section data-bloco="ficha-producao-resumo" aria-label={t('summary.summaryLabel', { title })} className="border-b border-border pb-8 pt-6 lg:pb-12 lg:pt-11">
             <div className={`grid gap-6 ${temCartao ? 'lg:grid-cols-[minmax(0,1fr)_430px] lg:gap-16' : ''}`}>
                 <div className="min-w-0 lg:order-first">
-                    <p className="mb-3 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted">{t('summary.about')}</p>
+                    <p className="mb-3 rotulo text-muted">{t('summary.about')}</p>
                     {synopsis && <p className="max-w-[760px] text-[17px] leading-relaxed text-foreground/90 lg:text-[22px] lg:leading-[1.6]">{synopsis}</p>}
                     <div className="mt-4 flex flex-wrap items-center gap-2.5 lg:mt-6">
                         {genres.map(g => (
@@ -52,7 +52,7 @@ export function ProductionResumo({ title, synopsis, genres, platforms, rostos = 
                                 {g.name}
                             </Link>
                         ))}
-                        <a href="#dossie" className="ml-1 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-accent hover:text-accent-strong">
+                        <a href="#dossie" className="ml-1 rotulo text-accent hover:text-accent-strong">
                             {t('summary.readFull')} ↓
                         </a>
                     </div>
@@ -82,7 +82,7 @@ export function ProductionResumo({ title, synopsis, genres, platforms, rostos = 
 
                 {temCartao && (
                     <div id="onde-assistir" data-bloco="ficha-producao-onde-assistir" className="order-first min-w-0 scroll-mt-28 self-start border border-border bg-surface p-4 max-lg:w-full max-lg:border-0 max-lg:bg-transparent max-lg:p-0 sm:p-6 lg:order-none">
-                        <h2 className="mb-3 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted lg:mb-4">{t('summary.whereToWatch')}</h2>
+                        <h2 className="mb-3 rotulo text-muted lg:mb-4">{t('summary.whereToWatch')}</h2>
                         <div className="flex flex-wrap gap-2 lg:flex-col lg:gap-2.5">
                             {platforms.map(p => {
                                 const { href: destino, direto } = linkDaPlataforma(p.slug, title)
@@ -96,7 +96,7 @@ export function ProductionResumo({ title, synopsis, genres, platforms, rostos = 
                                 )
                             })}
                         </div>
-                        <Link href={listagem} className="mt-3 inline-block font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted hover:text-accent max-lg:hidden">
+                        <Link href={listagem} className="mt-3 inline-block rotulo text-muted hover:text-accent max-lg:hidden">
                             {t('summary.browseByPlatform')} →
                         </Link>
                         <AtribuicaoJustWatch className="mt-3.5 block" />

@@ -27,7 +27,7 @@ export function BlogPerfilPrincipal({ entidade, color }: { entidade: EntidadeDoC
                     {entidade.image && <Image src={entidade.image} alt="" fill sizes="96px" className="object-cover object-top" />}
                 </span>
                 <span className="min-w-0 flex-1">
-                    <span className="block font-mono text-[10px] font-black uppercase tracking-[0.14em]" style={{ color: accent }}>{ROTULO[entidade.tipo]}</span>
+                    <span className="block rotulo" style={{ color: accent }}>{ROTULO[entidade.tipo]}</span>
                     <span className="mt-1 block text-[20px] font-extrabold leading-tight text-foreground sm:text-[24px]">{entidade.name}</span>
                     <span className="mt-1 block text-[13px] leading-snug text-muted sm:text-[14px]">{CONVITE[entidade.tipo]}</span>
                     <span className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-black" style={{ color: accent }}>

@@ -172,6 +172,28 @@
   }
 }
 
+@utility rotulo {
+  /* Rótulo curto em caixa alta (eyebrow). Cor e margem ficam por conta de quem usa. */
+  font-family:
+    var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+  font-size: 10px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+@utility rotulo-md {
+  /* Mesmo rótulo em 11 px, para onde o 10 px fica pequeno. */
+  font-family:
+    var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,
+    monospace;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
 @utility profile-kicker {
   font-family:
     var(--font-mono), ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas,

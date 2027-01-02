@@ -50,7 +50,7 @@ export default async function ConquistasPage({ locale = DEFAULT_LOCALE }: { loca
         <div className="page-wrap py-8 lg:py-12">
             <div className="mb-8 grid gap-5 lg:grid-cols-[minmax(0,1fr)_340px]">
                 <section className="border border-border bg-surface p-6 sm:p-8">
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent">{tw('common.wave')}</p>
+                    <p className="rotulo text-accent">{tw('common.wave')}</p>
                     <h1 className="mt-1 text-[32px] font-black leading-tight tracking-tight">
                         {t('title')}<BrandDot />
                     </h1>
@@ -82,7 +82,7 @@ export default async function ConquistasPage({ locale = DEFAULT_LOCALE }: { loca
                     </div>
                     {nextAchievement ? (
                         <div className="border border-border bg-background p-3">
-                            <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">{t('nextClosest')}</p>
+                            <p className="rotulo text-muted">{t('nextClosest')}</p>
                             <p className="mt-1 text-[14px] font-black text-foreground">{nextAchievement.label}</p>
                             <p className="mt-1 text-[12px] leading-relaxed text-muted">{nextAchievement.howTo}</p>
                             <Link href={nextAchievement.href} className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-accent hover:underline">
@@ -111,7 +111,7 @@ export default async function ConquistasPage({ locale = DEFAULT_LOCALE }: { loca
                                         <Icon size={17} />
                                     </span>
                                     <div>
-                                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">{t('doneCount', { done: doneCount, total: items.length })}</p>
+                                        <p className="rotulo text-muted">{t('doneCount', { done: doneCount, total: items.length })}</p>
                                         <h2 className="text-[22px] font-black tracking-tight">{traduzirChave(t, `cat.${category}.title`)}</h2>
                                         <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">{traduzirChave(t, `cat.${category}.desc`)}</p>
                                     </div>

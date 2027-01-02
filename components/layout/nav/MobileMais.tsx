@@ -90,7 +90,7 @@ export function MobileMais({ links, destacado = false }: { links: NavLink[]; des
                 )}
                 {demais.length > 0 && (
                     <>
-                        <p className="mb-2 mt-4 flex items-center gap-2 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">
+                        <p className="mb-2 mt-4 flex items-center gap-2 rotulo text-muted">
                             <span aria-hidden className="h-3.5 w-[3px] bg-accent" />{t('nav.groupExplore')}
                         </p>
                         <ul className="grid grid-cols-3 gap-2">

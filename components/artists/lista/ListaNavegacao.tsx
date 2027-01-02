@@ -9,7 +9,7 @@ import type { LanguageLink } from '@/components/i18n/LanguageSwitcher'
 export type IdiomasDaPagina = { availableIn: string; dismissLabel: string; links: LanguageLink[] }
 
 const SERIF = 'font-[family-name:var(--font-playfair)]'
-const KICKER = 'font-mono text-[10px] font-black uppercase tracking-[0.14em] sm:text-[11px]'
+const KICKER = 'rotulo sm:text-[11px]'
 const numero = (n: number) => formatNumber(n)
 
 /** Fim da ficha: os dois vizinhos em cartões grandes, para seguir sem voltar à lista. */

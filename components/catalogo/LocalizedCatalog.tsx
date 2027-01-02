@@ -182,7 +182,7 @@ export function EntityGrid({ items, kind, locale, limite, emPortugues = false, s
                                         className={`transition-transform duration-500 group-hover:scale-[1.04] ${kind === 'agencies' || kind === 'companies' ? 'object-contain p-3' : 'object-cover'}`} />
                                 )}
                                 {emPortugues && selo && (
-                                    <span className="absolute left-2 top-2 border border-white/25 bg-black/60 px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-white">{selo}</span>
+                                    <span className="absolute left-2 top-2 border border-white/25 bg-black/60 px-1.5 py-0.5 rotulo text-white">{selo}</span>
                                 )}
                             </div>
                             <p className="mt-2 text-[14px] font-bold leading-tight transition-colors group-hover:text-accent">{name}</p>
@@ -212,7 +212,7 @@ export async function LocalizedCatalog({ kind, locale, pageParam }: { kind: Cata
 
             {traduzidas.length > 0 && (
                 <section className="mb-12" aria-labelledby="catalogo-traduzidas">
-                    <h2 id="catalogo-traduzidas" className="mb-4 font-mono text-[11px] font-black uppercase tracking-[0.14em] text-muted">
+                    <h2 id="catalogo-traduzidas" className="mb-4 rotulo-md text-muted">
                         {t('translatedHeading')} · {totalTraduzidas}
                     </h2>
                     <EntityGrid items={traduzidas} kind={kind} locale={locale} />
@@ -221,7 +221,7 @@ export async function LocalizedCatalog({ kind, locale, pageParam }: { kind: Cata
 
             {originais.length > 0 ? (
                 <section aria-labelledby="catalogo-originais">
-                    <h2 id="catalogo-originais" className="font-mono text-[11px] font-black uppercase tracking-[0.14em] text-muted">{t('originalHeading')}</h2>
+                    <h2 id="catalogo-originais" className="rotulo-md text-muted">{t('originalHeading')}</h2>
                     <p className="mb-4 mt-1 text-[13px] text-muted">{t('originalNote')}</p>
                     <EntityGrid items={originais} kind={kind} locale={locale} emPortugues selo={t('badge')} />
                 </section>

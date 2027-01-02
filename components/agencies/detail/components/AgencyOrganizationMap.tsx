@@ -54,7 +54,7 @@ export function AgencyOrganizationMap({ agency, network, groups, artists, locale
                             return (
                                 <Link key={parent.id} href={href('agency', { slug: parent.slug }, locale)} className="group inline-flex min-w-48 items-center justify-between gap-5 border border-border bg-background px-4 py-3 transition-colors hover:border-(--ac)">
                                     <span>
-                                        <span className="block font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted">{kindLabel(parent.acf?.organization_kind, t('map.parentFallback'))}</span>
+                                        <span className="block rotulo text-muted">{kindLabel(parent.acf?.organization_kind, t('map.parentFallback'))}</span>
                                         <strong className="mt-1 block text-[15px] group-hover:text-accent">{parentName}</strong>
                                     </span>
                                     <span aria-hidden="true" className="text-lg text-(--ac)">→</span>

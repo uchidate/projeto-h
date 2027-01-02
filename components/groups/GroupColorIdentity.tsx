@@ -56,7 +56,7 @@ export function GroupColorIdentity({ officialColor, groupName, fanClubName, ligh
     return (
         <div className="border border-border bg-background overflow-hidden">
             <div className="px-4 pt-4 pb-3 border-b border-border">
-                <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">
+                <p className="rotulo text-muted">
                     {t('colorIdentity')} · {groupName}
                 </p>
             </div>

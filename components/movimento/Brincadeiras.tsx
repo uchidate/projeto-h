@@ -7,7 +7,7 @@ import type { Carta, Pergunta, Resultado } from '@/lib/movimento/paginas'
 
 /** Foto tirada do vídeo: o endereço e o enquadramento que segue a pessoa num cartão em pé. */
 export interface Foto { src: string; posicao: string }
-const KICKER = 'font-mono text-[11px] font-black uppercase tracking-[0.14em] text-accent'
+const KICKER = 'rotulo-md text-accent'
 const TITULO = 'mt-2 font-serif text-[32px] font-bold leading-[1.05] sm:text-[48px]'
 
 /** Toque e a carta gira: na frente a foto, no verso quem é a personagem. */
@@ -102,7 +102,7 @@ export function Teste({ titulo, perguntas, resultados }: { titulo: string; pergu
             <div className="mx-auto max-w-[520px] overflow-hidden rounded-3xl bg-gradient-to-b from-[#2b0d24] to-[#0b0908] text-white shadow-2xl">
                 {pergunta ? (
                     <div className="p-6 sm:p-8">
-                        <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em] text-[#ff9dbd]">{titulo}</p>
+                        <p className="rotulo-md text-[#ff9dbd]">{titulo}</p>
                         <div aria-hidden className="mt-4 flex gap-1.5">
                             {perguntas.map((_, i) => <span key={i} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= respostas.length ? 'bg-[#ff9dbd]' : 'bg-white/20'}`} />)}
                         </div>

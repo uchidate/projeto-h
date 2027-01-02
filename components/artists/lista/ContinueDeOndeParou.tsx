@@ -85,7 +85,7 @@ export function ContinueDeOndeParou({ apenas, preferido, semMargem = false }: Pr
         <section aria-label={t('titulo')} data-bloco="lista-continue" className={`min-w-0 ${semMargem ? '' : 'page-wrap pt-3'}`}>
             <div className="border-b border-border">
                 <div className="flex items-center gap-3">
-                    <span className="hidden shrink-0 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted sm:block">{t('titulo')}</span>
+                    <span className="hidden shrink-0 rotulo text-muted sm:block">{t('titulo')}</span>
                     <span aria-hidden className="shrink-0 text-[15px] text-muted sm:hidden">↺</span>
                     {linha(primeiro, 1)}
                     {resto.length > 0 && (

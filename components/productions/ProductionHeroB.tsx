@@ -73,7 +73,7 @@ export function ProductionHeroB({
                     <div className="min-w-0 flex-1">
                         <div className="mb-3 flex flex-wrap items-center gap-2 text-[12px] font-bold sm:mb-4 sm:text-[13px]">
                             {typeLabel && (
-                                <span className="border border-white/30 px-2 py-1 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-white sm:px-2.5 sm:text-[11px]">{typeLabel}</span>
+                                <span className="border border-white/30 px-2 py-1 rotulo text-white sm:px-2.5 sm:text-[11px]">{typeLabel}</span>
                             )}
                             {year && <span className="text-accent">{year}</span>}
                             {genres.length > 0 && <span className="hidden text-white/75 sm:inline">{genres.map(g => g.name).join(' · ')}</span>}
@@ -92,7 +92,7 @@ export function ProductionHeroB({
                         </div>
                         {platforms.length > 0 && (
                             <p className="mt-3 hidden flex-wrap items-center gap-2 sm:flex">
-                                <span className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-white/60">{t('production.availableOn')}</span>
+                                <span className="rotulo text-white/60">{t('production.availableOn')}</span>
                                 {platforms.slice(0, 4).map(p => (
                                     <EtiquetaSobreFoto key={p.id} variante="nome" href="#onde-assistir" className="transition-colors hover:border-accent hover:text-accent">{p.name}</EtiquetaSobreFoto>
                                 ))}

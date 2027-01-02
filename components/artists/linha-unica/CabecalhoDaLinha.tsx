@@ -27,7 +27,7 @@ export function CabecalhoDaLinha({ t, titulo, alternativas, accent, primeiro, ul
         <>
         <div className="flex flex-wrap items-end justify-between gap-4 border-t-2 pt-4" style={{ borderColor: accent }}>
             <div className="min-w-0">
-                <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted">{t('kicker', { de: String(primeiro), ate: String(ultimo) })}</p>
+                <p className="rotulo text-muted">{t('kicker', { de: String(primeiro), ate: String(ultimo) })}</p>
                 <h2 className="mt-1.5 font-[family-name:var(--font-playfair)] text-[24px] font-black leading-tight sm:text-[34px]">{titulo}</h2>
                 {alternativas && <p className="mt-1 text-[12px] text-muted">{alternativas}</p>}
             </div>

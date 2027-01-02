@@ -47,7 +47,7 @@ export function AbasDeConteudo({ abas, rotuloDoGrupo, cor, soAtiva = false, clas
                             aria-selected={selecionada}
                             aria-controls={`painel-${a.id}`}
                             onClick={() => setAtiva(a.id)}
-                            className={`touch-target -mb-px border-b-2 pb-2.5 pt-1 font-mono text-[11px] font-black uppercase tracking-[0.14em] transition-colors ${selecionada ? (cor ? '' : 'border-accent text-accent') : 'border-transparent text-foreground-subtle hover:text-foreground'}`}
+                            className={`touch-target -mb-px border-b-2 pb-2.5 pt-1 rotulo-md transition-colors ${selecionada ? (cor ? '' : 'border-accent text-accent') : 'border-transparent text-foreground-subtle hover:text-foreground'}`}
                             style={selecionada && cor ? { borderColor: cor, color: cor } : undefined}
                         >
                             {a.rotulo}

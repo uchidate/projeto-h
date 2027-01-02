@@ -150,7 +150,7 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                             )}
                             <div className="flex items-center gap-3 mb-5">
                                 <Sparkles size={12} className="text-accent shrink-0" />
-                                <p className="font-mono text-[10px] font-black uppercase tracking-[0.15em] text-foreground/60 shrink-0">
+                                <p className="rotulo text-foreground/60 shrink-0">
                                     {isFiltered ? t('found') : order === 'lidos' ? t('tabMostRead') : tipo === 'guias' ? t('tabBuyingGuides') : t('latestNews')}
                                 </p>
                                 <div className="flex-1 h-px bg-border" />
@@ -199,7 +199,7 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                                 <div className="mt-8">
                                     <div className="flex items-center gap-3 mb-4">
                                         <ArrowRight size={12} className="text-muted/50 shrink-0" />
-                                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.15em] text-foreground/50 shrink-0">{t('morePosts')}</p>
+                                        <p className="rotulo text-foreground/50 shrink-0">{t('morePosts')}</p>
                                         <div className="flex-1 h-px bg-border" />
                                     </div>
                                     <div className="flex flex-col gap-2">

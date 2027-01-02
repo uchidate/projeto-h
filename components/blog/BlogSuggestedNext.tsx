@@ -162,7 +162,7 @@ export function BlogSuggestedNext({ candidatos, atual }: Props) {
                         </span>
                     )}
                     <span className="flex min-w-0 flex-1 flex-col items-start">
-                        <span className="font-mono text-[11px] font-black uppercase tracking-[0.12em] text-accent-a11y">{rotulo}</span>
+                        <span className="rotulo-md text-accent-a11y">{rotulo}</span>
                         <span className="mt-1 line-clamp-3 font-serif text-[18px] font-semibold leading-snug text-foreground sm:text-[21px]">{title}</span>
                         <span className="mt-1.5 text-[12.5px] font-medium text-muted">{mins ? `${mins} min de leitura` : dataCurta}</span>
                         <span className="mt-2.5 flex h-10 w-full items-center justify-center gap-1.5 rounded-[9px] bg-accent-a11y px-5 text-[13px] font-bold text-white transition-[filter] group-hover:brightness-110 sm:h-9 sm:w-auto">
@@ -184,7 +184,7 @@ export function BlogSuggestedNext({ candidatos, atual }: Props) {
                             </div>
                         )}
                         <div className="min-w-0 flex-1">
-                            <p className="mb-0.5 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent">A seguir</p>
+                            <p className="mb-0.5 rotulo text-accent">A seguir</p>
                             <p className="line-clamp-2 font-serif text-[16px] font-semibold leading-[1.2] tracking-[-0.015em] text-foreground group-hover:text-accent">
                                 {title}
                             </p>

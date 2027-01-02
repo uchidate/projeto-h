@@ -11,7 +11,7 @@ import type { WPArtist, WPGroup, WPProduction } from '@/lib/wordpress/types'
 import { formatarNota } from '@/lib/productions/nota'
 
 const POR_COLUNA = 5
-const ROTULO = 'font-mono text-[11px] font-black uppercase tracking-[0.12em]'
+const ROTULO = 'rotulo-md'
 
 type Linha = { chave: string; href: string; imagem: string | null; nome: string; sub: string; texto: string }
 

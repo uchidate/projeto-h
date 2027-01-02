@@ -83,7 +83,7 @@ export function LojaDeslizante({ product, bloco, contexto }: { product?: StorePr
             </button>
             <LinkExterno tipo="patrocinado" href={url} className="group block"
                 onClick={() => trackProductClick({ productId: product.id, store: acf.store ?? 'outro', contexto })}>
-                <span className="block bg-linear-to-r from-[#e91562] to-[#ff246e] py-2.5 pl-3 pr-10 font-mono text-[11px] font-black uppercase tracking-[0.14em] text-white">
+                <span className="block bg-linear-to-r from-[#e91562] to-[#ff246e] py-2.5 pl-3 pr-10 rotulo-md text-white">
                     Da nossa Loja · {loja}
                 </span>
                 <span className="flex gap-3 px-3 pt-3">

@@ -32,7 +32,7 @@ export function EraDoAno({ ano, indice, idade, estreia, historia, trofeus, desta
             <span aria-hidden className="absolute -top-3 right-3 font-[family-name:var(--font-playfair)] text-[92px] font-black leading-none text-white/10 sm:text-[150px]">{ano}</span>
             <div className="relative flex flex-col gap-4 p-4 sm:p-6 md:flex-row md:items-center md:justify-between">
                 <div className="min-w-0 md:max-w-[55%]">
-                    <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em]">{ano}{idade > 10 && idade < 90 ? ` · ${t('idade', { idade })}` : ''}{estreia ? ` · ${t('estreia')}` : ''}</p>
+                    <p className="rotulo-md">{ano}{idade > 10 && idade < 90 ? ` · ${t('idade', { idade })}` : ''}{estreia ? ` · ${t('estreia')}` : ''}</p>
                     {estreia && <h3 className="mt-2 font-[family-name:var(--font-playfair)] text-[23px] font-bold leading-tight sm:text-[32px]">{t('comecoNo', { grupo })}</h3>}
                     {historia.map(m => (
                         <div key={m.titulo} className="mt-2">
@@ -55,7 +55,7 @@ export function EraDoAno({ ano, indice, idade, estreia, historia, trofeus, desta
                 </div>
                 {destaque && (
                     <div className="min-w-0 rounded-2xl border border-white/20 bg-black/40 p-2 md:w-[42%] md:max-w-[400px]">
-                        <p className="px-1 pb-1.5 font-mono text-[10px] font-black uppercase tracking-[0.14em]">{t('destaque')}</p>
+                        <p className="px-1 pb-1.5 rotulo">{t('destaque')}</p>
                         <div className="text-foreground">{cartaoDoDestaque}</div>
                     </div>
                 )}

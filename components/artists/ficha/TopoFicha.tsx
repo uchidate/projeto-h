@@ -76,7 +76,7 @@ export function TopoFicha({ f }: { f: Ficha }) {
                                         className={`group flex items-center gap-3.5 border-l-[3px] bg-background/50 p-2.5 pr-3 backdrop-blur-sm ${comPoster.length > 1 ? 'max-sm:hidden' : ''}`} style={{ borderColor: accent }}>
                                         <Image src={destaques[0].img!.src} alt="" width={48} height={68} sizes="48px" className="h-[68px] w-12 shrink-0 object-cover" style={{ boxShadow: `3px 3px 0 ${accent}` }} />
                                         <span className="min-w-0 flex-1">
-                                            <span className="flex items-center gap-1.5 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">
+                                            <span className="flex items-center gap-1.5 rotulo text-muted">
                                                 <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />{t('heroTopWork')}
                                             </span>
                                             <span className={`mt-1 line-clamp-2 block ${SERIF} text-[17px] font-bold italic leading-[1.1]`}>{tituloDe(destaques[0].p)}</span>
@@ -102,7 +102,7 @@ export function TopoFicha({ f }: { f: Ficha }) {
                                 <Link href={`/productions/${destaques[0].p.slug}`} className="group flex items-center gap-5">
                                     <Image src={destaques[0].img!.src} alt="" width={72} height={104} sizes="72px" className="h-[104px] w-[72px] shrink-0 object-cover transition-transform duration-300 group-hover:-translate-y-0.5" style={{ boxShadow: `5px 5px 0 ${accent}, 0 14px 30px rgba(0,0,0,.5)` }} />
                                     <span className="min-w-0">
-                                        <span className="flex items-center gap-1.5 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">
+                                        <span className="flex items-center gap-1.5 rotulo text-muted">
                                             <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />{t('heroTopWork')}
                                         </span>
                                         <span className={`mt-1.5 block ${SERIF} text-[22px] font-bold italic leading-[1.08] group-hover:underline`}>{tituloDe(destaques[0].p)}</span>
@@ -114,7 +114,7 @@ export function TopoFicha({ f }: { f: Ficha }) {
                                 <div className="flex items-start gap-3 p-3" style={{ background: 'color-mix(in srgb, #f5b301 14%, transparent)', boxShadow: 'inset 3px 0 0 #f5b301' }}>
                                     <span aria-hidden className="text-[18px] leading-none">🏆</span>
                                     <span className="min-w-0">
-                                        <span className="block font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">{t('heroAward')}</span>
+                                        <span className="block rotulo text-muted">{t('heroAward')}</span>
                                         <span className="mt-1 block text-[14px] font-semibold leading-snug text-foreground">{[awards[0].title, awards[0].category].filter(Boolean).join(' · ')}{awards[0].year ? ` (${awards[0].year})` : ''}</span>
                                     </span>
                                 </div>

@@ -35,7 +35,7 @@ export function GradeDeNumeros({ id, idTitulo, eyebrow, titulo, nota, numeros, r
         <section id={id} aria-labelledby={idTitulo} className="scroll-mt-(--scroll-anchor-offset,106px) overflow-hidden border border-border bg-surface">
             <div className="flex flex-wrap items-end justify-between gap-2 border-b border-border px-5 py-4 sm:px-6">
                 <div>
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.15em] text-(--ac)">{eyebrow}</p>
+                    <p className="rotulo text-(--ac)">{eyebrow}</p>
                     <h2 id={idTitulo} className="mt-1 text-sm font-bold text-foreground/75">{titulo}</h2>
                 </div>
                 {nota && <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{nota}</p>}

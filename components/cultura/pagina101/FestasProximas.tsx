@@ -20,7 +20,7 @@ export function FestasProximas({ t, festas, locale }: { t: T; festas: ReturnType
                             <span className="font-serif text-[22px] font-medium leading-none text-foreground">{f.nome}</span>
                             <span className="text-[15px] leading-none text-muted" lang="ko">{f.hangul}</span>
                         </span>
-                        <span className="mt-3 block font-mono text-[11px] font-black uppercase tracking-[0.14em]" style={{ color: COR_FESTA }}>
+                        <span className="mt-3 block rotulo-md" style={{ color: COR_FESTA }}>
                             {f.dias === 0 ? t('today') : f.dias === 1 ? t('tomorrow') : t('inDays', { days: f.dias })}
                         </span>
                         <span className="mt-1 block text-[13px] text-foreground/70">{formatoData(Date.parse(f.data), locale)} · {t(`festivals.${f.nota}`)}</span>

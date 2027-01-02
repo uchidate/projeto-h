@@ -24,7 +24,7 @@ export function AbasDaBarra({ navRef, pageAnchors, activeAnchor, fixa, vidro }: 
                         href={anchor.href}
                         data-anchor={anchor.href}
                         className={`
-                            touch-target flex shrink-0 items-center rounded-full px-3.5 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.12em]
+                            touch-target flex shrink-0 items-center rounded-full px-3.5 py-1.5 rotulo
                             border transition-colors duration-150 whitespace-nowrap
                             ${isActive
                                 ? 'border-accent/35 bg-white text-accent shadow-[0_1px_0_rgba(0,0,0,0.04)] dark:bg-surface'
