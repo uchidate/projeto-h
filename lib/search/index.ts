@@ -1,6 +1,6 @@
 import type { SearchResult, SearchResultType } from '@/lib/search/types'
 import { labelsFor } from '@/lib/i18n/labels'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { buildParams, wpFetchWithTotal } from '@/lib/wordpress/client'
 import { WP_CACHE_TAGS } from '@/lib/wordpress/cache'
 import { getStoreProducts } from '@/lib/wordpress/store'
@@ -133,7 +133,7 @@ async function buscarColecao(c: Colecao): Promise<Entrada[]> {
     // Rede de seguranca: se o WP mesmo assim repetir um id entre paginas, fica um so.
     const unicos = [...new Map(itens.map(i => [i.id, i])).values()]
     return unicos.map(item => {
-        const titulo = stripHtml(item.title.rendered)
+        const titulo = tituloDe(item)
         const acf = Array.isArray(item.acf) || !item.acf ? undefined : item.acf
         const grafias = [acf?.name_romanized, acf?.name_hangul, acf?.original_title]
             .filter((x): x is string => !!x && x !== titulo)
@@ -167,7 +167,7 @@ async function buscarColecaoProdutos(): Promise<Entrada[]> {
     return produtos
         .filter(p => !p.acf.is_hidden && p.acf.affiliate_url && p.acf.price)
         .map(p => {
-            const titulo = stripHtml(p.title.rendered)
+            const titulo = tituloDe(p)
             const storeLabel = p.acf.store ? STORE_LABELS[p.acf.store] : undefined
             return {
                 id: p.id,

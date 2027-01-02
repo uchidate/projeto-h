@@ -3,7 +3,7 @@ import { ShoppingBag } from 'lucide-react'
 import { ExternalLink } from 'lucide-react'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { calcularDesconto } from '@/lib/wordpress/store'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { LojaClique } from '@/components/loja/LojaClique'
 import { Preco } from '@/components/ui/Preco'
 import { SeloDesconto } from '@/components/loja/store-card/SeloDesconto'
@@ -27,7 +27,7 @@ export function LojaDestaque({ product, bloco, contexto, title = 'Da nossa Loja'
     const url = product?.acf.affiliate_url
     if (!product || !url) return null
     const { acf } = product
-    const nome = stripHtml(product.title.rendered)
+    const nome = tituloDe(product)
     const loja = acf.store ?? 'outro'
     const desconto = calcularDesconto(acf.price, acf.original_price)
     const grande = tamanho === 'grande'

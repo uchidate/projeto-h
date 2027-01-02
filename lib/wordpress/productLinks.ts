@@ -1,6 +1,6 @@
 import { getCompanies } from './companies'
 import { getFoods } from './foods'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 
 export type ProductLink = { type: 'company' | 'food'; slug: string; title: string }
 
@@ -29,12 +29,12 @@ export async function getProductLinksMap(): Promise<Map<number, ProductLink>> {
 
     for (const c of companyPages.flat()) {
         for (const id of c.acf?.linked_products ?? []) {
-            if (!map.has(id)) map.set(id, { type: 'company', slug: c.slug, title: stripHtml(c.title.rendered) })
+            if (!map.has(id)) map.set(id, { type: 'company', slug: c.slug, title: tituloDe(c) })
         }
     }
     for (const f of foodPages.flat()) {
         for (const id of f.acf?.linked_products ?? []) {
-            if (!map.has(id)) map.set(id, { type: 'food', slug: f.slug, title: stripHtml(f.title.rendered) })
+            if (!map.has(id)) map.set(id, { type: 'food', slug: f.slug, title: tituloDe(f) })
         }
     }
 

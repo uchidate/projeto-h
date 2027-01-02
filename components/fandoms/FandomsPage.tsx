@@ -4,7 +4,7 @@ import { htmlLang } from '@/lib/i18n/format'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
 import { Heart } from 'lucide-react'
-import { getWPImage, stripHtml, getYear } from '@/lib/utils'
+import { getWPImage, getYear, tituloDe } from '@/lib/utils'
 import type { Fandom } from '@/lib/wordpress/fandoms'
 import { proximasDatas } from '@/lib/fandoms/datas'
 import { chaveDia } from '@/lib/quiz/dia'
@@ -33,12 +33,12 @@ export async function FandomsPage({ fandoms, search, locale = DEFAULT_LOCALE }: 
         // Selo de "aniversário perto" na grade: só a estreia do grupo (sem membros, pra não pesar
         // a listagem inteira com dados de artista por torcida).
         const proximaEstreia = proximasDatas(
-            fandom.groups.map(g => ({ nome: stripHtml(g.title.rendered), data: g.acf?.debut_date, encerrado: g.acf?.active === false })),
+            fandom.groups.map(g => ({ nome: tituloDe(g), data: g.acf?.debut_date, encerrado: g.acf?.active === false })),
             [], hoje, 14, 1,
         )[0] ?? null
         return {
             slug: fandom.slug, nome: fandom.name, cor: fandom.color ?? '#c39bff',
-            grupos: fandom.groups.map(g => stripHtml(g.title.rendered)), grupoSlug: principal?.slug ?? null,
+            grupos: fandom.groups.map(g => tituloDe(g)), grupoSlug: principal?.slug ?? null,
             grupoId: principal?.id ?? null,
             foto: imagem?.src ?? null, ano: principal ? getYear(principal.acf?.debut_date) : null,
             encerrado: fandom.groups.every(g => g.acf?.active === false),

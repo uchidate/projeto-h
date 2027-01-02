@@ -3,7 +3,7 @@ import { urlPublica } from '@/lib/i18n/url-publica'
 import { comPt } from '@/lib/i18n/alternates'
 import { notFound } from 'next/navigation'
 import { Suspense } from 'react'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { SITE_URL, compartilhamento } from '@/lib/constants/site'
 import { getAllHubs, getHub, getRelatedHubs, rotuloDoGuia } from '@/lib/guias'
 import { findAgencyId, getHubItems } from '@/lib/guias/hub-items'
@@ -173,7 +173,7 @@ export async function GuiaPagina({ slug, sp }: { slug: string; sp: SearchParamsG
                 artists={result.kind === 'artists' ? (demaisDoSolista ?? result.items) : undefined}
                 groups={result.kind === 'groups' ? result.items : undefined}
                 blogPosts={blogPosts}
-                lojaMeio={<LojaEmLinha bloco="guia-loja-meio" products={shopProducts} title={tematica ? `Na loja: ${grupoGuia ? stripHtml(grupoGuia.title.rendered) : solista ? stripHtml(solista.title.rendered) : hub.shortTitle}` : tipoVitrine === 'drama' ? `Para maratonar ${hub.shortTitle.charAt(0).toLowerCase()}${hub.shortTitle.slice(1)}` : 'Achados de K-pop'} contexto={`guia:${slug}:meio`} />}
+                lojaMeio={<LojaEmLinha bloco="guia-loja-meio" products={shopProducts} title={tematica ? `Na loja: ${grupoGuia ? tituloDe(grupoGuia) : solista ? tituloDe(solista) : hub.shortTitle}` : tipoVitrine === 'drama' ? `Para maratonar ${hub.shortTitle.charAt(0).toLowerCase()}${hub.shortTitle.slice(1)}` : 'Achados de K-pop'} contexto={`guia:${slug}:meio`} />}
                 quiz={<QuizWidget category={tipoVitrine === 'drama' ? 'k-drama' : 'k-pop'} />}
                 destaques={destaques}
                 genreMap={genreMap}

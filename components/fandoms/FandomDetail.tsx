@@ -3,7 +3,7 @@ import { urlPublica } from '@/lib/i18n/url-publica'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getAllFandoms, getFandomBySlug } from '@/lib/wordpress/fandoms'
-import { stripHtml } from '@/lib/utils'
+import { stripHtml, tituloDe } from '@/lib/utils'
 import { torcidasParecidas } from '@/lib/fandoms/afinidade'
 import { getArtistsByIds } from '@/lib/wordpress/artists'
 import { getStoreProductsByGroupId, type StoreProduct } from '@/lib/wordpress/store'
@@ -23,7 +23,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const fandom = await getFandomBySlug(slug)
     if (!fandom) return {}
 
-    const grupos = fandom.groups.map(g => stripHtml(g.title.rendered))
+    const grupos = fandom.groups.map(g => tituloDe(g))
     const listaGrupos = grupos.length > 2 ? `${grupos.slice(0, 2).join(', ')} e mais ${grupos.length - 2}` : grupos.join(' e ')
     const title = `Fandom ${fandom.name}, a torcida do ${listaGrupos}`
     // A descrição só promete o que a página tem: o lightstick entra quando está cadastrado, as datas sempre que houver membros.
@@ -68,7 +68,7 @@ export default async function FandomPage({ params }: { params: Params }) {
     return (
         <>
             <JsonLd data={breadcrumbSchema} />
-            <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebPage', name: `${fandom.name}: torcida do ${fandom.groups.map(g => stripHtml(g.title.rendered)).join(', ')}`, url: fandomUrl, inLanguage: htmlLang(), about: fandom.groups.map(g => ({ '@type': 'MusicGroup', name: stripHtml(g.title.rendered), url: urlPublica(`/groups/${g.slug}`) })) }} />
+            <JsonLd data={{ '@context': 'https://schema.org', '@type': 'WebPage', name: `${fandom.name}: torcida do ${fandom.groups.map(g => tituloDe(g)).join(', ')}`, url: fandomUrl, inLanguage: htmlLang(), about: fandom.groups.map(g => ({ '@type': 'MusicGroup', name: tituloDe(g), url: urlPublica(`/groups/${g.slug}`) })) }} />
             <FandomDetailPage fandom={fandom} artists={artists} outras={outras} shopProducts={shopProducts} />
         </>
     )

@@ -1,5 +1,5 @@
 import type { FoodCategory, WPFood } from '@/lib/wordpress/types'
-import { stripHtml } from '@/lib/utils'
+import { stripHtml, tituloDe } from '@/lib/utils'
 
 export type PratoEmDestaque = {
     slug: string
@@ -29,7 +29,7 @@ export function pratosEmDestaque(pratos: WPFood[], limite = 7): PratoEmDestaque[
             const fonte = p.acf?.curiosidades?.[0] ?? (p.excerpt?.rendered ?? '')
             return {
                 slug: p.slug,
-                nome: stripHtml(p.title.rendered),
+                nome: tituloDe(p),
                 coreano: p.acf?.name_korean ?? null,
                 imagem: p.featured_image_url as string,
                 categoria: p.acf?.category ?? null,

@@ -9,7 +9,7 @@ import { getCompanies, COMPANY_INDUSTRY_LABELS, COMPANY_INDUSTRY_EMOJI, rotuloDo
 import { buildVitrineMatcher } from '@/lib/wordpress/vitrine'
 import type { CompanyIndustry } from '@/lib/wordpress/types'
 import { baseOG, baseTwitter } from '@/lib/constants/site'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { EmptyState } from '@/components/ui/EmptyState'
 
@@ -95,7 +95,7 @@ export default async function EmpresasPage({ searchParams }: { searchParams: Sea
                         </p>
                         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
                             {companies.map(company => {
-                                const name = stripHtml(company.title.rendered)
+                                const name = tituloDe(company)
                                 const acf = company.acf ?? {}
                                 const img = company.featured_image_url
                                 const indLabel = rotuloDoSetor(acf.industry)

@@ -4,7 +4,7 @@ import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { comPt, buildAlternatesAtivos } from '@/lib/i18n/alternates'
 import { href } from '@/lib/i18n/routes'
 import { getAllFandoms } from '@/lib/wordpress/fandoms'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { SITE_URL, baseOG, baseTwitter } from '@/lib/constants/site'
 import { FandomsPage } from '@/components/fandoms/FandomsPage'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
@@ -35,7 +35,7 @@ export default async function FandomsListPage({ searchParams, locale = DEFAULT_L
     const filtered = search
         ? fandoms.filter(f =>
             f.name.toLowerCase().includes(search) ||
-            f.groups.some(g => stripHtml(g.title.rendered).toLowerCase().includes(search)))
+            f.groups.some(g => tituloDe(g).toLowerCase().includes(search)))
         : fandoms
 
     return (

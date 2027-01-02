@@ -1,5 +1,5 @@
 import type { SearchResult, SearchResultType } from '@/lib/search/types'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { buildParams, wpBuscarOpcional } from './client'
 import { WP_CACHE_TAGS } from './cache'
 import { fuzzyDistance, fuzzyThreshold, scoreTitle } from '@/lib/search/scoring'
@@ -16,10 +16,10 @@ async function buscarProdutos(q: string): Promise<ScoredCandidate[]> {
     const alvo = q.toLowerCase()
     return produtos
         .filter(p => !p.acf.is_hidden && p.acf.affiliate_url && p.acf.price)
-        .filter(p => stripHtml(p.title.rendered).toLowerCase().includes(alvo))
+        .filter(p => tituloDe(p).toLowerCase().includes(alvo))
         .map(p => ({
             id: p.id,
-            title: stripHtml(p.title.rendered),
+            title: tituloDe(p),
             href: p.acf.affiliate_url!,
             type: 'store_product' as const,
             thumbnail: p.acf.image_url ?? undefined,
@@ -87,7 +87,7 @@ type ScoredCandidate = SearchResult & { _trendingScore: number; _groupIds?: numb
 function toResults(cfg: TypeConfig, items: WPItem[]): ScoredCandidate[] {
     return items.map(item => ({
         id: item.id,
-        title: stripHtml(item.title.rendered),
+        title: tituloDe(item),
         href: `${cfg.prefix}/${item.slug}`,
         type: cfg.type,
         thumbnail: item.featured_image_url ?? undefined,
@@ -108,7 +108,7 @@ async function attachGroupSubtitles(candidates: ScoredCandidate[], revalidate: n
         `/wp/v2/group${buildParams({ include: groupIds.join(','), per_page: groupIds.length, _fields: 'id,title' })}`,
         { revalidate, tags },
     )
-    const nameById = new Map(groups.map(g => [g.id, stripHtml(g.title.rendered)]))
+    const nameById = new Map(groups.map(g => [g.id, tituloDe(g)]))
 
     for (const c of artistCandidates) {
         const names = (c._groupIds ?? []).map(id => nameById.get(id)).filter(Boolean)
@@ -169,7 +169,7 @@ export async function searchWordPress(query: string, limit = 10): Promise<Search
         fuzzyPools.forEach((pool, i) => {
             if (pool.status !== 'fulfilled') return
             const cfg = emptyFuzzyCandidates[i]
-            const matches = pool.value.filter(item => fuzzyDistance(stripHtml(item.title.rendered), q) <= threshold)
+            const matches = pool.value.filter(item => fuzzyDistance(tituloDe(item), q) <= threshold)
             candidates.push(...toResults(cfg, matches))
         })
     }

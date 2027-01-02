@@ -13,7 +13,7 @@ import { getProductionBySlug } from '@/lib/wordpress/productions'
 import { localizeEntity } from '@/lib/i18n/entity-translation'
 import { getArtists } from '@/lib/wordpress/artists'
 import { getAvaliacao, confiancaDaNota } from '@/lib/tmdb/avaliacao'
-import { getWPImage, stripHtml, formatDatePt, readingTime } from '@/lib/utils'
+import { getWPImage, stripHtml, formatDatePt, readingTime, tituloDe } from '@/lib/utils'
 import { homeCatName } from '@/lib/home/catStyle'
 import { HeroCarousel } from '@/components/home/HeroCarousel'
 import { HeroAlbum } from '@/components/home/HeroAlbum'
@@ -26,7 +26,7 @@ async function HeroPost({ post, locale, primeiro = true, album }: { post: WPPost
     const tc = await getTranslations({ locale, namespace: 'home.comum' })
     const data = formatDatePt(post.date, intlLocale(locale))
     const image = getWPImage(post._embedded, post.featured_image_url)
-    const title = stripHtml(post.title.rendered)
+    const title = tituloDe(post)
     const excerpt = stripHtml(post.excerpt?.rendered ?? '').slice(0, 160)
     const mins = readingTime(post.content?.rendered ?? '')
 
@@ -163,7 +163,7 @@ async function HeroProduction({ production, locale }: { production: WPProduction
                                     <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-white/80">{t('elenco')}</p>
                                     <ul className="flex items-start gap-3 sm:gap-5">
                                         {elenco.map(a => {
-                                            const nome = stripHtml(a.title.rendered)
+                                            const nome = tituloDe(a)
                                             const foto = getWPImage(a._embedded, a.featured_image_url)
                                             return (
                                                 <li key={a.id} className="w-[68px] min-w-0 sm:w-[92px]">

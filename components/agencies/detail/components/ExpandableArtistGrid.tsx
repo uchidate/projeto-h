@@ -7,7 +7,7 @@ import { ChevronDown } from 'lucide-react'
 import type { WPArtist } from '@/lib/wordpress/types'
 import { href } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 
 interface Props {
     artists: WPArtist[]
@@ -29,7 +29,7 @@ export function ExpandableArtistGrid({ artists, accent, initialCount = 16, local
             <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 lg:grid-cols-8 gap-3">
                 {visible.map(artist => {
                     const img = getWPImage(artist._embedded, artist.featured_image_url)
-                    const name = stripHtml(artist.title.rendered)
+                    const name = tituloDe(artist)
                     return (
                         <Link key={artist.id} href={href('artist', { slug: artist.slug }, locale)} className="group flex flex-col items-center text-center">
                             <div className="relative w-full aspect-square mb-2 overflow-hidden border border-border bg-surface group-hover:border-(--ac) transition-colors">

@@ -11,7 +11,7 @@ import { getArtists } from '@/lib/wordpress/artists'
 import { getPrateleiraDaObra } from '@/lib/wordpress/vitrine'
 import { getPostsCitando, getCategories } from '@/lib/wordpress/posts'
 import { SITE_URL, buildOgImageUrl } from '@/lib/constants/site'
-import { stripHtml, getWPImage } from '@/lib/utils'
+import { stripHtml, getWPImage, tituloDe } from '@/lib/utils'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -52,7 +52,7 @@ export async function buildProductionMetadata(slug: string, locale: Locale): Pro
     }
     const production = localizeEntity(found, locale, 'production')
 
-    const productionTitle = stripHtml(production.title.rendered)
+    const productionTitle = tituloDe(production)
     const t = await getTranslations({ locale, namespace: 'entity' })
     const productionType = t(
         production.acf?.type === 'movie' ? 'production.type.movie'
@@ -73,7 +73,7 @@ export async function buildProductionMetadata(slug: string, locale: Locale): Pro
         const fmt: Fmt = (key, vars) => t(`production.seo.${key}` as Parameters<typeof t>[0], vars)
         const castSlugs = (found.production_cast ?? []).map(c => c.slug).slice(0, 3)
         const elenco = castSlugs.length > 0
-            ? (await getArtists({ slug: castSlugs.join(','), perPage: castSlugs.length })).items.map(a => stripHtml(a.title.rendered))
+            ? (await getArtists({ slug: castSlugs.join(','), perPage: castSlugs.length })).items.map(a => tituloDe(a))
             : []
         const ano = production.acf?.year
         title = tituloOndeAssistir(productionTitle, ano, fmt)
@@ -134,7 +134,7 @@ export async function ProductionRoute({ slug, locale }: { slug: string; locale: 
         ? production.production_cast
         : (production.artist_slugs ?? []).map(castSlug => ({ slug: castSlug, role: '' }))
     const castSlugs = castDetails.map(item => item.slug)
-    const productionTitle = stripHtml(production.title.rendered)
+    const productionTitle = tituloDe(production)
 
     const [disponibilidade, episodios, avaliacao] = await Promise.all([
         disponibilidadePromise,
@@ -154,7 +154,7 @@ export async function ProductionRoute({ slug, locale }: { slug: string; locale: 
             genres: [],
         }),
         // Título em português: é o que o índice de menções guarda (na ficha traduzida `productionTitle` cairia na busca por texto).
-        getPostsCitando(stripHtml(sourceProduction.title.rendered), { perPage: 4, orderby: 'date', includeContent: false, revalidate: 21600 }),
+        getPostsCitando(tituloDe(sourceProduction), { perPage: 4, orderby: 'date', includeContent: false, revalidate: 21600 }),
         getCategories(),
         getProductionGenres(),
         getFoodsFeaturedInProduction(production.id),
@@ -165,7 +165,7 @@ export async function ProductionRoute({ slug, locale }: { slug: string; locale: 
     ])
     // Maior tráfego do site e sem loja até aqui. A loja só existe em português.
     const prateleira = locale === DEFAULT_LOCALE
-        ? await getPrateleiraDaObra({ tituloObra: productionTitle, artistIds: castItems.map(a => a.id), comidas: foodsInProduction.map(f => stripHtml(f.title.rendered)), contexto: `producao:${slug}` })
+        ? await getPrateleiraDaObra({ tituloObra: productionTitle, artistIds: castItems.map(a => a.id), comidas: foodsInProduction.map(f => tituloDe(f)), contexto: `producao:${slug}` })
         : { produtos: [], motivos: {} }
     const shopProducts = prateleira.produtos
 
@@ -183,7 +183,7 @@ export async function ProductionRoute({ slug, locale }: { slug: string; locale: 
     const relatedHubs = getHubsForProduction(production)
     const emAlta = emAltaPara(streaming, [production.slug, ...related.map(r => r.slug)])
 
-    const title = stripHtml(production.title.rendered)
+    const title = tituloDe(production)
     const url = `${SITE_URL}${href('production', { slug }, locale)}`
 
     const t = await getTranslations({ locale, namespace: 'entity' })

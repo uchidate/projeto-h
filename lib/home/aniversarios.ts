@@ -1,5 +1,5 @@
 import type { WPArtist } from '@/lib/wordpress/types'
-import { parseAcfDate, stripHtml } from '@/lib/utils'
+import { parseAcfDate, tituloDe } from '@/lib/utils'
 
 export interface AniversarianteHome {
     nome: string
@@ -66,7 +66,7 @@ export function montarAniversarios(
         const mes = d.getMonth() + 1
         const completa = mes < Number(hoje.slice(5, 7)) || (mes === Number(hoje.slice(5, 7)) && d.getDate() < Number(hoje.slice(8, 10))) ? ano + 1 : ano
         lista.push({
-            nome: stripHtml(artista.title.rendered),
+            nome: tituloDe(artista),
             slug: artista.slug,
             hangul: artista.acf?.name_hangul ?? null,
             foto: artista.featured_image_url ?? null,

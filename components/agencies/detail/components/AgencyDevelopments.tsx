@@ -3,7 +3,7 @@ import { SITE_NAME } from '@/lib/constants/site'
 import { intlLocale } from '@/lib/i18n/format'
 import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
-import { stripHtml } from '@/lib/utils'
+import { stripHtml, tituloDe } from '@/lib/utils'
 import { SectionHeader } from '@/components/agencies/detail/components/SectionHeader'
 import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
 
@@ -35,7 +35,7 @@ export function AgencyDevelopments({ view }: { view: AgencyView }) {
                             <div className="bg-black/65 p-3 backdrop-blur-xs"><strong className="block text-2xl font-black">{businessPillars.length}</strong><span className="font-mono text-[10px] uppercase tracking-wider text-white/60">{t('dev.frontsUnit')}</span></div>
                         </div>
                         <figcaption className="mt-4 max-w-md text-[11px] leading-5 text-white/55">
-                            {currentVisualGroup ? t('dev.captionWithGroup', { group: stripHtml(currentVisualGroup.title.rendered), site: SITE_NAME }) : t('dev.caption', { site: SITE_NAME })}
+                            {currentVisualGroup ? t('dev.captionWithGroup', { group: tituloDe(currentVisualGroup), site: SITE_NAME }) : t('dev.caption', { site: SITE_NAME })}
                         </figcaption>
                     </div>
                 </figure>

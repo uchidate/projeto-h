@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Calendar, Music2, Star } from 'lucide-react'
 import { getAgencies } from '@/lib/wordpress/agencies'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
 import { agencyMark, optionalAccent, type CSSVariableProperties } from '@/lib/agencies/presentation'
 import type { WPArtist, WPGroup } from '@/lib/wordpress/types'
 import { BIG4_SLUGS } from './comum'
@@ -17,7 +17,7 @@ type AgencyCardProps = {
 
 export function AgencyCard({ agency, agencyGroups, agencyArtists, featured }: AgencyCardProps) {
     const image = getWPImage(agency._embedded, agency.featured_image_url)
-    const name = stripHtml(agency.title.rendered)
+    const name = tituloDe(agency)
     const acf = agency.acf ?? {}
     const accentColor = optionalAccent(agency.accent_color)
     const description = stripHtml(agency.excerpt?.rendered ?? '')
@@ -31,7 +31,7 @@ export function AgencyCard({ agency, agencyGroups, agencyArtists, featured }: Ag
     const roster = [...agencyGroups, ...agencyArtists]
         .map(item => ({
             id: item.id,
-            name: stripHtml(item.title.rendered),
+            name: tituloDe(item),
             image: getWPImage(item._embedded, item.featured_image_url),
         }))
         .filter(item => item.image)

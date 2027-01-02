@@ -9,7 +9,7 @@ import { wpFetch } from '@/lib/wordpress/client'
 import { GroupsPage } from '@/components/groups/GroupsPage'
 import { GENERATIONS, getGenerationBySlug, getGeneration } from '@/lib/constants/generations'
 import { hojeEmSaoPaulo } from '@/lib/artists/aniversarios'
-import { getYear, stripHtml, getWPImage } from '@/lib/utils'
+import { getYear, getWPImage, tituloDe } from '@/lib/utils'
 import { getArtistsByIds } from '@/lib/wordpress/artists'
 import { parseFormerMembers } from '@/lib/profiles/groupProfile'
 import { getFeaturedStoreProducts } from '@/lib/wordpress/store'
@@ -111,7 +111,7 @@ export async function GroupsListagem({ searchParams, locale = DEFAULT_LOCALE }: 
         const traduzidos = await getAllGroups({ ...idioma, orderby: 'title', order: 'asc', leve: true }).catch(() => [] as WPGroup[])
         letterCounts = {}
         for (const g of traduzidos) {
-            const letra = stripHtml(g.title.rendered).trim().charAt(0).toUpperCase()
+            const letra = tituloDe(g).trim().charAt(0).toUpperCase()
             if (/[A-Z]/.test(letra)) letterCounts[letra] = (letterCounts[letra] ?? 0) + 1
         }
     }
@@ -136,7 +136,7 @@ export async function GroupsListagem({ searchParams, locale = DEFAULT_LOCALE }: 
         debutaram = todosNoIdioma.flatMap(g => {
             const d = String(g.acf?.debut_date ?? '').replace(/-/g, '')
             if (!/^\d{8}$/.test(d) || Number(d.slice(4, 6)) !== hoje.mes) return []
-            return [{ slug: g.slug, nome: stripHtml(g.title.rendered), dia: Number(d.slice(6)), ano: Number(d.slice(0, 4)) }]
+            return [{ slug: g.slug, nome: tituloDe(g), dia: Number(d.slice(6)), ano: Number(d.slice(0, 4)) }]
         }).sort((a, b) => a.dia - b.dia)
         // Com mais de cinco no mês, mostra os cinco a partir de hoje (e volta ao começo se acabar).
         const daqui = debutaram.filter(d => d.dia >= hoje.dia)
@@ -159,7 +159,7 @@ export async function GroupsListagem({ searchParams, locale = DEFAULT_LOCALE }: 
             const lista = (idsPorGrupo.get(g.id) ?? []).flatMap(id => {
                 const a = porId.get(id)
                 const foto = a ? getWPImage(a._embedded, a.featured_image_url) : null
-                return a && foto && !ex.has(a.slug) ? [{ nome: stripHtml(a.title.rendered), foto: foto.src }] : []
+                return a && foto && !ex.has(a.slug) ? [{ nome: tituloDe(a), foto: foto.src }] : []
             }).slice(0, 4)
             if (lista.length >= 2) integrantes[g.id] = lista
         }

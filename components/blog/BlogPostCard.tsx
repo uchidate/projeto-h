@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Clock, ChevronRight } from 'lucide-react'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml, formatDatePt } from '@/lib/utils'
+import { getWPImage, stripHtml, formatDatePt, tituloDe } from '@/lib/utils'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
 import { catStyleTema as catStyle, postReadingTime } from '@/lib/blog/catStyle'
@@ -13,7 +13,7 @@ import { catStyleTema as catStyle, postReadingTime } from '@/lib/blog/catStyle'
  */
 export function BlogPostCard({ post, priority, categoryMap, locale = DEFAULT_LOCALE, compactoNoCelular = false }: { post: WPPost; priority?: boolean; categoryMap?: Record<number, { name: string; slug: string }>; locale?: Locale; compactoNoCelular?: boolean }) {
     const image = getWPImage(post._embedded, post.featured_image_url)
-    const title = stripHtml(post.title.rendered)
+    const title = tituloDe(post)
     const excerpt = stripHtml(post.excerpt.rendered).slice(0, 110)
     const mins = postReadingTime(post)
     /* O fallback para `_embedded` nunca rodava: a condição olhava se existe um

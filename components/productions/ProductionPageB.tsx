@@ -7,7 +7,7 @@ import type { ArchiveHub } from '@/lib/guias/types'
 import type { ProductionProfileModel } from '@/lib/profiles/productionProfile'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import { ADSENSE } from '@/lib/config/ads'
-import { getWPImage, extractYoutubeId, stripHtml } from '@/lib/utils'
+import { getWPImage, extractYoutubeId, tituloDe } from '@/lib/utils'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 import { NumberedList } from '@/components/blocks/NumberedList'
@@ -84,8 +84,8 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
     const poster = getWPImage(production._embedded, production.featured_image_url)
     // Mapa: elenco com ficha (dentro) e produções relacionadas (fora).
     const nosMapa: NoMapa[] = [
-        ...cast.slice(0, 6).map(a => ({ href: `/artists/${a.slug}`, label: stripHtml(a.title.rendered), img: getWPImage(a._embedded, a.featured_image_url)?.src ?? null, tipo: 'artista' as const })),
-        ...related.slice(0, 3).map(r => ({ href: `/productions/${r.slug}`, label: stripHtml(r.title.rendered), img: getWPImage(r._embedded, r.featured_image_url)?.src ?? null, tipo: 'obra' as const })),
+        ...cast.slice(0, 6).map(a => ({ href: `/artists/${a.slug}`, label: tituloDe(a), img: getWPImage(a._embedded, a.featured_image_url)?.src ?? null, tipo: 'artista' as const })),
+        ...related.slice(0, 3).map(r => ({ href: `/productions/${r.slug}`, label: tituloDe(r), img: getWPImage(r._embedded, r.featured_image_url)?.src ?? null, tipo: 'obra' as const })),
     ]
     const trailerId = hasTrailer && acf.trailer_url ? extractYoutubeId(acf.trailer_url) : null
     const ficha = {
@@ -111,7 +111,7 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
             <div className="page-wrap">
                 <ProductionResumo title={title} synopsis={sinopseResumo} genres={genres} platforms={platforms}
                     rostos={cast.slice(0, 20).map(a => ({
-                        slug: a.slug, nome: stripHtml(a.title.rendered), papel: castRoles.get(a.slug),
+                        slug: a.slug, nome: tituloDe(a), papel: castRoles.get(a.slug),
                         foto: getWPImage(a._embedded, a.featured_image_url)?.src,
                     }))} />
                 {especiais}
@@ -199,7 +199,7 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                                 <BlockHeader title={`Comidas de ${title}`} eyebrow="Gastronomia" tone="muted" size="lg" />
                                 <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
                                     {foodsInProduction.map(food => {
-                                        const foodTitle = stripHtml(food.title.rendered)
+                                        const foodTitle = tituloDe(food)
                                         const foodImg = getWPImage(undefined, food.featured_image_url, foodTitle)
                                         return (
                                             <Link key={food.id} href={`/comidas/${food.slug}`}

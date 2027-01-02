@@ -5,7 +5,7 @@ import { getArtists } from '@/lib/wordpress/artists'
 import { getGroups } from '@/lib/wordpress/groups'
 import { CalendarPage } from '@/components/calendario/CalendarPage'
 import { compartilhamento } from '@/lib/constants/site'
-import { parseAcfDate, stripHtml, getWPImage, hojeEmSaoPaulo } from '@/lib/utils'
+import { parseAcfDate, getWPImage, hojeEmSaoPaulo, tituloDe } from '@/lib/utils'
 import type { CalendarEvent } from '@/lib/calendario/tipos'
 import { getVitrineGeral } from '@/lib/wordpress/vitrine'
 import { LojaEmLinha } from '@/components/loja/LojaEmLinha'
@@ -106,7 +106,7 @@ export default async function CalendarioPage({ locale = DEFAULT_LOCALE }: { loca
                 day: prox.day, month: prox.month, year: prox.year,
                 date: prox.date, daysUntil: prox.daysUntil,
                 type: 'birthday',
-                name: stripHtml(artist.title.rendered),
+                name: tituloDe(artist),
                 slug: artist.slug,
                 href: href('artist', { slug: artist.slug }, locale),
                 image: getWPImage(artist._embedded, artist.featured_image_url),
@@ -131,10 +131,10 @@ export default async function CalendarioPage({ locale = DEFAULT_LOCALE }: { loca
                 day: prox.day, month: prox.month, year: prox.year,
                 date: prox.date, daysUntil: prox.daysUntil,
                 type: 'debut',
-                name: stripHtml(group.title.rendered),
+                name: tituloDe(group),
                 slug: group.slug,
                 href: href('group', { slug: group.slug }, locale),
-                image: getWPImage(group._embedded, group.featured_image_url, stripHtml(group.title.rendered)),
+                image: getWPImage(group._embedded, group.featured_image_url, tituloDe(group)),
                 extra: years === 0 ? t('estreia') : t('anosDebut', { n: years }),
             })
         } catch { /* skip */ }

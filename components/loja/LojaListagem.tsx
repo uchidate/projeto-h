@@ -3,7 +3,7 @@ import { comPt } from '@/lib/i18n/alternates'
 import type { Metadata } from 'next'
 import { ShoppingBag } from 'lucide-react'
 import { getGroupsByIds } from '@/lib/wordpress/groups'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { getStoreProductsDaLoja, formatCategory } from '@/lib/wordpress/store'
 import { ordenarPrateleira, ordenarCategorias } from '@/lib/wordpress/store-ranking'
 import { FAIXAS_DE_PRECO, contarOfertasEQuedas, filtrarLoja, montarHref, temFreteGratis, vendidosDe, type ChaveFiltroLoja, type ParamsLoja } from '@/lib/wordpress/store-filtro'
@@ -91,7 +91,7 @@ export async function LojaListagem({ searchParams }: { searchParams: SearchParam
         return { chave: f.chave, cor: CORES_DE_PRECO[f.chave] ?? TEMAS_DA_LOJA.noite, rotulo: f.rotulo, total: naFaixa.length, href: montarHref(sp, 'preco', f.chave),
             imagens: ordenarPrateleira(naFaixa, `loja:preco:${f.chave}`).slice(0, 4).map(p => p.acf.image_url as string) }
     })
-    const gruposParaFaixa = gruposDaLoja.map(g => ({ id: g.id, slug: g.slug, nome: stripHtml(g.title.rendered), imagem: g.featured_image_url ?? null, produtos: porGrupo.get(g.id) ?? 0 }))
+    const gruposParaFaixa = gruposDaLoja.map(g => ({ id: g.id, slug: g.slug, nome: tituloDe(g), imagem: g.featured_image_url ?? null, produtos: porGrupo.get(g.id) ?? 0 }))
 
     // Agrupar por categoria para exibição — destaque e desconto primeiro dentro de cada uma
     const byCategory = filtered.reduce<Record<string, typeof filtered>>((acc, p) => {

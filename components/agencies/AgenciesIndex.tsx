@@ -9,7 +9,7 @@ import { getAgencies } from '@/lib/wordpress/agencies'
 import { getArtists } from '@/lib/wordpress/artists'
 import { getAllGroups } from '@/lib/wordpress/groups'
 import { compartilhamento } from '@/lib/constants/site'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { ResponsiveFilterBar } from '@/components/ui/ResponsiveFilterBar'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
@@ -90,7 +90,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
 
     // Sort
     const sorted = [...filtered].sort((a, b) => {
-        if (sortBy === 'name') return stripHtml(a.title.rendered).localeCompare(stripHtml(b.title.rendered))
+        if (sortBy === 'name') return tituloDe(a).localeCompare(tituloDe(b))
         if (sortBy === 'founded') {
             const ay = a.acf?.founded_year ?? 9999
             const by_ = b.acf?.founded_year ?? 9999
@@ -103,7 +103,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
         const aTotal = a.acf?.artists_count ?? 0
         const bTotal = b.acf?.artists_count ?? 0
         if (bTotal !== aTotal) return bTotal - aTotal
-        return stripHtml(a.title.rendered).localeCompare(stripHtml(b.title.rendered))
+        return tituloDe(a).localeCompare(tituloDe(b))
     })
 
     const big4 = sorted.filter(a => BIG4_SLUGS.has(a.slug))
@@ -147,7 +147,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                     itemListElement: sorted.map((agency, index) => ({
                         '@type': 'ListItem',
                         position: index + 1,
-                        name: stripHtml(agency.title.rendered),
+                        name: tituloDe(agency),
                         url: urlPublica(`/agencies/${agency.slug}`),
                     })),
                 },

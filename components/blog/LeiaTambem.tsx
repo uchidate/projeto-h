@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { BrandDot } from '@/components/ui/BrandDot'
-import { getWPImage, getWPTerms, stripHtml } from '@/lib/utils'
+import { getWPImage, getWPTerms, stripHtml, tituloDe } from '@/lib/utils'
 import type { WPPost } from '@/lib/wordpress/types'
 
 /** Fechamento clássico do artigo (metade dos posts, por id): três matérias relacionadas em grade. O outro braço do experimento é o BlogContinuar. */
@@ -18,7 +18,7 @@ export function LeiaTambem({ posts, categoriaSlug }: { posts: WPPost[]; categori
             <div className="grid grid-cols-1 border-t border-border px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
                 {posts.map((rp, index) => {
                     const rpImg = getWPImage(rp._embedded, rp.featured_image_url)
-                    const rpTitle = stripHtml(rp.title.rendered)
+                    const rpTitle = tituloDe(rp)
                     const rpExcerpt = stripHtml(rp.excerpt?.rendered ?? '').slice(0, 100)
                     const rpCats = getWPTerms(rp._embedded, 'category')
                     const rpCat = rpCats[0]

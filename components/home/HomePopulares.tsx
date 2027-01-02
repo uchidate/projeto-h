@@ -5,7 +5,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { href as rota } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { labelsFor } from '@/lib/i18n/labels'
-import { getWPImage, stripHtml, parseAcfDate } from '@/lib/utils'
+import { getWPImage, parseAcfDate, tituloDe } from '@/lib/utils'
 import { AbasCelular } from '@/components/home/AbasCelular'
 import type { WPArtist, WPGroup, WPProduction } from '@/lib/wordpress/types'
 import { formatarNota } from '@/lib/productions/nota'
@@ -74,7 +74,7 @@ export async function HomePopulares({ artistas, grupos, producoes, hoje, locale 
         const anos = idade(acf.birth_date, hoje)
         return {
             chave: `a${a.id}`, href: rota('artist', { slug: a.slug }, locale), imagem: getWPImage(a._embedded, a.featured_image_url)?.src ?? null,
-            nome: stripHtml(a.title.rendered), sub: [papel ? labels.role(papel, acf.gender) : null, anos].filter(Boolean).join(' · '),
+            nome: tituloDe(a), sub: [papel ? labels.role(papel, acf.gender) : null, anos].filter(Boolean).join(' · '),
             texto: '',
         }
     })
@@ -85,7 +85,7 @@ export async function HomePopulares({ artistas, grupos, producoes, hoje, locale 
         const ano = acf.debut_date ? (parseAcfDate(acf.debut_date)?.getUTCFullYear() ?? null) : null
         return {
             chave: `g${g.id}`, href: rota('group', { slug: g.slug }, locale), imagem: getWPImage(g._embedded, g.featured_image_url)?.src ?? null,
-            nome: stripHtml(g.title.rendered), sub: [tipo, membros, ano].filter(Boolean).join(' · '),
+            nome: tituloDe(g), sub: [tipo, membros, ano].filter(Boolean).join(' · '),
             texto: '',
         }
     })
@@ -94,7 +94,7 @@ export async function HomePopulares({ artistas, grupos, producoes, hoje, locale 
         const nota = typeof acf.rating === 'number' && acf.rating > 0 ? acf.rating : null
         return {
             chave: `p${p.id}`, href: rota('production', { slug: p.slug }, locale), imagem: getWPImage(p._embedded, p.featured_image_url)?.src ?? null,
-            nome: stripHtml(p.title.rendered), sub: [acf.network, acf.year].filter(Boolean).join(' · '),
+            nome: tituloDe(p), sub: [acf.network, acf.year].filter(Boolean).join(' · '),
             texto: nota ? `★ ${formatarNota(nota, locale)}` : '',
         }
     })

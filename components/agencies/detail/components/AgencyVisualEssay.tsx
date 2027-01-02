@@ -3,7 +3,7 @@ import { href } from '@/lib/i18n/routes'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { ExternalLink, ChevronRight } from 'lucide-react'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
 
 export function AgencyVisualEssay({ view }: { view: AgencyView }) {
@@ -45,7 +45,7 @@ export function AgencyVisualEssay({ view }: { view: AgencyView }) {
 
                 <div className="flex snap-x snap-mandatory gap-3 overflow-x-auto overscroll-x-contain p-3 scrollbar-none [&::-webkit-scrollbar]:hidden lg:block lg:divide-y lg:divide-border lg:p-0">
                     {editorialVisualStories.map((story, index) => {
-                        const groupName = story.group ? stripHtml(story.group.title.rendered) : null
+                        const groupName = story.group ? tituloDe(story.group) : null
                         return (
                             <article
                                 key={`${story.title}-${index}`}

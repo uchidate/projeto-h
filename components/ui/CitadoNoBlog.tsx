@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPPost } from '@/lib/wordpress/types'
-import { stripHtml } from '@/lib/utils'
+import { stripHtml, tituloDe } from '@/lib/utils'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 
 interface Props {
@@ -26,14 +26,14 @@ export function CitadoNoBlog({ posts, title = 'Citado no blog' }: Props) {
                         className="group flex flex-col overflow-hidden rounded-xl border border-border hover:border-accent transition-colors">
                         {p.featured_image_url && (
                             <div className="relative aspect-video overflow-hidden bg-surface">
-                                <Image src={p.featured_image_url} alt={stripHtml(p.title.rendered)} fill
+                                <Image src={p.featured_image_url} alt={tituloDe(p)} fill
                                     className="object-cover transition-transform duration-500 group-hover:scale-105"
                                     sizes="(max-width: 640px) 100vw, 33vw" />
                             </div>
                         )}
                         <div className="p-3">
                             <p className="text-[14px] font-bold leading-snug group-hover:text-accent transition-colors line-clamp-2">
-                                {stripHtml(p.title.rendered)}
+                                {tituloDe(p)}
                             </p>
                             {p.excerpt?.rendered && (
                                 <p className="mt-1 text-[12px] text-muted leading-snug line-clamp-2">

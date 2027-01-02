@@ -1,6 +1,6 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { FOOD_CATEGORY_EMOJI } from '@/lib/wordpress/foods'
 import type { WPFood } from '@/lib/wordpress/types'
 import type { T } from './comum'
@@ -13,7 +13,7 @@ interface Props {
 }
 
 export function CartaoDeComida({ food, rotuloCategoria, naLoja, t }: Props) {
-    const name = stripHtml(food.title.rendered)
+    const name = tituloDe(food)
     const acf = food.acf ?? {}
     const img = food.featured_image_url
     const catLabel = acf.category ? rotuloCategoria(acf.category) : null

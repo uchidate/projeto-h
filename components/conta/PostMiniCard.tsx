@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPPost } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
 
 /** Artigo em formato compacto (miniatura + título + nota opcional), usado nas listas da conta. */
@@ -19,7 +19,7 @@ export function PostMiniCard({ post, nota }: { post: WPPost; nota?: string }) {
             )}
             <div className="p-3">
                 <p className="line-clamp-2 text-[13px] font-black leading-tight text-foreground group-hover:text-accent transition-colors">
-                    {stripHtml(post.title.rendered)}
+                    {tituloDe(post)}
                 </p>
                 {nota && <p className="mt-1 text-[11px] font-semibold text-muted">{nota}</p>}
             </div>

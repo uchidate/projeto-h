@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Users } from 'lucide-react'
 import type { WPGroup } from '@/lib/wordpress/types'
-import { getWPImage, getYear, stripHtml } from '@/lib/utils'
+import { getWPImage, getYear, tituloDe } from '@/lib/utils'
 import { fandomValido, metaTipoAno } from '@/lib/groups/cartao'
 import { nameToGradient } from '@/lib/ui/gradienteDoNome'
 import { estaEmAlta } from '@/lib/constants/em-alta'
@@ -32,7 +32,7 @@ export interface TextosDoCartao {
 export function GroupTile({ group, priority, integrantes, tipos, textos, emAltaVisivel = false, cor, cinza = false, nota, emLinha }: { group: WPGroup; priority?: boolean; integrantes?: { nome: string; foto: string }[]; tipos: Record<string, string>; textos: TextosDoCartao; emAltaVisivel?: boolean; cor?: string | null; cinza?: boolean; nota?: ReactNode; emLinha?: TemaEmLinha }) {
     if (emLinha) return <CartaoEmLinha group={group} tema={emLinha} />
     const image = getWPImage(group._embedded, group.featured_image_url)
-    const name = stripHtml(group.title.rendered)
+    const name = tituloDe(group)
     const acf = group.acf ?? {}
     const ano = getYear(acf.debut_date)
     const meta = textos.periodo ? (ano ? textos.periodo(ano, getYear(acf.disbandment_date) || null) : '')

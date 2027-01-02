@@ -9,7 +9,7 @@
  * Só dado que a ficha já tem (nome, hangul, nascimento, posições). Sem dado,
  * o campo fica nulo e a tabela mostra um traço: nada é inferido.
  */
-import { getAge, hojeEmSaoPaulo, parseAcfDate, stripHtml } from '@/lib/utils'
+import { getAge, hojeEmSaoPaulo, parseAcfDate, tituloDe } from '@/lib/utils'
 import type { MemberSummary } from '@/lib/artists/memberSummary'
 
 export interface LinhaIntegrante {
@@ -43,7 +43,7 @@ export function linhasIntegrantes(
         const idade = m.acf?.death_date ? null : getAge(nascimento ?? undefined, hoje)
         return {
             slug: m.slug,
-            nome: stripHtml(m.title.rendered),
+            nome: tituloDe(m),
             hangul: m.acf?.name_hangul?.trim() || null,
             nascimento,
             idade,

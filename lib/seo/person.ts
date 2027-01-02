@@ -4,7 +4,7 @@
  * Extraídas do JSX de ArtistDetailPage: lá ficam fora do alcance de teste, e as
  * duas resolvem lacunas medidas no Search Console (grafias do nome e filmografia).
  */
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import type { WPProduction } from '@/lib/wordpress/types'
 import { grafiasAlternativas } from './grafias'
 
@@ -43,7 +43,7 @@ export function performerIn(
             const y = ano(p)
             return {
                 '@type': p.acf?.type === 'movie' ? 'Movie' : 'TVSeries',
-                name: stripHtml(p.title.rendered),
+                name: tituloDe(p),
                 url: urlDe(p.slug),
                 ...(y ? { datePublished: String(y) } : {}),
             }

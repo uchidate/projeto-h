@@ -1,5 +1,5 @@
 import type { WPGroup } from '@/lib/wordpress/types'
-import { getSocialUrl, getYear, stripHtml } from '@/lib/utils'
+import { getSocialUrl, getYear, tituloDe } from '@/lib/utils'
 import { splitContentForAd } from '@/lib/utils/injectAd'
 import { labelsFor } from '@/lib/i18n/labels'
 import { SOURCE_LOCALE, type Locale } from '@/lib/i18n/config'
@@ -47,7 +47,7 @@ export function countActiveMembers(memberSlugs: string[], formerSlugs: string[],
 
 export function buildGroupProfileModel(group: WPGroup, currentYear = new Date().getFullYear(), locale: Locale = SOURCE_LOCALE) {
     const labels = labelsFor(locale)
-    const name = stripHtml(group.title.rendered) || group.slug
+    const name = tituloDe(group) || group.slug
     const acf = group.acf ?? {}
     // Sem corte adaptativo: a cauda do grupo vai para o TextoRecolhivel, e recuar
     // o corte esconderia atrás de "continuar lendo" texto que hoje aparece inteiro.

@@ -3,7 +3,7 @@ import { getUserContentStates } from '@/lib/wordpress/userApi'
 import { getArtistsByIds } from '@/lib/wordpress/artists'
 import { getGroupsByIds } from '@/lib/wordpress/groups'
 import { getPosts } from '@/lib/wordpress/posts'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 
 export interface NovidadeSeguida {
     id: number
@@ -37,8 +37,8 @@ export async function carregarSeguindo(token: string, locale: Locale = SOURCE_LO
         getGroupsByIds(recentes('group')).catch(() => []),
     ])
     const seguidos = [
-        ...artistas.map(a => ({ tipo: 'artist' as const, slug: a.slug, nome: stripHtml(a.title.rendered) })),
-        ...grupos.map(g => ({ tipo: 'group' as const, slug: g.slug, nome: stripHtml(g.title.rendered) })),
+        ...artistas.map(a => ({ tipo: 'artist' as const, slug: a.slug, nome: tituloDe(a) })),
+        ...grupos.map(g => ({ tipo: 'group' as const, slug: g.slug, nome: tituloDe(g) })),
     ].slice(0, MAX_SEGUIDOS)
     const lidas = await Promise.allSettled(seguidos.map(s => getPosts({ mentionsType: s.tipo, mentionsSlug: s.slug, perPage: 2, includeContent: false, revalidate: 300, ...(locale === SOURCE_LOCALE ? {} : { lang: locale }) })))
     const vistos = new Set<number>()
@@ -49,7 +49,7 @@ export async function carregarSeguindo(token: string, locale: Locale = SOURCE_LO
             if (vistos.has(post.id)) continue
             vistos.add(post.id)
             novidades.push({
-                id: post.id, slug: post.slug, titulo: stripHtml(post.title.rendered), data: post.date, sobre: seguidos[i].nome,
+                id: post.id, slug: post.slug, titulo: tituloDe(post), data: post.date, sobre: seguidos[i].nome,
                 imagem: getWPImage(post._embedded, post.featured_image_url)?.src ?? null,
             })
         }

@@ -1,7 +1,7 @@
 import { getArtistBySlug, getArtists, getArtistsByIds } from '@/lib/wordpress/artists'
 import { getGroupBySlug, getGroupsByMemberId, getRelatedGroups } from '@/lib/wordpress/groups'
 import { getProductionBySlug, getProductionsByArtist, getSmartRelatedProductions } from '@/lib/wordpress/productions'
-import { stripHtml } from '@/lib/utils'
+import { stripHtml, tituloDe } from '@/lib/utils'
 import type { NoMapa } from '@/lib/mapa/tipos'
 
 export type TipoEntidade = 'artist' | 'group' | 'production'
@@ -34,7 +34,7 @@ export async function getConexoes(tipo: TipoEntidade, slug: string): Promise<Con
         const grupo = grupos[0]
         const colegas = grupo?.acf?.members?.length ? (await getArtistsByIds(grupo.acf.members)).filter(a => a.id !== artista.id) : []
         return {
-            centro: { label: stripHtml(artista.title.rendered), img: artista.featured_image_url ?? null, href: `/artists/${artista.slug}`, tipo },
+            centro: { label: tituloDe(artista), img: artista.featured_image_url ?? null, href: `/artists/${artista.slug}`, tipo },
             nos: [
                 ...(grupo ? [no(grupo, '/groups', 'grupo')] : []),
                 ...colegas.slice(0, 5).map(a => no(a, '/artists', 'artista')),
@@ -51,7 +51,7 @@ export async function getConexoes(tipo: TipoEntidade, slug: string): Promise<Con
             getRelatedGroups(grupo.id, grupo.acf?.agency ?? undefined),
         ])
         return {
-            centro: { label: stripHtml(grupo.title.rendered), img: grupo.featured_image_url ?? null, href: `/groups/${grupo.slug}`, tipo },
+            centro: { label: tituloDe(grupo), img: grupo.featured_image_url ?? null, href: `/groups/${grupo.slug}`, tipo },
             nos: [
                 ...membros.slice(0, 7).map(a => no(a, '/artists', 'artista')),
                 ...parentes.filter(g => g.acf?.active !== false && !g.acf?.disbandment_date).slice(0, 3).map(g => no(g, '/groups', 'grupo', 'fora')),
@@ -66,7 +66,7 @@ export async function getConexoes(tipo: TipoEntidade, slug: string): Promise<Con
         getSmartRelatedProductions({ excludeId: producao.id, genreId: (producao.production_genre ?? [])[0], type: producao.acf?.type, castSlugs: slugs, genres: [] }),
     ])
     return {
-        centro: { label: stripHtml(producao.title.rendered), img: producao.featured_image_url ?? null, href: `/productions/${producao.slug}`, tipo },
+        centro: { label: tituloDe(producao), img: producao.featured_image_url ?? null, href: `/productions/${producao.slug}`, tipo },
         nos: [
             ...elenco.map(a => no(a, '/artists', 'artista')),
             ...parecidas.slice(0, 3).map(p => no(p, '/productions', 'obra')),

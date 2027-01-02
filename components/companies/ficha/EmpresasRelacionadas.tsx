@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { href } from '@/lib/i18n/routes'
 import type { Locale } from '@/lib/i18n/config'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { emojiDoSetor } from '@/lib/wordpress/companies'
 import type { WPCompany } from '@/lib/wordpress/types'
 import type { Ui } from './comum'
@@ -21,7 +21,7 @@ export function EmpresasRelacionadas({ relatedCompanies, setoresRelacionados, na
     return (
         <SecaoRelacionadas titulo={ui('related')} grade="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" verTodosHref={href('companies', undefined, locale)} verTodosRotulo={ui('seeAll')}>
                 {relatedCompanies.map(c => {
-                    const cname = stripHtml(c.title.rendered)
+                    const cname = tituloDe(c)
                     const cImg = c.featured_image_url
                     const cEmoji = emojiDoSetor(c.acf?.industry)
                     return (

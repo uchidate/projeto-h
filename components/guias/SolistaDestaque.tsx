@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPArtist } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { labelsFor } from '@/lib/i18n/labels'
 
 const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.14em]'
@@ -19,7 +19,7 @@ const data = (d?: string) => {
 export function SolistaDestaque({ artist, grupo, resumo }: { artist: WPArtist; grupo?: string; resumo?: string }) {
     const a = artist.acf
     const imagem = getWPImage(artist._embedded, artist.featured_image_url)
-    const nome = stripHtml(artist.title.rendered)
+    const nome = tituloDe(artist)
     const labels = labelsFor()
     const funcoes = (a?.roles as string[] | undefined)?.map(r => labels.role(r, a?.gender)).filter(Boolean).slice(0, 3).join(', ')
     const ficha = [

@@ -9,7 +9,7 @@ import { getArtists } from '@/lib/wordpress/artists'
 import { getGroups } from '@/lib/wordpress/groups'
 import { getPostsCitando } from '@/lib/wordpress/posts'
 import { SITE_URL } from '@/lib/constants/site'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
 import { type FactItem } from '@/components/blocks/FactGrid'
 import { type EntityFAQItem } from '@/components/seo/EntityFAQ'
@@ -33,7 +33,7 @@ export async function carregarAgencia(slug: string, locale: Locale = DEFAULT_LOC
 
     const ui = await getTranslations({ locale, namespace: 'entity.agency.ui' })
     const country = !agency.country || agency.country === 'KR' || agency.country === 'Korea, Republic of' ? ui('countryKR') : agency.country
-    const name = stripHtml(agency.title.rendered)
+    const name = tituloDe(agency)
     const mark = agencyMark(name)
     const logo = getWPImage(agency._embedded, agency.featured_image_url)
     const acf = agency.acf ?? {}
@@ -86,7 +86,7 @@ export async function carregarAgencia(slug: string, locale: Locale = DEFAULT_LOC
     const [artistsResult, groupsResult, postsResult] = await Promise.allSettled([
         getArtists({ perPage: 100, orderby: 'date', order: 'desc', ...networkQuery }),
         getGroups({ perPage: 100, orderby: 'date', order: 'desc', ...networkQuery }),
-        getPostsCitando(stripHtml(sourceAgency.title.rendered), { perPage: 4, orderby: 'date', order: 'desc', includeContent: false }),
+        getPostsCitando(tituloDe(sourceAgency), { perPage: 4, orderby: 'date', order: 'desc', includeContent: false }),
     ])
 
     const rawArtists = artistsResult.status === 'fulfilled' ? artistsResult.value.items : []
@@ -117,7 +117,7 @@ export async function carregarAgencia(slug: string, locale: Locale = DEFAULT_LOC
         ? acf.featured_videos
         : activeGroups
             .filter(group => group.acf?.mv_url)
-            .map(group => ({ title: ui('videoTitle', { group: stripHtml(group.title.rendered) }), url: group.acf!.mv_url! })))
+            .map(group => ({ title: ui('videoTitle', { group: tituloDe(group) }), url: group.acf!.mv_url! })))
         .slice(0, 4)
 
     const groupsByGen = GENERATIONS.map(gen => ({
@@ -171,8 +171,8 @@ export async function carregarAgencia(slug: string, locale: Locale = DEFAULT_LOC
     const heroVisuals = [...groupsSorted]
         .filter(g => getWPImage(g._embedded, g.featured_image_url))
         .sort((first, second) => {
-            const firstMentioned = visualContext.includes(stripHtml(first.title.rendered).toLocaleLowerCase(intlLocale(locale)))
-            const secondMentioned = visualContext.includes(stripHtml(second.title.rendered).toLocaleLowerCase(intlLocale(locale)))
+            const firstMentioned = visualContext.includes(tituloDe(first).toLocaleLowerCase(intlLocale(locale)))
+            const secondMentioned = visualContext.includes(tituloDe(second).toLocaleLowerCase(intlLocale(locale)))
             return Number(secondMentioned) - Number(firstMentioned)
         })
         .slice(0, 3)

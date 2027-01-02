@@ -8,7 +8,7 @@ import { href as rota } from '@/lib/i18n/routes'
 import { formatNumber } from '@/lib/i18n/format'
 import { instanteDoPost } from '@/lib/blog/tempoRelativo'
 import type { CartaoExplore } from '@/lib/home/explore'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 
 const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.12em]'
 
@@ -53,7 +53,7 @@ export async function HomeExplore({ cartoes, locale = DEFAULT_LOCALE }: { cartoe
                                             {t('ultimo')} · {diaCurto(c.ultimo.date, locale)}
                                             {c.novo && <span className="bg-accent px-1 py-0.5 leading-none text-white">{t('novo')}</span>}
                                         </p>
-                                        <Link {...postLink(c.ultimo.slug, locale)} className="mt-1 text-[13px] font-semibold leading-snug text-foreground hover:text-accent line-clamp-3">{stripHtml(c.ultimo.title.rendered)}</Link>
+                                        <Link {...postLink(c.ultimo.slug, locale)} className="mt-1 text-[13px] font-semibold leading-snug text-foreground hover:text-accent line-clamp-3">{tituloDe(c.ultimo)}</Link>
                                     </>
                                 ) : (
                                     <p className="mt-2 text-[13px] font-semibold leading-snug text-foreground">{ta('agencias')}</p>

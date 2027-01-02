@@ -2,13 +2,13 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Clock } from 'lucide-react'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
 import { catStyleTema as catStyle, postReadingTime } from '@/lib/blog/catStyle'
 
 function RecentPost({ post, index }: { post: WPPost; index: number }) {
     const image = getWPImage(post._embedded, post.featured_image_url)
-    const title = stripHtml(post.title.rendered)
+    const title = tituloDe(post)
     const cats: WPTerm[] = (post._embedded?.['wp:term']?.[0] ?? []) as WPTerm[]
     const cat = cats[0]
     const cs = catStyle(cat?.slug)

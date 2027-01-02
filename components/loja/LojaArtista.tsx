@@ -10,7 +10,7 @@ import { getStoreProductsByArtistId, getStoreProductsDaLoja } from '@/lib/wordpr
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
 import { StoreCard } from '@/components/loja/StoreCard'
 import { SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
-import { stripHtml, getWPImage } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { EmptyState } from '@/components/ui/EmptyState'
 
 type Params = Promise<{ slug: string }>
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const { slug } = await params
     const artist = await getArtistBySlug(slug)
     if (!artist) return {}
-    const name = stripHtml(artist.title.rendered)
+    const name = tituloDe(artist)
     const url = urlPublica(`/loja/artista/${slug}`)
     return {
         title: `Loja ${name}`,
@@ -35,7 +35,7 @@ export default async function LojaArtistaPage({ params }: { params: Params }) {
     const artist = await getArtistBySlug(slug)
     if (!artist) notFound()
 
-    const name = stripHtml(artist.title.rendered)
+    const name = tituloDe(artist)
     const img = getWPImage(artist._embedded, artist.featured_image_url, name)
     const produtos = ordenarPrateleira(await getStoreProductsByArtistId(artist.id, getStoreProductsDaLoja), `loja_artista:${slug}`)
 

@@ -9,7 +9,7 @@ import { getCompanyBySlug } from '@/lib/wordpress/companies'
 import { getVitrineVinculada } from '@/lib/wordpress/vitrine'
 import { StoreCard } from '@/components/loja/StoreCard'
 import { SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
-import { stripHtml, getWPImage } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { EmptyState } from '@/components/ui/EmptyState'
 
 type Params = Promise<{ slug: string }>
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const { slug } = await params
     const company = await getCompanyBySlug(slug)
     if (!company) return {}
-    const name = stripHtml(company.title.rendered)
+    const name = tituloDe(company)
     const url = urlPublica(`/loja/empresa/${slug}`)
     return {
         title: `Loja ${name}`,
@@ -35,7 +35,7 @@ export default async function LojaEmpresaPage({ params }: { params: Params }) {
     if (!company) notFound()
 
     const acf = company.acf ?? {}
-    const name = stripHtml(company.title.rendered)
+    const name = tituloDe(company)
     const img = getWPImage(company._embedded, company.featured_image_url, name)
     const contexto = `loja_empresa:${slug}`
     const produtos = await getVitrineVinculada(

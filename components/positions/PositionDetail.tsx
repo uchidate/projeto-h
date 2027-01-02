@@ -13,7 +13,7 @@ import { getGroupsByPosition } from '@/lib/wordpress/groups'
 import { getArtistsByIds } from '@/lib/wordpress/artists'
 import { isValidPosition } from '@/lib/constants/positions'
 import { rotuloDaPosicao } from '@/lib/constants/rotulo-posicao'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 
 
 type Params = Promise<{ position: string }>
@@ -66,7 +66,7 @@ export default async function PositionDetailPage({ params, locale = DEFAULT_LOCA
 
             <div className="mt-6 divide-y divide-border border-t border-border">
                 {rows.map(({ group, members }, indice) => {
-                    const groupName = stripHtml(group.title.rendered)
+                    const groupName = tituloDe(group)
                     return (
                         <Fragment key={group.id}>
                         {/* A cada 20 grupos, no máximo 3. A primeira versão (a cada 8) deu
@@ -83,7 +83,7 @@ export default async function PositionDetailPage({ params, locale = DEFAULT_LOCA
                             </Link>
                             <div className="flex flex-wrap gap-2">
                                 {members.map(member => {
-                                    const name = stripHtml(member.title.rendered)
+                                    const name = tituloDe(member)
                                     const image = getWPImage(member._embedded, member.featured_image_url, name)
                                     return (
                                         <Link

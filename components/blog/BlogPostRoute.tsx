@@ -9,7 +9,7 @@ import { getStoreProducts, getStoreProductsByGroupId, getStoreProductsByArtistId
 import { escolherPorTema } from '@/lib/wordpress/store-contexto'
 import { SITE_URL, buildOgImageUrl } from '@/lib/constants/site'
 import { capaLimpaParaOg } from '@/lib/seo/capaOg'
-import { stripHtml, getWPImage, getWPTerms } from '@/lib/utils'
+import { stripHtml, getWPImage, getWPTerms, tituloDe } from '@/lib/utils'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -45,10 +45,10 @@ async function getShopProductsForPost(post: Awaited<ReturnType<typeof getPostByS
 
     // Pouco ou nenhum produto do grupo/artista citado (ou post sem entidade): completa pelo assunto
     // do texto, em vez de deixar o artigo sem vitrine. Só casamento real, sem vitrine genérica.
-    const texto = `${stripHtml(post.title.rendered)} ${stripHtml(post.excerpt.rendered)} ${categorias.join(' ')}`
+    const texto = `${tituloDe(post)} ${stripHtml(post.excerpt.rendered)} ${categorias.join(' ')}`
     const tematicos = escolherPorTema(await getStoreProducts(), {
         texto,
-        titulo: stripHtml(post.title.rendered),
+        titulo: tituloDe(post),
         excluirIds: daEntidade.map(p => p.id),
         limite: 12 - daEntidade.length,
     })
@@ -73,7 +73,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     if (!post) return {}
 
     // Use Rank Math SEO metadata if available
-    const title = (post.meta?.rank_math_title as string | undefined) || stripHtml(post.title.rendered)
+    const title = (post.meta?.rank_math_title as string | undefined) || tituloDe(post)
     const description = (post.meta?.rank_math_description as string | undefined)
         || metaDescription(post.acf?.subtitle?.trim() || stripHtml(post.excerpt.rendered))
     const image = getWPImage(post._embedded, post.featured_image_url, title)
@@ -107,7 +107,7 @@ export default async function PostPage({ params }: { params: Params }) {
     const loja = await getShopProductsForPost(post, cats.map(c => c.name))
     const shopProducts = loja.produtos.filter(p => !idsNoTexto.has(p.id))
 
-    const title = stripHtml(post.title.rendered)
+    const title = tituloDe(post)
     const url = urlPublica(`/blog/${slug}`)
 
     const breadcrumbSchema = buildBreadcrumbSchema([

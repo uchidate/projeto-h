@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Clock } from 'lucide-react'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml, formatDatePt, readingTime } from '@/lib/utils'
+import { getWPImage, formatDatePt, readingTime, tituloDe } from '@/lib/utils'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
 import { catStyleTema as catStyle } from '@/lib/blog/catStyle'
@@ -13,7 +13,7 @@ import { catStyleTema as catStyle } from '@/lib/blog/catStyle'
  */
 export function BlogHeroCompacto({ post, categoryMap, priority = false, locale = DEFAULT_LOCALE, textos = { cover: 'Capa', featured: 'Em destaque' } }: { post: WPPost; categoryMap?: Record<number, { name: string; slug: string }>; priority?: boolean; locale?: Locale; textos?: { cover: string; featured: string } }) {
     const image = getWPImage(post._embedded, post.featured_image_url)
-    const title = stripHtml(post.title.rendered)
+    const title = tituloDe(post)
     const mins = post.acf?.reading_time ?? readingTime(post.content?.rendered ?? '')
     const cat = post.categories?.[0] && categoryMap
         ? categoryMap[post.categories[0]]

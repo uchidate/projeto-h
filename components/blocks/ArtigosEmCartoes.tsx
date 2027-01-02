@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPPost } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 
 interface Props {
@@ -44,7 +44,7 @@ export function ArtigosEmCartoes({ termoDeBusca, titulo: tituloDaSecao, rotuloVe
             <div className="grid gap-x-7 gap-y-1 lg:grid-cols-3 lg:gap-y-7">
                 {cartoes.map(post => {
                     const imagem = getWPImage(post._embedded, post.featured_image_url)
-                    const titulo = stripHtml(post.title.rendered)
+                    const titulo = tituloDe(post)
                     const categoria = post.categories?.map(id => categoryMap?.[id]?.name).find(Boolean)
                     return (
                         <Link key={post.id} href={`/blog/${post.slug}`}

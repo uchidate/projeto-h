@@ -10,7 +10,7 @@ import { getStoreProductsByGroupId, getStoreProductsDaLoja } from '@/lib/wordpre
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
 import { StoreCard } from '@/components/loja/StoreCard'
 import { SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
-import { stripHtml, getWPImage } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { EmptyState } from '@/components/ui/EmptyState'
 
 type Params = Promise<{ slug: string }>
@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const { slug } = await params
     const group = await getGroupBySlug(slug)
     if (!group) return {}
-    const name = stripHtml(group.title.rendered)
+    const name = tituloDe(group)
     const url = urlPublica(`/loja/grupo/${slug}`)
     return {
         title: `Loja ${name}`,
@@ -35,7 +35,7 @@ export default async function LojaGrupoPage({ params }: { params: Params }) {
     const group = await getGroupBySlug(slug)
     if (!group) notFound()
 
-    const name = stripHtml(group.title.rendered)
+    const name = tituloDe(group)
     const img = getWPImage(group._embedded, group.featured_image_url, name)
     const produtos = ordenarPrateleira(await getStoreProductsByGroupId(group.id, getStoreProductsDaLoja), `loja_grupo:${slug}`)
 

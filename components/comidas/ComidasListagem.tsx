@@ -14,7 +14,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { getFoods, KOREA_REGIONS } from '@/lib/wordpress/foods'
 import type { FoodCategory } from '@/lib/wordpress/types'
 import { SITE_URL } from '@/lib/constants/site'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { KoreaRegionMap } from '@/components/comidas/KoreaRegionMap'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { buildVitrineMatcher } from '@/lib/wordpress/vitrine'
@@ -195,7 +195,7 @@ export async function ComidasListagem({ searchParams, locale = DEFAULT_LOCALE }:
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
                             {foods.map(food => (
                                 <CartaoDeComida key={food.id} food={food} rotuloCategoria={rotuloCategoria}
-                                    naLoja={temRecurso('loja', locale) && temVitrine([stripHtml(food.title.rendered), ...(food.acf?.main_ingredients ?? [])])} t={t} />
+                                    naLoja={temRecurso('loja', locale) && temVitrine([tituloDe(food), ...(food.acf?.main_ingredients ?? [])])} t={t} />
                             ))}
                         </div>
 

@@ -9,7 +9,7 @@ import { getFoodBySlug } from '@/lib/wordpress/foods'
 import { getVitrineVinculada } from '@/lib/wordpress/vitrine'
 import { StoreCard } from '@/components/loja/StoreCard'
 import { SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'
-import { stripHtml, getWPImage } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { EmptyState } from '@/components/ui/EmptyState'
 
 type Params = Promise<{ slug: string }>
@@ -18,7 +18,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const { slug } = await params
     const food = await getFoodBySlug(slug)
     if (!food) return {}
-    const name = stripHtml(food.title.rendered)
+    const name = tituloDe(food)
     const url = urlPublica(`/loja/comida/${slug}`)
     return {
         title: `Loja ${name}`,
@@ -35,7 +35,7 @@ export default async function LojaComidaPage({ params }: { params: Params }) {
     if (!food) notFound()
 
     const acf = food.acf ?? {}
-    const name = stripHtml(food.title.rendered)
+    const name = tituloDe(food)
     const img = getWPImage(food._embedded, food.featured_image_url, name)
     const contexto = `loja_comida:${slug}`
     const produtos = await getVitrineVinculada(

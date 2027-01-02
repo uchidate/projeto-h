@@ -9,7 +9,7 @@ import { getGroupsByIds, getGroupsByMemberId } from '@/lib/wordpress/groups'
 import { getPosts, getCategories } from '@/lib/wordpress/posts'
 import { getAgencyById } from '@/lib/wordpress/agencies'
 import { SITE_URL, buildOgImageUrl } from '@/lib/constants/site'
-import { stripHtml, getWPImage } from '@/lib/utils'
+import { stripHtml, getWPImage, tituloDe } from '@/lib/utils'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { WpEditSetter } from '@/components/ui/WpEditContext'
 import { ArtistDetailPage } from '@/components/artists/ArtistDetailPage'
@@ -68,7 +68,7 @@ export async function buildArtistMetadata(slug: string, locale: Locale): Promise
     const artist = localizeEntity(found, locale, 'artist')
     const t = await getTranslations({ locale, namespace: 'entity' })
 
-    const name = stripHtml(artist.title.rendered)
+    const name = tituloDe(artist)
     const image = getWPImage(artist._embedded, artist.featured_image_url, name)
     const url = `${SITE_URL}${href('artist', { slug }, locale)}`
 
@@ -110,7 +110,7 @@ export async function ArtistRoute({ slug, locale }: { slug: string; locale: Loca
         getTranslations({ locale, namespace: 'entity.switcher' }),
     ])
     const artist = localizeEntity(await applyArtistManifestPreview(sourceArtist), locale, 'artist')
-    const name = stripHtml(artist.title.rendered)
+    const name = tituloDe(artist)
 
     const groupIds = artist.acf?.groups ?? []
 

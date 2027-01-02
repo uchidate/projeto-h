@@ -7,7 +7,7 @@ import { proximasDatas } from '@/lib/fandoms/datas'
 import { chaveDia } from '@/lib/quiz/dia'
 import type { Fandom } from '@/lib/wordpress/fandoms'
 import type { WPArtist } from '@/lib/wordpress/types'
-import { getWPImage, getYear, stripHtml } from '@/lib/utils'
+import { getWPImage, getYear, tituloDe } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
@@ -34,8 +34,8 @@ interface Props {
 /** Próximas datas que a torcida comemora (estreia do grupo e aniversário dos membros), a partir dos dados do site. */
 function DatasDaTorcida({ groups, artists, cor, ink }: { groups: Fandom['groups']; artists: WPArtist[]; cor: string; ink: string }) {
     const datas = proximasDatas(
-        groups.map(g => ({ nome: stripHtml(g.title.rendered), data: g.acf?.debut_date, encerrado: g.acf?.active === false })),
-        artists.map(a => ({ nome: stripHtml(a.title.rendered), data: a.acf?.birth_date, encerrado: !!a.acf?.death_date })),
+        groups.map(g => ({ nome: tituloDe(g), data: g.acf?.debut_date, encerrado: g.acf?.active === false })),
+        artists.map(a => ({ nome: tituloDe(a), data: a.acf?.birth_date, encerrado: !!a.acf?.death_date })),
         chaveDia(),
     )
     if (datas.length === 0) return null
@@ -74,10 +74,10 @@ async function NovidadesDaTorcida({ grupoSlugs, nome, cor, ink }: { grupoSlugs: 
                 {items.map(p => (
                     <Link key={p.id} href={`/blog/${p.slug}`} className="group flex flex-col border-2 border-border bg-surface transition-transform hover:-translate-y-0.5">
                         <span className="relative block aspect-[16/10] overflow-hidden bg-background">
-                            {p.featured_image_url && <Image src={p.featured_image_url} alt={stripHtml(p.title.rendered)} fill sizes="(min-width: 640px) 320px, 100vw" className="object-cover object-top" />}
+                            {p.featured_image_url && <Image src={p.featured_image_url} alt={tituloDe(p)} fill sizes="(min-width: 640px) 320px, 100vw" className="object-cover object-top" />}
                             <span className="absolute left-2 top-2 px-2 py-0.5 text-[11px] font-black" style={{ background: cor, color: ink }}>{nome}</span>
                         </span>
-                        <span className="block p-3.5 text-[16px] font-bold leading-snug group-hover:underline">{stripHtml(p.title.rendered)}</span>
+                        <span className="block p-3.5 text-[16px] font-bold leading-snug group-hover:underline">{tituloDe(p)}</span>
                     </Link>
                 ))}
             </div>
@@ -91,7 +91,7 @@ export function FandomDetailPage({ fandom, artists, outras, shopProducts = [] }:
     const ink = tinta(accent)
     const fandomUrl = urlPublica(`/fandoms/${fandom.slug}`)
 
-    const nomesGrupos = groups.map(g => stripHtml(g.title.rendered))
+    const nomesGrupos = groups.map(g => tituloDe(g))
     const estreias = groups.map(g => getYear(g.acf?.debut_date)).filter((a): a is number => !!a)
     // A história do nome vem das curiosidades do grupo que citam a torcida; sem ela, a pergunta não entra.
     const historiaDoNome = groups.flatMap(g => (Array.isArray(g.acf?.curiosidades) ? g.acf.curiosidades : [])).find(c => typeof c === 'string' && c.toLowerCase().includes(name.toLowerCase()))
@@ -120,7 +120,7 @@ export function FandomDetailPage({ fandom, artists, outras, shopProducts = [] }:
 
     return (
         <>
-            <h1 className="sr-only">Fandom {name}: a torcida {groups.length > 1 ? 'dos grupos' : 'do grupo'} {groups.map(g => stripHtml(g.title.rendered)).join(', ')}</h1>
+            <h1 className="sr-only">Fandom {name}: a torcida {groups.length > 1 ? 'dos grupos' : 'do grupo'} {groups.map(g => tituloDe(g)).join(', ')}</h1>
             <JsonLd
                 data={{
                     '@context': 'https://schema.org',
@@ -132,7 +132,7 @@ export function FandomDetailPage({ fandom, artists, outras, shopProducts = [] }:
 
             <div className={`${contorno(accent)}`} style={{ background: accent, color: ink }}>
                 <div className="page-wrap py-8 sm:py-12">
-                    <p className="text-[12px] font-black uppercase tracking-[0.1em]">Torcida · {groups.map(g => stripHtml(g.title.rendered)).slice(0, 3).join(', ')}</p>
+                    <p className="text-[12px] font-black uppercase tracking-[0.1em]">Torcida · {groups.map(g => tituloDe(g)).slice(0, 3).join(', ')}</p>
                     <h2 className="mt-2 font-[family-name:var(--font-playfair)] text-[64px] font-extrabold leading-[0.95] sm:text-[112px]">{name}</h2>
                     <div className="mt-5 flex flex-wrap items-center gap-2.5">
                         <span className="bg-[#15102b] px-3 py-1.5 text-[12px] font-black text-white">{groups.length} grupo{groups.length !== 1 ? 's' : ''}</span>
@@ -172,7 +172,7 @@ export function FandomDetailPage({ fandom, artists, outras, shopProducts = [] }:
                                 <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-4">
                                     {artists.map(artist => {
                                         const img = getWPImage(artist._embedded, artist.featured_image_url)
-                                        const nome = stripHtml(artist.title.rendered)
+                                        const nome = tituloDe(artist)
                                         return (
                                             <li key={artist.id}>
                                                 <Link href={`/artists/${artist.slug}`} className="group flex w-[76px] flex-col items-center gap-1.5 text-center">
@@ -188,7 +188,7 @@ export function FandomDetailPage({ fandom, artists, outras, shopProducts = [] }:
                             </section>
                         )}
 
-                        {groups[0] && <div className="-mx-4 sm:mx-0"><QuizFacts entityId={groups[0].id} entitySlug={groups[0].slug} entityType="group" entityName={stripHtml(groups[0].title.rendered)} /></div>}
+                        {groups[0] && <div className="-mx-4 sm:mx-0"><QuizFacts entityId={groups[0].id} entitySlug={groups[0].slug} entityType="group" entityName={tituloDe(groups[0])} /></div>}
 
                         <div className="xl:hidden"><OutrasTorcidas torcidas={outras} /></div>
 

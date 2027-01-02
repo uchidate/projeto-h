@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { SecaoDoPainel, LinkDeSecao } from '@/components/conta/SecaoDoPainel'
 import type { WPArtist, WPGroup } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { FollowedMiniCard } from './comum'
 
 type T = ReturnType<typeof useTranslations<'client.conta.dashboard'>>
@@ -35,7 +35,7 @@ export function SeguidosDoPainel({ t, tc, followedArtists, followedGroups }: Pro
                             <FollowedMiniCard
                                 key={`artist-${artist.id}`}
                                 href={`/artists/${artist.slug}`}
-                                title={stripHtml(artist.title.rendered)}
+                                title={tituloDe(artist)}
                                 subtitle={roles || artist.acf?.name_hangul || t('artist')}
                                 imageUrl={image?.src}
                             />
@@ -47,7 +47,7 @@ export function SeguidosDoPainel({ t, tc, followedArtists, followedGroups }: Pro
                             <FollowedMiniCard
                                 key={`group-${group.id}`}
                                 href={`/groups/${group.slug}`}
-                                title={stripHtml(group.title.rendered)}
+                                title={tituloDe(group)}
                                 subtitle={group.acf?.fandom_name ? t('fandom', { name: group.acf.fandom_name }) : t('group')}
                                 imageUrl={image?.src}
                             />

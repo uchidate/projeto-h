@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import Link from '@/components/i18n/LocalizedLink'
 import { buscarPagina } from '@/lib/movimento/receitas'
 import { firstSentence } from '@/lib/seo/firstSentence'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
 import { getArtistsByIds } from '@/lib/wordpress/artists'
 import { getMusicReleases } from '@/lib/wordpress/music'
 import { getPosts } from '@/lib/wordpress/posts'
@@ -139,7 +139,7 @@ export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
                     <ul className="mt-8 grid grid-cols-2 gap-3 pb-8 md:grid-cols-4">
                         {integrantes.map((a, i) => {
                             const foto = getWPImage(undefined, a.featured_image_url)
-                            const nome = stripHtml(a.title.rendered)
+                            const nome = tituloDe(a)
                             return (
                                 <li key={a.id} className={i % 2 ? 'translate-y-8' : ''}>
                                   <Revelar atraso={i * 130}>
@@ -224,7 +224,7 @@ export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
                                             <span className="relative block aspect-video overflow-hidden rounded-xl bg-surface">
                                                 {capa && <Image src={capa.src} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105" />}
                                             </span>
-                                            <span className="mt-3 block text-[17px] font-extrabold leading-snug group-hover:text-accent">{stripHtml(p.title.rendered)}</span>
+                                            <span className="mt-3 block text-[17px] font-extrabold leading-snug group-hover:text-accent">{tituloDe(p)}</span>
                                         </Link>
                                     </Revelar>
                                 </li>

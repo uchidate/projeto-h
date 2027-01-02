@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { ExternalLink, X } from 'lucide-react'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { calcularDesconto } from '@/lib/wordpress/store'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { trackLojaDeslizanteFechada, trackProductClick } from '@/lib/analytics'
 import { chamadaDaLoja } from '@/lib/wordpress/chamada-da-loja'
 import { Preco } from '@/components/ui/Preco'
@@ -70,7 +70,7 @@ export function LojaDeslizante({ product, bloco, contexto }: { product?: StorePr
     const url = product?.acf.affiliate_url
     if (!visivel || !product || !url) return null
     const { acf } = product
-    const nome = stripHtml(product.title.rendered)
+    const nome = tituloDe(product)
     const fechar = () => { try { sessionStorage.setItem(CHAVE, '1') } catch { /* sem storage */ } trackLojaDeslizanteFechada(bloco); setVisivel(false) }
     const desconto = calcularDesconto(acf.price, acf.original_price)
     const loja = LOJAS[acf.store ?? ''] ?? 'Loja parceira'
