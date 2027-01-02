@@ -35,6 +35,22 @@ A dependência só desce. **(lint)** O `npm run quality:boundaries` confere de n
 Regra de decisão: comece pela pasta da rota. Só suba para `components/<entidade>/`
 ou `lib/<dominio>/` quando uma segunda rota precisar.
 
+## Camadas de `components/`
+
+1. **Peças básicas (`components/ui/`)**: não conhecem artista, grupo, produção nem loja. Recebem tudo por props.
+   Só podem depender de `providers`, `navegacao`, `i18n`, `seo` e `blocks`; o `depcruise` falha o CI se
+   alguém quebrar isso (regra `ui-nao-importa-dominio`).
+2. **Cartões por entidade**: uma família por endereço (tabela abaixo).
+3. **Blocos de conteúdo**: recebem dado pronto e servem a mais de um tipo de página. Se duas ou mais entidades
+   mostram o mesmo tipo de bloco (discografia, métricas, capítulos, prêmios, relacionados), ele é compartilhado,
+   com um adaptador pequeno por entidade; o que é só de uma página fica na pasta dela.
+4. **Páginas** (`app/` e `<Entidade>Detail`): só compõem blocos, sem lógica de dados.
+
+Medição de 02/01/2027 (60 páginas, 527 componentes alcançados): 84 componentes aparecem em 3 ou mais tipos de
+página. Em `ui/` o que mais se repete é anúncio, loja e quiz, que ainda moram ali por acidente. Fora dela, a ficha
+de artista e a de grupo dividem cerca de 17 blocos `Group*` (discografia, métricas, capítulos, troféus, Spotify…)
+que vivem na pasta de grupos; são os primeiros candidatos a bloco compartilhado.
+
 ## Uma família, um endereço
 
 Componente parecido não se copia: vira **uma família** com um só endereço, onde ficam o componente, as
