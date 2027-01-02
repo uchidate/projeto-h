@@ -123,6 +123,19 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 Antes de criar um componente novo, procure a família aqui. Ao unificar, liste o que o antigo mostra e confira
 no novo (`node scripts/olhar.mjs --comparar` ajuda), e inclua a família nesta tabela.
 
+### Parecem iguais, mas não são (não unificar)
+
+Conferido em 02/01/2027, com o código lado a lado. Cada par abaixo compartilha no máximo o aspecto geral, não o dado nem o desenho.
+
+| Par | Por que ficam separados |
+|---|---|
+| `AgencyHistory` e `CapitulosDaHistoria` | Só o cabeçalho (rótulo, título, introdução, contador de anos) se repete. Os capítulos da agência têm imagem, link da fonte, link do perfil do grupo e âncoras `capitulo-N`; os do artista e do grupo têm citação sobre a foto e fundo desfocado. |
+| `AgencyAchievements` e `MuralDeTrofeus` | O da agência recebe frases de conquista; o mural recebe curiosidades classificadas por categoria com ícone. |
+| `AgencyMilestones` | Linha do tempo vertical de ano e descrição, sem equivalente em `blocks/`. |
+| `LojaArtista` e `LojaGrupo` | São idênticos, mas a loja é área de receita: só unificar com aval do dono (agora há testes). |
+
+Antes de propor unificar um par novo: ler os dois lado a lado, listar o que cada um mostra e só seguir se o dado for o mesmo.
+
 ## Padrão de página de detalhe
 
 Modelo: `app/(site)/agencies/[slug]/`.
