@@ -1,5 +1,5 @@
 /** Ruído sutil sobre blocos escuros — tira o efeito "flat" e aproxima do papel de revista. */
-export function GroupGrainOverlay({ opacity = 0.05 }: { opacity?: number }) {
+export function SobreposicaoDeGrao({ opacity = 0.05 }: { opacity?: number }) {
     return (
         <div
             aria-hidden="true"

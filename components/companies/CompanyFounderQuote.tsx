@@ -5,7 +5,7 @@ interface Props {
     accent: string
 }
 
-/** Citação de capa — mesma linguagem visual do GroupPullQuote, sem next-intl (ficha de empresa é só PT). */
+/** Citação de capa — mesma linguagem visual do CitacaoDestacada, sem next-intl (ficha de empresa é só PT). */
 export function CompanyFounderQuote({ quote, author, context, accent }: Props) {
     return (
         <section aria-label={`Citação de ${author}`} className="relative overflow-hidden border border-border bg-featured px-6 py-7 text-featured-fg sm:px-10 sm:py-9">

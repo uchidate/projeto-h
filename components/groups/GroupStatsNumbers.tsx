@@ -1,4 +1,4 @@
-import { GroupKeyMetrics } from '@/components/groups/GroupKeyMetrics'
+import { MetricasChave } from '@/components/blocks/MetricasChave'
 
 interface Stat {
     label: string
@@ -14,7 +14,7 @@ interface Props {
 }
 
 /** Números do grupo vindos do campo `stats` do WordPress.
- *  Usa o mesmo desenho dos números-chave (`GroupKeyMetrics`): valor estático, com fonte
+ *  Usa o mesmo desenho dos números-chave (`MetricasChave`): valor estático, com fonte
  *  e data de referência visíveis quando existirem. A contagem animada saiu de propósito:
  *  mostrava valores falsos durante a animação. */
 export function GroupStatsNumbers({ stats, accent }: Props) {
@@ -26,5 +26,5 @@ export function GroupStatsNumbers({ stats, accent }: Props) {
         as_of: s.as_of || undefined,
         source_url: s.source_url || undefined,
     }))
-    return <GroupKeyMetrics metrics={metrics} accent={accent} />
+    return <MetricasChave metrics={metrics} accent={accent} />
 }

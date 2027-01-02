@@ -1,13 +1,13 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { GroupHeadlineStat } from './GroupHeadlineStat'
+import { NumeroEmDestaque } from './NumeroEmDestaque'
 
 function renderStat(value: string) {
-    render(<GroupHeadlineStat value={value} label="rótulo" sourceUrl="https://example.com" accent="#fff" />)
+    render(<NumeroEmDestaque value={value} label="rótulo" sourceUrl="https://example.com" accent="#fff" />)
 }
 
-describe('GroupHeadlineStat — formatação do valor', () => {
+describe('NumeroEmDestaque — formatação do valor', () => {
     // Regressão: "2007" saía como "2.007" no card-manchete. Ano é rótulo, não
     // quantidade — separador de milhar aqui vira erro factual na tela.
     it('não aplica separador de milhar a um ano', () => {
@@ -35,7 +35,7 @@ describe('GroupHeadlineStat — formatação do valor', () => {
         // O valor é montado em prefixo/número/sufixo, então a busca precisa
         // olhar o texto acumulado do elemento, não um nó isolado.
         const { container } = render(
-            <GroupHeadlineStat value="Daesang" label="rótulo" sourceUrl="https://example.com" accent="#fff" />,
+            <NumeroEmDestaque value="Daesang" label="rótulo" sourceUrl="https://example.com" accent="#fff" />,
         )
         expect(container.textContent).toContain('Daesang')
     })

@@ -29,10 +29,10 @@ import { GroupRelatedGroups } from '@/components/groups/GroupRelatedGroups'
 import { PresencaNasRedes } from '@/components/blocks/PresencaNasRedes'
 import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
 import { GroupStatsNumbers } from '@/components/groups/GroupStatsNumbers'
-import { GroupStoryChapters } from '@/components/groups/GroupStoryChapters'
-import { GroupKeyMetrics } from '@/components/groups/GroupKeyMetrics'
+import { CapitulosDaHistoria } from '@/components/blocks/CapitulosDaHistoria'
+import { MetricasChave } from '@/components/blocks/MetricasChave'
 import { LinhaDeEras } from '@/components/blocks/LinhaDeEras'
-import { GroupPullQuote } from '@/components/groups/GroupPullQuote'
+import { CitacaoDestacada } from '@/components/blocks/CitacaoDestacada'
 import { TituloDeSecao } from '@/components/blocks/TituloDeSecao'
 import { FactGrid, type FactItem } from '@/components/blocks/FactGrid'
 import { EntityOrganizationTrail } from '@/components/agency/EntityOrganizationTrail'
@@ -95,7 +95,7 @@ export function buildGroupProfileEntries({
 
     return adensarAnuncios([
         ...(spotlightChapter ? [{
-            key: 'pull-quote', interstitial: <GroupPullQuote
+            key: 'pull-quote', interstitial: <CitacaoDestacada
                 quote={spotlightChapter.quote_text!}
                 author={spotlightChapter.quote_author!}
                 context={spotlightChapter.quote_context}
@@ -132,7 +132,7 @@ export function buildGroupProfileEntries({
             render: () => <section id="trajetoria" className={`${anchorClass} space-y-4`} aria-labelledby="trajetoria-titulo">
                 <TituloDeSecao id="trajetoria-titulo" eyebrow={t('blocks.dossier')} title={t('blocks.groupStoryTitle')} accent={accent} />
                 <LinhaDeEras chapters={storyChapters} accent={accent} groupName={name} />
-                <GroupStoryChapters chapters={storyChapters} accent={accent} groupName={name} portrait={groupPortrait ? { src: groupPortrait.src, alt: groupPortrait.alt || name } : null} debutYear={debutYear} />
+                <CapitulosDaHistoria chapters={storyChapters} accent={accent} groupName={name} portrait={groupPortrait ? { src: groupPortrait.src, alt: groupPortrait.alt || name } : null} debutYear={debutYear} />
             </section>,
         },
         // O dossiê de capítulos é o trecho mais longo do início do perfil — em
@@ -146,7 +146,7 @@ export function buildGroupProfileEntries({
             id: 'recordes', nav: t('blocks.nav.records'), present: keyMetrics.length >= 3, layout: 'self', weight: 'reference', numbered: false,
             render: () => <section id="recordes" className={anchorClass} aria-labelledby="recordes-titulo">
                 <TituloDeSecao id="recordes-titulo" eyebrow={t('blocks.verified')} title={t('blocks.groupRecordsTitle')} accent={accent} />
-                <GroupKeyMetrics metrics={keyMetrics} accent={accent} />
+                <MetricasChave metrics={keyMetrics} accent={accent} />
             </section>,
         },
         { id: 'ficha', nav: t('blocks.nav.facts'), present: factItems.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="ficha" className={anchorClass}><TituloDeSecao id="ficha-titulo" eyebrow={t('blocks.verified')} title={t('blocks.groupFactsTitle')} accent={accent} /><FactGrid items={factItems} columns={3} /></section> },
