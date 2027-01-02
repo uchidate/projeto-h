@@ -49,24 +49,24 @@ export function CabecalhoEmpresa({ name, img, indEmoji, indLabel, acf, excerpt, 
                         {/* Stats rápidos */}
                         <div className="flex flex-wrap gap-3 mt-5">
                             {acf.headquarters && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11">
+                                <span className="pilula">
                                     <span className="text-muted">📍 {acf.headquarters}</span>
                                 </span>
                             )}
                             {acf.stock_ticker && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-muted">
+                                <span className="pilula text-muted">
                                     {acf.stock_ticker}
                                 </span>
                             )}
                             {acf.website && (
                                 <LinkExterno href={acf.website}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-accent hover:border-accent transition-colors">
+                                    className="pilula text-accent hover:border-accent transition-colors">
                                     <Globe size={12} /> {ui('officialSite')}
                                 </LinkExterno>
                             )}
                             {acf.instagram && (
                                 <LinkExterno href={acf.instagram}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-accent hover:border-accent transition-colors">
+                                    className="pilula text-accent hover:border-accent transition-colors">
                                     <AtSign size={12} /> Instagram
                                 </LinkExterno>
                             )}

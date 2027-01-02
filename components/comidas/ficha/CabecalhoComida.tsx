@@ -65,23 +65,23 @@ export function CabecalhoComida({ name, img, imageCredit, catEmoji, catLabel, sp
                         {/* Badges rápidos */}
                         <div className="flex flex-wrap gap-2 mt-5">
                             {spicy >= 0 && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11">
+                                <span className="pilula">
                                     {spicy === 0 ? '✅' : '🌶️'.repeat(Math.min(spicy, 3))}
                                     <span className="text-muted">{ui(`spicy${Math.min(spicy, 5)}` as 'spicy2')}</span>
                                 </span>
                             )}
                             {acf.is_vegan && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-green-600/40 bg-green-600/10 font-mono text-sz-11 text-green-600">
+                                <span className="pilula-positiva">
                                     🌱 {ui('vegan')}
                                 </span>
                             )}
                             {!acf.is_vegan && acf.is_vegetarian && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-green-600/40 bg-green-600/10 font-mono text-sz-11 text-green-600">
+                                <span className="pilula-positiva">
                                     🥦 {ui('vegetarian')}
                                 </span>
                             )}
                             {acf.price_range && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-muted">
+                                <span className="pilula text-muted">
                                     {acf.price_range}
                                 </span>
                             )}
@@ -89,12 +89,12 @@ export function CabecalhoComida({ name, img, imageCredit, catEmoji, catLabel, sp
                                 (KOREA_REGIONS as readonly string[]).includes(acf.region) ? (
                                     <Link
                                         href={`${href('foods', undefined, locale)}?region=${acf.region}`}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-muted hover:text-foreground hover:border-border-strong transition-colors"
+                                        className="pilula text-muted hover:text-foreground hover:border-border-strong transition-colors"
                                     >
                                         📍 {acf.region}
                                     </Link>
                                 ) : (
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-muted">
+                                    <span className="pilula text-muted">
                                         📍 {acf.region}
                                     </span>
                                 )
