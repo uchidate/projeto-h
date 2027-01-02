@@ -42,7 +42,7 @@ vi.mock('@/components/blog/BlogEmAlta', () => ({
 vi.mock('@/components/blog/BlogGuiaCard', () => ({ BlogGuiaCard: (p: { post: { id: number } }) => <div data-guia-card data-id={p.post.id} /> }))
 vi.mock('@/components/blog/BlogListaSidebarAd', () => ({ BlogListaSidebarAd: () => <div data-sidebar-ad /> }))
 vi.mock('@/components/analytics/RastreioDeFiltros', () => ({ RastreioDeFiltros: () => null }))
-vi.mock('@/components/ui/ShopRelatedSection', () => ({
+vi.mock('@/components/loja/ShopRelatedSection', () => ({
     ShopRelatedSection: (p: { title: string; bloco?: string }) => <div data-loja={p.bloco ?? 'geral'} data-titulo={p.title} />,
 }))
 vi.mock('@/components/blog/BlogMarcasFaixa', () => ({ BlogMarcasFaixa: () => <div data-marcas /> }))

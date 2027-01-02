@@ -21,7 +21,7 @@ import { ProductionsFilterSelects } from '@/components/productions/ProductionsFi
 import { ProductionCard } from '@/components/productions/ProductionCard'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { RastreioDeFiltros } from '@/components/analytics/RastreioDeFiltros'
-import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
+import { ShopRelatedSection } from '@/components/loja/ShopRelatedSection'
 import { QuizWidget } from '@/components/quiz/QuizWidget'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { formatarNota } from '@/lib/productions/nota'

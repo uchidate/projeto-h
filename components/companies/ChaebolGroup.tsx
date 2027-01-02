@@ -11,7 +11,7 @@ import { stripHtml, slugify } from '@/lib/utils'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
+import { LojaEmLinha } from '@/components/loja/LojaEmLinha'
 
 type Params = Promise<{ slug: string }>
 

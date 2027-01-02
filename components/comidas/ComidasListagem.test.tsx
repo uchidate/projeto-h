@@ -66,7 +66,7 @@ vi.mock('@/components/blog/BlogGuiaCard', () => ({
         <div data-guia={p.post.id} data-categorias={Object.values(p.categoryMap).map(c => c.name).join(',')} />
     ),
 }))
-vi.mock('@/components/ui/ShopRelatedSection', () => ({
+vi.mock('@/components/loja/ShopRelatedSection', () => ({
     ShopRelatedSection: (p: { bloco: string; products: unknown[]; href: string }) => (
         <div data-loja={p.bloco} data-n={p.products.length} data-href={p.href} />
     ),

@@ -4,9 +4,9 @@ import { ExternalLink } from 'lucide-react'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { calcularDesconto } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
-import { LojaClique } from '@/components/ui/LojaClique'
+import { LojaClique } from '@/components/loja/LojaClique'
 import { Preco } from '@/components/ui/Preco'
-import { SeloDesconto } from '@/components/ui/store-card/SeloDesconto'
+import { SeloDesconto } from '@/components/loja/store-card/SeloDesconto'
 
 const LOJAS: Record<string, string> = { shopee: 'Shopee', amazon: 'Amazon', mercadolivre: 'Mercado Livre', magalu: 'Magalu', shein: 'Shein' }
 

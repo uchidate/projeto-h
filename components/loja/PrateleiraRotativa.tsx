@@ -6,7 +6,7 @@ import { ChevronLeft, ChevronRight } from 'lucide-react'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { sortearComDescoberta } from '@/lib/wordpress/store-rotacao'
 import { garantirLoja } from '@/lib/wordpress/garantir-loja'
-import { StoreCard } from '@/components/ui/StoreCard'
+import { StoreCard } from '@/components/loja/StoreCard'
 import { useVitrineVista } from '@/components/ui/VitrineVista'
 
 interface Props {

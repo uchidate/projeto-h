@@ -1,4 +1,4 @@
-import { StoreCard } from '@/components/ui/StoreCard'
+import { StoreCard } from '@/components/loja/StoreCard'
 import { VitrineVista } from '@/components/ui/VitrineVista'
 import type { getStoreProductsDaLoja } from '@/lib/wordpress/store'
 import type { getProductLinksMap } from '@/lib/wordpress/productLinks'

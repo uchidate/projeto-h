@@ -7,7 +7,7 @@ import { getStoreProducts } from '@/lib/wordpress/store'
 import { foldAccents, fuzzyThreshold, levenshtein, scoreTitle, stripSeparators } from '@/lib/search/scoring'
 
 /** Rótulo curto do marketplace, só para o subtítulo do resultado — duplicado de STORE_CONFIG
- * (components/ui/StoreCard.tsx) porque aquele arquivo é 'use client' e este índice é código de servidor. */
+ * (components/loja/StoreCard.tsx) porque aquele arquivo é 'use client' e este índice é código de servidor. */
 const STORE_LABELS: Record<string, string> = {
     shopee: 'Shopee', amazon: 'Amazon', mercadolivre: 'Mercado Livre', magalu: 'Magalu', shein: 'Shein',
 }

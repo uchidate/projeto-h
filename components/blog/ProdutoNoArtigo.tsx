@@ -1,5 +1,5 @@
 import { ShoppingBag } from 'lucide-react'
-import { StoreCard } from '@/components/ui/StoreCard'
+import { StoreCard } from '@/components/loja/StoreCard'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
 

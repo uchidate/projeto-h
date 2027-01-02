@@ -40,8 +40,8 @@ ou `lib/<dominio>/` quando uma segunda rota precisar.
 1. **Peças básicas (`components/ui/`)**: não conhecem artista, grupo, produção nem loja. Recebem tudo por props.
    Só podem depender de `providers`, `navegacao`, `i18n`, `seo` e `blocks`; o `depcruise` falha o CI se
    alguém quebrar isso (regra `ui-nao-importa-dominio`).
-   Anúncios moram em `components/anuncios/` e o quiz em `components/quiz/`; a loja (`Loja*`, `StoreCard`) ainda
-   está em `ui/` e só muda de lugar com o aval do dono.
+   Anúncios moram em `components/anuncios/`, o quiz em `components/quiz/` e a loja (`Loja*`, `StoreCard`,
+   `store-card/`) em `components/loja/`.
 2. **Cartões por entidade**: uma família por endereço (tabela abaixo).
 3. **Blocos de conteúdo (`components/blocks/`, endereço próprio e separado das entidades)**: recebem dado pronto e servem a mais de um tipo de página. Se duas ou mais entidades
    mostram o mesmo tipo de bloco (discografia, métricas, capítulos, prêmios, relacionados), ele é compartilhado,
@@ -53,7 +53,7 @@ ou `lib/<dominio>/` quando uma segunda rota precisar.
 4. **Páginas** (`app/` e `<Entidade>Detail`): só compõem blocos, sem lógica de dados.
 
 Medição de 02/01/2027 (60 páginas, 527 componentes alcançados): 84 componentes aparecem em 3 ou mais tipos de
-página. Em `ui/` o que mais se repete é anúncio, loja e quiz, que ainda moram ali por acidente. Fora dela, a ficha
+página. Anúncio, loja e quiz saíram de `ui/` (eram o que mais se repetia ali). Fora dela, a ficha
 de artista e a de grupo dividem cerca de 17 blocos `Group*` (discografia, métricas, capítulos, troféus, Spotify…)
 que vivem na pasta de grupos; são os primeiros candidatos a bloco compartilhado.
 
@@ -94,7 +94,7 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 | Selo "em alta" | `components/ui/SeloEmAlta.tsx` | `lib/constants/em-alta` |
 | Estado vazio | `components/ui/EmptyState.tsx` | — |
 | Player do Spotify | `components/blocks/PlayerSpotify.tsx` | `toSpotifyEmbedUrl` |
-| Cartão da loja | `components/ui/StoreCard.tsx` + `ui/store-card/` | preço e queda |
+| Cartão da loja | `components/loja/StoreCard.tsx` + `ui/store-card/` | preço e queda |
 | Cabeçalho de seção | `components/ui/BlockHeader.tsx` | — |
 | Divisor numerado | `components/ui/DivisorNumerado.tsx` | — |
 | Paginação | `components/ui/Pagination.tsx` | `janelaDePaginas` |

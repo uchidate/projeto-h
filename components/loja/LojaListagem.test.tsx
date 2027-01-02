@@ -24,7 +24,7 @@ vi.mock('@/lib/wordpress/productLinks', () => ({ getProductLinksMap }))
 vi.mock('@/components/i18n/LocalizedLink', () => ({
     default: ({ href, children, className }: { href: string; children: React.ReactNode; className?: string }) => <a href={href} className={className}>{children}</a>,
 }))
-vi.mock('@/components/ui/StoreCard', () => ({
+vi.mock('@/components/loja/StoreCard', () => ({
     StoreCard: ({ product, contexto }: { product: StoreProduct; contexto: string }) => <div data-testid="card" data-id={product.id} data-contexto={contexto} />,
 }))
 vi.mock('@/components/ui/VitrineVista', () => ({

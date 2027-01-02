@@ -27,7 +27,7 @@ vi.mock('@/lib/wordpress/vitrine', () => ({ getVitrineGeral: m.vitrine }))
 vi.mock('@/components/seo/JsonLd', () => ({ JsonLd: (p: { data: unknown }) => <script data-jsonld>{JSON.stringify(p.data)}</script> }))
 vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => <nav data-crumb /> }))
 vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: (p: { analyticsPlacement: string }) => <div data-anuncio={p.analyticsPlacement} /> }))
-vi.mock('@/components/ui/LojaEmLinha', () => ({ LojaEmLinha: (p: { products: unknown[] }) => <div data-loja data-n={p.products.length} /> }))
+vi.mock('@/components/loja/LojaEmLinha', () => ({ LojaEmLinha: (p: { products: unknown[] }) => <div data-loja data-n={p.products.length} /> }))
 vi.mock('@/components/quiz/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
 
 import BirthdaysPage, { metadataDaPagina } from './BirthdaysIndex'
