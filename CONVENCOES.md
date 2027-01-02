@@ -154,7 +154,7 @@ extrair uma pasta, acrescente-a lá no mesmo PR, e rode
 
 ## Nomes
 
-- Componentes: `PascalCase.tsx`, um por arquivo, nome igual ao export.
+- Componentes: `PascalCase.tsx`, um por arquivo, nome igual ao export. O nome do arquivo é único em `components/` (um teste barra repetição); exceções: `Secao*` das fichas e `comum.tsx` de cada pasta.
 - Módulos de `lib/`: arquivo novo em `camelCase.ts` ou, melhor, dentro de uma
   pasta de domínio; não crie arquivo solto na raiz de `lib/`.
 - Testes ao lado do arquivo: `X.test.ts(x)`.

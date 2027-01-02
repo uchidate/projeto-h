@@ -16,7 +16,7 @@ interface Props {
 }
 
 /** Os números do topo: favoritos, lista, seguindo, leituras, conquistas e dias. */
-export function GradeDeNumeros({ t, favoritesCount, watchlistCount, watchingCount, seguidos, leituras, unlockedAchievements, daysSinceJoin }: Props) {
+export function NumerosDoPainel({ t, favoritesCount, watchlistCount, watchingCount, seguidos, leituras, unlockedAchievements, daysSinceJoin }: Props) {
     return (
         <div className="mb-10 grid grid-cols-2 gap-3 sm:grid-cols-4">
             <StatCard icon={Heart} label={t('stat.favorites')} value={favoritesCount} href="/minhas-listas?tab=favoritos" />

@@ -10,7 +10,7 @@ import { buildUserAchievements } from '@/lib/userJourney'
 import type { Locale } from '@/lib/i18n/config'
 import { CabecalhoDoPainel } from './painel/CabecalhoDoPainel'
 import type { DashboardAction } from './painel/comum'
-import { GradeDeNumeros } from './painel/GradeDeNumeros'
+import { NumerosDoPainel } from './painel/NumerosDoPainel'
 import { PainelVazio } from './painel/PainelVazio'
 import { ProximosPassos } from './painel/ProximosPassos'
 import { ResumoDoMomento } from './painel/ResumoDoMomento'
@@ -118,7 +118,7 @@ export function DashboardClient({ user, stats, favProductions, watchProductions,
             </div>
 
             {/* Stats */}
-            <GradeDeNumeros t={t} favoritesCount={stats.favoritesCount} watchlistCount={stats.watchlistCount} watchingCount={watchingCount}
+            <NumerosDoPainel t={t} favoritesCount={stats.favoritesCount} watchlistCount={stats.watchlistCount} watchingCount={watchingCount}
                 seguidos={followedArtistCount + followedGroupCount} leituras={savedReadings + readArticles} unlockedAchievements={unlockedAchievements} daysSinceJoin={stats.daysSinceJoin} />
 
             {isEmpty ? (
