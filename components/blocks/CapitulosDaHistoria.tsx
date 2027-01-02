@@ -4,6 +4,7 @@ import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
 import type { WPGroup } from '@/lib/wordpress/types'
 import { SobreposicaoDeGrao } from '@/components/blocks/SobreposicaoDeGrao'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 type Chapter = NonNullable<NonNullable<WPGroup['acf']>['story_chapters']>[number]
 
@@ -22,12 +23,12 @@ export function CapitulosDaHistoria({ chapters, accent, groupName, portrait, deb
     const t = useTranslations('profile.ui')
     const yearsDocumented = debutYear ? (endYear ?? new Date().getFullYear()) - debutYear : null
     return (
-        <div className="relative overflow-hidden border border-border bg-featured text-featured-fg">
+        <div className="relative overflow-hidden border border-border bg-featured text-featured-fg" style={comDestaque(accent)}>
             <SobreposicaoDeGrao opacity={0.045} />
             <header className="relative grid gap-0 border-b border-featured-border lg:grid-cols-[minmax(0,1.35fr)_minmax(200px,0.65fr)]">
                 <div className="flex flex-col justify-between p-6 sm:p-8">
                     <div>
-                        <p className="font-mono text-sz-10 font-black uppercase tracking-[0.17em]" style={{ color: accent }}>{t('storyEyebrow')}</p>
+                        <p className="font-mono text-sz-10 font-black uppercase tracking-[0.17em] text-(--ac)">{t('storyEyebrow')}</p>
                         <h3 className="mt-4 max-w-md font-serif text-3xl font-medium leading-[1.04] tracking-[-0.02em] sm:text-4xl">
                             {t('storyHeading', { name: groupName })}
                         </h3>
@@ -118,11 +119,11 @@ export function CapitulosDaHistoria({ chapters, accent, groupName, portrait, deb
                         )}
                         <div className={`relative p-6 sm:p-8 ${quoteOnPhoto || !chapter.visual_url ? '' : 'lg:min-w-0 lg:flex-1'}`}>
                             <span aria-hidden="true" className="absolute right-5 top-4 font-mono text-6xl font-black leading-none text-featured-fg/5.5">0{index + 1}</span>
-                            <p className="font-mono text-sz-11 font-black tracking-[0.08em]" style={{ color: accent }}>{chapter.period}</p>
+                            <p className="font-mono text-sz-11 font-black tracking-[0.08em] text-(--ac)">{chapter.period}</p>
                             <h4 className="mt-3 max-w-2xl font-serif text-xl font-medium leading-[1.14] tracking-[-0.02em] sm:text-2xl">{chapter.title}</h4>
                             <p className="mt-3 max-w-2xl text-sz-14 leading-7 text-featured-fg/70">{chapter.description}</p>
                             {hasQuote && !quoteOnPhoto && (
-                                <blockquote className="mt-5 max-w-xl border-l-2 pl-4" style={{ borderColor: accent }}>
+                                <blockquote className="mt-5 max-w-xl border-l-2 border-(--ac) pl-4">
                                     <p className="font-serif text-lg font-bold leading-snug tracking-[-0.02em] text-featured-fg/90">
                                         “{chapter.quote_text}”
                                     </p>

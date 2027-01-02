@@ -4,6 +4,7 @@ import { useTranslations } from 'next-intl'
 
 import { Trophy, Music2, Star, Globe, Crown, Zap, Play } from 'lucide-react'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface Props {
     curiosidades: string[]
@@ -64,9 +65,9 @@ export function MuralDeTrofeus({ curiosidades, accent, groupName, shownMetricVal
     return (
         // Medida no <section>: cabeçalho, grade e rodapé partilham a mesma borda
         // direita. Aplicá-la só na grade deixa o rodapé pendurado 240px além.
-        <section id="conquistas" className="profile-measure">
+        <section id="conquistas" className="profile-measure" style={comDestaque(accent)}>
             <BlockHeader title={tc('trophy.title')} eyebrow={tc('common.dossier')} tone="muted"
-                icon={<Trophy className="h-4 w-4" style={{ color: accent }} />}
+                icon={<Trophy className="h-4 w-4 text-(--ac)" />}
                 meta={<p className="font-mono text-sz-10 uppercase tracking-widest text-muted">{tc('trophy.count', { count: facts.length })}</p>} />
 
             {/* Fio de cabeça por entrada em vez de caixa fechada: a voz editorial
@@ -78,7 +79,7 @@ export function MuralDeTrofeus({ curiosidades, accent, groupName, shownMetricVal
                     const meta = CATEGORY_META[cat]
                     return (
                         <div key={i} className="flex flex-col border-t border-border/70 py-5">
-                            <div className="flex items-center gap-2" style={{ color: accent }}>
+                            <div className="flex items-center gap-2 text-(--ac)">
                                 {meta.icon}
                                 <span className="font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.12em]">
                                     {meta.label}

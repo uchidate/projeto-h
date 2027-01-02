@@ -5,6 +5,7 @@ import { useTranslations } from 'next-intl'
 import { useRef, useState } from 'react'
 import Image from 'next/image'
 import type { WPGroup } from '@/lib/wordpress/types'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 type Chapter = NonNullable<NonNullable<WPGroup['acf']>['story_chapters']>[number]
 
@@ -43,10 +44,10 @@ export function LinhaDeEras({ chapters, accent, groupName }: Props) {
     }
 
     return (
-        <div className="overflow-hidden border border-border bg-surface">
+        <div className="overflow-hidden border border-border bg-surface" style={comDestaque(accent)}>
             <div className="flex items-baseline justify-between gap-3 border-b border-border px-5 py-4 sm:px-6">
                 <div>
-                    <p className="rotulo" style={{ color: accent }}>{tc('eras.title')}</p>
+                    <p className="rotulo text-(--ac)">{tc('eras.title')}</p>
                     <p className="mt-1 text-sm font-bold text-foreground/75">{tc('profile.erasOf', { name: groupName })}</p>
                 </div>
                 <span className="shrink-0 font-mono text-sz-10 uppercase tracking-[0.12em] text-muted">{tc('common.swipe')}</span>
@@ -58,7 +59,7 @@ export function LinhaDeEras({ chapters, accent, groupName }: Props) {
                     const fill = Math.max(0, Math.min(1, progress * eras.length - eras.findIndex(e => e.index === index)))
                     return (
                         <span key={`dot-${index}`} className="h-[3px] flex-1 overflow-hidden rounded-full bg-border">
-                            <span className="block h-full rounded-full transition-[width] duration-150 ease-out" style={{ width: `${fill * 100}%`, background: accent }} />
+                            <span className="block h-full rounded-full bg-(--ac) transition-[width] duration-150 ease-out" style={{ width: `${fill * 100}%` }} />
                         </span>
                     )
                 })}
@@ -95,8 +96,7 @@ export function LinhaDeEras({ chapters, accent, groupName }: Props) {
                             </div>
                             <span
                                 aria-hidden="true"
-                                className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full opacity-0 transition-opacity group-hover/era:opacity-100"
-                                style={{ background: accent }}
+                                className="absolute right-2.5 top-2.5 h-1.5 w-1.5 rounded-full opacity-0 transition-opacity group-hover/era:opacity-100 bg-(--ac)"
                             />
                         </figure>
                     </a>
