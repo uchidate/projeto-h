@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { href } from '@/lib/i18n/routes'
@@ -57,8 +58,8 @@ export function CabecalhoComida({ name, img, imageCredit, catEmoji, catLabel, sp
                         )}
 
                         {excerpt && (
-                            <div className="text-[15px] leading-relaxed text-foreground/80 mt-4 max-w-xl"
-                                dangerouslySetInnerHTML={{ __html: excerpt }} />
+                            <HtmlDoWordPress className="text-[15px] leading-relaxed text-foreground/80 mt-4 max-w-xl"
+                                html={excerpt} />
                         )}
 
                         {/* Badges rápidos */}

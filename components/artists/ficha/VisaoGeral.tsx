@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import type { Ficha } from './modelo'
 import { TextoRecolhivel } from '@/components/blocks/TextoRecolhivel'
 import { highlightProse } from '@/lib/profiles/highlightProse'
@@ -15,10 +16,10 @@ export function VisaoGeral({ f }: { f: Ficha }) {
                     <h2 className={`mt-2 ${H2}`}>{tp('ui.whoIs', { name })}</h2>
                     <div className="mt-6 grid gap-8 lg:grid-cols-[1.6fr_1fr] lg:gap-14">
                         <div className="artist-bio min-w-0">
-                            <div className="profile-prose prose prose-lg max-w-none prose-a:text-accent prose-a:no-underline dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentBefore, name) }} />
+                            <HtmlDoWordPress className="profile-prose prose prose-lg max-w-none prose-a:text-accent prose-a:no-underline dark:prose-invert" html={highlightProse(contentBefore, name)} />
                             {contentAfter && (
                                 <TextoRecolhivel label={tp('ui.bio.continueReading')}>
-                                    <div className="profile-prose prose prose-lg max-w-none prose-a:text-accent dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentAfter, name) }} />
+                                    <HtmlDoWordPress className="profile-prose prose prose-lg max-w-none prose-a:text-accent dark:prose-invert" html={highlightProse(contentAfter, name)} />
                                 </TextoRecolhivel>
                             )}
                             {secaoCalculada && secaoTemConteudo(secaoCalculada) && <SecaoNoHallyuhub secao={secaoCalculada} nome={name} />}

@@ -108,6 +108,7 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 | Capítulos da história e citação destacada | `components/blocks/CapitulosDaHistoria.tsx`, `components/blocks/CitacaoDestacada.tsx` (servem artista, grupo e empresa) | `components/blocks/SobreposicaoDeGrao.tsx` |
 | Breadcrumb (JSON-LD) | `components/seo/BreadcrumbJsonLd.tsx` | `lib/seo/jsonld` |
 | Link que abre em outra aba | `components/ui/LinkExterno.tsx` (tipos: normal, nofollow, patrocinado, patrocinado-nofollow, perfil) | um teste barra `target="_blank"` escrito à mão |
+| HTML que vem do WordPress (texto de ficha, artigo, legenda) | `components/ui/HtmlDoWordPress.tsx` | um teste barra `dangerouslySetInnerHTML` fora dele e dos arquivos de JSON-LD, CSS e scripts do site |
 | Discografia | `components/blocks/Discografia.tsx` (tipo `AlbumDaDiscografia`; serve artista e grupo) | — |
 | Degradê sem foto | `lib/ui/gradienteDoNome.ts` | — |
 

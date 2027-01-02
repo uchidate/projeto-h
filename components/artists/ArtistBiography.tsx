@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import { intlLocale } from '@/lib/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
@@ -67,9 +68,9 @@ export function ArtistBiography({ name, label, contentBefore, contentAfter, fact
 
                 <div className="flex items-start gap-10">
                     <div className="min-w-0 flex-1 lg:max-w-none">
-                        <div
+                        <HtmlDoWordPress
                             className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline prose-img:rounded-none dark:prose-invert prose-a:hover:underline"
-                            dangerouslySetInnerHTML={{ __html: highlightProse(contentBefore, name) }}
+                            html={highlightProse(contentBefore, name)}
                         />
 
                         {/* Só insere anúncio se a bio tiver conteúdo suficiente após o corte (evita anúncio colado ao fim de bios curtas) */}
@@ -88,9 +89,9 @@ export function ArtistBiography({ name, label, contentBefore, contentAfter, fact
 
                         {contentAfter && (
                             <TextoRecolhivel label={t('bio.continueReading')}>
-                                <div
+                                <HtmlDoWordPress
                                     className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent dark:prose-invert"
-                                    dangerouslySetInnerHTML={{ __html: highlightProse(contentAfter, name) }}
+                                    html={highlightProse(contentAfter, name)}
                                 />
                             </TextoRecolhivel>
                         )}

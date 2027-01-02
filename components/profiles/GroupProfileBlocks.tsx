@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import type { useTranslations } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPAgency, WPArtist, WPGroup, WPPost } from '@/lib/wordpress/types'
@@ -122,8 +123,8 @@ export function buildGroupProfileEntries({
                         </p>
                     </figure>
                 )}
-                <div className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline dark:prose-invert prose-a:hover:underline" dangerouslySetInnerHTML={{ __html: highlightProse(contentBefore, name) }} />
-                {contentAfter && <TextoRecolhivel label={t('blocks.continueReading')}><div className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentAfter, name) }} /></TextoRecolhivel>}
+                <HtmlDoWordPress className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline dark:prose-invert prose-a:hover:underline" html={highlightProse(contentBefore, name)} />
+                {contentAfter && <TextoRecolhivel label={t('blocks.continueReading')}><HtmlDoWordPress className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent dark:prose-invert" html={highlightProse(contentAfter, name)} /></TextoRecolhivel>}
             </section>,
         },
         { id: 'analise', nav: t('blocks.nav.reading'), present: hasEditorial, layout: 'self', numbered: false, render: () => <AnaliseEditorial content={group.editorial_analysis!} accent={accent} groupName={name} /> },

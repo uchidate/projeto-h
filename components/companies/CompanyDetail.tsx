@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import { SITE_NAME } from '@/lib/constants/site'
 import { getTranslations } from 'next-intl/server'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
@@ -208,8 +209,8 @@ export default async function CompanyPage({ params }: { params: Params }) {
                     {/* Conteúdo */}
                     <div>
                         {company.content.rendered && (
-                            <div className="wp-article-content"
-                                dangerouslySetInnerHTML={{ __html: company.content.rendered }} />
+                            <HtmlDoWordPress className="wp-article-content"
+                                html={company.content.rendered} />
                         )}
                     </div>
 

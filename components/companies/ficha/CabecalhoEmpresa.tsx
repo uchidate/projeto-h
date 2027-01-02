@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import { LinkExterno } from '@/components/ui/LinkExterno'
 import Image from 'next/image'
 import { Globe, AtSign } from 'lucide-react'
@@ -41,8 +42,8 @@ export function CabecalhoEmpresa({ name, img, indEmoji, indLabel, acf, excerpt, 
                             <p className="font-mono text-[13px] text-muted/70 mt-0.5">{acf.name_romanized}</p>
                         )}
                         {excerpt && (
-                            <div className="text-[15px] leading-relaxed text-foreground/80 mt-4 max-w-xl"
-                                dangerouslySetInnerHTML={{ __html: excerpt }} />
+                            <HtmlDoWordPress className="text-[15px] leading-relaxed text-foreground/80 mt-4 max-w-xl"
+                                html={excerpt} />
                         )}
 
                         {/* Stats rápidos */}

@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import { urlPublica } from '@/lib/i18n/url-publica'
 import Link from '@/components/i18n/LocalizedLink'
 import type { ReactNode } from 'react'
@@ -227,13 +228,13 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                                     </>
                                 ) : (
                                     <>
-                                        <div className="prose dark:prose-invert max-w-none sm:[&_p]:text-justify" dangerouslySetInnerHTML={{ __html: articleLead }} />
+                                        <HtmlDoWordPress className="prose dark:prose-invert max-w-none sm:[&_p]:text-justify" html={articleLead} />
                                         {contentSegments.map((segment, i) => (
                                             <div key={i}>
                                                 {i === 0 && cardGrupo}
                                                 {i === Math.max(1, Math.floor(contentSegments.length * POSICAO_LOJA_MEIO)) && contentSegments.length >= 4 && lojaMeio && <div className="my-8">{lojaMeio}</div>}
                                                 {i > 0 && ADSENSE.slots.inline && <div className="my-8"><AdSlotInline slot={ADSENSE.slots.inline} layout="content" analyticsPlacement="article_body" /></div>}
-                                                <div className="prose dark:prose-invert max-w-none sm:[&_p]:text-justify" dangerouslySetInnerHTML={{ __html: segment }} />
+                                                <HtmlDoWordPress className="prose dark:prose-invert max-w-none sm:[&_p]:text-justify" html={segment} />
                                             </div>
                                         ))}
                                     </>

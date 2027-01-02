@@ -1,4 +1,5 @@
 import type { Hub } from './modelo'
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { SectionTitleBar } from '@/components/ui/SectionTitleBar'
@@ -26,8 +27,8 @@ export function SecaoBlog({ f }: { f: Hub }) {
                                     </div>
                                 )}
                                 <div className="p-4">
-                                    <h3 className="text-[13px] font-black leading-snug text-foreground line-clamp-2 group-hover:text-accent transition-colors"
-                                        dangerouslySetInnerHTML={{ __html: post.title.rendered }} />
+                                    <HtmlDoWordPress tag="h3" className="text-[13px] font-black leading-snug text-foreground line-clamp-2 group-hover:text-accent transition-colors"
+                                        html={post.title.rendered} />
                                     {excerpt && <p className="mt-1.5 text-[12px] leading-5 text-muted line-clamp-2">{excerpt}</p>}
                                 </div>
                             </Link>
