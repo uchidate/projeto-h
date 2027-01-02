@@ -103,6 +103,7 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 | Paginação | `components/ui/Pagination.tsx` | `janelaDePaginas` |
 | Chip e pílula de filtro | `lib/ui/listagem.ts` (`chipListagem`, `chipCompacto`, `pilulaFiltro`) | — |
 | Métricas-chave (com número em destaque) | `components/blocks/MetricasChave.tsx` (serve artista e grupo) | `components/blocks/NumeroEmDestaque.tsx` |
+| Números-chave em grade emoldurada (agência) | `components/blocks/GradeDeNumeros.tsx` (adaptador: `AgencyKeyMetrics`) | o de artista e grupo é o `MetricasChave` |
 | Artigos relacionados (artista e grupo / produção) | `components/blocks/PostsRelacionados.tsx` / `components/blocks/ArtigosEmCartoes.tsx` (adaptador: `ProductionBlogGrid`) | destaque grande + grade de 2, ou 3 cartões: jeitos de ler de cada página |
 | Capítulos da história e citação destacada | `components/blocks/CapitulosDaHistoria.tsx`, `components/blocks/CitacaoDestacada.tsx` (servem artista, grupo e empresa) | `components/blocks/SobreposicaoDeGrao.tsx` |
 | Breadcrumb (JSON-LD) | `components/seo/BreadcrumbJsonLd.tsx` | `lib/seo/jsonld` |
