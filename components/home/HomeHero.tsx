@@ -135,7 +135,7 @@ async function HeroProduction({ production, locale }: { production: WPProduction
                     <Link href={destino} aria-label={title} className="absolute inset-0" />
                     <div aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-[70%] bg-linear-to-t from-black/90 via-black/55 to-transparent" />
                     <span className="pointer-events-none absolute left-3 top-3 flex items-center gap-2 sm:left-4 sm:top-4">
-                        <span className="bg-black/60 px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-white backdrop-blur-sm">
+                        <span className="bg-black/60 px-2.5 py-1 rotulo text-white backdrop-blur-sm">
                             {[acf.type === 'movie' ? t('tipoFilme') : t('tipoSerie'), acf.year].filter(Boolean).join(' · ')}
                         </span>
                         {classificacao && (
@@ -152,7 +152,7 @@ async function HeroProduction({ production, locale }: { production: WPProduction
                         <div className="pointer-events-none absolute inset-x-3 bottom-3 flex flex-col gap-3 sm:inset-x-4 sm:bottom-4">
                             {plataformas.length > 0 && (
                                 <p className="flex flex-wrap items-center gap-2">
-                                    <span className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-white/70">{t('disponivelEm')}</span>
+                                    <span className="rotulo text-white/70">{t('disponivelEm')}</span>
                                     {plataformas.map(nome => (
                                         <EtiquetaSobreFoto key={nome} variante="nome">{nome}</EtiquetaSobreFoto>
                                     ))}
@@ -160,7 +160,7 @@ async function HeroProduction({ production, locale }: { production: WPProduction
                             )}
                             {elenco.length > 0 && (
                                 <div className="pointer-events-auto relative z-10">
-                                    <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-white/80">{t('elenco')}</p>
+                                    <p className="mb-2 rotulo text-white/80">{t('elenco')}</p>
                                     <ul className="flex items-start gap-3 sm:gap-5">
                                         {elenco.map(a => {
                                             const nome = tituloDe(a)

@@ -31,7 +31,7 @@ export function CabecalhoDoPainel({ user, firstName, locale, t, tc }: Props) {
                     </div>
                 )}
                 <div>
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent">{tc('wave')}</p>
+                    <p className="rotulo text-accent">{tc('wave')}</p>
                     <h1 className="text-[28px] font-black leading-tight tracking-tight">
                         {t('hello', { name: firstName })}<BrandDot />
                     </h1>

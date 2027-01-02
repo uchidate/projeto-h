@@ -20,7 +20,7 @@ export function MiniCalendar({ year, month, events, todayStr }: {
 
     return (
         <div>
-            <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">
+            <p className="mb-2 rotulo text-muted">
                 {MONTH_SHORT[month - 1]} {year}
             </p>
             <div className="mb-1 grid grid-cols-7">

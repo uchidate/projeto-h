@@ -21,7 +21,7 @@ export function ResumoDoMomento({ t, profileLevel, isEmpty, collectionTotal, nex
         <section className="border border-border bg-surface p-5 sm:p-6">
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent">{t('moment')}</p>
+                    <p className="rotulo text-accent">{t('moment')}</p>
                     <h2 className="mt-1 text-[22px] font-black tracking-tight">{profileLevel}</h2>
                     <p className="mt-1 max-w-xl text-[14px] leading-relaxed text-muted">
                         {isEmpty ? t('emptyIntro') : t('savedIntro', { count: collectionTotal })}

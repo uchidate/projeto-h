@@ -12,7 +12,7 @@ export function CompletarPerfil({ completion, profileTasks, t }: Props) {
         <section className="border border-border bg-surface p-5">
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent">{t('personalized')}</p>
+                    <p className="rotulo text-accent">{t('personalized')}</p>
                     <h2 className="mt-1 text-[20px] font-black tracking-tight">{t('completeTitle')}</h2>
                     <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
                         {t('completeDesc')}

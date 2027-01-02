@@ -31,7 +31,7 @@ export function BlocosDoFim({ shopProducts, categories, slug }: Props) {
 
             {categories.length > 1 && (
                 <div className="rounded-md border border-border bg-surface p-4">
-                    <p className="mb-3 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">Categorias</p>
+                    <p className="mb-3 rotulo text-muted">Categorias</p>
                     <div className="flex flex-wrap gap-1.5">
                         {categories.map(c => {
                             const cs2 = catStyle(c.slug)

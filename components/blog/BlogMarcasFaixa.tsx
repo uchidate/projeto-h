@@ -11,7 +11,7 @@ export function BlogMarcasFaixa({ marcas, rotulo, todasHref = '/empresas' }: { m
     return (
         <section data-bloco="blog-marcas" aria-label={`Marcas de ${rotulo} na loja`} className="mt-5">
             <div className="mb-2 flex items-baseline gap-3">
-                <h2 className="font-mono text-[10px] font-black uppercase tracking-[0.15em] text-foreground/60">Marcas na loja</h2>
+                <h2 className="rotulo text-foreground/60">Marcas na loja</h2>
                 <Link href={todasHref} className="ml-auto font-mono text-[11px] text-muted transition-colors hover:text-accent">todas as marcas →</Link>
             </div>
             <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">

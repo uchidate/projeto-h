@@ -35,7 +35,7 @@ export function AgencyArtists({ view }: { view: AgencyView }) {
                         </div>
                         <div className="flex flex-col justify-between p-5 sm:p-7 flex-1 min-w-0 [border-left:2px_solid_var(--ac)]">
                             <div>
-                                <span className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-(--ac) mb-3 block">
+                                <span className="rotulo text-(--ac) mb-3 block">
                                     {t('featuredProfile')}
                                 </span>
                                 <p className="text-[24px] sm:text-[32px] font-black leading-tight tracking-tight group-hover:text-(--ac) transition-colors">{aname}</p>

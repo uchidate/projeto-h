@@ -115,7 +115,7 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
         <div data-bloco="ficha-em-musica">
             <div className="flex items-end justify-between gap-4 border-t-2 pt-4" style={{ borderColor: accent }}>
                 <div className="min-w-0">
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted">{t('solo')} · {primeiro}–{ultimo}</p>
+                    <p className="rotulo text-muted">{t('solo')} · {primeiro}–{ultimo}</p>
                     <h2 className="mt-1.5 font-[family-name:var(--font-playfair)] text-[24px] font-black leading-tight sm:text-[34px]">{titulo}</h2>
                 </div>
                 <div className="flex shrink-0 items-center gap-3" role="status">
@@ -158,7 +158,7 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
 
             {clipes && (
                 <div className="mt-6">
-                    <p className="mb-3 font-mono text-[11px] font-black uppercase tracking-[0.14em]">{t('comece')}</p>
+                    <p className="mb-3 rotulo-md">{t('comece')}</p>
                     <div>{clipes}</div>
                 </div>
             )}

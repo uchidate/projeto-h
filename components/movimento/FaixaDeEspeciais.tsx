@@ -8,7 +8,7 @@ export async function FaixaDeEspeciais() {
     if (!temas.length) return null
     return (
         <section data-bloco="home-especiais" aria-label="Especiais" className="border border-border bg-[#0b0908] py-4 text-white">
-            <p className="px-4 font-mono text-[11px] font-black uppercase tracking-[0.14em] text-[#ff9dbd]">Especiais para ver rolando</p>
+            <p className="px-4 rotulo-md text-[#ff9dbd]">Especiais para ver rolando</p>
             <ul className="mt-3 flex snap-x snap-mandatory gap-3 overflow-x-auto px-4 [scrollbar-width:none]">
                 {temas.map(t => (
                     <li key={t.slug} className={`shrink-0 snap-start ${temas.length === 1 ? 'w-full' : 'w-[78%] sm:w-[46%] lg:w-[32%]'}`}>

@@ -68,7 +68,7 @@ export function BlogSidebar({ recentPosts, categories, currentCategory, textos =
         <aside className="space-y-7 lg:sticky lg:top-[calc(var(--site-header-h,52px)+var(--reading-bar-h,42px)+16px)]">
             {recentPosts.length > 0 && (
                 <div>
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.15em] text-muted mb-4 flex items-center gap-1.5">
+                    <p className="rotulo text-muted mb-4 flex items-center gap-1.5">
                         <Clock size={11} className="text-accent" /> {textos.continueArchive}
                     </p>
                     <div className="space-y-2">
@@ -79,7 +79,7 @@ export function BlogSidebar({ recentPosts, categories, currentCategory, textos =
 
             {categories.length > 0 && (
                 <div>
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.15em] text-muted mb-3">{textos.moreCategories}</p>
+                    <p className="rotulo text-muted mb-3">{textos.moreCategories}</p>
                     <div className="flex flex-wrap gap-1.5">
                         {categories.map(cat => {
                             const cs = catStyle(cat.slug)

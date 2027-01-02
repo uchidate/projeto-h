@@ -36,19 +36,19 @@ export function ArtistColophon({ artist, name, accent }: { artist: WPArtist; nam
     return (
         <section className="page-wrap py-8">
             <div className="profile-measure border-t border-border/70 pt-5">
-                <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em]" style={{ color: accent }}>
+                <p className="rotulo" style={{ color: accent }}>
                     {t('colophon.eyebrow')}
                 </p>
                 <dl className="mt-3 flex flex-wrap gap-x-10 gap-y-4">
                     {revisedAt && (
                         <div>
-                            <dt className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted">{t('colophon.revision')}</dt>
+                            <dt className="rotulo text-muted">{t('colophon.revision')}</dt>
                             <dd className="mt-1 text-[14px] text-foreground/85">{revisedAt}</dd>
                         </div>
                     )}
                     {sourceUrls.length > 0 && (
                         <div>
-                            <dt className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted">{t('colophon.sources')}</dt>
+                            <dt className="rotulo text-muted">{t('colophon.sources')}</dt>
                             <dd className="mt-1 text-[14px] text-foreground/85">
                                 {t('colophon.references', { count: sourceUrls.length })}
                                 {outlets.size > 0 && ` · ${t('colophon.outlets', { count: outlets.size })}`}
@@ -58,7 +58,7 @@ export function ArtistColophon({ artist, name, accent }: { artist: WPArtist; nam
                 </dl>
                 {references.length > 0 && (
                     <div className="mt-5">
-                        <h2 className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted">{t('colophon.listTitle')}</h2>
+                        <h2 className="rotulo text-muted">{t('colophon.listTitle')}</h2>
                         <ol className="mt-2 max-w-[62ch] list-decimal pl-5 text-[13px] leading-[1.7] text-muted">
                             {references.map(ref => (
                                 <li key={ref.url}>

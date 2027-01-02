@@ -53,7 +53,7 @@ export function DescobertaDoBlog({ showHero, isFiltered, order, tipo, currentPag
             {!isFiltered && !order && !tipo && currentPage === 1 && guias.length > 0 && (
                 <section className="mt-10 border-t border-border pt-5">
                     <div className="mb-3 flex items-baseline gap-3">
-                        <h2 className="font-mono text-[10px] font-black uppercase tracking-[0.15em] text-foreground/60">
+                        <h2 className="rotulo text-foreground/60">
                             {t('guides')}
                         </h2>
                         <Link href="/guias" className="-my-2.5 ml-auto py-2.5 font-mono text-[11px] text-muted transition-colors hover:text-accent">

@@ -18,7 +18,7 @@ export function CompreEnMexico({ locale, contexto }: { locale: string; contexto:
     if (locale !== 'es' || !mexico) return null
     return (
         <aside data-bloco="compra-en-mexico" aria-label="Compra en México" className="page-wrap py-8 border-t border-border/40">
-            <p className="flex items-center gap-2 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-accent">
+            <p className="flex items-center gap-2 rotulo text-accent">
                 <ShoppingBag className="h-3.5 w-3.5" aria-hidden /> Compra en México
             </p>
             <h2 className="mt-1 text-[18px] font-black tracking-[-0.03em]">Encuentra productos coreanos en Shopee México</h2>
@@ -39,7 +39,7 @@ export function CompreEnMexico({ locale, contexto }: { locale: string; contexto:
                 <div className="space-y-5 px-4 pb-4">
                     {(Object.keys(ROTULO_CATEGORIA_MX) as CategoriaMx[]).map((cat) => (
                         <section key={cat}>
-                            <h3 className="mb-2 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">{ROTULO_CATEGORIA_MX[cat]}</h3>
+                            <h3 className="mb-2 rotulo text-muted">{ROTULO_CATEGORIA_MX[cat]}</h3>
                             <ul className="flex flex-wrap gap-2">
                                 {SHOPEE_MX_MAIS.filter((l) => l.categoria === cat).map((l, i) => (
                                     <li key={l.sub}>

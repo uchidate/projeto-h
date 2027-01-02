@@ -137,7 +137,7 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
         <section id="filmografia" aria-labelledby="na-tela-titulo" data-bloco="ficha-na-tela" className="scroll-mt-28">
             <div className="flex items-end justify-between gap-4 border-t-2 pt-4" style={{ borderColor: accent }}>
                 <div className="min-w-0">
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted">{kicker} · {primeiro}–{ultimo}</p>
+                    <p className="rotulo text-muted">{kicker} · {primeiro}–{ultimo}</p>
                     <h2 id="na-tela-titulo" className="mt-1.5 font-[family-name:var(--font-playfair)] text-[24px] font-black leading-tight sm:text-[34px]">{titulo}</h2>
                 </div>
                 <div className="flex shrink-0 items-center gap-3" role="status">
@@ -154,7 +154,7 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
 
             {comecar.length === 3 && (
                 <div className="mt-5">
-                    <p className="font-mono text-[11px] font-black uppercase tracking-[0.14em]">{t('comece')}</p>
+                    <p className="rotulo-md">{t('comece')}</p>
                     <ul className="mt-2 grid grid-cols-3 gap-2 sm:gap-3">
                         {comecar.map(o => (
                             <li key={o.slug} className="min-w-0">

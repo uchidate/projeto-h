@@ -10,10 +10,10 @@ export function LeiaTambem({ posts, categoriaSlug }: { posts: WPPost[]; categori
         <div data-bloco="artigo-leia-tambem" className="mt-10 border-t border-border pt-8 pb-8">
             <div className="mb-5 flex items-end justify-between gap-4 px-4 sm:px-6 lg:px-8">
                 <div className="min-w-0">
-                    <p className="mb-1 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent">Continue lendo</p>
+                    <p className="mb-1 rotulo text-accent">Continue lendo</p>
                     <h2 className="min-w-0 wrap-anywhere font-serif text-[clamp(1.6rem,3vw,2.15rem)] font-semibold leading-none tracking-[-0.035em] text-foreground">Leia também<BrandDot /></h2>
                 </div>
-                <Link href={categoriaSlug ? `/blog?category=${categoriaSlug}` : '/blog'} className="shrink-0 whitespace-nowrap font-mono text-[10px] font-black uppercase tracking-[0.12em] text-accent transition-colors hover:text-accent-strong">Ver mais →</Link>
+                <Link href={categoriaSlug ? `/blog?category=${categoriaSlug}` : '/blog'} className="shrink-0 whitespace-nowrap rotulo text-accent transition-colors hover:text-accent-strong">Ver mais →</Link>
             </div>
             <div className="grid grid-cols-1 border-t border-border px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
                 {posts.map((rp, index) => {
@@ -38,7 +38,7 @@ export function LeiaTambem({ posts, categoriaSlug }: { posts: WPPost[]; categori
                             </div>
                             <div className="min-w-0 self-center lg:self-start">
                                 {rpCat && (
-                                    <span className="mb-1.5 block font-mono text-[10px] font-black uppercase tracking-[0.14em] text-accent">
+                                    <span className="mb-1.5 block rotulo text-accent">
                                         {rpCat.name}
                                     </span>
                                 )}

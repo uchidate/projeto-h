@@ -7,7 +7,7 @@ export function TemasDoArtigo({ tags }: { tags: Array<{ id: number; name: string
     if (tags.length === 0) return null
     return (
         <div className="mt-10 pt-8 border-t border-border">
-            <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted mb-3">Explorar por tema</p>
+            <p className="rotulo text-muted mb-3">Explorar por tema</p>
             <div className="flex flex-wrap gap-2">
                 {tags.map(tag => {
                     const ts = catStyle(tag.slug)

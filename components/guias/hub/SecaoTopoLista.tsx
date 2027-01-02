@@ -12,7 +12,7 @@ export function SecaoTopoLista({ f }: { f: Hub }) {
         <section className="page-wrap pb-2 pt-6 sm:pt-7" data-bloco="lista-topo">
             <div className="flex flex-col gap-3.5 lg:flex-row lg:items-center lg:gap-7">
                 <div className="lg:max-w-[420px]">
-                    {rotulo && <p className="mb-1.5 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-accent">{rotulo}</p>}
+                    {rotulo && <p className="mb-1.5 rotulo text-accent">{rotulo}</p>}
                     <h1 className="font-[family-name:var(--font-playfair)] text-[28px] font-bold leading-[1.05] sm:text-[34px]">
                         {hub.shortTitle}<BrandDot />
                         <span className="sr-only"> — {hub.title}</span>

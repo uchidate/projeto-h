@@ -8,7 +8,7 @@ export function SecaoBuscas({ f }: { f: Hub }) {
         <>
         {hub.relatedSearches && hub.relatedSearches.length > 0 && page === 1 && (
             <nav className="order-1 border border-border bg-surface/40 p-4" aria-label="Buscas relacionadas">
-                <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted mb-3">Buscas relacionadas</p>
+                <p className="rotulo text-muted mb-3">Buscas relacionadas</p>
                 <div className="flex flex-wrap gap-2">
                     {hub.relatedSearches.map(item => (
                         <Link

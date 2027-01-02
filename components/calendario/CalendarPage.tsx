@@ -228,7 +228,7 @@ export function CalendarPage({ events, todayStr }: Props) {
                         vira o que sempre foi — o índice da página. */}
                     {byMonth.length > 1 && (
                         <nav ref={monthNavRef} className="mb-8">
-                            <p className="mb-3 border-t border-border pt-3 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">
+                            <p className="mb-3 border-t border-border pt-3 rotulo text-muted">
                                 {t('irPara')}
                             </p>
                             <ul>
@@ -262,7 +262,7 @@ export function CalendarPage({ events, todayStr }: Props) {
                     {/* Dois meses, não três: o terceiro ocupava a lateral inteira
                         com dias de 9px que ninguém lê nem clica. */}
                     <div className="border-t border-border pt-3">
-                        <p className="mb-4 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">
+                        <p className="mb-4 rotulo text-muted">
                             {t('visaoMes')}
                         </p>
                         <div className="space-y-5">

@@ -76,7 +76,7 @@ export function CabecalhoDoPerfil({ user, editing, name, bio, saving, error, mem
                             </div>
                         ) : (
                             <>
-                                <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em] text-accent mb-1">{tc('common.profile')}</p>
+                                <p className="rotulo text-accent mb-1">{tc('common.profile')}</p>
                                 <h1 className="text-[28px] font-black leading-tight tracking-tight mb-1">
                                     {name}<BrandDot />
                                 </h1>

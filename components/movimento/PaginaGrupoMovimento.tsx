@@ -20,7 +20,7 @@ import { FilmeNaRolagem } from './FilmeNaRolagem'
 type Capitulo = NonNullable<NonNullable<WPGroup['acf']>['story_chapters']>[number]
 
 const COLUNA = 'page-wrap'
-const KICKER = 'font-mono text-[11px] font-black uppercase tracking-[0.14em] text-muted'
+const KICKER = 'rotulo-md text-muted'
 
 export async function metadataDoGrupoEmMovimento(slug: string): Promise<Metadata> {
     const pagina = await buscarPagina('group', slug)

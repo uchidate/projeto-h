@@ -25,7 +25,7 @@ export function AgencyAchievements({ view }: { view: AgencyView }) {
                         ))}
                         {achievements.length > 5 && (
                             <details className="group/details">
-                                <summary className="cursor-pointer list-none p-4 font-mono text-[10px] font-black uppercase tracking-[0.12em] text-muted transition-colors hover:text-foreground marker:content-none">
+                                <summary className="cursor-pointer list-none p-4 rotulo text-muted transition-colors hover:text-foreground marker:content-none">
                                     <span className="inline-flex items-center gap-2">
                                         <ChevronRight size={12} className="transition-transform group-open/details:rotate-90" />
                                         {t('moreMilestones', { count: achievements.length - 5 })}

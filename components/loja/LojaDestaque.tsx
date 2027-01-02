@@ -35,7 +35,7 @@ export function LojaDestaque({ product, bloco, contexto, title = 'Da nossa Loja'
         <aside data-bloco={bloco} aria-label={title}
             className="overflow-hidden rounded-xl border border-accent/40 bg-linear-to-b from-accent/10 to-surface shadow-[0_0_24px_-10px_var(--color-accent)] data-[tam=compacto]:[@media(max-height:760px)]:hidden"
             data-tam={tamanho}>
-            <p className="flex items-center gap-2 border-b border-accent/20 px-3 py-2 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-accent">
+            <p className="flex items-center gap-2 border-b border-accent/20 px-3 py-2 rotulo text-accent">
                 <ShoppingBag className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden /> {title} <span className="ml-auto font-sans normal-case tracking-normal text-foreground-subtle">afiliado</span>
             </p>
             <LojaClique href={url} productId={product.id} store={loja} contexto={contexto} className="group block p-3">

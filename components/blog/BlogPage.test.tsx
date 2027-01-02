@@ -131,7 +131,7 @@ describe('BlogPage — primeira página sem filtro', () => {
         const abas = container.querySelector('[role="group"][aria-label="listTypeAria"]')
         expect(hrefs(abas)).toEqual(['/blog', '/blog?tipo=guias', '/blog?order=lidos'])
         expect(abas?.querySelector('a[aria-current="page"]')?.getAttribute('href')).toBe('/blog')
-        expect(container.querySelector('p.font-mono')?.textContent).toBe('latestNews')
+        expect(container.querySelector('p.rotulo')?.textContent).toBe('latestNews')
     })
 })
 
@@ -152,7 +152,7 @@ describe('BlogPage — onde o destaque não aparece', () => {
 
     it('filtrado: título da lista vira "found", aparece "limpar" e somem as abas', async () => {
         const { container } = await montar({ currentCategory: 'kpop' })
-        expect(container.querySelector('p.font-mono')?.textContent).toBe('found')
+        expect(container.querySelector('p.rotulo')?.textContent).toBe('found')
         expect(hrefs(container)).toContain('/blog')
         expect(container.textContent).toContain('clearFilter')
         expect(container.querySelector('[aria-label="listTypeAria"]')).toBeNull()
@@ -160,9 +160,9 @@ describe('BlogPage — onde o destaque não aparece', () => {
     })
 
     it('rótulo da lista muda com order=lidos e tipo=guias', async () => {
-        expect((await montar({ order: 'lidos' })).container.querySelector('p.font-mono')?.textContent).toBe('tabMostRead')
+        expect((await montar({ order: 'lidos' })).container.querySelector('p.rotulo')?.textContent).toBe('tabMostRead')
         cleanup()
-        expect((await montar({ tipo: 'guias' })).container.querySelector('p.font-mono')?.textContent).toBe('tabBuyingGuides')
+        expect((await montar({ tipo: 'guias' })).container.querySelector('p.rotulo')?.textContent).toBe('tabBuyingGuides')
     })
 })
 

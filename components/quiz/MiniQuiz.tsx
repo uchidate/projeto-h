@@ -102,17 +102,17 @@ export function MiniQuiz({ items, entityName, quizHref, tone = quizCategoryTone(
             ) : (
                 <div key={i} className="animate-in fade-in slide-in-from-right-2 duration-300">
                     <div className="flex items-center justify-between gap-3">
-                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">
+                        <p className="rotulo text-muted">
                             Pergunta {i + 1} de {items.length}
                         </p>
                         <div className="flex items-center gap-2">
                             {sequencia >= 2 && (
-                                <p className="animate-pulse font-mono text-[10px] font-black uppercase tracking-[0.14em] text-amber-400">
+                                <p className="animate-pulse rotulo text-amber-400">
                                     🔥 {sequencia}x
                                 </p>
                             )}
                             {acertos > 0 && (
-                                <p className={`font-mono text-[10px] font-black uppercase tracking-[0.14em] ${tone.text}`}>
+                                <p className={`rotulo ${tone.text}`}>
                                     {acertos} acerto{acertos > 1 ? 's' : ''}
                                 </p>
                             )}

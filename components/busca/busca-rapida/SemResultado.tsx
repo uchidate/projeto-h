@@ -14,7 +14,7 @@ export function SemResultado({ query, sugestoes, close }: Props) {
             Nenhum resultado para <strong className="text-foreground">&ldquo;{query}&rdquo;</strong>
             {sugestoes.length > 0 && (
                 <div data-bloco="busca-sem-resultado" className="mt-6 text-left">
-                    <p className="mb-2 font-mono text-[10px] font-black uppercase tracking-[0.14em] text-muted">Que tal começar por</p>
+                    <p className="mb-2 rotulo text-muted">Que tal começar por</p>
                     <div className="flex flex-wrap gap-2">
                         {sugestoes.map(s => (
                             <Link key={s.id} href={s.href} onClick={close}

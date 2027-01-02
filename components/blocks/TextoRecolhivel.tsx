@@ -56,7 +56,7 @@ export function TextoRecolhivel({ children, label: labelProp }: { children: Reac
                         type="button"
                         aria-expanded={expanded}
                         onClick={() => setExpanded(v => !v)}
-                        className="touch-target border border-border bg-surface px-5 py-2 font-mono text-[11px] font-black uppercase tracking-[0.12em] text-foreground transition-colors hover:border-accent hover:text-accent"
+                        className="touch-target border border-border bg-surface px-5 py-2 rotulo-md text-foreground transition-colors hover:border-accent hover:text-accent"
                     >
                         {expanded ? 'Mostrar menos ↑' : `${label} ↓`}
                     </button>

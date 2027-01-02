@@ -9,7 +9,7 @@ export const anosDoPeriodo = (periodo: string) => (periodo.match(/\d{4}/g) ?? []
 
 // A proposta usa o rosa da marca em toda ficha, não a cor de destaque de cada artista.
 export const ROSA = 'var(--color-accent)'
-export const KICKER = 'font-mono text-[11px] font-black uppercase tracking-[0.14em]'
+export const KICKER = 'rotulo-md'
 export const SERIF = 'font-[family-name:var(--font-playfair)]'
 export const H2 = `${SERIF} text-[28px] font-bold leading-[1.05] sm:text-[38px]`
 export const COL = 'page-wrap'

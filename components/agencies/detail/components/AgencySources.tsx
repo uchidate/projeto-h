@@ -6,7 +6,7 @@ export function AgencySources({ citedSourcesCount, sourcesByHost }: { citedSourc
     return (
         <aside aria-label={t('sources.howWeVerify')} className="border border-border bg-surface px-5 py-5 sm:px-6">
             <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
-                <p className="font-mono text-[10px] font-black uppercase tracking-[0.15em] text-(--ac)">{t('sources.howWeVerify')}</p>
+                <p className="rotulo text-(--ac)">{t('sources.howWeVerify')}</p>
                 <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
                     {t('sources.count', { citations: citedSourcesCount, outlets: sourcesByHost.length })}
                 </p>

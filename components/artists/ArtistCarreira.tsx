@@ -28,7 +28,7 @@ export function ArtistCarreira({ id, eyebrow, titulo, tituloPremios, capitulos, 
     return (
         <section id={id} aria-labelledby={`${id}-titulo`} className="page-wrap scroll-mt-(--scroll-anchor-offset,106px) py-12 sm:py-16">
             <div className="border-t pt-5" style={{ borderColor: accent }}>
-                <p className="font-mono text-[10px] font-black uppercase tracking-[0.16em]" style={{ color: accent }}>{eyebrow}</p>
+                <p className="rotulo" style={{ color: accent }}>{eyebrow}</p>
                 <h2 id={`${id}-titulo`} className="mt-2 text-[26px] font-black leading-tight tracking-[-0.03em] sm:text-[34px]">{titulo}</h2>
             </div>
 
@@ -84,7 +84,7 @@ export function ArtistCarreira({ id, eyebrow, titulo, tituloPremios, capitulos, 
 
             {premios.length > 0 && (
                 <div className="mt-12">
-                    <h3 className="font-mono text-[11px] font-black uppercase tracking-[0.14em] text-muted">{tituloPremios}</h3>
+                    <h3 className="rotulo-md text-muted">{tituloPremios}</h3>
                     <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
                         {premios.map((a, i) => (
                             <li key={i} className="flex gap-4 border-t border-border/70 py-4">

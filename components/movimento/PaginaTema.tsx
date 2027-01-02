@@ -18,7 +18,7 @@ import { CartaoDorama, Humor, Maratona } from './Doramas'
 import { FilmeNaRolagem } from './FilmeNaRolagem'
 import { Palco } from './Palco'
 
-const KICKER = 'font-mono text-[11px] font-black uppercase tracking-[0.14em] text-accent'
+const KICKER = 'rotulo-md text-accent'
 
 export async function metadataDoTema(slug: string): Promise<Metadata> {
     const [pagina, item] = await Promise.all([buscarPagina('tema', slug), especialDe('tema', slug)])

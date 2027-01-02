@@ -29,7 +29,7 @@ export function AgencyDevelopments({ view }: { view: AgencyView }) {
                     )}
                     <div className="absolute inset-0 bg-linear-to-t from-black via-black/20 to-transparent" />
                     <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
-                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.14em] text-white/60">{t('dev.scale')}</p>
+                        <p className="rotulo text-white/60">{t('dev.scale')}</p>
                         <div className="mt-4 grid grid-cols-3 gap-px border border-white/20 bg-white/20">
                             <div className="bg-black/65 p-3 backdrop-blur-xs"><strong className="block text-2xl font-black">{allGroups.length}</strong><span className="font-mono text-[10px] uppercase tracking-wider text-white/60">{t('dev.groupsUnit')}</span></div>
                             <div className="bg-black/65 p-3 backdrop-blur-xs"><strong className="block text-2xl font-black">{allArtists.length}</strong><span className="font-mono text-[10px] uppercase tracking-wider text-white/60">{t('dev.profilesUnit')}</span></div>
@@ -50,7 +50,7 @@ export function AgencyDevelopments({ view }: { view: AgencyView }) {
                         <article key={`${item.date}-${item.title}`} className="group relative min-h-44 overflow-hidden bg-background p-6 sm:p-7">
                             <span aria-hidden="true" className="absolute -right-3 -top-7 font-mono text-[96px] font-black leading-none text-foreground/2.5">0{index + 1}</span>
                             <div className="relative flex h-full flex-col">
-                                <time dateTime={item.date} className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-(--ac)">{dateLabel}</time>
+                                <time dateTime={item.date} className="rotulo text-(--ac)">{dateLabel}</time>
                                 <h3 className="mt-5 max-w-xl text-xl font-black leading-tight tracking-tight">{item.title}</h3>
                                 <p className="mt-3 text-[13px] leading-6 text-foreground/70">{item.description}</p>
                                 {item.source_url && (

@@ -8,7 +8,7 @@ export function AgencyJourneyNav({ view }: { view: AgencyView }) {
     return (
         <nav aria-label={t('journey.navLabel')} className="overflow-hidden border border-border bg-surface">
             <div className="border-b border-border px-5 py-4 sm:px-6">
-                <p className="font-mono text-[10px] font-black uppercase tracking-[0.15em] text-(--ac)">{t('journey.route')}</p>
+                <p className="rotulo text-(--ac)">{t('journey.route')}</p>
                 <p className="mt-1 text-sm font-bold text-foreground/75">{t('journey.subtitle', { count: chapterCountLabel, name })}</p>
             </div>
             <div className="flex snap-x snap-mandatory overflow-x-auto scrollbar-none [&::-webkit-scrollbar]:hidden lg:grid" style={{ gridTemplateColumns: `repeat(${narrativeChapters.length}, minmax(0, 1fr))` }}>
