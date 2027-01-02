@@ -1,11 +1,11 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { stripHtml, imagemDe } from '@/lib/utils'
 import type { WPArtist } from '@/lib/wordpress/types'
 
 /** Cartão do integrante na "Formação" da ficha: foto, nome e a situação (ativo ou ex), com o ex esmaecido. */
 export function CartaoDaFormacao({ membro, ex, accent, rotulo }: { membro: WPArtist; ex: boolean; accent: string; rotulo: string }) {
-    const foto = getWPImage(membro._embedded, membro.featured_image_url)
+    const foto = imagemDe(membro)
     const nome = stripHtml(membro.title?.rendered ?? '')
     return (
         <li className={ex ? 'opacity-60' : undefined}>

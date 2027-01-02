@@ -3,7 +3,7 @@ import type { FichaProps } from './tipos'
 import { abasDoArtista } from '@/lib/artists/abas'
 import { nomesDasAbas } from '@/lib/artists/nomes-das-abas'
 import { conteudoTemSecaoGravada, montarSecaoNoHallyuhub } from '@/lib/profiles/secaoNoHallyuhub'
-import { formatDate, getWPImage, stripHtml } from '@/lib/utils'
+import { formatDate, stripHtml, imagemDe } from '@/lib/utils'
 import { intlLocale } from '@/lib/i18n/format'
 import { localizePlace } from '@/lib/i18n/place'
 import type { Locale } from '@/lib/i18n/config'
@@ -41,7 +41,7 @@ export function montarFicha(p: FichaProps, { t, tp, tc, locale }: Tradutores) {
     const spotify = acf.spotify ? String(acf.spotify) : ''
     const temMusica = videos.length > 0 || discography.length > 0 || !!spotify
 
-    const comPoster = productions.map(p => ({ p, img: getWPImage(p._embedded, p.featured_image_url) })).filter(x => x.img)
+    const comPoster = productions.map(p => ({ p, img: imagemDe(p) })).filter(x => x.img)
     const destaques = [...comPoster].sort((a, b) => nota(b.p) - nota(a.p) || anoDe(b.p) - anoDe(a.p)).slice(0, 3)
     const tituloDe = (p: WPProduction) => stripHtml(p.title?.rendered ?? '')
 
@@ -64,7 +64,7 @@ export function montarFicha(p: FichaProps, { t, tp, tc, locale }: Tradutores) {
         }),
         ...productions.flatMap(p => {
             const ano = anoDe(p)
-            const poster = getWPImage(p._embedded, p.featured_image_url)?.src
+            const poster = imagemDe(p)?.src
             return ano ? [{ ano, tipo: 'obra' as const, titulo: tituloDe(p), href: `/productions/${p.slug}`, img: poster }] : []
         }),
     ].filter(Boolean) as Marco[]
@@ -111,9 +111,9 @@ export function montarFicha(p: FichaProps, { t, tp, tc, locale }: Tradutores) {
     const membros = relatedArtists.filter(r => r.id !== artist.id)
     // Mapa de conexões: grupo + integrantes (anel de dentro) e obras com elenco confirmado (anel de fora).
     const nosMapa: NoMapa[] = [
-        ...(grupo ? [{ href: `/groups/${grupo.slug}`, label: nomeGrupo ?? '', img: getWPImage(grupo._embedded, grupo.featured_image_url)?.src ?? null, tipo: 'grupo' as const }] : []),
+        ...(grupo ? [{ href: `/groups/${grupo.slug}`, label: nomeGrupo ?? '', img: imagemDe(grupo)?.src ?? null, tipo: 'grupo' as const }] : []),
         ...(grupo ? membros.slice(0, 5) : membros.slice(0, 3)).map(r => ({
-            href: `/artists/${r.slug}`, label: stripHtml(r.title?.rendered ?? ''), img: getWPImage(r._embedded, r.featured_image_url)?.src ?? null, tipo: 'artista' as const,
+            href: `/artists/${r.slug}`, label: stripHtml(r.title?.rendered ?? ''), img: imagemDe(r)?.src ?? null, tipo: 'artista' as const,
         })),
         ...destaques.map(d => ({ href: `/productions/${d.p.slug}`, label: tituloDe(d.p), img: d.img?.src ?? null, tipo: 'obra' as const })),
     ]

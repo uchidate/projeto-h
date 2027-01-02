@@ -3,7 +3,7 @@ import { getUserContentStates } from '@/lib/wordpress/userApi'
 import { getArtistsByIds } from '@/lib/wordpress/artists'
 import { getGroupsByIds } from '@/lib/wordpress/groups'
 import { getPosts } from '@/lib/wordpress/posts'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 
 export interface NovidadeSeguida {
     id: number
@@ -50,7 +50,7 @@ export async function carregarSeguindo(token: string, locale: Locale = SOURCE_LO
             vistos.add(post.id)
             novidades.push({
                 id: post.id, slug: post.slug, titulo: tituloDe(post), data: post.date, sobre: seguidos[i].nome,
-                imagem: getWPImage(post._embedded, post.featured_image_url)?.src ?? null,
+                imagem: imagemDe(post)?.src ?? null,
             })
         }
     })

@@ -1,12 +1,12 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPPost } from '@/lib/wordpress/types'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
 
 /** Artigo em formato compacto (miniatura + título + nota opcional), usado nas listas da conta. */
 export function PostMiniCard({ post, nota }: { post: WPPost; nota?: string }) {
-    const img = getWPImage(post._embedded, post.featured_image_url)
+    const img = imagemDe(post)
     return (
         <Link href={`/blog/${slugPublicoDoPost(post.translations, post.slug)}`}
             className="group grid grid-cols-[80px_minmax(0,1fr)] border border-border bg-surface hover:border-accent/50 transition-colors overflow-hidden">

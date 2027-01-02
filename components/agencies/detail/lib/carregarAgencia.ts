@@ -9,7 +9,7 @@ import { getArtists } from '@/lib/wordpress/artists'
 import { getGroups } from '@/lib/wordpress/groups'
 import { getPostsCitando } from '@/lib/wordpress/posts'
 import { SITE_URL } from '@/lib/constants/site'
-import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
+import { stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
 import { type FactItem } from '@/components/blocks/FactGrid'
 import { type EntityFAQItem } from '@/components/seo/EntityFAQ'
@@ -35,7 +35,7 @@ export async function carregarAgencia(slug: string, locale: Locale = DEFAULT_LOC
     const country = !agency.country || agency.country === 'KR' || agency.country === 'Korea, Republic of' ? ui('countryKR') : agency.country
     const name = tituloDe(agency)
     const mark = agencyMark(name)
-    const logo = getWPImage(agency._embedded, agency.featured_image_url)
+    const logo = imagemDe(agency)
     const acf = agency.acf ?? {}
     const accent = normalizeAccent(agency.accent_color)
     const interfaceAccent = accessibleAccent(accent)
@@ -102,12 +102,12 @@ export async function carregarAgencia(slug: string, locale: Locale = DEFAULT_LOC
     const activeGroups = groupsSorted.filter(g => g.acf?.active !== false)
     const inactiveGroups = groupsSorted.filter(g => g.acf?.active === false)
     const featuredGroups = [...activeGroups]
-        .sort((a, b) => Number(Boolean(getWPImage(b._embedded, b.featured_image_url))) - Number(Boolean(getWPImage(a._embedded, a.featured_image_url))))
+        .sort((a, b) => Number(Boolean(imagemDe(b))) - Number(Boolean(imagemDe(a))))
         .slice(0, 4)
     const featuredGroupIds = new Set(featuredGroups.map(group => group.id))
     const remainingActiveGroups = activeGroups.filter(group => !featuredGroupIds.has(group.id))
-    const currentVisualGroup = featuredGroups.find(group => getWPImage(group._embedded, group.featured_image_url))
-    const currentVisualImage = currentVisualGroup ? getWPImage(currentVisualGroup._embedded, currentVisualGroup.featured_image_url) : null
+    const currentVisualGroup = featuredGroups.find(group => imagemDe(group))
+    const currentVisualImage = currentVisualGroup ? imagemDe(currentVisualGroup) : null
     const productsPorGrupo = await Promise.all(allGroups.map(g => getStoreProductsByGroupId(g.id)))
     const produtosPorId = new Map<number, StoreProduct>()
     productsPorGrupo.flat().forEach(p => { if (!produtosPorId.has(p.id)) produtosPorId.set(p.id, p) })
@@ -169,14 +169,14 @@ export async function carregarAgencia(slug: string, locale: Locale = DEFAULT_LOC
         .join(' ')
         .toLocaleLowerCase(intlLocale(locale))
     const heroVisuals = [...groupsSorted]
-        .filter(g => getWPImage(g._embedded, g.featured_image_url))
+        .filter(g => imagemDe(g))
         .sort((first, second) => {
             const firstMentioned = visualContext.includes(tituloDe(first).toLocaleLowerCase(intlLocale(locale)))
             const secondMentioned = visualContext.includes(tituloDe(second).toLocaleLowerCase(intlLocale(locale)))
             return Number(secondMentioned) - Number(firstMentioned)
         })
         .slice(0, 3)
-        .map(group => ({ group, image: getWPImage(group._embedded, group.featured_image_url)! }))
+        .map(group => ({ group, image: imagemDe(group)! }))
     const heroImages = heroVisuals.map(item => item.image)
     const editorialVisualStories = businessPillars.flatMap((pillar, index) => {
         const fallback = heroVisuals[index]
@@ -191,7 +191,7 @@ export async function carregarAgencia(slug: string, locale: Locale = DEFAULT_LOC
     })
     const narrativeChapters = storyChapters.map(chapter => {
         const relatedGroup = chapter.entity_slug ? groupsSorted.find(group => group.slug === chapter.entity_slug) : undefined
-        const relatedImage = relatedGroup ? getWPImage(relatedGroup._embedded, relatedGroup.featured_image_url) : null
+        const relatedImage = relatedGroup ? imagemDe(relatedGroup) : null
         return {
             ...chapter,
             relatedGroup,

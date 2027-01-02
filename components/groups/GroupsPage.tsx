@@ -14,7 +14,7 @@ import type { WPGroup } from '@/lib/wordpress/types'
 import { ShopRelatedSection } from '@/components/loja/ShopRelatedSection'
 import { QuizWidget } from '@/components/quiz/QuizWidget'
 import type { StoreProduct } from '@/lib/wordpress/store'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import { SearchInput } from '@/components/ui/SearchInput'
 import { Pagination } from '@/components/ui/Pagination'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
@@ -129,7 +129,7 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
             {inicio && <ContinueDeOndeParou preferido="grupo" />}
 
             {inicio && emAlta[0] && (
-                <DestaqueListagem href={`/groups/${emAlta[0].slug}`} imagem={getWPImage(emAlta[0]._embedded, emAlta[0].featured_image_url) ?? undefined}
+                <DestaqueListagem href={`/groups/${emAlta[0].slug}`} imagem={imagemDe(emAlta[0]) ?? undefined}
                     titulo={tituloDe(emAlta[0])} meta={metaTipoAno(emAlta[0].acf ?? {}, tipos)} />
             )}
 
@@ -139,7 +139,7 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                     <h2 className={H2}>{t('trending')}</h2>
                     <ul className="-mx-4 mt-4 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-5 sm:overflow-visible sm:px-0 lg:grid-cols-10 lg:gap-4">
                         {emAlta.slice(0, EM_ALTA_QTD).map((g, i) => {
-                            const foto = getWPImage(g._embedded, g.featured_image_url)
+                            const foto = imagemDe(g)
                             const nome = tituloDe(g)
                             const acf = g.acf ?? {}
                             const meta = metaTipoAno(acf, tipos)
@@ -176,7 +176,7 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                                     <span className={`${SERIF} block text-[19px] font-semibold sm:text-[24px]`}>{nomeGeracao(ger)}</span>
                                     <span className="mt-3 grid grid-cols-2 gap-1 sm:grid-cols-4 sm:gap-1.5">
                                         {ger.fotos.slice(0, 4).map((g, i) => {
-                                            const foto = getWPImage(g._embedded, g.featured_image_url)
+                                            const foto = imagemDe(g)
                                             return (
                                                 <span key={g.id} className={`relative aspect-square overflow-hidden bg-background ${i > 1 ? 'hidden sm:block' : ''}`}>
                                                     {foto && <Image src={foto.src} alt="" fill sizes="80px" className="object-cover object-top" />}

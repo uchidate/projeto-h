@@ -9,7 +9,7 @@ import { wpFetch } from '@/lib/wordpress/client'
 import { GroupsPage } from '@/components/groups/GroupsPage'
 import { GENERATIONS, getGenerationBySlug, getGeneration } from '@/lib/constants/generations'
 import { hojeEmSaoPaulo } from '@/lib/artists/aniversarios'
-import { getYear, getWPImage, tituloDe } from '@/lib/utils'
+import { getYear, tituloDe, imagemDe } from '@/lib/utils'
 import { getArtistsByIds } from '@/lib/wordpress/artists'
 import { parseFormerMembers } from '@/lib/profiles/groupProfile'
 import { getFeaturedStoreProducts } from '@/lib/wordpress/store'
@@ -158,7 +158,7 @@ export async function GroupsListagem({ searchParams, locale = DEFAULT_LOCALE }: 
             const ex = new Set(parseFormerMembers(g.former_member_slugs, g.slug).map(e => e.slug))
             const lista = (idsPorGrupo.get(g.id) ?? []).flatMap(id => {
                 const a = porId.get(id)
-                const foto = a ? getWPImage(a._embedded, a.featured_image_url) : null
+                const foto = a ? imagemDe(a) : null
                 return a && foto && !ex.has(a.slug) ? [{ nome: tituloDe(a), foto: foto.src }] : []
             }).slice(0, 4)
             if (lista.length >= 2) integrantes[g.id] = lista

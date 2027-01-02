@@ -1,5 +1,5 @@
 import type { WPProduction } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { stripHtml, imagemDe } from '@/lib/utils'
 
 /** Obra já reduzida ao que a seção "na tela" desenha: o resto da produção não vai para o navegador. */
 export type ObraNaTela = {
@@ -37,7 +37,7 @@ export function obrasNaTela(productions: WPProduction[]): ObraNaTela[] {
             tipo: p.acf?.type ?? 'drama',
             episodios: Number(p.acf?.episodes) || 0,
             emissora: p.acf?.network ?? '',
-            capa: getWPImage(p._embedded, p.featured_image_url)?.src ?? '',
+            capa: imagemDe(p)?.src ?? '',
             cena: soHttp(p.acf?.backdrop_url),
             trailer: soHttp(p.acf?.trailer_url),
             // "Netflix Standard with Ads" é o mesmo serviço, só outro plano.

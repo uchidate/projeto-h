@@ -2,7 +2,7 @@ import type { Ficha } from './modelo'
 import { KICKER, SERIF, H2, COL } from './comum'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { stripHtml, imagemDe } from '@/lib/utils'
 
 /** Seção da ficha do grupo: ComeceAqui. */
 export function SecaoComeceAqui({ f }: { f: Ficha }) {
@@ -38,7 +38,7 @@ export function SecaoComeceAqui({ f }: { f: Ficha }) {
                                 <p className={`${SERIF} mt-1.5 text-[22px] font-semibold sm:text-[24px]`}>{t('byMemberTitle')}</p>
                                 <ul className="mt-4 flex flex-col gap-2.5">
                                     {porIntegrante.map(m => {
-                                        const foto = getWPImage(m._embedded, m.featured_image_url)
+                                        const foto = imagemDe(m)
                                         const nome = stripHtml(m.title?.rendered ?? '')
                                         const pos = (memberPositions[m.slug] ?? []).map(rotuloPosicao).join(t('positionSep'))
                                         return (

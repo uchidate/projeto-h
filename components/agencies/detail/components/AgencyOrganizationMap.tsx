@@ -9,7 +9,7 @@ import type { AgencyNetwork } from '@/lib/agencies/network'
 import type { WPAgency, WPArtist, WPGroup } from '@/lib/wordpress/types'
 import { agencyMark } from '@/lib/agencies/presentation'
 import { entityBelongsToOrganizations } from '@/lib/agencies/network'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 
 function belongsTo(entity: WPArtist | WPGroup, organizationId: number) {
     return entityBelongsToOrganizations(entity, [organizationId])
@@ -86,7 +86,7 @@ export function AgencyOrganizationMap({ agency, network, groups, artists, locale
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {related.map(item => {
                     const itemName = tituloDe(item)
-                    const image = getWPImage(item._embedded, item.featured_image_url)
+                    const image = imagemDe(item)
                     const groupCount = groups.filter(group => belongsTo(group, item.id)).length
                     const artistCount = artists.filter(artist => belongsTo(artist, item.id)).length
                     return (

@@ -4,7 +4,7 @@ import { htmlLang } from '@/lib/i18n/format'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
 import { Heart } from 'lucide-react'
-import { getWPImage, getYear, tituloDe } from '@/lib/utils'
+import { getYear, tituloDe, imagemDe } from '@/lib/utils'
 import type { Fandom } from '@/lib/wordpress/fandoms'
 import { proximasDatas } from '@/lib/fandoms/datas'
 import { chaveDia } from '@/lib/quiz/dia'
@@ -29,7 +29,7 @@ export async function FandomsPage({ fandoms, search, locale = DEFAULT_LOCALE }: 
     // Só o que o espaço do fã precisa, já em formato serializável para o componente de cliente.
     const cartoes: CartaoTorcida[] = fandoms.map(fandom => {
         const principal = fandom.groups[0]
-        const imagem = principal ? getWPImage(principal._embedded, principal.featured_image_url) : null
+        const imagem = principal ? imagemDe(principal) : null
         // Selo de "aniversário perto" na grade: só a estreia do grupo (sem membros, pra não pesar
         // a listagem inteira com dados de artista por torcida).
         const proximaEstreia = proximasDatas(

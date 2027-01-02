@@ -1,7 +1,7 @@
 import type { Ficha } from './modelo'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { stripHtml, imagemDe } from '@/lib/utils'
 import { BOTAO, Sec } from './comum'
 
 export function SecaoLer({ f }: { f: Ficha }) {
@@ -13,7 +13,7 @@ export function SecaoLer({ f }: { f: Ficha }) {
                 <Sec id="ler" kicker={t('readKicker')} title={t('readTitle')}>
                     <ul className="grid gap-3 md:grid-cols-3 md:gap-4">
                         {relatedPosts.slice(0, 3).map(p => {
-                            const capa = getWPImage(p._embedded, p.featured_image_url)
+                            const capa = imagemDe(p)
                             return (
                                 <li key={p.id}>
                                     <Link href={`/blog/${p.slug}`} className="group block h-full overflow-hidden border border-border bg-surface hover:border-accent/60">

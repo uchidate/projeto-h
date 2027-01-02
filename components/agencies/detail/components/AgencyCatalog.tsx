@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import { href } from '@/lib/i18n/routes'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { getWPImage, getYear, tituloDe } from '@/lib/utils'
+import { getYear, tituloDe, imagemDe } from '@/lib/utils'
 import { optionalAccent, toRgba, type CSSVariableProperties } from '@/lib/agencies/presentation'
 import { GroupCard } from '@/components/agencies/detail/components/GroupCard'
 import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
@@ -38,7 +38,7 @@ export function AgencyCatalog({ view }: { view: AgencyView }) {
             {/* Featured 4 — abertura visual assimétrica */}
             <div className="mt-6 grid grid-cols-2 gap-3 md:grid-cols-4 md:grid-rows-2">
                 {featuredGroups.map((group, index) => {
-                    const img = getWPImage(group._embedded, group.featured_image_url)
+                    const img = imagemDe(group)
                     const gname = tituloDe(group)
                     const debutYear = getYear(group.acf?.debut_date)
                     const isActive = group.acf?.active !== false

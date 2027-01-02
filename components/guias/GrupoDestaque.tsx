@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPGroup } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
+import { stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 
 const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.14em]'
 const TIPO: Record<string, string> = { girl_group: 'Girl group', boy_group: 'Boy group', co_ed: 'Grupo misto', solo: 'Solo' }
@@ -14,7 +14,7 @@ const data = (d?: string) => {
 /** Abertura do guia de integrantes de um grupo: ficha do grupo (campos do próprio perfil) antes da grade de integrantes. */
 export function GrupoDestaque({ group, agencia, exIntegrantes, integrantes }: { group: WPGroup; agencia?: string; exIntegrantes: string[]; integrantes: number }) {
     const a = group.acf
-    const imagem = getWPImage(group._embedded, group.featured_image_url)
+    const imagem = imagemDe(group)
     const nome = tituloDe(group)
     const encerrado = a?.active === false || !!a?.disbandment_date
     const marcos = (((a as { key_metrics?: Array<{ value: string; label: string }> } | undefined)?.key_metrics) ?? []).slice(0, 3)

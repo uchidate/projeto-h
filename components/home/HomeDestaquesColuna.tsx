@@ -6,7 +6,7 @@ import { href as rota } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { homeCatName, homeCatStyle } from '@/lib/home/catStyle'
 import { dataRelativa } from '@/lib/home/data-relativa'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import type { WPPost } from '@/lib/wordpress/types'
 
 type CategoryMap = Record<number, { name: string; slug: string }>
@@ -19,7 +19,7 @@ export async function HomeDestaquesColuna({ posts, categoryMap, locale = DEFAULT
     const t = await getTranslations({ locale, namespace: 'home.destaques' })
     const tc = await getTranslations({ locale, namespace: 'home.comum' })
     const [lead, ...lista] = posts
-    const imagemLead = getWPImage(lead._embedded, lead.featured_image_url)
+    const imagemLead = imagemDe(lead)
     const tituloLead = tituloDe(lead)
     const estiloLead = homeCatStyle(lead, categoryMap)
 
@@ -44,7 +44,7 @@ export async function HomeDestaquesColuna({ posts, categoryMap, locale = DEFAULT
 
             <ol className="mt-3 border-t border-border">
                 {lista.map((post, i) => {
-                    const imagem = getWPImage(post._embedded, post.featured_image_url)
+                    const imagem = imagemDe(post)
                     const titulo = tituloDe(post)
                     return (
                         <li key={post.id} className="border-b border-border last:border-b-0">

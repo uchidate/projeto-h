@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPArtist, WPGroup, WPAgency } from '@/lib/wordpress/types'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 
 interface Props {
     artists: WPArtist[]
@@ -26,7 +26,7 @@ export function ArtistNextRead({ artists, connectionGroup, agency, accent }: Pro
     if (!next) return null
 
     const name = tituloDe(next)
-    const image = getWPImage(next._embedded, next.featured_image_url)
+    const image = imagemDe(next)
     const reason = connectionGroup
         ? t('next.alsoIn', { name: tituloDe(connectionGroup) })
         : agency

@@ -11,7 +11,7 @@ import { applyAgencyDirectoryManifestPreview, applyGroupManifestPreview } from '
 import { resolveEntityOrganizationContext } from '@/lib/agencies/network'
 import { SITE_URL, buildOgImageUrl } from '@/lib/constants/site'
 import { WpEditSetter } from '@/components/ui/WpEditContext'
-import { stripHtml, getWPImage, tituloDe } from '@/lib/utils'
+import { stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 import { getMusicReleases } from '@/lib/wordpress/music'
 import { getArtigosDeAlbum, ligarArtigosAosAlbuns } from '@/lib/blog/albumArticles'
 import { parseFormerMembers } from '@/lib/profiles/groupProfile'
@@ -61,7 +61,7 @@ export async function buildGroupMetadata(slug: string, locale: Locale): Promise<
         || (group.content.rendered
             ? metaDescription(stripHtml(group.content.rendered))
             : (hangul ? t('group.metaDescriptionHangul', { name, hangul }) : t('group.metaDescription', { name })))
-    const image = getWPImage(group._embedded, group.featured_image_url)
+    const image = imagemDe(group)
     const url = `${SITE_URL}${href('group', { slug }, locale)}`
 
     return buildWordPressMetadata({
