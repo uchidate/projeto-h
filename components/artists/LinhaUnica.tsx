@@ -31,6 +31,7 @@ import { CartaoDaLinha } from './linha-unica/CartaoDaLinha'
 import { EraDoAno } from './linha-unica/EraDoAno'
 import { FiltrosDaLinha } from './linha-unica/FiltrosDaLinha'
 import { MapaDosAnos } from './linha-unica/MapaDosAnos'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 export function LinhaUnica({ titulo, nome: nomeDoArtista, anoDeNascimento, itens, grupo, estreiaDoGrupo, momentos, premios, accent, alternativas, clipes, rodape }: Props) {
     const t = useTranslations('client.linha')
@@ -95,8 +96,8 @@ export function LinhaUnica({ titulo, nome: nomeDoArtista, anoDeNascimento, itens
     )
 
     return (
-        <div data-bloco="ficha-linha-unica">
-            <CabecalhoDaLinha t={t} titulo={titulo} alternativas={alternativas} accent={accent} primeiro={primeiro} ultimo={ultimo} nomeDoArtista={nomeDoArtista}
+        <div data-bloco="ficha-linha-unica" style={comDestaque(accent)}>
+            <CabecalhoDaLinha t={t} titulo={titulo} alternativas={alternativas} primeiro={primeiro} ultimo={ultimo} nomeDoArtista={nomeDoArtista}
                 musicas={musicas} obras={obras} premios={premios} ouvidas={ouvidas} vistas={vistas} total={total} feitas={feitas} />
 
             <MapaDosAnos t={t} faixas={faixas} faixaDeAnos={faixaDeAnos} itens={itens} premios={premios} anosComAlgo={anosComAlgo}
@@ -129,7 +130,7 @@ export function LinhaUnica({ titulo, nome: nomeDoArtista, anoDeNascimento, itens
                                 </ul>
                             )}
                             {!aberto && resto.length > POR_ANO && (
-                                <button type="button" onClick={() => setAbertos(a => [...a, ano])} className="mt-2 min-h-9 px-4 text-sz-13 font-extrabold" style={{ color: accent }}>
+                                <button type="button" onClick={() => setAbertos(a => [...a, ano])} className="mt-2 min-h-9 px-4 text-sz-13 font-extrabold text-(--ac)">
                                     {t('maisNoAno', { count: resto.length - POR_ANO, ano: String(ano) })} ▾
                                 </button>
                             )}
@@ -139,7 +140,7 @@ export function LinhaUnica({ titulo, nome: nomeDoArtista, anoDeNascimento, itens
             </ol>
 
             {!tudo && !filtrando && anos.length > ANOS_INICIAIS && (
-                <button type="button" onClick={() => setTudo(true)} className="min-h-11 w-full border text-sz-13 font-extrabold" style={{ borderColor: accent }}>
+                <button type="button" onClick={() => setTudo(true)} className="min-h-11 w-full border text-sz-13 font-extrabold border-(--ac)">
                     {t('verMais', { de: String(anos[anos.length - 1]), ate: String(anos[ANOS_INICIAIS]) })}
                 </button>
             )}
