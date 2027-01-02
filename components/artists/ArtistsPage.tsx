@@ -1,13 +1,11 @@
 'use client'
 
-import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
-import { chipListagem } from '@/lib/ui/listagem'
 import { formatNumber } from '@/lib/i18n/format'
 import { LOCALE_META, DEFAULT_LOCALE } from '@/lib/i18n/config'
 import Link from '@/components/i18n/LocalizedLink'
 import { usePathname } from 'next/navigation'
 import { useLocale, useTranslations } from 'next-intl'
-import { Mic2, Search, SlidersHorizontal, X } from 'lucide-react'
+import { Mic2 } from 'lucide-react'
 import { useCallback, useRef, useState, useEffect } from 'react'
 import type { WPArtist } from '@/lib/wordpress/types'
 import { Pagination } from '@/components/ui/Pagination'
@@ -20,6 +18,8 @@ import { EmptyState } from '@/components/ui/EmptyState'
 import { RastreioDeFiltros } from '@/components/analytics/RastreioDeFiltros'
 import { ContinueDeOndeParou } from '@/components/artists/lista/ContinueDeOndeParou'
 import { EmAlta } from '@/components/artists/lista/EmAlta'
+import { TopoDaLista } from '@/components/artists/lista/TopoDaLista'
+import { BarraDeOrdenacao } from '@/components/artists/lista/BarraDeOrdenacao'
 import { AtalhosPorGrupo } from '@/components/artists/lista/AtalhosPorGrupo'
 import { IndiceAZ } from '@/components/artists/lista/IndiceAZ'
 import { GradeDoDiretorio } from '@/components/artists/lista/GradeDoDiretorio'
@@ -172,9 +172,6 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
         })),
     }
 
-    const aba = (ativo: boolean) =>
-        `flex h-9 shrink-0 items-center px-3.5 text-sz-14 font-semibold transition-colors ${ativo ? 'bg-foreground text-background' : 'text-foreground-subtle hover:text-foreground'}`
-    const seletor = 'h-11 min-w-0 flex-1 border border-border-strong bg-background px-3 py-0 text-sz-14 leading-none text-foreground-subtle lg:h-9 lg:w-[176px] lg:flex-none'
     const proximaPagina = currentPage < totalPages ? buildHref({ page: String(currentPage + 1) }) : null
 
     return (
@@ -192,40 +189,7 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
                 publisher: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
             }} />
 
-            {/* ── Topo: título, busca e atalhos por atuação numa faixa só ── */}
-            <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
-                    <h1 className={`${SERIF} whitespace-nowrap max-sm:sr-only text-sz-26 font-bold leading-none sm:text-[44px]`}>
-                        {t('heading')}<span className="sr-only">{t('headingSr')}</span><span className="text-accent">.</span>
-                        <span className="ml-3.5 font-sans text-sz-13 font-semibold text-muted max-sm:hidden sm:text-sz-14">{numero(total)}</span>
-                    </h1>
-                    <BuscaRecolhivel rotulo={t('searchAria')} aberta={Boolean(searchVal)} className="min-w-0 flex-1 lg:contents">
-                        <div className="flex h-11 min-w-0 flex-1 items-center gap-2 border border-border-strong bg-surface px-3 sm:h-12 sm:gap-3 sm:px-4 transition-colors focus-within:border-foreground lg:max-w-[560px] lg:flex-1">
-                        <Search className="h-[18px] w-[18px] shrink-0 text-muted" />
-                        <input
-                            ref={campoBusca}
-                            type="text"
-                            value={searchVal}
-                            onChange={e => setSearchVal(e.target.value)}
-                            placeholder={t('searchPlaceholder')}
-                            aria-label={t('searchAria')}
-                            className="min-w-0 flex-1 input-embutido border-0 bg-transparent p-0 text-sz-15 text-foreground shadow-none placeholder:text-muted focus:outline-hidden"
-                        />
-                        {hasActive && (
-                            <button type="button" onClick={clear} className="flex h-7 shrink-0 items-center justify-center bg-background px-2 text-sz-11 font-bold text-muted hover:text-foreground" aria-label={t('clearFilters')}>
-                                <X className="h-3 w-3" /><span className="ml-1 hidden sm:inline">{t('clear')}</span>
-                            </button>
-                        )}
-                    </div>
-                    </BuscaRecolhivel>
-                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-sz-13 lg:ml-auto lg:overflow-visible" role="group" aria-label={t('shortcutsAria')}>
-                        <button type="button" onClick={() => setRoleVal('')} aria-pressed={roleVal === ''} className={chipListagem(roleVal === '')}>{t('all')}</button>
-                        {ROLE_OPTIONS.map(o => (
-                            <button key={o.value} type="button" onClick={() => setRoleVal(roleVal === o.value ? '' : o.value)} aria-pressed={roleVal === o.value} className={chipListagem(roleVal === o.value)}>{o.label}</button>
-                        ))}
-                    </div>
-                </div>
-            </section>
+            <TopoDaLista total={numero(total)} searchVal={searchVal} onBusca={setSearchVal} campoBusca={campoBusca} hasActive={hasActive} onLimpar={clear} roleVal={roleVal} onPapel={setRoleVal} papeis={ROLE_OPTIONS} t={t} />
 
             {(inicio || grupoAtivo) && gruposEmAlta.length >= 4 && (
                 <AtalhosPorGrupo gruposEmAlta={gruposEmAlta} grupoAtivo={grupoAtivo} pathname={pathname} t={t} />
@@ -259,27 +223,7 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
                     {!grupoAtivo && <>
                     {/* No celular a ordenação acompanha a rolagem, logo abaixo do cabeçalho (que some ao descer e volta ao subir:
                         --site-header-offset). "Filtrar" leva de volta à busca e aos atalhos do topo. */}
-                    <div className="mt-6 flex flex-col gap-3 border-y border-border/70 py-3 max-lg:contents lg:h-14 lg:flex-row lg:items-center lg:justify-between lg:py-0">
-                        <div data-bloco="lista-ordenacao" className="max-lg:sticky max-lg:z-30 max-lg:-mx-4 max-lg:mt-6 max-lg:flex max-lg:items-center max-lg:gap-2 max-lg:border-y max-lg:border-border/70 max-lg:bg-background max-lg:px-4 max-lg:py-2 max-lg:transition-[top] max-lg:duration-200 motion-reduce:transition-none lg:contents" style={{ top: 'calc(var(--site-header-h, 0px) + var(--site-header-offset, 0px))' }}>
-                        <div className="flex min-w-0 flex-1 gap-1 overflow-x-auto lg:flex-none" role="group" aria-label={t('sortAria')}>
-                            {SORT_OPTIONS.map(o => (
-                                <button key={o.value} type="button" onClick={() => setSortVal(o.value)} aria-pressed={sortVal === o.value} className={aba(sortVal === o.value)}>{o.label}</button>
-                            ))}
-                        </div>
-                            <button type="button" onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); campoBusca.current?.focus({ preventScroll: true }) }}
-                                className="touch-target flex h-9 shrink-0 items-center gap-1.5 border border-border-strong px-3 text-sz-13 font-semibold text-foreground lg:hidden">
-                                <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />{t('filter')}
-                            </button>
-                        </div>
-                        {/* A atuação já se escolhe nos atalhos do topo; aqui fica só o que eles não cobrem. */}
-                        <div className="flex gap-2 max-lg:mt-3">
-                            <select value={affiliationVal} onChange={e => setAffiliationVal(e.target.value)} aria-label={t('affAria')} className={seletor}>
-                                <option value="">{t('affAll')}</option>
-                                <option value="group">{t('inGroup')}</option>
-                                <option value="solo">{t('solo')}</option>
-                            </select>
-                        </div>
-                    </div>
+                    <BarraDeOrdenacao opcoes={SORT_OPTIONS} ordem={sortVal} onOrdem={v => setSortVal(v as typeof sortVal)} afiliacao={affiliationVal} onAfiliacao={setAffiliationVal} onFiltrar={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); campoBusca.current?.focus({ preventScroll: true }) }} t={t} />
 
                     {/* Índice A–Z: só as letras, sem contagem. No celular aparece só na aba A–Z ou com letra escolhida;
                         nas outras ordens era uma linha a mais antes da grade. */}
