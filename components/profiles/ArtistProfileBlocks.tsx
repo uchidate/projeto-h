@@ -20,15 +20,15 @@ import { ArtistTimeline } from '@/components/artists/ArtistTimeline'
 import { EntityFAQ } from '@/components/seo/EntityFAQ'
 import { Discografia } from '@/components/blocks/Discografia'
 import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
-import { GroupSocialPresence } from '@/components/groups/GroupSocialPresence'
+import { PresencaNasRedes } from '@/components/blocks/PresencaNasRedes'
 import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
-import { GroupTrophyWall } from '@/components/groups/GroupTrophyWall'
-import { GroupEraRail } from '@/components/groups/GroupEraRail'
+import { MuralDeTrofeus } from '@/components/blocks/MuralDeTrofeus'
+import { LinhaDeEras } from '@/components/blocks/LinhaDeEras'
 import { GroupStoryChapters } from '@/components/groups/GroupStoryChapters'
 import { GroupKeyMetrics } from '@/components/groups/GroupKeyMetrics'
 import { GroupPullQuote } from '@/components/groups/GroupPullQuote'
-import { GroupSectionHeading } from '@/components/groups/GroupSectionHeading'
-import { GroupEditorialAnalysis } from '@/components/groups/GroupEditorialAnalysis'
+import { TituloDeSecao } from '@/components/blocks/TituloDeSecao'
+import { AnaliseEditorial } from '@/components/blocks/AnaliseEditorial'
 import { FactGrid } from '@/components/blocks/FactGrid'
 
 type ArtistProfileBlocksContext = {
@@ -96,7 +96,7 @@ export function buildArtistProfileEntries({
         },
         {
             id: 'analise', nav: t('blocks.nav.analysis'), present: !!editorialAnalysis, layout: 'self', numbered: false,
-            render: () => <section className="page-wrap py-(--profile-section-block-compact) lg:pl-[calc(2.5rem+9.5rem+2.5rem)]"><GroupEditorialAnalysis content={editorialAnalysis!} accent={accent} groupName={name} /></section>,
+            render: () => <section className="page-wrap py-(--profile-section-block-compact) lg:pl-[calc(2.5rem+9.5rem+2.5rem)]"><AnaliseEditorial content={editorialAnalysis!} accent={accent} groupName={name} /></section>,
         },
         ...(!hasBio && quickFacts.length > 0 ? [{
             key: 'quick-facts', interstitial: (
@@ -120,8 +120,8 @@ export function buildArtistProfileEntries({
             // Espinha: é a matéria que justifica a página. Respiro amplo separa a
             // história dos blocos de consulta que vêm depois.
             render: () => <section id="trajetoria" className={`${anchorClass} page-wrap space-y-6 py-(--profile-section-spine) lg:pl-[calc(2.5rem+9.5rem+2.5rem)]`} aria-labelledby="trajetoria-titulo">
-                <GroupSectionHeading id="trajetoria-titulo" eyebrow={t('blocks.dossier')} title={t('blocks.artistStoryTitle', { name })} accent={accent} />
-                <GroupEraRail chapters={storyChapters} accent={accent} groupName={name} />
+                <TituloDeSecao id="trajetoria-titulo" eyebrow={t('blocks.dossier')} title={t('blocks.artistStoryTitle', { name })} accent={accent} />
+                <LinhaDeEras chapters={storyChapters} accent={accent} groupName={name} />
                 {/* O momento cinematográfico deixou de usar retrato (era recorte
                     decorativo), então a foto volta aqui, onde ganha legenda e contexto. */}
                 <GroupStoryChapters chapters={storyChapters} accent={accent} groupName={name} portrait={portrait ?? null} debutYear={debutYear} endYear={deathYear} />
@@ -130,7 +130,7 @@ export function buildArtistProfileEntries({
         {
             id: 'recordes', nav: t('blocks.nav.records'), present: hasKeyMetrics, layout: 'self', numbered: false,
             render: () => <section id="recordes" className={`${anchorClass} page-wrap lg:pl-[calc(2.5rem+9.5rem+2.5rem)]`} aria-labelledby="recordes-titulo">
-                <GroupSectionHeading id="recordes-titulo" eyebrow={t('blocks.verified')} title={t('blocks.artistRecordsTitle')} accent={accent} />
+                <TituloDeSecao id="recordes-titulo" eyebrow={t('blocks.verified')} title={t('blocks.artistRecordsTitle')} accent={accent} />
                 <GroupKeyMetrics metrics={keyMetrics} accent={accent} />
             </section>,
         },
@@ -215,10 +215,10 @@ export function buildArtistProfileEntries({
                 </div>
             ),
         }] : []),
-        { id: 'curiosidades', numbered: false, nav: t('blocks.nav.notes'), present: hasCuriosidades, render: () => <GroupTrophyWall curiosidades={curiosidades} accent={accent} groupName={name} shownMetricValues={keyMetrics.map(m => m.value)} /> },
+        { id: 'curiosidades', numbered: false, nav: t('blocks.nav.notes'), present: hasCuriosidades, render: () => <MuralDeTrofeus curiosidades={curiosidades} accent={accent} groupName={name} shownMetricValues={keyMetrics.map(m => m.value)} /> },
         {
             id: 'redes', weight: 'reference', numbered: false, nav: t('blocks.nav.channels'), present: socialEntries.length > 0,
-            render: () => <GroupSocialPresence entries={socialEntries.map(s => ({ key: s.key === 'x' ? 'twitter' : s.key, href: s.url, label: s.label }))} accent={accent} groupName={name} />,
+            render: () => <PresencaNasRedes entries={socialEntries.map(s => ({ key: s.key === 'x' ? 'twitter' : s.key, href: s.url, label: s.label }))} accent={accent} groupName={name} />,
         },
         {
             id: 'relacionados', nav: t('blocks.nav.next'), present: relatedArtists.length > 0,

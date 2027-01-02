@@ -1,16 +1,16 @@
 // @vitest-environment jsdom
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
-import { GroupSocialPresence } from './GroupSocialPresence'
+import { PresencaNasRedes } from './PresencaNasRedes'
 
-describe('GroupSocialPresence', () => {
+describe('PresencaNasRedes', () => {
     it('não renderiza nada quando não há entries', () => {
-        const { container } = render(<GroupSocialPresence entries={[]} accent="#fff" groupName="BTS" />)
+        const { container } = render(<PresencaNasRedes entries={[]} accent="#fff" groupName="BTS" />)
         expect(container).toBeEmptyDOMElement()
     })
 
     it('extrai o @handle do último segmento da URL', () => {
-        render(<GroupSocialPresence
+        render(<PresencaNasRedes
             entries={[{ key: 'instagram', href: 'https://instagram.com/bts.bighitofficial', label: 'Instagram' }]}
             accent="#fff" groupName="BTS"
         />)
@@ -18,7 +18,7 @@ describe('GroupSocialPresence', () => {
     })
 
     it('não duplica o @ quando o path já começa com @', () => {
-        render(<GroupSocialPresence
+        render(<PresencaNasRedes
             entries={[{ key: 'twitter', href: 'https://x.com/@bts_bighit', label: 'X' }]}
             accent="#fff" groupName="BTS"
         />)
@@ -27,7 +27,7 @@ describe('GroupSocialPresence', () => {
     })
 
     it('cai pro nome do grupo quando a URL não tem handle extraível (path vazio)', () => {
-        render(<GroupSocialPresence
+        render(<PresencaNasRedes
             entries={[{ key: 'youtube', href: 'https://youtube.com/', label: 'YouTube' }]}
             accent="#fff" groupName="BTS"
         />)
@@ -35,7 +35,7 @@ describe('GroupSocialPresence', () => {
     })
 
     it('cai pro nome do grupo quando o último segmento tem menos de 2 caracteres', () => {
-        render(<GroupSocialPresence
+        render(<PresencaNasRedes
             entries={[{ key: 'spotify', href: 'https://open.spotify.com/a', label: 'Spotify' }]}
             accent="#fff" groupName="BLACKPINK"
         />)
@@ -43,7 +43,7 @@ describe('GroupSocialPresence', () => {
     })
 
     it('cai pro nome do grupo quando a URL é inválida', () => {
-        render(<GroupSocialPresence
+        render(<PresencaNasRedes
             entries={[{ key: 'website', href: 'not-a-valid-url', label: 'Site' }]}
             accent="#fff" groupName="aespa"
         />)
@@ -51,7 +51,7 @@ describe('GroupSocialPresence', () => {
     })
 
     it('usa a meta do platform "website" como fallback pra key desconhecida', () => {
-        render(<GroupSocialPresence
+        render(<PresencaNasRedes
             entries={[{ key: 'plataforma-nova-desconhecida', href: 'https://example.com/handle123', label: 'Nova Rede' }]}
             accent="#fff" groupName="BTS"
         />)
@@ -60,7 +60,7 @@ describe('GroupSocialPresence', () => {
     })
 
     it('mostra a contagem de plataformas no plural correto', () => {
-        render(<GroupSocialPresence
+        render(<PresencaNasRedes
             entries={[
                 { key: 'instagram', href: 'https://instagram.com/bts', label: 'Instagram' },
                 { key: 'twitter', href: 'https://x.com/bts', label: 'X' },
@@ -71,7 +71,7 @@ describe('GroupSocialPresence', () => {
     })
 
     it('mostra a contagem no singular quando há só 1 plataforma', () => {
-        render(<GroupSocialPresence
+        render(<PresencaNasRedes
             entries={[{ key: 'instagram', href: 'https://instagram.com/bts', label: 'Instagram' }]}
             accent="#fff" groupName="BTS"
         />)

@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { CollapsibleProse } from '@/components/profiles/CollapsibleProse'
+import { TextoRecolhivel } from '@/components/blocks/TextoRecolhivel'
 import { SectionHeader } from '@/components/agencies/detail/components/SectionHeader'
 import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
 
@@ -17,12 +17,12 @@ export function AgencyAbout({ view }: { view: AgencyView }) {
                             dangerouslySetInnerHTML={{ __html: contentLead }}
                         />
                         {contentRest && (
-                            <CollapsibleProse label={t('continueReading')}>
+                            <TextoRecolhivel label={t('continueReading')}>
                                 <div
                                     className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent dark:prose-invert"
                                     dangerouslySetInnerHTML={{ __html: contentRest }}
                                 />
-                            </CollapsibleProse>
+                            </TextoRecolhivel>
                         )}
                     </div>
                 ) : (

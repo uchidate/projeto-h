@@ -36,7 +36,7 @@ interface Props {
     groupName: string
 }
 
-export function GroupSocialPresence({ entries, accent: _accent, groupName }: Props) {
+export function PresencaNasRedes({ entries, accent: _accent, groupName }: Props) {
     const t = useTranslations('profile.ui')
     if (entries.length === 0) return null
 

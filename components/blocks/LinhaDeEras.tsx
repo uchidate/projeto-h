@@ -15,7 +15,7 @@ interface Props {
 }
 
 /** Galeria horizontal de eras — navegação visual com progresso estilo "stories". */
-export function GroupEraRail({ chapters, accent, groupName }: Props) {
+export function LinhaDeEras({ chapters, accent, groupName }: Props) {
     const tc = useTranslations('client')
     const eras = chapters
         .map((chapter, index) => ({ chapter, index }))

@@ -50,7 +50,7 @@ function detectCategory(text: string): Category {
     return 'record'
 }
 
-export function GroupTrophyWall({ curiosidades, accent, groupName, shownMetricValues = [] }: Props) {
+export function MuralDeTrofeus({ curiosidades, accent, groupName, shownMetricValues = [] }: Props) {
     const tc = useTranslations('client')
     const dedupeKeys = shownMetricValues.filter(isDistinctive).map(v => v.toLowerCase())
     const facts = curiosidades

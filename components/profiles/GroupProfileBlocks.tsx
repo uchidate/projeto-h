@@ -12,11 +12,11 @@ import { intlLocale } from '@/lib/i18n/format'
 import type { Locale } from '@/lib/i18n/config'
 import { ADSENSE } from '@/lib/config/ads'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
-import { CollapsibleProse } from './CollapsibleProse'
+import { TextoRecolhivel } from '@/components/blocks/TextoRecolhivel'
 import { EntityFAQ } from '@/components/seo/EntityFAQ'
 import { GroupColorIdentity } from '@/components/groups/GroupColorIdentity'
 import { Discografia } from '@/components/blocks/Discografia'
-import { GroupEditorialAnalysis } from '@/components/groups/GroupEditorialAnalysis'
+import { AnaliseEditorial } from '@/components/blocks/AnaliseEditorial'
 import { GroupFactsTabbed } from '@/components/groups/GroupFactsTabbed'
 import { CartaoDeIntegrante } from '@/components/groups/integrante/CartaoDeIntegrante'
 import { GroupMembersTable } from '@/components/groups/GroupMembersTable'
@@ -24,16 +24,16 @@ import { linhasIntegrantes, listaDeNomes } from '@/lib/seo/integrantes'
 import { GroupMemberVote } from '@/components/groups/GroupMemberVote'
 import { toMemberSummary } from '@/lib/artists/memberSummary'
 import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
-import { GroupPosts } from '@/components/groups/GroupPosts'
+import { PostsRelacionados } from '@/components/blocks/PostsRelacionados'
 import { GroupRelatedGroups } from '@/components/groups/GroupRelatedGroups'
-import { GroupSocialPresence } from '@/components/groups/GroupSocialPresence'
+import { PresencaNasRedes } from '@/components/blocks/PresencaNasRedes'
 import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
 import { GroupStatsNumbers } from '@/components/groups/GroupStatsNumbers'
 import { GroupStoryChapters } from '@/components/groups/GroupStoryChapters'
 import { GroupKeyMetrics } from '@/components/groups/GroupKeyMetrics'
-import { GroupEraRail } from '@/components/groups/GroupEraRail'
+import { LinhaDeEras } from '@/components/blocks/LinhaDeEras'
 import { GroupPullQuote } from '@/components/groups/GroupPullQuote'
-import { GroupSectionHeading } from '@/components/groups/GroupSectionHeading'
+import { TituloDeSecao } from '@/components/blocks/TituloDeSecao'
 import { FactGrid, type FactItem } from '@/components/blocks/FactGrid'
 import { EntityOrganizationTrail } from '@/components/agency/EntityOrganizationTrail'
 import type { EntityOrganizationContext } from '@/lib/agencies/network'
@@ -106,7 +106,7 @@ export function buildGroupProfileEntries({
         {
             id: 'sobre', nav: t('blocks.nav.profile'), present: hasBio, layout: 'self', indexed: true,
             render: label => <section id="sobre" className={`${anchorClass} group-bio`} aria-labelledby="sobre-titulo">
-                <GroupSectionHeading id="sobre-titulo" eyebrow={label || undefined} title={t('blocks.groupWhoTitle', { name })} accent={accent} />
+                <TituloDeSecao id="sobre-titulo" eyebrow={label || undefined} title={t('blocks.groupWhoTitle', { name })} accent={accent} />
                 {acf.name_meaning && (
                     <figure className="relative mb-6 overflow-hidden border border-border bg-surface p-5 sm:p-6">
                         {acf.name_hangul && (
@@ -123,15 +123,15 @@ export function buildGroupProfileEntries({
                     </figure>
                 )}
                 <div className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline dark:prose-invert prose-a:hover:underline" dangerouslySetInnerHTML={{ __html: highlightProse(contentBefore, name) }} />
-                {contentAfter && <CollapsibleProse label={t('blocks.continueReading')}><div className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentAfter, name) }} /></CollapsibleProse>}
+                {contentAfter && <TextoRecolhivel label={t('blocks.continueReading')}><div className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentAfter, name) }} /></TextoRecolhivel>}
             </section>,
         },
-        { id: 'analise', nav: t('blocks.nav.reading'), present: hasEditorial, layout: 'self', numbered: false, render: () => <GroupEditorialAnalysis content={group.editorial_analysis!} accent={accent} groupName={name} /> },
+        { id: 'analise', nav: t('blocks.nav.reading'), present: hasEditorial, layout: 'self', numbered: false, render: () => <AnaliseEditorial content={group.editorial_analysis!} accent={accent} groupName={name} /> },
         {
             id: 'trajetoria', nav: t('blocks.nav.story'), present: storyChapters.length > 0, layout: 'self', weight: 'spine', numbered: false,
             render: () => <section id="trajetoria" className={`${anchorClass} space-y-4`} aria-labelledby="trajetoria-titulo">
-                <GroupSectionHeading id="trajetoria-titulo" eyebrow={t('blocks.dossier')} title={t('blocks.groupStoryTitle')} accent={accent} />
-                <GroupEraRail chapters={storyChapters} accent={accent} groupName={name} />
+                <TituloDeSecao id="trajetoria-titulo" eyebrow={t('blocks.dossier')} title={t('blocks.groupStoryTitle')} accent={accent} />
+                <LinhaDeEras chapters={storyChapters} accent={accent} groupName={name} />
                 <GroupStoryChapters chapters={storyChapters} accent={accent} groupName={name} portrait={groupPortrait ? { src: groupPortrait.src, alt: groupPortrait.alt || name } : null} debutYear={debutYear} />
             </section>,
         },
@@ -145,16 +145,16 @@ export function buildGroupProfileEntries({
         {
             id: 'recordes', nav: t('blocks.nav.records'), present: keyMetrics.length >= 3, layout: 'self', weight: 'reference', numbered: false,
             render: () => <section id="recordes" className={anchorClass} aria-labelledby="recordes-titulo">
-                <GroupSectionHeading id="recordes-titulo" eyebrow={t('blocks.verified')} title={t('blocks.groupRecordsTitle')} accent={accent} />
+                <TituloDeSecao id="recordes-titulo" eyebrow={t('blocks.verified')} title={t('blocks.groupRecordsTitle')} accent={accent} />
                 <GroupKeyMetrics metrics={keyMetrics} accent={accent} />
             </section>,
         },
-        { id: 'ficha', nav: t('blocks.nav.facts'), present: factItems.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="ficha" className={anchorClass}><GroupSectionHeading id="ficha-titulo" eyebrow={t('blocks.verified')} title={t('blocks.groupFactsTitle')} accent={accent} /><FactGrid items={factItems} columns={3} /></section> },
-        { id: 'gestao', nav: t('blocks.nav.management'), present: Boolean(organizationContext?.nodes.length), layout: 'self', weight: 'reference', numbered: false, render: () => <section id="gestao" className={anchorClass}><GroupSectionHeading id="gestao-titulo" eyebrow={t('blocks.corporate')} title={t('blocks.groupManagementTitle')} accent={accent} /><EntityOrganizationTrail context={organizationContext!} /></section> },
+        { id: 'ficha', nav: t('blocks.nav.facts'), present: factItems.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="ficha" className={anchorClass}><TituloDeSecao id="ficha-titulo" eyebrow={t('blocks.verified')} title={t('blocks.groupFactsTitle')} accent={accent} /><FactGrid items={factItems} columns={3} /></section> },
+        { id: 'gestao', nav: t('blocks.nav.management'), present: Boolean(organizationContext?.nodes.length), layout: 'self', weight: 'reference', numbered: false, render: () => <section id="gestao" className={anchorClass}><TituloDeSecao id="gestao-titulo" eyebrow={t('blocks.corporate')} title={t('blocks.groupManagementTitle')} accent={accent} /><EntityOrganizationTrail context={organizationContext!} /></section> },
         {
             id: 'membros', nav: t('blocks.nav.members'), present: members.length > 0 || formerSemFicha.length > 0, layout: 'self', indexed: true,
             render: label => <section id="membros" className={anchorClass}>
-                <GroupSectionHeading id="membros-titulo" eyebrow={label || undefined} title={totalEx > 0 ? t('blocks.groupMembersTitleWithFormer', { active: activeMembers.length, former: totalEx }) : t('blocks.groupMembersTitle', { count: members.length })} accent={accent} />
+                <TituloDeSecao id="membros-titulo" eyebrow={label || undefined} title={totalEx > 0 ? t('blocks.groupMembersTitleWithFormer', { active: activeMembers.length, former: totalEx }) : t('blocks.groupMembersTitle', { count: members.length })} accent={accent} />
                 {/* Resposta direta no topo: é o formato que o Google extrai para "membros do X". */}
                 {linhasAtivos.length > 0 && <p className="mb-6 max-w-[62ch] text-[0.98rem] leading-7 text-foreground-subtle">
                     {t('blocks.membersSummary', { group: name, count: linhasAtivos.length, names: listaDeNomes(linhasAtivos.map(l => l.nome), t('blocks.listConjunction')) })}
@@ -175,19 +175,19 @@ export function buildGroupProfileEntries({
         // material de consulta, onde o perfil de grupo não tinha nenhum anúncio
         // até o fim da página.
         ...(ADSENSE.slots.leaderboard ? [{ key: 'reference-leaderboard', interstitial: <AdSlotInline slot={ADSENSE.slots.leaderboard} layout="leaderboard" analyticsPlacement="group_reference_top" /> }] : []),
-        { id: 'numeros', nav: t('blocks.nav.numbers'), present: hasStats, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="numeros" className={anchorClass}><GroupSectionHeading id="numeros-titulo" eyebrow={t('blocks.metrics')} title={t('blocks.groupNumbersTitle')} accent={accent} /><GroupStatsNumbers stats={group.stats!} accent={accent} /></section> },
+        { id: 'numeros', nav: t('blocks.nav.numbers'), present: hasStats, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="numeros" className={anchorClass}><TituloDeSecao id="numeros-titulo" eyebrow={t('blocks.metrics')} title={t('blocks.groupNumbersTitle')} accent={accent} /><GroupStatsNumbers stats={group.stats!} accent={accent} /></section> },
         { id: 'discografia', nav: t('blocks.nav.albums'), present: discography.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="discografia" className={anchorClass}><Discografia albums={discography} accent={accent} /></section> },
         { id: 'videos', nav: t('blocks.nav.videos'), present: videoList.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="videos" className={anchorClass}><GroupMVPlayer videos={videoList} accent={accent} /></section> },
         ...(acf.spotify ? [{ key: 'spotify', interstitial: <GroupSpotifyEmbed spotifyUrl={acf.spotify} name={name} accent={accent} /> }] : []),
         { id: 'conquistas', nav: t('blocks.nav.milestones'), present: hasFacts, layout: 'self', numbered: false, render: () => <GroupFactsTabbed curiosidades={acf.curiosidades!} accent={accent} groupName={name} /> },
-        { id: 'identidade', nav: t('blocks.nav.identity'), present: hasColor, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="identidade" className={anchorClass}><GroupSectionHeading id="identidade-titulo" eyebrow={t('blocks.identity')} title={t('blocks.groupColorTitle')} accent={accent} /><GroupColorIdentity officialColor={acf.color!} groupName={name} fanClubName={acf.fandom_name} /></section> },
-        { id: 'redes', nav: t('blocks.nav.channels'), present: socialEntries.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="redes" className={anchorClass}><GroupSocialPresence entries={socialEntries} accent={accent} groupName={name} /></section> },
+        { id: 'identidade', nav: t('blocks.nav.identity'), present: hasColor, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="identidade" className={anchorClass}><TituloDeSecao id="identidade-titulo" eyebrow={t('blocks.identity')} title={t('blocks.groupColorTitle')} accent={accent} /><GroupColorIdentity officialColor={acf.color!} groupName={name} fanClubName={acf.fandom_name} /></section> },
+        { id: 'redes', nav: t('blocks.nav.channels'), present: socialEntries.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="redes" className={anchorClass}><PresencaNasRedes entries={socialEntries} accent={accent} groupName={name} /></section> },
         { id: 'votacao', nav: t('blocks.nav.fans'), present: members.length > 1, layout: 'self', weight: 'reference', numbered: false, render: () => <GroupMemberVote members={members.map(toMemberSummary)} accent={accent} groupName={name} groupSlug={group.slug} /> },
         // Leitor decidindo o próximo grupo: equivalente ao `artist_discovery`,
         // que preenche 71%.
         ...(ADSENSE.slots.inline && relatedGroups.length > 0 ? [{ key: 'discovery-ad', interstitial: <AdSlotInline slot={ADSENSE.slots.inline} layout="feed" analyticsPlacement="group_discovery" /> }] : []),
         { id: 'relacionados', nav: t('blocks.nav.next'), present: relatedGroups.length > 0, layout: 'self', numbered: false, render: () => <section id="relacionados" className={anchorClass}><GroupRelatedGroups groups={relatedGroups} accent={accent} agencyName={agencyName} /></section> },
-        { id: 'artigos', nav: t('blocks.nav.articles'), present: relatedPosts.length > 0, layout: 'self', numbered: false, render: () => <section id="artigos" className={anchorClass}><GroupPosts posts={relatedPosts} name={name} accent={accent} /></section> },
+        { id: 'artigos', nav: t('blocks.nav.articles'), present: relatedPosts.length > 0, layout: 'self', numbered: false, render: () => <section id="artigos" className={anchorClass}><PostsRelacionados posts={relatedPosts} name={name} accent={accent} /></section> },
         { id: 'faq', nav: t('blocks.nav.essentials'), present: faqItems.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <EntityFAQ items={faqItems} className={anchorClass} eyebrow={t('faqDefaults.eyebrow')} title={t('blocks.essentialsTitle', { name })} /> },
     ], indice => ADSENSE.slots.inline
         ? <div className="page-wrap"><AdSlotInline slot={ADSENSE.slots.inline} layout="content" analyticsPlacement="group_densidade" key={indice} /></div>

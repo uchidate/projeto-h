@@ -27,7 +27,7 @@ function PostMeta({ post, accent }: { post: WPPost; accent: string }) {
     )
 }
 
-export function GroupPosts({ posts, name, accent }: Props) {
+export function PostsRelacionados({ posts, name, accent }: Props) {
     if (posts.length === 0) return null
 
     const [featured, ...rest] = posts

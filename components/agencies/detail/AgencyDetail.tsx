@@ -5,7 +5,7 @@ import { ReadingBar } from '@/components/ui/ReadingBar'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { AgencyOrganizationMap } from '@/components/agency/AgencyOrganizationMap'
-import { GroupPosts } from '@/components/groups/GroupPosts'
+import { PostsRelacionados } from '@/components/blocks/PostsRelacionados'
 import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
 import { EntityFAQ } from '@/components/seo/EntityFAQ'
 import { ADSENSE } from '@/lib/config/ads'
@@ -141,7 +141,7 @@ export default async function AgencyDetailPage({ params }: { params: Params }) {
 
                 {soPt && relatedPosts.length > 0 && (
                     <section id="artigos" className="scroll-mt-(--scroll-anchor-offset,106px)">
-                        <GroupPosts posts={relatedPosts} name={name} accent={interfaceAccent} />
+                        <PostsRelacionados posts={relatedPosts} name={name} accent={interfaceAccent} />
                     </section>
                 )}
 

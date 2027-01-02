@@ -5,7 +5,7 @@ import { ADSENSE } from '@/lib/config/ads'
 import { formatDate } from '@/lib/utils'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 import { FactGrid, type FactItem } from '@/components/blocks/FactGrid'
-import { CollapsibleProse } from '@/components/profiles/CollapsibleProse'
+import { TextoRecolhivel } from '@/components/blocks/TextoRecolhivel'
 import { ProfileSidebarAd } from '@/components/profiles/ProfileSidebarAd'
 import { highlightProse } from '@/lib/profiles/highlightProse'
 
@@ -87,12 +87,12 @@ export function ArtistBiography({ name, label, contentBefore, contentAfter, fact
                         )}
 
                         {contentAfter && (
-                            <CollapsibleProse label={t('bio.continueReading')}>
+                            <TextoRecolhivel label={t('bio.continueReading')}>
                                 <div
                                     className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent dark:prose-invert"
                                     dangerouslySetInnerHTML={{ __html: highlightProse(contentAfter, name) }}
                                 />
-                            </CollapsibleProse>
+                            </TextoRecolhivel>
                         )}
 
                         {bioQuote && (
