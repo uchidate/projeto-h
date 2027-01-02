@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import type { Episodio } from '@/lib/tmdb/episodios'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface Textos {
     episodio: string
@@ -81,7 +82,7 @@ export function EpisodiosPainel({ episodios, ariaLabel, textos, accent }: Props)
                     </p>
                     {atual.titulo && <h3 className="mt-1 text-[19px] font-bold leading-snug">{atual.titulo}</h3>}
                     <p className="mt-2 flex flex-wrap items-center gap-2 text-sz-13">
-                        <span className="font-black" style={{ color: accent }}>★ {atual.nota}</span>
+                        <span className="font-black text-(--ac)" style={comDestaque(accent)}>★ {atual.nota}</span>
                         <span className="rounded-full border border-border px-2.5 py-0.5 text-muted">{fmt(textos.votos, { n: atual.votos })}</span>
                         <span className="rounded-full border border-border px-2.5 py-0.5 text-muted">
                             {fmt(textos.posicao, { n: ranking.indexOf(atual.n) + 1, total: episodios.length })}

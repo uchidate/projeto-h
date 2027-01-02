@@ -3,6 +3,7 @@ import { intlLocale } from '@/lib/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
 import type { WPArtist } from '@/lib/wordpress/types'
 import { formatDatePt } from '@/lib/utils'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 /** Colofão — convenção de impresso que fecha a peça declarando como ela foi
  *  apurada. Só dado real: data de revisão do post e as fontes efetivamente
@@ -36,7 +37,7 @@ export function ArtistColophon({ artist, name, accent }: { artist: WPArtist; nam
     return (
         <section className="page-wrap py-8">
             <div className="profile-measure border-t border-border/70 pt-5">
-                <p className="rotulo" style={{ color: accent }}>
+                <p className="rotulo text-(--ac)" style={comDestaque(accent)}>
                     {t('colophon.eyebrow')}
                 </p>
                 <dl className="mt-3 flex flex-wrap gap-x-10 gap-y-4">

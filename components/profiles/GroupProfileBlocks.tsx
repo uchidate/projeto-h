@@ -38,6 +38,7 @@ import { TituloDeSecao } from '@/components/blocks/TituloDeSecao'
 import { FactGrid, type FactItem } from '@/components/blocks/FactGrid'
 import { EntityOrganizationTrail } from '@/components/agencies/EntityOrganizationTrail'
 import type { EntityOrganizationContext } from '@/lib/agencies/network'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 type GroupProfileBlocksContext = {
     group: WPGroup
@@ -81,7 +82,7 @@ export function buildGroupProfileEntries({
             ? <Link href={`/agencies/${agency.slug}`} className="touch-target -my-2 inline-flex items-center hover:text-accent">{agencyName}</Link>
             : agencyName },
         members.length > 0 && { label: t('blocks.fact.lineup'), value: t('blocks.fact.activeMembers', { count: activeMembers.length }), description: totalEx > 0 ? t('blocks.fact.formerMembers', { count: totalEx }) : undefined },
-        acf.fandom_name && { label: t('blocks.fact.fandom'), value: <Link href={`/fandoms/${slugify(acf.fandom_name)}`} className="touch-target -my-2 inline-flex items-center hover:underline" style={{ color: accent }}>{acf.fandom_name}</Link> },
+        acf.fandom_name && { label: t('blocks.fact.fandom'), value: <Link href={`/fandoms/${slugify(acf.fandom_name)}`} className="touch-target -my-2 inline-flex items-center hover:underline text-(--ac)" style={comDestaque(accent)}>{acf.fandom_name}</Link> },
         generation && { label: t('blocks.fact.generation'), value: generation },
     ].filter(Boolean) as FactItem[]
 
@@ -115,7 +116,7 @@ export function buildGroupProfileEntries({
                                 {acf.name_hangul}
                             </span>
                         )}
-                        <figcaption className="rotulo" style={{ color: accent }}>
+                        <figcaption className="rotulo text-(--ac)" style={comDestaque(accent)}>
                             O nome {name}
                         </figcaption>
                         <p className="relative mt-2.5 max-w-xl font-serif text-lg font-bold leading-snug tracking-[-0.02em] text-foreground/90 sm:text-[21px]">

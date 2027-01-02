@@ -2,6 +2,7 @@
 
 import { intlLocale } from '@/lib/i18n/format'
 import { useEffect, useRef, useState } from 'react'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface Stat {
     label: string
@@ -52,8 +53,8 @@ function AnimatedStat({ value, label, accent }: { value: string; label: string; 
 
     return (
         <div ref={ref} className="px-4 py-5 sm:px-6">
-            <p className="font-display text-2xl font-black leading-none sm:text-3xl tabular-nums"
-                style={{ color: accent }}>
+            <p className="font-display text-2xl font-black leading-none sm:text-3xl tabular-nums text-(--ac)"
+                style={comDestaque(accent)}>
                 {displayValue}
             </p>
             <p className="mt-1 font-mono text-sz-10 uppercase tracking-widest text-muted">{label}</p>

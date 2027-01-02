@@ -4,6 +4,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
 import { formatDatePt, tituloDe, imagemDe } from '@/lib/utils'
 import { SectionTitleBar } from '@/components/ui/SectionTitleBar'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface Props {
     posts: WPPost[]
@@ -17,8 +18,8 @@ function PostMeta({ post, accent }: { post: WPPost; accent: string }) {
     return (
         <div className="flex items-center gap-2 flex-wrap">
             {cat && (
-                <span className="font-mono text-sz-10 font-bold uppercase leading-4 tracking-widest"
-                    style={{ color: accent }}>{cat.name}</span>
+                <span className="font-mono text-sz-10 font-bold uppercase leading-4 tracking-widest text-(--ac)"
+                    style={comDestaque(accent)}>{cat.name}</span>
             )}
             <span className="font-mono text-sz-10 text-muted">{formatDatePt(post.date)}</span>
             {post.acf?.reading_time && (
