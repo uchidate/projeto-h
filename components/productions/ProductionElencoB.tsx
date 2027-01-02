@@ -1,4 +1,5 @@
 import Image from 'next/image'
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 import Link from '@/components/i18n/LocalizedLink'
 import { useTranslations } from 'next-intl'
 import type { WPArtist } from '@/lib/wordpress/types'
@@ -28,13 +29,13 @@ export function ProductionElencoB({ title, cast, castRoles }: Props) {
 
     return (
         <section id="elenco" data-bloco="ficha-producao-elenco" aria-labelledby="h-elenco" className="scroll-mt-(--scroll-anchor-offset,134px) max-lg:hidden">
-            <p className="mb-2.5 font-mono text-[10px] font-black uppercase tracking-[0.16em] text-muted lg:text-[11px]">01 · {t('nav.cast')}</p>
-            <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-3.5">
-                <h2 id="h-elenco" className="font-serif text-[26px] font-semibold tracking-tight text-foreground lg:text-[34px]">
-                    {t('summary.castOf', { title })}
-                </h2>
-                <span className="hidden text-[13px] text-muted lg:inline">{t('summary.castCount', { count: cast.length })}</span>
-            </div>
+            <BlockHeader
+                headingId="h-elenco"
+                eyebrow={`01 · ${t('nav.cast')}`}
+                tone="muted"
+                title={t('summary.castOf', { title })}
+                action={<span className="hidden text-[13px] text-muted lg:inline">{t('summary.castCount', { count: cast.length })}</span>}
+            />
 
             <ul className="hidden grid-cols-4 gap-x-5 gap-y-7 lg:grid">
                 {cast.slice(0, NO_DESKTOP).map(artist => {

@@ -11,6 +11,8 @@ type BlockHeaderProps = {
     icon?: ReactNode
     meta?: ReactNode
     headingLevel?: 2 | 3
+    /** id do título, para `aria-labelledby` da seção */
+    headingId?: string
     size?: 'sm' | 'md' | 'lg'
     tone?: 'accent' | 'muted'
     brandDot?: boolean
@@ -36,6 +38,7 @@ export function BlockHeader({
     icon: _icon,
     meta,
     headingLevel = 2,
+    headingId,
     size = 'md',
     tone = 'accent',
     brandDot = false,
@@ -57,7 +60,7 @@ export function BlockHeader({
                         </p>
                     )}
                     <div className={`mt-2 flex flex-wrap items-center gap-x-3 gap-y-1.5`}>
-                        <Heading className={`max-w-[22ch] font-serif font-medium tracking-[-0.02em] text-foreground sm:max-w-none ${TITLE_SIZE[size]}`}>
+                        <Heading id={headingId} className={`max-w-[22ch] font-serif font-medium tracking-[-0.02em] text-foreground sm:max-w-none ${TITLE_SIZE[size]}`}>
                             {title}{brandDot && <BrandDot />}
                         </Heading>
                         {tag && (
