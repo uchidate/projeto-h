@@ -41,8 +41,8 @@ vi.mock('@/components/profiles/ProfileProseStyles', () => ({ ProfileProseStyles:
 vi.mock('@/components/seo/JsonLd', () => ({ JsonLd: (p: { data: { '@type': string } }) => <script data-jsonld={p.data['@type']}>{JSON.stringify(p.data)}</script> }))
 vi.mock('@/components/ui/ScrollToTop', () => ({ ScrollToTop: () => <div data-scroll-top /> }))
 vi.mock('@/components/ui/ReadingBar', () => ({ ReadingBar: (p: Record<string, unknown>) => { m.reading = p; return <div data-reading /> } }))
-vi.mock('@/components/ui/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
-vi.mock('@/components/ui/QuizFacts', () => ({ QuizFacts: () => <div data-quiz-facts /> }))
+vi.mock('@/components/quiz/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
+vi.mock('@/components/quiz/QuizFacts', () => ({ QuizFacts: () => <div data-quiz-facts /> }))
 vi.mock('@/components/artists/ArtistFichaC', () => ({
     ArtistFichaC: (p: Record<string, unknown>) => {
         m.fichaC = p

@@ -7,7 +7,7 @@ import { Pagination } from '@/components/ui/Pagination'
 import { EmptyState } from '@/components/ui/EmptyState'
 import { ProductionCard } from '@/components/productions/ProductionCard'
 import { ArtistCard } from '@/components/artists/ArtistCard'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 
 /** Seção do guia: Lista. */

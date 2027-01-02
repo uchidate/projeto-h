@@ -30,7 +30,7 @@ vi.mock('@/components/blog/BlogSidebar', () => ({
         <div data-sidebar data-recentes={p.recentPosts.map(x => x.id).join(',')} data-cats={p.categories.map(c => c.slug).join(',')} />
     ),
 }))
-vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: (p: { analyticsPlacement: string }) => <div data-anuncio={p.analyticsPlacement} /> }))
+vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: (p: { analyticsPlacement: string }) => <div data-anuncio={p.analyticsPlacement} /> }))
 vi.mock('@/components/ui/EmptyState', () => ({ EmptyState: () => <div data-vazio /> }))
 vi.mock('@/components/blog/BlogDestaque', () => ({ BlogDestaque: (p: { candidatos: unknown[] }) => <div data-destaque={p.candidatos.length} /> }))
 vi.mock('@/components/blog/BlogHeroCompacto', () => ({ BlogHeroCompacto: (p: { post: { id: number } }) => <div data-hero data-id={p.post.id} /> }))

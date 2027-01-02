@@ -16,7 +16,7 @@ vi.mock('@/components/i18n/LocalizedLink', () => ({
     default: (p: { href: string; children?: ReactNode }) => <a href={p.href}>{p.children}</a>,
 }))
 vi.mock('@/lib/config/ads', () => ({ ADSENSE: { slots: { leaderboard: 'LB', inline: 'IN' } } }))
-vi.mock('@/components/ui/AdSlotInline', () => ({
+vi.mock('@/components/anuncios/AdSlotInline', () => ({
     AdSlotInline: (p: { analyticsPlacement: string }) => <div data-ad={p.analyticsPlacement} />,
 }))
 vi.mock('@/components/features/ContentStateButton', () => ({ ContentStateButton: () => <button data-follow /> }))

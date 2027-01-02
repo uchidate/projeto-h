@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import { indiceEmLimiteDeSecao, POSICAO_LOJA_MEIO, type ArticleModel } from '@/lib/blog/articleModel'
 import { ProdutosNoArtigo, type ProdutoDoTexto } from '@/components/blog/ProdutoNoArtigo'

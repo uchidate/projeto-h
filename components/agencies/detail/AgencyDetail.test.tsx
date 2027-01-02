@@ -26,7 +26,7 @@ vi.mock('next-intl', async (importOriginal) => {
 
 // QuizFacts é async (Server Component) — o render síncrono do RTL não suporta
 // componente async que não seja a própria raiz: precisa de um stub síncrono aqui.
-vi.mock('@/components/ui/QuizFacts', () => ({ QuizFacts: () => null }))
+vi.mock('@/components/quiz/QuizFacts', () => ({ QuizFacts: () => null }))
 
 // jsdom não implementa IntersectionObserver — ReadingBar observa seções da
 // página para destacar o item ativo do nav; sem isso o teste quebra no efeito.

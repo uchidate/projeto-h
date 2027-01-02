@@ -26,7 +26,7 @@ vi.mock('next/image', () => ({
     // eslint-disable-next-line @next/next/no-img-element
     default: ({ src, alt }: { src: string; alt: string }) => <img src={src} alt={alt} />,
 }))
-vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: () => <div data-testid="anuncio" /> }))
+vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: () => <div data-testid="anuncio" /> }))
 vi.mock('@/lib/config/ads', () => ({ ADSENSE: { slots: { inline: '123' } } }))
 
 import PositionDetailPage, { metadataDaPagina } from './PositionDetail'

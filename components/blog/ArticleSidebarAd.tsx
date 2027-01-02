@@ -1,4 +1,4 @@
-import { AdSlot } from '@/components/ui/AdSlot'
+import { AdSlot } from '@/components/anuncios/AdSlot'
 
 export const TALL_SIDEBAR_MIN_READING_MINUTES = 6
 

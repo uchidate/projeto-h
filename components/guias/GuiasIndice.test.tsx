@@ -33,7 +33,7 @@ vi.mock('@/lib/home/guias', () => ({
 vi.mock('@/lib/cultura/guias-traduzidos', () => ({ postsTraduzidosPorSlugPt: (...a: unknown[]) => postsTraduzidosPorSlugPt(...a) }))
 vi.mock('@/lib/config/ads', () => ads)
 vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => null }))
-vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: () => <div data-anuncio /> }))
+vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: () => <div data-anuncio /> }))
 vi.mock('@/components/home/HomeGuias', () => ({
     HomeGuias: (p: { passos: unknown[]; guias: unknown[] }) => <div data-home-guias data-passos={p.passos.length} data-guias={p.guias.length} />,
 }))
