@@ -8,7 +8,7 @@ import { SITE_NAME } from '@/lib/constants/site'
 import { htmlLang } from '@/lib/i18n/format'
 import { useEffect } from 'react'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
-import { HubDestaques } from '@/components/features/HubDestaques'
+import { HubDestaques } from '@/components/guias/HubDestaques'
 import { trackHubView } from '@/lib/analytics'
 
 import { SecaoTopoLista } from './hub/SecaoTopoLista'

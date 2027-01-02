@@ -53,7 +53,7 @@ vi.mock('@/lib/wordpress/vitrine', () => ({
 }))
 vi.mock('@/lib/wordpress/store', () => ({ getStoreProductsByArtistId: vi.fn(), getStoreProductsByGroupId: vi.fn() }))
 
-vi.mock('@/components/features/HubPageContent', () => ({
+vi.mock('@/components/guias/HubPageContent', () => ({
     HubPageContent: (p: Props & { abertura?: ReactNode; lojaMeio?: ReactNode; quiz?: ReactNode }) => {
         captura.props = p
         return <div data-hub>{p.abertura}{p.lojaMeio}{p.quiz}</div>

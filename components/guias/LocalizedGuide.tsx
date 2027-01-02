@@ -9,7 +9,7 @@ import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
 import { fichasDoGuia } from '@/lib/guias/fichas-do-guia'
 import { getMapaDeGuias } from '@/lib/guias/i18n'
-import { EntityGrid } from '@/components/features/LocalizedCatalog'
+import { EntityGrid } from '@/components/catalogo/LocalizedCatalog'
 
 /**
  * Guia em outro idioma: o texto e o slug vêm da tradução publicada no WordPress (lib/guias/i18n.ts) e a grade lista só

@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { getLocale, getTranslations } from 'next-intl/server'
-import { PaginaNaoEncontrada } from '@/components/features/PaginaNaoEncontrada'
+import { PaginaNaoEncontrada } from '@/components/layout/PaginaNaoEncontrada'
 
 export async function generateMetadata(): Promise<Metadata> {
     const t = await getTranslations({ locale: await getLocale(), namespace: 'client.notFound' })

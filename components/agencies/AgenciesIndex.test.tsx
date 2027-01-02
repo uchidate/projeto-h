@@ -11,7 +11,7 @@ const defaultCatalogLanguages = vi.fn()
 vi.mock('@/lib/wordpress/agencies', () => ({ getAgencies: (...a: unknown[]) => getAgencies(...a) }))
 vi.mock('@/lib/wordpress/artists', () => ({ getArtists: (...a: unknown[]) => getArtists(...a) }))
 vi.mock('@/lib/wordpress/groups', () => ({ getAllGroups: (...a: unknown[]) => getAllGroups(...a) }))
-vi.mock('@/components/features/LocalizedCatalog', () => ({ defaultCatalogLanguages: (...a: unknown[]) => defaultCatalogLanguages(...a) }))
+vi.mock('@/components/catalogo/LocalizedCatalog', () => ({ defaultCatalogLanguages: (...a: unknown[]) => defaultCatalogLanguages(...a) }))
 vi.mock('next/image', () => ({
     // eslint-disable-next-line @next/next/no-img-element -- stub de next/image: o teste só precisa do src
     default: (p: { src: string; alt?: string }) => <img src={p.src} alt={p.alt ?? ''} />,

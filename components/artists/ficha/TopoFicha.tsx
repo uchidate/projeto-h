@@ -1,7 +1,7 @@
 import type { Ficha } from './modelo'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { ContentStateButton } from '@/components/features/ContentStateButton'
+import { ContentStateButton } from '@/components/conta/ContentStateButton'
 import { ChamadaEmMovimento } from '@/components/movimento/ChamadaEmMovimento'
 import { ChamadasDeEspecial } from '@/components/movimento/ChamadasDeEspecial'
 import { anoDe, nota, KICKER, SERIF, COL } from './comum'

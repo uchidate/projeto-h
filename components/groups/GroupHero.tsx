@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from 'next-intl'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { ContentStateButton } from '@/components/features/ContentStateButton'
+import { ContentStateButton } from '@/components/conta/ContentStateButton'
 import { ReportButton } from '@/components/ui/ReportButton'
 import { labelsFor } from '@/lib/i18n/labels'
 import { SobreposicaoDeGrao } from '@/components/blocks/SobreposicaoDeGrao'

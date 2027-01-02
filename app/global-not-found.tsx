@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { SITE_NAME } from '@/lib/constants/site'
 import { SiteShell } from '@/components/layout/SiteShell'
-import { PaginaNaoEncontrada } from '@/components/features/PaginaNaoEncontrada'
+import { PaginaNaoEncontrada } from '@/components/layout/PaginaNaoEncontrada'
 
 export const metadata: Metadata = {
     title: `Página não encontrada | ${SITE_NAME}`,

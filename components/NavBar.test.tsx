@@ -7,9 +7,9 @@ import NavBar from './NavBar'
 let pathnameValue = '/'
 
 vi.mock('next/navigation', () => ({ usePathname: () => pathnameValue }))
-vi.mock('@/components/features/MobileMais', () => ({ MobileMais: () => <div data-testid="mobile-mais" /> }))
+vi.mock('@/components/layout/nav/MobileMais', () => ({ MobileMais: () => <div data-testid="mobile-mais" /> }))
 vi.mock('@/components/ui/ThemeToggle', () => ({ ThemeToggle: () => <div data-testid="theme-toggle" /> }))
-vi.mock('@/components/features/QuickSearch', () => ({ QuickSearch: () => <div data-testid="quick-search" /> }))
+vi.mock('@/components/busca/QuickSearch', () => ({ QuickSearch: () => <div data-testid="quick-search" /> }))
 vi.mock('@/components/ui/UserMenu', () => ({ UserMenu: () => <div data-testid="user-menu" /> }))
 vi.mock('@/components/ui/NotificationBell', () => ({ NotificationBell: () => <div data-testid="notification-bell" /> }))
 

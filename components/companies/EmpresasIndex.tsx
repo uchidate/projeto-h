@@ -1,4 +1,4 @@
-import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
+import { defaultCatalogLanguages } from '@/components/catalogo/LocalizedCatalog'
 import { urlPublica } from '@/lib/i18n/url-publica'
 import type { Metadata } from 'next'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'

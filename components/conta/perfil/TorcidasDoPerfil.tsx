@@ -1,6 +1,6 @@
 import Link from '@/components/i18n/LocalizedLink'
 import { tinta, contorno } from '@/lib/fandoms/cor'
-import type { TorcidaDoPerfil } from '@/components/features/PerfilClient'
+import type { TorcidaDoPerfil } from '@/components/conta/PerfilClient'
 import type { TPerfil } from './comum'
 
 export function TorcidasDoPerfil({ torcidas, t }: { torcidas: TorcidaDoPerfil[]; t: TPerfil }) {

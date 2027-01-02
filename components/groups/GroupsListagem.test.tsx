@@ -24,7 +24,7 @@ vi.mock('@/lib/wordpress/artists', () => ({ getArtistsByIds: (...a: unknown[]) =
 vi.mock('@/lib/wordpress/store', () => ({ getFeaturedStoreProducts: (...a: unknown[]) => getFeaturedStoreProducts(...a) }))
 vi.mock('@/lib/wordpress/store-ranking', () => ({ ordenarPrateleira: (p: unknown[]) => p }))
 vi.mock('@/lib/artists/aniversarios', () => ({ hojeEmSaoPaulo: () => ({ mes: 11, dia: 15 }) }))
-vi.mock('@/components/features/LocalizedCatalog', () => ({ defaultCatalogLanguages: () => ({}) }))
+vi.mock('@/components/catalogo/LocalizedCatalog', () => ({ defaultCatalogLanguages: () => ({}) }))
 vi.mock('@/lib/i18n/entity-translation', () => ({
     hasLocale: (g: { traduzido?: boolean }) => g.traduzido === true,
     localizeEntity: (g: object) => ({ ...g, localizado: true }),

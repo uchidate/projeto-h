@@ -26,7 +26,7 @@ A dependência só desce. **(lint)** O `npm run quality:boundaries` confere de n
 |---|---|
 | Peça reutilizável de uma entidade (card, filtro, seção) | `components/<entidade>/` |
 | Página inteira de uma entidade (`XPage`, `XDetailPage`, `XRoute`) | `components/<entidade>/` |
-| Tela transversal, sem entidade (busca, calendário, hub) | `components/features/` |
+| Tela transversal, sem entidade (busca, calendário, hub) | `components/busca/`, `components/calendario/`, `components/guias/` (uma pasta por tela) |
 | Peça usada por **uma** rota só | `app/<rota>/components/` |
 | Dados e regra de **uma** rota só | `app/<rota>/lib/` |
 | Regra ou acesso a dados compartilhado | `lib/<dominio>/` |
@@ -42,6 +42,9 @@ ou `lib/<dominio>/` quando uma segunda rota precisar.
    alguém quebrar isso (regra `ui-nao-importa-dominio`).
    Anúncios moram em `components/anuncios/`, o quiz em `components/quiz/` e a loja (`Loja*`, `StoreCard`,
    `store-card/`) em `components/loja/`.
+   A antiga pasta `features/` não existe mais: conta (painel, perfil, listas) em `components/conta/`, busca em
+   `components/busca/`, calendário em `components/calendario/`, catálogo localizado em `components/catalogo/`, hub de
+   guias em `components/guias/`. Pasta nova precisa de um dono claro; "misc" e "features" não entram.
 2. **Cartões por entidade**: uma família por endereço (tabela abaixo).
 3. **Blocos de conteúdo (`components/blocks/`, endereço próprio e separado das entidades)**: recebem dado pronto e servem a mais de um tipo de página. Se duas ou mais entidades
    mostram o mesmo tipo de bloco (discografia, métricas, capítulos, prêmios, relacionados), ele é compartilhado,

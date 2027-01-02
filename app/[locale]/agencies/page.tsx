@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
-import { LocalizedCatalog, buildCatalogMetadata } from '@/components/features/LocalizedCatalog'
+import { LocalizedCatalog, buildCatalogMetadata } from '@/components/catalogo/LocalizedCatalog'
 import AgenciesPage, { generateMetadata as metadataEmPortugues } from '@/components/agencies/AgenciesIndex'
 import { entrarNaPagina, idiomaValido } from '@/lib/i18n/pagina'
 

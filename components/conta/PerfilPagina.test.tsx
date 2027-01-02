@@ -9,7 +9,7 @@ vi.mock('@/lib/auth', () => ({ authOptions: {} }))
 vi.mock('next/navigation', () => ({ redirect: (url: string) => { throw new Error(`redirect:${url}`) } }))
 vi.mock('@/lib/wordpress/userApi', () => ({ getUserStats: m.stats, getUserContentStates: m.estados }))
 vi.mock('@/lib/wordpress/fandoms', () => ({ getAllFandoms: m.fandoms }))
-vi.mock('@/components/features/PerfilClient', () => ({ PerfilClient: () => null }))
+vi.mock('@/components/conta/PerfilClient', () => ({ PerfilClient: () => null }))
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (k: string) => k }))
 
 import PerfilPage, { metadataDaPagina } from './PerfilPagina'

@@ -1,5 +1,5 @@
 import type { Metadata } from 'next'
-import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
+import { defaultCatalogLanguages } from '@/components/catalogo/LocalizedCatalog'
 import { exigirListagemComConteudo } from '@/lib/wordpress/client'
 import { stripHtml } from '@/lib/utils'
 import { notFound } from 'next/navigation'

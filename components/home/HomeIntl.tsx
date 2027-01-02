@@ -9,7 +9,7 @@ import { HomeFrontPage } from '@/components/home/HomeFrontPage'
 import { IS_BUILD } from '@/lib/wordpress/config'
 import { carregarHome } from '@/lib/home/carregar-home'
 import { PerguntaDoDiaServer } from '@/components/quiz/PerguntaDoDiaServer'
-import { fetchCatalog, type CatalogKind } from '@/components/features/LocalizedCatalog'
+import { fetchCatalog, type CatalogKind } from '@/components/catalogo/LocalizedCatalog'
 
 
 const SECOES = ['groups', 'artists', 'productions'] as const satisfies readonly CatalogKind[]

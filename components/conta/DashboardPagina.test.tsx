@@ -13,7 +13,7 @@ vi.mock('@/lib/auth', () => ({ authOptions: {} }))
 vi.mock('@/lib/auth/wpToken', () => ({ getWpToken: async () => 'tok' }))
 vi.mock('next/navigation', () => ({ redirect: (to: string) => { throw new Error(`REDIRECT:${to}`) } }))
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (k: string) => k }))
-vi.mock('@/components/features/DashboardClient', () => ({ DashboardClient: () => null }))
+vi.mock('@/components/conta/DashboardClient', () => ({ DashboardClient: () => null }))
 vi.mock('@/lib/wordpress/userApi', () => ({
     getUserStats: m.stats, getUserFavorites: m.favs, getUserWatchlist: m.watch,
     getUserContentStates: m.states, getUserProductionStatuses: m.statuses,

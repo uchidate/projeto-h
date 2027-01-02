@@ -15,7 +15,7 @@ import { useQuickSearch } from '@/lib/hooks/useQuickSearch'
  * baixado no instante em que abre.
  */
 const QuickSearch = dynamic(
-    () => import('@/components/features/QuickSearch').then(m => ({ default: m.QuickSearch })),
+    () => import('@/components/busca/QuickSearch').then(m => ({ default: m.QuickSearch })),
     { ssr: false },
 )
 

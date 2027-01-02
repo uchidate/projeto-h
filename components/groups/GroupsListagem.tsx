@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { urlPublica } from '@/lib/i18n/url-publica'
 import { metadataDeListagem, paginaDe, paginaInvalida, urlDaListagem } from '@/lib/listagem'
-import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
+import { defaultCatalogLanguages } from '@/components/catalogo/LocalizedCatalog'
 import { exigirListagemComConteudo } from '@/lib/wordpress/client'
 import { notFound } from 'next/navigation'
 import { getGroups, getAllGroups } from '@/lib/wordpress/groups'

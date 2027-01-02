@@ -6,10 +6,10 @@ import ptClient from '@/messages/pt/client.json'
 import enClient from '@/messages/en/client.json'
 import { GroupErasTimeline } from '@/components/groups/GroupErasTimeline'
 import { GroupColorIdentity } from '@/components/groups/GroupColorIdentity'
-import { SearchResultsPage } from '@/components/features/SearchResultsPage'
-import { MinhasListasClient } from '@/components/features/MinhasListasClient'
-import { DashboardClient } from '@/components/features/DashboardClient'
-import { PerfilClient } from '@/components/features/PerfilClient'
+import { SearchResultsPage } from '@/components/busca/SearchResultsPage'
+import { MinhasListasClient } from '@/components/conta/MinhasListasClient'
+import { DashboardClient } from '@/components/conta/DashboardClient'
+import { PerfilClient } from '@/components/conta/PerfilClient'
 
 // O setup global (vitest.setup.ts) troca o next-intl por um tradutor que lê TODAS as mensagens
 // em português, ignorando o provedor — por isso nenhum teste pegava namespace ausente nem idioma.

@@ -1,5 +1,5 @@
 import { getTranslations } from 'next-intl/server'
-import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
+import { defaultCatalogLanguages } from '@/components/catalogo/LocalizedCatalog'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { hasLocale, localizeEntity } from '@/lib/i18n/entity-translation'
 import { localizarCaminho } from '@/lib/i18n/localizar-caminho'
