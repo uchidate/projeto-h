@@ -1,7 +1,7 @@
 import type { Ficha } from './modelo'
 import { PlayerDeVideo } from '@/components/blocks/PlayerDeVideo'
 import { Discografia } from '@/components/blocks/Discografia'
-import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
+import { PlayerSpotify } from '@/components/blocks/PlayerSpotify'
 import { EmMusica } from '@/components/artists/EmMusica'
 import { COL, Anuncio } from './comum'
 
@@ -20,7 +20,7 @@ export function SecaoMusica({ f }: { f: Ficha }) {
                             momentos={momentos}
                             premios={premiosPorAno}
                             clipes={videos.length > 0 && <PlayerDeVideo videos={videos} accent={accent} />}
-                            rodape={spotify && <GroupSpotifyEmbed spotifyUrl={spotify} name={name} accent={accent} />}
+                            rodape={spotify && <PlayerSpotify spotifyUrl={spotify} name={name} accent={accent} />}
                         />
                     </div>
                 </section>
@@ -31,7 +31,7 @@ export function SecaoMusica({ f }: { f: Ficha }) {
                         {(videos.length > 0 || spotify) && (
                             <div className={`grid gap-8 ${videos.length > 0 && spotify ? 'lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-6' : ''}`}>
                                 {videos.length > 0 && <PlayerDeVideo videos={videos} accent={accent} />}
-                                {spotify && <GroupSpotifyEmbed spotifyUrl={spotify} name={name} accent={accent} />}
+                                {spotify && <PlayerSpotify spotifyUrl={spotify} name={name} accent={accent} />}
                             </div>
                         )}
                         {discography.length > 0 && <Discografia albums={discography} accent={accent} />}

@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { ExternalLink } from 'lucide-react'
 import type { WPGroup } from '@/lib/wordpress/types'
-import { GroupHeadlineStat } from '@/components/groups/GroupHeadlineStat'
+import { NumeroEmDestaque } from '@/components/blocks/NumeroEmDestaque'
 
 type Metric = NonNullable<NonNullable<WPGroup['acf']>['key_metrics']>[number]
 
@@ -37,7 +37,7 @@ function MetricCard({ metric, className = '' }: { metric: Metric, className?: st
     )
 }
 
-export function GroupKeyMetrics({ metrics, accent }: Props) {
+export function MetricasChave({ metrics, accent }: Props) {
     const t = useTranslations('profile.ui')
     const [headline, ...rest] = metrics
     return (
@@ -45,7 +45,7 @@ export function GroupKeyMetrics({ metrics, accent }: Props) {
         // editorial separa por fio e respiro, então a régua fica nas células.
         <div style={{ '--gkm-accent': accent } as React.CSSProperties}>
             {headline && (
-                <GroupHeadlineStat
+                <NumeroEmDestaque
                     value={headline.value}
                     label={headline.label}
                     context={headline.context}

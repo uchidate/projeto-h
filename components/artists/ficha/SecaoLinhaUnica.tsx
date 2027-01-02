@@ -1,6 +1,6 @@
 import type { Ficha } from './modelo'
 import { PlayerDeVideo } from '@/components/blocks/PlayerDeVideo'
-import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
+import { PlayerSpotify } from '@/components/blocks/PlayerSpotify'
 import { ArtistCarreira } from '@/components/artists/ArtistCarreira'
 import { lancamentosDe } from '@/lib/artists/emMusica'
 import { LinhaUnica } from '@/components/artists/LinhaUnica'
@@ -28,7 +28,7 @@ export function SecaoLinhaUnica({ f }: { f: Ficha }) {
                         accent={accent}
                         alternativas={grafias.length > 0 ? tc('filmography.alsoSpelled', { names: grafias.join(', ') }) : undefined}
                         clipes={videos.length > 0 && <PlayerDeVideo videos={videos} accent={accent} />}
-                        rodape={spotify && <GroupSpotifyEmbed spotifyUrl={spotify} name={name} accent={accent} />}
+                        rodape={spotify && <PlayerSpotify spotifyUrl={spotify} name={name} accent={accent} />}
                     />
                     {storyChapters.length > 0 && (
                         <details id="carreira-completa" className="mt-6 scroll-mt-28">

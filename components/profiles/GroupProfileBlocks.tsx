@@ -27,12 +27,12 @@ import { PlayerDeVideo } from '@/components/blocks/PlayerDeVideo'
 import { GroupPosts } from '@/components/groups/GroupPosts'
 import { GroupRelatedGroups } from '@/components/groups/GroupRelatedGroups'
 import { GroupSocialPresence } from '@/components/groups/GroupSocialPresence'
-import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
+import { PlayerSpotify } from '@/components/blocks/PlayerSpotify'
 import { GroupStatsNumbers } from '@/components/groups/GroupStatsNumbers'
-import { GroupStoryChapters } from '@/components/groups/GroupStoryChapters'
-import { GroupKeyMetrics } from '@/components/groups/GroupKeyMetrics'
+import { CapitulosDaHistoria } from '@/components/blocks/CapitulosDaHistoria'
+import { MetricasChave } from '@/components/blocks/MetricasChave'
 import { GroupEraRail } from '@/components/groups/GroupEraRail'
-import { GroupPullQuote } from '@/components/groups/GroupPullQuote'
+import { CitacaoDestacada } from '@/components/blocks/CitacaoDestacada'
 import { GroupSectionHeading } from '@/components/groups/GroupSectionHeading'
 import { FactGrid, type FactItem } from '@/components/blocks/FactGrid'
 import { EntityOrganizationTrail } from '@/components/agency/EntityOrganizationTrail'
@@ -95,7 +95,7 @@ export function buildGroupProfileEntries({
 
     return adensarAnuncios([
         ...(spotlightChapter ? [{
-            key: 'pull-quote', interstitial: <GroupPullQuote
+            key: 'pull-quote', interstitial: <CitacaoDestacada
                 quote={spotlightChapter.quote_text!}
                 author={spotlightChapter.quote_author!}
                 context={spotlightChapter.quote_context}
@@ -132,7 +132,7 @@ export function buildGroupProfileEntries({
             render: () => <section id="trajetoria" className={`${anchorClass} space-y-4`} aria-labelledby="trajetoria-titulo">
                 <GroupSectionHeading id="trajetoria-titulo" eyebrow={t('blocks.dossier')} title={t('blocks.groupStoryTitle')} accent={accent} />
                 <GroupEraRail chapters={storyChapters} accent={accent} groupName={name} />
-                <GroupStoryChapters chapters={storyChapters} accent={accent} groupName={name} portrait={groupPortrait ? { src: groupPortrait.src, alt: groupPortrait.alt || name } : null} debutYear={debutYear} />
+                <CapitulosDaHistoria chapters={storyChapters} accent={accent} groupName={name} portrait={groupPortrait ? { src: groupPortrait.src, alt: groupPortrait.alt || name } : null} debutYear={debutYear} />
             </section>,
         },
         // O dossiê de capítulos é o trecho mais longo do início do perfil — em
@@ -146,7 +146,7 @@ export function buildGroupProfileEntries({
             id: 'recordes', nav: t('blocks.nav.records'), present: keyMetrics.length >= 3, layout: 'self', weight: 'reference', numbered: false,
             render: () => <section id="recordes" className={anchorClass} aria-labelledby="recordes-titulo">
                 <GroupSectionHeading id="recordes-titulo" eyebrow={t('blocks.verified')} title={t('blocks.groupRecordsTitle')} accent={accent} />
-                <GroupKeyMetrics metrics={keyMetrics} accent={accent} />
+                <MetricasChave metrics={keyMetrics} accent={accent} />
             </section>,
         },
         { id: 'ficha', nav: t('blocks.nav.facts'), present: factItems.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="ficha" className={anchorClass}><GroupSectionHeading id="ficha-titulo" eyebrow={t('blocks.verified')} title={t('blocks.groupFactsTitle')} accent={accent} /><FactGrid items={factItems} columns={3} /></section> },
@@ -178,7 +178,7 @@ export function buildGroupProfileEntries({
         { id: 'numeros', nav: t('blocks.nav.numbers'), present: hasStats, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="numeros" className={anchorClass}><GroupSectionHeading id="numeros-titulo" eyebrow={t('blocks.metrics')} title={t('blocks.groupNumbersTitle')} accent={accent} /><GroupStatsNumbers stats={group.stats!} accent={accent} /></section> },
         { id: 'discografia', nav: t('blocks.nav.albums'), present: discography.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="discografia" className={anchorClass}><Discografia albums={discography} accent={accent} /></section> },
         { id: 'videos', nav: t('blocks.nav.videos'), present: videoList.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="videos" className={anchorClass}><PlayerDeVideo videos={videoList} accent={accent} /></section> },
-        ...(acf.spotify ? [{ key: 'spotify', interstitial: <GroupSpotifyEmbed spotifyUrl={acf.spotify} name={name} accent={accent} /> }] : []),
+        ...(acf.spotify ? [{ key: 'spotify', interstitial: <PlayerSpotify spotifyUrl={acf.spotify} name={name} accent={accent} /> }] : []),
         { id: 'conquistas', nav: t('blocks.nav.milestones'), present: hasFacts, layout: 'self', numbered: false, render: () => <GroupFactsTabbed curiosidades={acf.curiosidades!} accent={accent} groupName={name} /> },
         { id: 'identidade', nav: t('blocks.nav.identity'), present: hasColor, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="identidade" className={anchorClass}><GroupSectionHeading id="identidade-titulo" eyebrow={t('blocks.identity')} title={t('blocks.groupColorTitle')} accent={accent} /><GroupColorIdentity officialColor={acf.color!} groupName={name} fanClubName={acf.fandom_name} /></section> },
         { id: 'redes', nav: t('blocks.nav.channels'), present: socialEntries.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="redes" className={anchorClass}><GroupSocialPresence entries={socialEntries} accent={accent} groupName={name} /></section> },

@@ -4,7 +4,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { ContentStateButton } from '@/components/features/ContentStateButton'
 import { ReportButton } from '@/components/ui/ReportButton'
 import { labelsFor } from '@/lib/i18n/labels'
-import { GroupGrainOverlay } from '@/components/groups/GroupGrainOverlay'
+import { SobreposicaoDeGrao } from '@/components/blocks/SobreposicaoDeGrao'
 import { toRgba } from '@/lib/theme/color'
 
 /* Hallmark · pre-emit critique: P4 H4 E4 S5 R4 V5
@@ -68,7 +68,7 @@ export function GroupHero({ groupId, name, image, acf, accent, agencyName, agenc
                         <div className="absolute inset-0" style={{ background: `linear-gradient(135deg, ${toRgba(accent, 0.35)}, ${toRgba(accent, 0.08)})` }} />
                     )}
                     <div className="absolute inset-0 bg-linear-to-t from-featured/35 via-transparent to-transparent md:bg-linear-to-r md:from-transparent md:via-transparent md:to-featured/20" />
-                    <GroupGrainOverlay opacity={0.04} />
+                    <SobreposicaoDeGrao opacity={0.04} />
                     {image?.credit && <p className="absolute right-2 top-2 max-w-[90%] bg-featured/70 px-1.5 py-0.5 font-mono text-[10px] leading-snug text-featured-fg/80">{image.credit}</p>}
                     <p className="absolute bottom-4 left-5 max-md:hidden font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-featured-fg/75 md:bottom-6 md:left-8">
                         {t('groupProfileTag')}
@@ -82,7 +82,7 @@ export function GroupHero({ groupId, name, image, acf, accent, agencyName, agenc
                             {acf.name_hangul}
                         </span>
                     )}
-                    <GroupGrainOverlay opacity={0.05} />
+                    <SobreposicaoDeGrao opacity={0.05} />
 
                     <div className="relative mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 md:mb-5 md:gap-y-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-featured-muted">
                         <span className="border border-featured-border px-2.5 py-1 text-featured-fg">
