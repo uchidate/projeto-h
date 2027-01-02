@@ -15,7 +15,7 @@ import { stripHtml, getWPImage } from '@/lib/utils'
 import { getMusicReleases } from '@/lib/wordpress/music'
 import { getArtigosDeAlbum, ligarArtigosAosAlbuns } from '@/lib/blog/albumArticles'
 import { parseFormerMembers } from '@/lib/profiles/groupProfile'
-import type { DiscographyAlbum } from '@/components/groups/GroupDiscography'
+import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -105,7 +105,7 @@ export async function GroupRoute({ slug, locale }: { slug: string; locale: Local
     // Lançamentos solo das integrantes ativas (até 6, para limitar chamadas ao WP).
     const formerSet = new Set(parseFormerMembers(group.former_member_slugs, group.slug).map(e => e.slug))
     const soloBase = members.filter(m => !formerSet.has(m.slug)).slice(0, 6)
-    const soloReleases: Record<string, DiscographyAlbum[]> = {}
+    const soloReleases: Record<string, AlbumDaDiscografia[]> = {}
     await Promise.all(soloBase.map(async m => {
         const rs = await getMusicReleases({ artistId: m.id, perPage: 12 })
         if (rs.length) soloReleases[m.slug] = rs.map(r => ({
@@ -116,7 +116,7 @@ export async function GroupRoute({ slug, locale }: { slug: string; locale: Local
         }))
     }))
 
-    const discographyBase: DiscographyAlbum[] = wpReleases.map(r => ({
+    const discographyBase: AlbumDaDiscografia[] = wpReleases.map(r => ({
         id: String(r.id),
         title: r.title,
         type: r.release_type === 'album' ? 'ALBUM'
@@ -131,7 +131,7 @@ export async function GroupRoute({ slug, locale }: { slug: string; locale: Local
     // Álbum com artigo no site ganha o link na discografia (só em PT: os artigos EN usam outra rota).
     const artigosDeAlbum = locale === DEFAULT_LOCALE && discographyBase.length > 0 ? await getArtigosDeAlbum('group', group.slug) : []
     const ligacoesDeAlbum = ligarArtigosAosAlbuns(discographyBase, artigosDeAlbum)
-    const discography: DiscographyAlbum[] = discographyBase.map(album => ({ ...album, articleHref: ligacoesDeAlbum[album.id] }))
+    const discography: AlbumDaDiscografia[] = discographyBase.map(album => ({ ...album, articleHref: ligacoesDeAlbum[album.id] }))
 
     const semProdutoProprio = locale === DEFAULT_LOCALE && shopProducts.length === 0
     const shopFallbackProducts = semProdutoProprio

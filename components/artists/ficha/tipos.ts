@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import type { WPAgency, WPArtist, WPGroup, WPPost, WPProduction } from '@/lib/wordpress/types'
 import type { ArtistProfileModel } from '@/lib/profiles/artistProfile'
-import { type DiscographyAlbum } from '@/components/groups/GroupDiscography'
+import { type AlbumDaDiscografia } from '@/components/blocks/Discografia'
 import type { ItemDoIndice } from '@/lib/movimento/paginas'
 
 export interface FichaProps {
@@ -17,9 +17,9 @@ export interface FichaProps {
     productions: WPProduction[]
     relatedPosts: WPPost[]
     relatedArtists: WPArtist[]
-    discography: DiscographyAlbum[]
+    discography: AlbumDaDiscografia[]
     /** Lançamentos do grupo atual, só para a linha do tempo única. */
-    discografiaDoGrupo?: DiscographyAlbum[]
+    discografiaDoGrupo?: AlbumDaDiscografia[]
     model: ArtistProfileModel
     magra: boolean
     /** Faixa de loja no meio da ficha (após as obras). */

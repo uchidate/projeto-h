@@ -1,6 +1,6 @@
 import type { Ficha } from './modelo'
 import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
-import { GroupDiscography } from '@/components/groups/GroupDiscography'
+import { Discografia } from '@/components/blocks/Discografia'
 import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
 import { EmMusica } from '@/components/artists/EmMusica'
 import { COL, Anuncio } from './comum'
@@ -34,7 +34,7 @@ export function SecaoMusica({ f }: { f: Ficha }) {
                                 {spotify && <GroupSpotifyEmbed spotifyUrl={spotify} name={name} accent={accent} />}
                             </div>
                         )}
-                        {discography.length > 0 && <GroupDiscography albums={discography} accent={accent} />}
+                        {discography.length > 0 && <Discografia albums={discography} accent={accent} />}
                     </div>
                 </section>
             )}

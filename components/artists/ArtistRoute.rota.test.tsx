@@ -48,7 +48,7 @@ vi.mock('@/components/ui/WpEditContext', () => ({ WpEditSetter: () => null }))
 vi.mock('@/components/artists/ArtistDetailPage', () => ({ ArtistDetailPage: () => null }))
 vi.mock('@/components/i18n/AvisoSemTraducao', () => ({ AvisoSemTraducao: () => null }))
 vi.mock('@/components/analytics/RastreioDeRolagem', () => ({ RastreioDeRolagem: () => null }))
-vi.mock('@/components/groups/GroupDiscography', () => ({}))
+vi.mock('@/components/blocks/Discografia', () => ({}))
 
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { ArtistDetailPage } from '@/components/artists/ArtistDetailPage'
