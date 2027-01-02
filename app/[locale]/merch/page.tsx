@@ -1,4 +1,4 @@
-import Pagina, { metadata as metadataEmPortugues } from '@/components/merch/MerchPagina'
+import Pagina, { metadata as metadataEmPortugues } from '@/components/loja/MerchPagina'
 import { paginaLocalizada } from '@/lib/i18n/pagina-localizada'
 
 // Só em português por decisão do manifesto (lib/i18n/route-manifest.ts): em outro idioma, 404.
