@@ -70,7 +70,7 @@ vi.mock('@/components/ui/LojaEmLinha', () => ({
 vi.mock('@/components/ui/CitadoNoBlog', () => ({ CitadoNoBlog: (p: { posts: unknown[] }) => <div data-citado={p.posts.length} /> }))
 vi.mock('@/components/companies/MencionadoAcervo', () => ({ MencionadoAcervo: (p: { mentions: unknown[] }) => <div data-mencoes={p.mentions.length} /> }))
 vi.mock('@/components/profiles/ProfileSection', () => ({ ProfileSection: (p: { id: string; children: ReactNode }) => <section data-section={p.id}>{p.children}</section> }))
-vi.mock('@/components/food/ReceitaPreparo', () => ({
+vi.mock('@/components/comidas/ReceitaPreparo', () => ({
     ReceitaPreparo: (p: { nome: string; locale: string }) => <div data-receita={p.nome} data-locale={p.locale} />,
 }))
 vi.mock('@/lib/wordpress/vitrine', () => ({

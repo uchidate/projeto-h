@@ -31,7 +31,7 @@ import { getPostsQueCitam } from '@/lib/wordpress/posts'
 import { getReceita } from '@/lib/receitas'
 import { dataComFuso } from '@/lib/blog/tempoRelativo'
 import { temRecurso } from '@/lib/i18n/recursos'
-import { ReceitaPreparo } from '@/components/food/ReceitaPreparo'
+import { ReceitaPreparo } from '@/components/comidas/ReceitaPreparo'
 import { getMencoesNoAcervo } from '@/lib/wordpress/mentions'
 import { MencionadoAcervo } from '@/components/companies/MencionadoAcervo'
 
