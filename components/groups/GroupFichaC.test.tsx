@@ -32,7 +32,7 @@ vi.mock('@/components/artists/MapaConexoes', () => ({
 vi.mock('@/lib/constants/rotulo-posicao', () => ({ rotuloDaPosicao: (_t: unknown, p: string) => `pos:${p}` }))
 vi.mock('@/components/groups/GroupMVPlayer', () => ({ GroupMVPlayer: () => <div data-mv /> }))
 vi.mock('@/components/blocks/Discografia', () => ({ Discografia: () => <div data-disco /> }))
-vi.mock('@/components/groups/GroupSpotifyEmbed', () => ({ GroupSpotifyEmbed: () => <div data-spotify /> }))
+vi.mock('@/components/blocks/PlayerSpotify', () => ({ PlayerSpotify: () => <div data-spotify /> }))
 vi.mock('@/components/groups/GroupMembersTable', () => ({ GroupMembersTable: () => <div data-tabela /> }))
 vi.mock('@/lib/artists/memberSummary', () => ({ toMemberSummary: (m: unknown) => m }))
 vi.mock('@/lib/seo/integrantes', () => ({
