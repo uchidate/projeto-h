@@ -6,7 +6,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { AgencyOrganizationMap } from '@/components/agencies/detail/components/AgencyOrganizationMap'
 import { GroupPosts } from '@/components/groups/GroupPosts'
-import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
+import { PlayerDeVideo } from '@/components/blocks/PlayerDeVideo'
 import { EntityFAQ } from '@/components/seo/EntityFAQ'
 import { ADSENSE } from '@/lib/config/ads'
 import { getTranslations } from 'next-intl/server'
@@ -112,7 +112,7 @@ export default async function AgencyDetailPage({ params }: { params: Params }) {
                 {currentDevelopments.length > 0 && <AgencyDevelopments view={view} />}
 
                 {agencyVideos.length > 0 && (
-                    <GroupMVPlayer
+                    <PlayerDeVideo
                         videos={agencyVideos}
                         accent={interfaceAccent}
                         eyebrow={ui('mvEyebrow')}
