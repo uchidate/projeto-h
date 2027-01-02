@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { useLocale } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
 import { formatarNota } from '@/lib/productions/nota'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 export type Marco = {
     ano: number
@@ -42,14 +43,14 @@ export function MarcosFaixa({ marcos, tipos, ariaLabel, accent }: Props) {
         porAno.set(m.ano, [...(porAno.get(m.ano) ?? []), m])
     }
     return (
-        <div className="relative -mx-4 sm:mx-0">
+        <div className="relative -mx-4 sm:mx-0" style={comDestaque(accent)}>
             <ol aria-label={ariaLabel} className="relative flex snap-x snap-mandatory scroll-pl-5 overflow-x-auto px-5 pb-6 pt-1 sm:scroll-pl-1 sm:px-1">
                 {[...porAno.entries()].map(([ano, itens]) => (
                     <li key={ano} className="relative w-[236px] shrink-0 snap-start pr-5 sm:w-[256px]">
                         <div className="relative flex h-14 items-end">
                             <span aria-hidden className="absolute bottom-0 left-0 right-0 h-px" style={{ background: `linear-gradient(to right, ${accent}, color-mix(in srgb, ${accent} 20%, transparent))` }} />
-                            <span aria-hidden className="absolute -bottom-[5px] left-0 h-[11px] w-[11px] rounded-full ring-4 ring-[var(--color-bg)]" style={{ background: accent }} />
-                            <span className="pb-3 font-[family-name:var(--font-playfair)] text-[40px] font-black leading-none tracking-tight" style={{ color: accent }}>{ano}</span>
+                            <span aria-hidden className="absolute -bottom-[5px] left-0 h-[11px] w-[11px] rounded-full ring-4 ring-[var(--color-bg)] bg-(--ac)" />
+                            <span className="pb-3 font-[family-name:var(--font-playfair)] text-[40px] font-black leading-none tracking-tight text-(--ac)">{ano}</span>
                         </div>
                         <ul className="mt-5 space-y-2.5">
                             {itens.slice(0, 4).map((m, i) => {
@@ -63,7 +64,7 @@ export function MarcosFaixa({ marcos, tipos, ariaLabel, accent }: Props) {
                                         <span className="min-w-0">
                                             <span className="block rotulo opacity-70">{tipos[m.tipo]}</span>
                                             <span className="mt-0.5 line-clamp-3 block text-sz-14 font-bold leading-snug">{m.titulo}</span>
-                                            {m.nota != null && m.nota > 0 && <span className="mt-1 block font-mono text-sz-12 font-bold" style={{ color: accent }}>★ {formatarNota(m.nota, locale)}</span>}
+                                            {m.nota != null && m.nota > 0 && <span className="mt-1 block font-mono text-sz-12 font-bold text-(--ac)">★ {formatarNota(m.nota, locale)}</span>}
                                         </span>
                                     </>
                                 )

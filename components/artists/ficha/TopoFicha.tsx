@@ -5,12 +5,13 @@ import { ContentStateButton } from '@/components/conta/ContentStateButton'
 import { ChamadaEmMovimento } from '@/components/movimento/ChamadaEmMovimento'
 import { ChamadasDeEspecial } from '@/components/movimento/ChamadasDeEspecial'
 import { anoDe, nota, KICKER, SERIF, COL } from './comum'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 /** Cabeçalho da ficha: foto, nome, papéis, fatos rápidos e botões de ação. */
 export function TopoFicha({ f }: { f: Ficha }) {
     const { accent, acf, artist, awards, careerStatement, comPoster, destaques, especial, idade, image, lugarCurto, name, nomeGrupo, obrasPrimeiro, papelAtual, productions, t, temMusica, temas, tituloDe, tp } = f
     return (
-            <header className="relative isolate overflow-hidden">
+            <header className="relative isolate overflow-hidden" style={comDestaque(accent)}>
                 {/* sizes cap em 1440px (o header não tem largura própria; herda do <main>,
                     que tem max-w-[1440px]) e quality bem baixa: blur-[40px] apaga qualquer
                     detalhe que uma quality maior preservaria, então é puro desperdício de
@@ -26,7 +27,7 @@ export function TopoFicha({ f }: { f: Ficha }) {
                     )}
                     <div className="min-w-0 self-end max-sm:relative max-sm:-mx-4 max-sm:-mt-28 max-sm:bg-linear-to-t max-sm:from-black/90 max-sm:via-black/55 max-sm:to-transparent max-sm:px-4 max-sm:pb-3 max-sm:pt-12 max-sm:text-white sm:self-auto">
                         <p className={`${KICKER} text-muted max-sm:text-white/80`}>{papelAtual}</p>
-                        <h1 className={`mt-2 ${SERIF} text-[40px] font-bold leading-[.96] sm:text-[88px]`}>{name}<span style={{ color: accent }}>.</span></h1>
+                        <h1 className={`mt-2 ${SERIF} text-[40px] font-bold leading-[.96] sm:text-[88px]`}>{name}<span className="text-(--ac)">.</span></h1>
                     </div>
                     <div className="col-span-2 max-sm:col-span-1 sm:col-span-1 sm:self-start xl:col-start-2">
                         {careerStatement && <p className={`${SERIF} max-w-[760px] max-sm:hidden text-sz-20 leading-[1.2] sm:text-sz-28`}>{careerStatement}</p>}
@@ -73,16 +74,16 @@ export function TopoFicha({ f }: { f: Ficha }) {
                             <div data-bloco="ficha-destaque-compacto" className="mt-5 xl:hidden">
                                 {destaques[0] && (
                                     <Link href={`/productions/${destaques[0].p.slug}`} data-posicao={1}
-                                        className={`group flex items-center gap-3.5 border-l-[3px] bg-background/50 p-2.5 pr-3 backdrop-blur-sm ${comPoster.length > 1 ? 'max-sm:hidden' : ''}`} style={{ borderColor: accent }}>
+                                        className={`group flex items-center gap-3.5 border-l-[3px] bg-background/50 p-2.5 pr-3 backdrop-blur-sm ${comPoster.length > 1 ? 'max-sm:hidden' : ''} border-(--ac)`}>
                                         <Image src={destaques[0].img!.src} alt="" width={48} height={68} sizes="48px" className="h-[68px] w-12 shrink-0 object-cover" style={{ boxShadow: `3px 3px 0 ${accent}` }} />
                                         <span className="min-w-0 flex-1">
                                             <span className="flex items-center gap-1.5 rotulo text-muted">
-                                                <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />{t('heroTopWork')}
+                                                <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-(--ac)" />{t('heroTopWork')}
                                             </span>
                                             <span className={`mt-1 line-clamp-2 block ${SERIF} text-sz-17 font-bold italic leading-[1.1]`}>{tituloDe(destaques[0].p)}</span>
                                             {anoDe(destaques[0].p) > 0 && <span className="mt-0.5 block font-mono text-sz-11 text-muted">{anoDe(destaques[0].p)}</span>}
                                         </span>
-                                        <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sz-14 font-black text-[#0d0b0f]" style={{ background: accent }}>→</span>
+                                        <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sz-14 font-black text-[#0d0b0f] bg-(--ac)">→</span>
                                     </Link>
                                 )}
                                 {awards[0] && (
@@ -96,14 +97,14 @@ export function TopoFicha({ f }: { f: Ficha }) {
                     </div>
                     {/* Em telas largas a metade direita ficava vazia: obra de maior nota e prêmio mais recente, o que a pessoa procura primeiro. */}
                     {(destaques[0] || awards[0]) && (
-                        <aside aria-label={t('heroHighlights')} data-bloco="ficha-destaque" className="hidden self-end border-l-[3px] bg-background/40 p-5 backdrop-blur-sm xl:col-start-3 xl:row-span-2 xl:row-start-1 xl:flex xl:flex-col xl:gap-5" style={{ borderColor: accent }}>
+                        <aside aria-label={t('heroHighlights')} data-bloco="ficha-destaque" className="hidden self-end border-l-[3px] bg-background/40 p-5 backdrop-blur-sm xl:col-start-3 xl:row-span-2 xl:row-start-1 xl:flex xl:flex-col xl:gap-5 border-(--ac)">
                             <p className={`${KICKER} text-muted`}>{t('heroHighlights')}</p>
                             {destaques[0] && (
                                 <Link href={`/productions/${destaques[0].p.slug}`} className="group flex items-center gap-5">
                                     <Image src={destaques[0].img!.src} alt="" width={72} height={104} sizes="72px" className="h-[104px] w-[72px] shrink-0 object-cover transition-transform duration-300 group-hover:-translate-y-0.5" style={{ boxShadow: `5px 5px 0 ${accent}, 0 14px 30px rgba(0,0,0,.5)` }} />
                                     <span className="min-w-0">
                                         <span className="flex items-center gap-1.5 rotulo text-muted">
-                                            <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />{t('heroTopWork')}
+                                            <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-(--ac)" />{t('heroTopWork')}
                                         </span>
                                         <span className={`mt-1.5 block ${SERIF} text-sz-22 font-bold italic leading-[1.08] group-hover:underline`}>{tituloDe(destaques[0].p)}</span>
                                         {anoDe(destaques[0].p) > 0 && <span className="mt-1.5 block font-mono text-sz-12 text-muted">{anoDe(destaques[0].p)}</span>}

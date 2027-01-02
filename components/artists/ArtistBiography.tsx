@@ -9,6 +9,7 @@ import { FactGrid, type FactItem } from '@/components/blocks/FactGrid'
 import { TextoRecolhivel } from '@/components/blocks/TextoRecolhivel'
 import { ProfileSidebarAd } from '@/components/profiles/ProfileSidebarAd'
 import { highlightProse } from '@/lib/profiles/highlightProse'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface Zodiac { sign: string; emoji: string }
 
@@ -62,7 +63,7 @@ export function ArtistBiography({ name, label, contentBefore, contentAfter, fact
     const secondaryFacts = factItems.slice(3)
 
     return (
-        <div className="artist-bio">
+        <div className="artist-bio" style={comDestaque(accent)}>
             <div className="py-(--profile-section-block)">
                 <BlockHeader eyebrow={label} title={t('whoIs', { name })} size="lg" tone="muted" className="profile-measure" />
 
@@ -97,7 +98,7 @@ export function ArtistBiography({ name, label, contentBefore, contentAfter, fact
                         )}
 
                         {bioQuote && (
-                            <blockquote className="relative mt-8 overflow-hidden border-l-4 py-2 pl-6 sm:pl-8" style={{ borderColor: accent }}>
+                            <blockquote className="relative mt-8 overflow-hidden border-l-4 py-2 pl-6 sm:pl-8 border-(--ac)">
                                 <span aria-hidden="true" className="pointer-events-none absolute -left-3 -top-6 select-none font-serif text-[130px] font-black leading-none sm:text-[170px]" style={{ color: accent, opacity: 0.12 }}>
                                     &ldquo;
                                 </span>
@@ -105,7 +106,7 @@ export function ArtistBiography({ name, label, contentBefore, contentAfter, fact
                                     {bioQuote.text}
                                 </p>
                                 <footer className="relative mt-4">
-                                    <cite className="not-italic font-mono text-sz-11 font-black uppercase tracking-widest" style={{ color: accent }}>
+                                    <cite className="not-italic font-mono text-sz-11 font-black uppercase tracking-widest text-(--ac)">
                                         {bioQuote.author}
                                     </cite>
                                     {bioQuote.context && <span className="ml-2 font-mono text-sz-10 uppercase tracking-widest text-muted">{bioQuote.context}</span>}

@@ -1,5 +1,6 @@
 import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 interface Props {
     statement: string
     sub?: string
@@ -29,7 +30,7 @@ export function ArtistCinematicMoment({ statement, sub, accent, quote, quoteAuth
     const hasQuote = Boolean(quote && quoteAuthor)
 
     return (
-        <section className="border-t border-border/70 py-12 sm:py-16">
+        <section className="border-t border-border/70 py-12 sm:py-16" style={comDestaque(accent)}>
             {/* Sempre em díptico: a frase à esquerda, o apoio à direita. Sem
                 citação, o texto de apoio ocupa a coluna que ficava vazia em vez de
                 descer — o bloco deixa de ser uma coluna só com metade da largura
@@ -37,7 +38,7 @@ export function ArtistCinematicMoment({ statement, sub, accent, quote, quoteAuth
                 quatro linhas curtas, com o travessão órfão abrindo linha. */}
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
                 <div>
-                    <p className="font-mono text-sz-10 font-black uppercase tracking-[0.2em]" style={{ color: accent }}>
+                    <p className="font-mono text-sz-10 font-black uppercase tracking-[0.2em] text-(--ac)">
                         {t('inOneSentence')}
                     </p>
                     <h2 className="mt-5 max-w-[26ch] font-serif text-[clamp(1.75rem,4.2vw,3rem)] font-medium leading-[1.08] tracking-[-0.02em] text-foreground">
@@ -59,7 +60,7 @@ export function ArtistCinematicMoment({ statement, sub, accent, quote, quoteAuth
                             “{quote}”
                         </p>
                         <footer className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
-                            <cite className="font-mono text-sz-10 font-black uppercase not-italic tracking-widest" style={{ color: accent }}>
+                            <cite className="font-mono text-sz-10 font-black uppercase not-italic tracking-widest text-(--ac)">
                                 {quoteAuthor}
                             </cite>
                             {quoteContext && (
