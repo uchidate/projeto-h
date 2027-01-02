@@ -26,7 +26,7 @@ A dependência só desce. **(lint)** O `npm run quality:boundaries` confere de n
 |---|---|
 | Peça reutilizável de uma entidade (card, filtro, seção) | `components/<entidade>/` |
 | Página inteira de uma entidade (`XPage`, `XDetailPage`, `XRoute`) | `components/<entidade>/` |
-| Tela transversal, sem entidade (busca, calendário, hub) | `components/features/` |
+| Tela transversal, sem entidade (busca, calendário, hub) | `components/busca/`, `components/calendario/`, `components/guias/` (uma pasta por tela) |
 | Peça usada por **uma** rota só | `app/<rota>/components/` |
 | Dados e regra de **uma** rota só | `app/<rota>/lib/` |
 | Regra ou acesso a dados compartilhado | `lib/<dominio>/` |
