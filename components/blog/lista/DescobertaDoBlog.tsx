@@ -33,8 +33,8 @@ export function DescobertaDoBlog({ showHero, isFiltered, order, tipo, currentPag
             {showHero && perenes.length >= 3 && (
                 <section data-bloco="blog-comece-por-aqui" className="mt-10 border-t border-border pt-6">
                     <div className="mb-4">
-                        <h2 className="font-serif text-[26px] font-semibold leading-tight sm:text-[32px]">{t('startHereTitle')}</h2>
-                        <p className="mt-1 text-[14px] text-muted">{t('startHereText')}</p>
+                        <h2 className="font-serif text-sz-26 font-semibold leading-tight sm:text-[32px]">{t('startHereTitle')}</h2>
+                        <p className="mt-1 text-sz-14 text-muted">{t('startHereText')}</p>
                     </div>
                     {/* No celular os 4 cards empilhados passavam de 1.900 px de rolagem; viram uma faixa deslizável. */}
                     <div className="-mx-4 flex snap-x snap-mandatory scroll-px-4 items-start gap-3 overflow-x-auto px-4 pb-2 sm:mx-0 sm:grid sm:items-stretch sm:grid-cols-2 sm:gap-4 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-4">
@@ -56,7 +56,7 @@ export function DescobertaDoBlog({ showHero, isFiltered, order, tipo, currentPag
                         <h2 className="rotulo text-foreground/60">
                             {t('guides')}
                         </h2>
-                        <Link href="/guias" className="-my-2.5 ml-auto py-2.5 font-mono text-[11px] text-muted transition-colors hover:text-accent">
+                        <Link href="/guias" className="-my-2.5 ml-auto py-2.5 font-mono text-sz-11 text-muted transition-colors hover:text-accent">
                             {t('allGuides')}
                         </Link>
                     </div>
@@ -64,7 +64,7 @@ export function DescobertaDoBlog({ showHero, isFiltered, order, tipo, currentPag
                         {guias.map(hub => (
                             <Link key={hub.slug} href={`/guias/${hub.slug}`}
                                 className="group border-t border-border py-3 transition-colors hover:border-accent">
-                                <span className="text-[14px] font-bold leading-tight text-foreground transition-colors group-hover:text-accent">
+                                <span className="text-sz-14 font-bold leading-tight text-foreground transition-colors group-hover:text-accent">
                                     {hub.shortTitle}
                                 </span>
                             </Link>

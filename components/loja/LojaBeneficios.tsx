@@ -18,7 +18,7 @@ export function LojaBeneficios({ comFrete, comHistorico }: Props) {
             {itens.map(({ Icone, titulo, texto }) => (
                 <li key={titulo} className="flex items-center gap-3 px-4 py-2.5">
                     <Icone className="h-5 w-5 shrink-0" style={{ color: COR.compra }} aria-hidden />
-                    <p className="min-w-0 text-[13px] leading-tight"><strong className="font-bold">{titulo}</strong> <span style={{ opacity: 0.7 }}>· {texto}</span></p>
+                    <p className="min-w-0 text-sz-13 leading-tight"><strong className="font-bold">{titulo}</strong> <span style={{ opacity: 0.7 }}>· {texto}</span></p>
                 </li>
             ))}
         </ul>

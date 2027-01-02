@@ -27,7 +27,7 @@ export function AgencyAbout({ view }: { view: AgencyView }) {
                         )}
                     </div>
                 ) : (
-                    <p className="text-[15px] leading-[1.85] text-foreground/80 max-w-3xl">{excerptText || aboutFallback}</p>
+                    <p className="text-sz-15 leading-[1.85] text-foreground/80 max-w-3xl">{excerptText || aboutFallback}</p>
                 )}
             </div>
         </section>

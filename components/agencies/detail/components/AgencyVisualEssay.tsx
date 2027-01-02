@@ -18,7 +18,7 @@ export function AgencyVisualEssay({ view }: { view: AgencyView }) {
                         {mark}
                     </div>
                     <div className="relative z-10">
-                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.18em] text-(--ac-brand)">{t('essay.label')}</p>
+                        <p className="font-mono text-sz-10 font-black uppercase tracking-[0.18em] text-(--ac-brand)">{t('essay.label')}</p>
                         <h2 id="ensaio-visual-agencia" className="mt-4 max-w-lg text-3xl font-black leading-[0.98] tracking-[-0.045em] sm:text-5xl">
                             {t('essay.identity', { name })}
                         </h2>
@@ -26,16 +26,16 @@ export function AgencyVisualEssay({ view }: { view: AgencyView }) {
                     <ol className="relative z-10 my-10 hidden border-y border-background/15 py-3 lg:block">
                         {editorialVisualStories.map((story, index) => (
                             <li key={`${story.title}-index`} className="flex items-center gap-4 border-b border-background/10 py-3 last:border-b-0">
-                                <span className="font-mono text-[10px] text-background/35">0{index + 1}</span>
+                                <span className="font-mono text-sz-10 text-background/35">0{index + 1}</span>
                                 <span className="text-sm font-black text-background/70">{story.title}</span>
                             </li>
                         ))}
                     </ol>
                     <div className="relative z-10 max-w-md border-t border-background/20 pt-5">
-                        <p className="text-[14px] leading-7 text-background/70 sm:text-[15px]">
+                        <p className="text-sz-14 leading-7 text-background/70 sm:text-sz-15">
                             {t('essay.body')}
                         </p>
-                        <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.14em] text-background/45">
+                        <p className="mt-5 font-mono text-sz-10 uppercase tracking-[0.14em] text-background/45">
                             {t('essay.visualChapters', { count: editorialVisualStories.length })}
                         </p>
                         <p className="mt-2 flex items-center gap-2 rotulo text-background/55 lg:hidden">
@@ -61,7 +61,7 @@ export function AgencyVisualEssay({ view }: { view: AgencyView }) {
                                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 40vw, 28vw"
                                     />
                                     <div className="absolute inset-0 bg-linear-to-t from-black/75 via-transparent to-transparent" />
-                                    <figcaption className="absolute inset-x-0 bottom-0 p-4 text-[10px] leading-5 text-white/80">
+                                    <figcaption className="absolute inset-x-0 bottom-0 p-4 text-sz-10 leading-5 text-white/80">
                                         <span className="block rotulo text-white/55">
                                             {story.visual_credit || groupName}
                                         </span>
@@ -80,27 +80,27 @@ export function AgencyVisualEssay({ view }: { view: AgencyView }) {
                                                 </p>
                                                 <footer className="mt-3">
                                                     <cite className="not-italic">
-                                                        <span className="block text-[11px] font-black text-foreground">{story.quote_author}</span>
-                                                        {story.quote_context && <span className="mt-0.5 block font-mono text-[10px] uppercase leading-4 tracking-widest text-muted">{story.quote_context}</span>}
+                                                        <span className="block text-sz-11 font-black text-foreground">{story.quote_author}</span>
+                                                        {story.quote_context && <span className="mt-0.5 block font-mono text-sz-10 uppercase leading-4 tracking-widest text-muted">{story.quote_context}</span>}
                                                     </cite>
                                                     {story.quote_source_url && (
-                                                        <LinkExterno href={story.quote_source_url} className="mt-2 inline-flex items-center gap-1 py-1.5 font-mono text-[10px] font-black uppercase tracking-widest text-muted underline decoration-border underline-offset-4 hover:text-(--ac)">
+                                                        <LinkExterno href={story.quote_source_url} className="mt-2 inline-flex items-center gap-1 py-1.5 font-mono text-sz-10 font-black uppercase tracking-widest text-muted underline decoration-border underline-offset-4 hover:text-(--ac)">
                                                             {t('essay.readQuote')} <ExternalLink size={9} />
                                                         </LinkExterno>
                                                     )}
                                                 </footer>
                                             </blockquote>
                                         )}
-                                        <p className="mt-3 hidden text-[13px] leading-6 text-foreground/68 lg:block">{story.description}</p>
+                                        <p className="mt-3 hidden text-sz-13 leading-6 text-foreground/68 lg:block">{story.description}</p>
                                         <details className="group/details mt-5 border-t border-border pt-3 lg:hidden">
-                                            <summary className="flex cursor-pointer list-none items-center justify-between font-mono text-[10px] font-black uppercase tracking-widest text-muted marker:content-none">
+                                            <summary className="flex cursor-pointer list-none items-center justify-between font-mono text-sz-10 font-black uppercase tracking-widest text-muted marker:content-none">
                                                 {t('essay.context')}
                                                 <span aria-hidden="true" className="text-base font-light transition-transform group-open/details:rotate-45">+</span>
                                             </summary>
-                                            <p className="mt-3 text-[13px] leading-6 text-foreground/68">{story.description}</p>
+                                            <p className="mt-3 text-sz-13 leading-6 text-foreground/68">{story.description}</p>
                                         </details>
                                     </div>
-                                    <div className="relative mt-6 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[10px] font-black uppercase tracking-widest">
+                                    <div className="relative mt-6 flex flex-wrap gap-x-4 gap-y-2 font-mono text-sz-10 font-black uppercase tracking-widest">
                                         {story.visual_source_url && (
                                             <LinkExterno href={story.visual_source_url} className="inline-flex items-center gap-1 py-1.5 text-muted hover:text-(--ac)">
                                                 {t('essay.imageSource')} <ExternalLink size={10} />

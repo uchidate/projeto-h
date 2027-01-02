@@ -63,11 +63,11 @@ export async function FandomsPage({ fandoms, search, locale = DEFAULT_LOCALE }: 
             }} />
 
             <div className="page-wrap py-6 sm:py-10">
-                <span className="inline-block -rotate-2 bg-[#ffe14d] px-3 py-1 text-[12px] font-black tracking-[0.08em] text-[#15102b]">{t('badge', { count: fandoms.length })}</span>
+                <span className="inline-block -rotate-2 bg-[#ffe14d] px-3 py-1 text-sz-12 font-black tracking-[0.08em] text-[#15102b]">{t('badge', { count: fandoms.length })}</span>
                 <h1 className="mt-3 font-[family-name:var(--font-playfair)] text-[38px] font-extrabold leading-[1] sm:text-[56px]">
                     <span className="sr-only">{t('h1Sr')}</span>{t('h1Pre')}<span className="text-[#ff5fa2]">{t('h1Hi')}</span>{t('h1Post')} <span className="text-[#38e1c0]">✦</span>
                 </h1>
-                <p className="mt-3 max-w-2xl text-[16px] text-foreground/70">{t('intro')}</p>
+                <p className="mt-3 max-w-2xl text-sz-16 text-foreground/70">{t('intro')}</p>
                 <div className="mt-5 max-w-sm">
                     <SearchInput placeholder={t('searchPlaceholder')} current={search} />
                 </div>
@@ -87,8 +87,8 @@ export async function FandomsPage({ fandoms, search, locale = DEFAULT_LOCALE }: 
                 )}
 
                 {fandoms.length > 0 && (
-                    <section aria-labelledby="oque-fandom" className="mt-14 max-w-3xl space-y-3 text-[16px] leading-relaxed">
-                        <h2 id="oque-fandom" className="font-[family-name:var(--font-playfair)] text-[26px] font-extrabold leading-tight sm:text-[30px]">{t('whatTitle')}</h2>
+                    <section aria-labelledby="oque-fandom" className="mt-14 max-w-3xl space-y-3 text-sz-16 leading-relaxed">
+                        <h2 id="oque-fandom" className="font-[family-name:var(--font-playfair)] text-sz-26 font-extrabold leading-tight sm:text-[30px]">{t('whatTitle')}</h2>
                         <p>{t('whatP1')}</p>
                         <p>{t('whatP2Pre', { count: fandoms.length })}<Link href="/quiz" className="font-bold underline">{t('whatQuiz')}</Link>{t('whatP2Post')}</p>
                     </section>

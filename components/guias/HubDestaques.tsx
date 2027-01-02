@@ -36,7 +36,7 @@ export function HubDestaques({ items, eyebrow, title }: Props) {
                         return (
                             <li key={p.id}>
                                 <Link href={`/productions/${p.slug}`}
-                                    className="flex items-center justify-between gap-3 border border-border bg-surface px-4 py-3 text-[13px] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
+                                    className="flex items-center justify-between gap-3 border border-border bg-surface px-4 py-3 text-sz-13 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
                                     <span className="line-clamp-1">{nome}</span>
                                     {p.acf?.rating != null && (
                                         <span className="flex shrink-0 items-center gap-1 text-gold"><Star size={11} fill="currentColor" />{formatarNota(p.acf.rating, locale)}</span>
@@ -65,13 +65,13 @@ function Destaque({ producao, posicao }: { producao: WPProduction; posicao: numb
                         <Image src={img.src} alt="" fill priority={posicao === 1} sizes="(max-width: 768px) 72px, 33vw"
                             className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />
                     )}
-                    <span className="absolute left-0 top-0 bg-accent px-2 py-1 font-mono text-[11px] font-black text-white">{posicao}</span>
+                    <span className="absolute left-0 top-0 bg-accent px-2 py-1 font-mono text-sz-11 font-black text-white">{posicao}</span>
                 </div>
                 <div className="flex min-w-0 flex-col justify-center md:p-4">
-                    <h3 className="font-serif text-[17px] font-semibold leading-tight md:text-[20px] text-foreground group-hover:text-accent">{nome}</h3>
-                    {detalhes && <p className="mt-1 text-[12px] text-muted">{detalhes}</p>}
+                    <h3 className="font-serif text-sz-17 font-semibold leading-tight md:text-sz-20 text-foreground group-hover:text-accent">{nome}</h3>
+                    {detalhes && <p className="mt-1 text-sz-12 text-muted">{detalhes}</p>}
                     {acf.rating != null && (
-                        <p className="mt-2 flex items-center gap-1 text-[13px] font-bold text-gold">
+                        <p className="mt-2 flex items-center gap-1 text-sz-13 font-bold text-gold">
                             <Star size={12} fill="currentColor" />{formatarNota(acf.rating, locale)}<span className="font-normal text-muted">/10</span>
                         </p>
                     )}

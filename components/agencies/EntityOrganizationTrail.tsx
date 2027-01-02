@@ -22,13 +22,13 @@ export function EntityOrganizationTrail({ context }: { context: EntityOrganizati
                             {index > 0 && <ChevronRight size={14} className="text-muted" aria-hidden="true" />}
                             <Link href={`/agencies/${organization.slug}`} className="min-w-36 border border-border bg-background px-4 py-3 transition-colors hover:border-(--ac)">
                                 <span className="rotulo text-muted">{(() => { const kind = organization.acf?.organization_kind ?? ''; return isKind(kind) ? t(`org.${kind}`) : node.direct ? t('org.direct') : t('org.parent') })()}</span>
-                                <strong className="mt-1 block text-[14px]">{name}</strong>
+                                <strong className="mt-1 block text-sz-14">{name}</strong>
                             </Link>
                         </div>
                     )
                 })}
             </div>
-            <p className="mt-4 text-[11px] leading-5 text-muted">{t('org.note')}</p>
+            <p className="mt-4 text-sz-11 leading-5 text-muted">{t('org.note')}</p>
         </div>
     )
 }

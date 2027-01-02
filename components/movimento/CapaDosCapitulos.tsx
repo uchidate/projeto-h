@@ -21,8 +21,8 @@ export function CapaDosCapitulos({ capitulos, pagina }: { capitulos: (Capitulo &
                             <img src={`${pagina.imagens}/q/${String(c.retrato).padStart(4, '0')}.webp`} alt="" style={{ objectPosition: enquadrar(pagina.quadros.centros[c.retrato - 1]) }}
                                 className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
                             <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent px-2 pb-2 pt-8 text-white">
-                                <span className="block text-[10px] font-bold tracking-[0.12em] text-[#ffd9a8]">{c.obra.split(' · ')[0]}</span>
-                                <span className="block text-[13px] font-extrabold leading-tight sm:text-[15px]">{c.nome}</span>
+                                <span className="block text-sz-10 font-bold tracking-[0.12em] text-[#ffd9a8]">{c.obra.split(' · ')[0]}</span>
+                                <span className="block text-sz-13 font-extrabold leading-tight sm:text-sz-15">{c.nome}</span>
                             </span>
                         </a>
                     </li>

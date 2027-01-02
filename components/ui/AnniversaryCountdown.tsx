@@ -55,7 +55,7 @@ export function AnniversaryCountdown({ debutDate, groupName: _groupName }: Props
     const isToday = data.days === 0
 
     return (
-        <div className={`inline-flex items-center gap-2 px-3 py-1.5 font-mono text-[11px] font-bold border ${
+        <div className={`inline-flex items-center gap-2 px-3 py-1.5 font-mono text-sz-11 font-bold border ${
             isToday
                 ? 'border-accent bg-accent/10 text-accent'
                 : 'border-border text-muted'

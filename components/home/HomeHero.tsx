@@ -51,7 +51,7 @@ async function HeroPost({ post, locale, primeiro = true, album }: { post: WPPost
 
             <div className={`flex min-w-0 flex-col border-b border-border bg-background px-4 py-3 sm:px-6 lg:px-5 lg:py-6 ${album ? '' : 'max-lg:border-0 max-lg:p-0'}`}>
                 <div className="pointer-events-none absolute inset-x-0 top-0 flex aspect-video max-lg:aspect-4/3 flex-col justify-end bg-linear-to-t from-black/85 via-black/35 to-transparent px-4 pb-4 lg:px-5 lg:pb-5">
-                <div className="flex flex-wrap items-center gap-2 font-mono text-[10px] font-bold uppercase tracking-[0.14em]">
+                <div className="flex flex-wrap items-center gap-2 font-mono text-sz-10 font-bold uppercase tracking-[0.14em]">
                     <span className="text-white">{primeiro ? tc('capa') : tc('emDestaque')}</span>
                     <span className="text-white/50" aria-hidden="true">·</span>
                     <span className="text-white/80">{homeCatName(post, undefined, tc('artigo'))}</span>
@@ -69,12 +69,12 @@ async function HeroPost({ post, locale, primeiro = true, album }: { post: WPPost
                 </Link>
                 </div>
                 {/* No celular a capa é só imagem, título e data: o resumo e o botão ficam para o desktop (imagem e título já são o link). */}
-                {excerpt && <p className="mt-3 hidden max-w-[58ch] text-[13px] leading-5 text-muted line-clamp-2 lg:block">{excerpt}</p>}
+                {excerpt && <p className="mt-3 hidden max-w-[58ch] text-sz-13 leading-5 text-muted line-clamp-2 lg:block">{excerpt}</p>}
                 {album && <HeroAlbum album={album} slug={post.slug} locale={locale} />}
                 <div className={`flex flex-col gap-3 lg:mt-5 lg:flex-row lg:items-center lg:justify-between lg:gap-4 lg:border-t lg:border-border lg:pt-4 ${album ? 'mt-3' : 'max-lg:hidden'}`}>
-                    <span className="min-w-0 truncate text-[11px] text-muted">{data}</span>
+                    <span className="min-w-0 truncate text-sz-11 text-muted">{data}</span>
                     <Link {...postLink(post.slug, locale)}
-                        className="hidden shrink-0 whitespace-nowrap border-b border-accent pb-0.5 font-mono text-[11px] font-black uppercase tracking-widest text-foreground transition-colors hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent lg:inline">
+                        className="hidden shrink-0 whitespace-nowrap border-b border-accent pb-0.5 font-mono text-sz-11 font-black uppercase tracking-widest text-foreground transition-colors hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent lg:inline">
                         {`${t('lerAgora')} `}<span aria-hidden="true">→</span>
                     </Link>
                 </div>
@@ -144,7 +144,7 @@ async function HeroProduction({ production, locale }: { production: WPProduction
                     </span>
                     {trailer && (
                         <Link href={`${destino}#trailer`} aria-label={t('verTrailer', { title })}
-                            className="absolute right-3 top-3 z-10 inline-flex h-11 items-center gap-2 bg-accent px-4 text-[12px] font-black uppercase tracking-[0.08em] text-[#0d0b0f] transition-colors hover:bg-accent-strong sm:right-4 sm:top-4">
+                            className="absolute right-3 top-3 z-10 inline-flex h-11 items-center gap-2 bg-accent px-4 text-sz-12 font-black uppercase tracking-[0.08em] text-[#0d0b0f] transition-colors hover:bg-accent-strong sm:right-4 sm:top-4">
                             <Play size={14} fill="currentColor" /> {t('trailer')}
                         </Link>
                     )}
@@ -172,10 +172,10 @@ async function HeroProduction({ production, locale }: { production: WPProduction
                                                             {foto ? (
                                                                 <Image src={foto.src} alt="" fill sizes="68px" className="object-cover object-top" />
                                                             ) : (
-                                                                <span className="flex h-full w-full items-center justify-center text-[18px] font-black text-muted">{nome[0]}</span>
+                                                                <span className="flex h-full w-full items-center justify-center text-sz-18 font-black text-muted">{nome[0]}</span>
                                                             )}
                                                         </span>
-                                                        <span className="line-clamp-2 w-full wrap-anywhere text-[11px] font-bold leading-tight text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.9)] transition-colors group-hover/ator:text-accent sm:text-[12px]">{nome}</span>
+                                                        <span className="line-clamp-2 w-full wrap-anywhere text-sz-11 font-bold leading-tight text-white [text-shadow:0_1px_6px_rgba(0,0,0,0.9)] transition-colors group-hover/ator:text-accent sm:text-sz-12">{nome}</span>
                                                     </Link>
                                                 </li>
                                             )
@@ -189,7 +189,7 @@ async function HeroProduction({ production, locale }: { production: WPProduction
             </div>
 
             <div className="flex min-w-0 flex-1 flex-col bg-background px-4 py-5 sm:px-6 sm:py-6 lg:px-8 lg:py-7">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-accent">
+                <p className="font-mono text-sz-10 font-bold uppercase tracking-[0.12em] text-accent">
                     {acf.type === 'movie' ? t('filmeEmDestaque') : t('doramaEmDestaque')}
                 </p>
                 <Link href={destino} className="group mt-3 min-w-0">
@@ -197,21 +197,21 @@ async function HeroProduction({ production, locale }: { production: WPProduction
                         {title}
                     </h1>
                 </Link>
-                {acf.original_title && <p className="mt-2 break-keep text-[15px] font-bold text-accent">{acf.original_title}</p>}
-                {meta && <p className="mt-3 text-[13px] text-muted">{meta}</p>}
+                {acf.original_title && <p className="mt-2 break-keep text-sz-15 font-bold text-accent">{acf.original_title}</p>}
+                {meta && <p className="mt-3 text-sz-13 text-muted">{meta}</p>}
                 {notaConfiavel && (
-                    <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-[13px]">
+                    <p className="mt-2 flex flex-wrap items-baseline gap-x-2 text-sz-13">
                         <span className="inline-flex items-center gap-1.5 font-bold text-foreground">
                             <Star size={13} className="text-amber-400" fill="currentColor" aria-hidden />
                             {formatarNota(notaConfiavel.nota, locale)}<span className="font-normal text-muted">/10</span>
                         </span>
-                        <span className="font-mono text-[11px] text-muted">{t('notaVotos', { count: notaConfiavel.votos })}</span>
+                        <span className="font-mono text-sz-11 text-muted">{t('notaVotos', { count: notaConfiavel.votos })}</span>
                     </p>
                 )}
-                {sinopse && <p className="mt-4 max-w-[52ch] text-[14px] leading-[1.65] text-foreground/65 line-clamp-4 lg:line-clamp-3 lg:text-[15px]">{sinopse}</p>}
+                {sinopse && <p className="mt-4 max-w-[52ch] text-sz-14 leading-[1.65] text-foreground/65 line-clamp-4 lg:line-clamp-3 lg:text-sz-15">{sinopse}</p>}
                 <div className="mt-auto flex items-center justify-end border-t border-border pt-4 lg:pt-5">
                     <Link href={destino}
-                        className="inline-flex shrink-0 items-center gap-2 bg-accent-a11y px-5 py-2.5 text-[11px] font-black uppercase tracking-widest text-white transition-colors hover:bg-accent-a11y/90">
+                        className="inline-flex shrink-0 items-center gap-2 bg-accent-a11y px-5 py-2.5 text-sz-11 font-black uppercase tracking-widest text-white transition-colors hover:bg-accent-a11y/90">
                         {`${t('verProducao')} `}<span aria-hidden>→</span>
                     </Link>
                 </div>
@@ -230,8 +230,8 @@ async function HeroFallback({ locale }: { locale: Locale }) {
                     {t('fallbackTitulo')}
                 </h1>
                 <div className="mt-7 flex flex-wrap gap-2">
-                    <Link href={rota('blog', undefined, locale)} className="bg-accent-a11y px-4 py-2 text-[12px] font-black uppercase tracking-[0.12em] text-white">{t('verArtigos')}</Link>
-                    <Link href={rota('artists', undefined, locale)} className="border border-foreground px-4 py-2 text-[12px] font-black uppercase tracking-[0.12em]">{t('artistas')}</Link>
+                    <Link href={rota('blog', undefined, locale)} className="bg-accent-a11y px-4 py-2 text-sz-12 font-black uppercase tracking-[0.12em] text-white">{t('verArtigos')}</Link>
+                    <Link href={rota('artists', undefined, locale)} className="border border-foreground px-4 py-2 text-sz-12 font-black uppercase tracking-[0.12em]">{t('artistas')}</Link>
                 </div>
             </div>
             <div className="relative hidden overflow-hidden border-l border-border bg-foreground text-background lg:block">

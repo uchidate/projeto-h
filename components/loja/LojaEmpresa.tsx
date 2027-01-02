@@ -54,12 +54,12 @@ export default async function LojaEmpresaPage({ params }: { params: Params }) {
                             <Image src={img.src} alt={img.alt} fill className="object-cover" sizes="64px" />
                         </div>
                     )}
-                    <h1 className="font-[family-name:var(--font-playfair)] text-[28px] font-bold leading-none sm:text-[38px]">
+                    <h1 className="font-[family-name:var(--font-playfair)] text-sz-28 font-bold leading-none sm:text-[38px]">
                         Loja {name}<span className="text-accent">.</span>
-                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted sm:text-[14px]">{produtos.length} produto{produtos.length !== 1 ? 's' : ''}</span>
+                        <span className="ml-3.5 font-sans text-sz-13 font-semibold text-muted sm:text-sz-14">{produtos.length} produto{produtos.length !== 1 ? 's' : ''}</span>
                     </h1>
                 </div>
-                <p className="mt-3 flex items-start gap-2 text-[12px] text-muted">
+                <p className="mt-3 flex items-start gap-2 text-sz-12 text-muted">
                     <ExternalLink className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
                     Os links desta página são de afiliados. Você paga o mesmo preço — a comissão ajuda a manter o {SITE_NAME} no ar.
                 </p>
@@ -74,10 +74,10 @@ export default async function LojaEmpresaPage({ params }: { params: Params }) {
                     </div>
                 )}
                 <div className="mt-10 flex flex-wrap gap-4 border-t border-border pt-6">
-                    <Link href={`/empresas/${slug}`} className="font-mono text-[12px] font-semibold text-muted transition-colors hover:text-foreground">
+                    <Link href={`/empresas/${slug}`} className="font-mono text-sz-12 font-semibold text-muted transition-colors hover:text-foreground">
                         ← Ver ficha de {name}
                     </Link>
-                    <Link href="/loja" className="font-mono text-[12px] font-semibold text-muted transition-colors hover:text-foreground">
+                    <Link href="/loja" className="font-mono text-sz-12 font-semibold text-muted transition-colors hover:text-foreground">
                         Ver a loja inteira →
                     </Link>
                 </div>

@@ -54,14 +54,14 @@ export default async function ConquistasPage({ locale = DEFAULT_LOCALE }: { loca
                     <h1 className="mt-1 text-[32px] font-black leading-tight tracking-tight">
                         {t('title')}<BrandDot />
                     </h1>
-                    <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-muted">
+                    <p className="mt-3 max-w-2xl text-sz-14 leading-relaxed text-muted">
                         {t('intro')}
                     </p>
                     <div className="mt-5 flex flex-wrap gap-2">
-                        <Link href="/dashboard" className="inline-flex items-center gap-2 bg-accent-a11y px-4 py-2 text-[12px] font-black uppercase tracking-wider text-white transition-opacity hover:opacity-90">
+                        <Link href="/dashboard" className="inline-flex items-center gap-2 bg-accent-a11y px-4 py-2 text-sz-12 font-black uppercase tracking-wider text-white transition-opacity hover:opacity-90">
                             {t('seeWave')} <ArrowRight size={14} />
                         </Link>
-                        <Link href="/perfil" className="inline-flex items-center gap-2 border border-border px-4 py-2 text-[12px] font-black uppercase tracking-wider text-muted transition-colors hover:border-accent hover:text-accent">
+                        <Link href="/perfil" className="inline-flex items-center gap-2 border border-border px-4 py-2 text-sz-12 font-black uppercase tracking-wider text-muted transition-colors hover:border-accent hover:text-accent">
                             {t('adjustProfile')}
                         </Link>
                     </div>
@@ -73,8 +73,8 @@ export default async function ConquistasPage({ locale = DEFAULT_LOCALE }: { loca
                             <Trophy size={20} />
                         </span>
                         <span>
-                            <span className="block text-[28px] font-black leading-none">{unlocked}/{achievements.length}</span>
-                            <span className="text-[10px] font-black uppercase tracking-wider text-muted">{t('unlockedLabel')}</span>
+                            <span className="block text-sz-28 font-black leading-none">{unlocked}/{achievements.length}</span>
+                            <span className="text-sz-10 font-black uppercase tracking-wider text-muted">{t('unlockedLabel')}</span>
                         </span>
                     </div>
                     <div className="mb-4 h-2 overflow-hidden bg-background">
@@ -83,16 +83,16 @@ export default async function ConquistasPage({ locale = DEFAULT_LOCALE }: { loca
                     {nextAchievement ? (
                         <div className="border border-border bg-background p-3">
                             <p className="rotulo text-muted">{t('nextClosest')}</p>
-                            <p className="mt-1 text-[14px] font-black text-foreground">{nextAchievement.label}</p>
-                            <p className="mt-1 text-[12px] leading-relaxed text-muted">{nextAchievement.howTo}</p>
-                            <Link href={nextAchievement.href} className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-accent hover:underline">
+                            <p className="mt-1 text-sz-14 font-black text-foreground">{nextAchievement.label}</p>
+                            <p className="mt-1 text-sz-12 leading-relaxed text-muted">{nextAchievement.howTo}</p>
+                            <Link href={nextAchievement.href} className="mt-3 inline-flex items-center gap-1.5 text-sz-11 font-black uppercase tracking-wider text-accent hover:underline">
                                 {nextAchievement.cta} <ArrowRight size={12} />
                             </Link>
                         </div>
                     ) : (
                         <div className="border border-accent/35 bg-background p-3">
-                            <p className="text-[14px] font-black text-foreground">{t('allDone')}</p>
-                            <p className="mt-1 text-[12px] leading-relaxed text-muted">{t('allDoneDesc')}</p>
+                            <p className="text-sz-14 font-black text-foreground">{t('allDone')}</p>
+                            <p className="mt-1 text-sz-12 leading-relaxed text-muted">{t('allDoneDesc')}</p>
                         </div>
                     )}
                 </aside>
@@ -112,8 +112,8 @@ export default async function ConquistasPage({ locale = DEFAULT_LOCALE }: { loca
                                     </span>
                                     <div>
                                         <p className="rotulo text-muted">{t('doneCount', { done: doneCount, total: items.length })}</p>
-                                        <h2 className="text-[22px] font-black tracking-tight">{traduzirChave(t, `cat.${category}.title`)}</h2>
-                                        <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">{traduzirChave(t, `cat.${category}.desc`)}</p>
+                                        <h2 className="text-sz-22 font-black tracking-tight">{traduzirChave(t, `cat.${category}.title`)}</h2>
+                                        <p className="mt-1 max-w-xl text-sz-13 leading-relaxed text-muted">{traduzirChave(t, `cat.${category}.desc`)}</p>
                                     </div>
                                 </div>
                             </div>
@@ -125,20 +125,20 @@ export default async function ConquistasPage({ locale = DEFAULT_LOCALE }: { loca
                                                 {item.done ? <CheckCircle2 size={16} /> : category === 'Colecao' ? <Film size={16} /> : category === 'Fandom' ? <Mic2 size={16} /> : <Compass size={16} />}
                                             </span>
                                             <span className="min-w-0 flex-1">
-                                                <span className="block text-[15px] font-black text-foreground group-hover:text-accent">{item.label}</span>
-                                                <span className="mt-0.5 block text-[12px] font-semibold text-muted">{item.desc}</span>
-                                                <span className="mt-2 block text-[12px] leading-relaxed text-muted">{item.howTo}</span>
+                                                <span className="block text-sz-15 font-black text-foreground group-hover:text-accent">{item.label}</span>
+                                                <span className="mt-0.5 block text-sz-12 font-semibold text-muted">{item.desc}</span>
+                                                <span className="mt-2 block text-sz-12 leading-relaxed text-muted">{item.howTo}</span>
                                             </span>
                                         </div>
                                         <div className="mt-4">
                                             <div className="mb-1.5 flex items-center justify-between gap-3">
-                                                <span className="text-[10px] font-black uppercase tracking-wider text-muted">{t('progress')}</span>
-                                                <span className="text-[11px] font-bold text-muted">{Math.min(item.current, item.target)}/{item.target}</span>
+                                                <span className="text-sz-10 font-black uppercase tracking-wider text-muted">{t('progress')}</span>
+                                                <span className="text-sz-11 font-bold text-muted">{Math.min(item.current, item.target)}/{item.target}</span>
                                             </div>
                                             <div className="h-1.5 overflow-hidden bg-background">
                                                 <div className="h-full bg-accent" style={{ width: `${item.progress}%` }} />
                                             </div>
-                                            <span className="mt-3 inline-flex items-center gap-1.5 text-[11px] font-black uppercase tracking-wider text-accent">
+                                            <span className="mt-3 inline-flex items-center gap-1.5 text-sz-11 font-black uppercase tracking-wider text-accent">
                                                 {item.done ? t('revisit') : item.cta} <ArrowRight size={12} />
                                             </span>
                                         </div>

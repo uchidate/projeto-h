@@ -78,7 +78,7 @@ export function CompartilharBotao({ url, title, tone = 'default', menuAlign = 's
     const botao = tone === 'photo'
         ? 'border-white/40 bg-black/30 text-white backdrop-blur-xs hover:border-white hover:bg-black/50'
         : 'border-border text-muted hover:border-accent hover:text-accent'
-    const item = 'flex w-full items-center gap-2.5 px-3.5 py-3 text-left text-[14px] font-semibold text-foreground transition-colors hover:bg-background hover:text-accent'
+    const item = 'flex w-full items-center gap-2.5 px-3.5 py-3 text-left text-sz-14 font-semibold text-foreground transition-colors hover:bg-background hover:text-accent'
 
     return (
         <div ref={raiz} className="relative">

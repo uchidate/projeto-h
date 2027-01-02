@@ -246,7 +246,7 @@ export function AdSlot({
             data-ad-max-width={maxWidthPx}
         >
             {label && (
-                <p className="mb-1 text-center text-[10px] font-semibold uppercase tracking-widest text-muted">
+                <p className="mb-1 text-center text-sz-10 font-semibold uppercase tracking-widest text-muted">
                     {t('ads.label')}
                 </p>
             )}

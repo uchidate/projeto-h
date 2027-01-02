@@ -16,7 +16,7 @@ export function MencionadoAcervo({ mentions, title = 'Mencionado no acervo' }: P
     if (mentions.length === 0) return null
     return (
         <div>
-            <h2 className="mb-3 text-[18px] font-black tracking-tight">{title}</h2>
+            <h2 className="mb-3 text-sz-18 font-black tracking-tight">{title}</h2>
             <div className="flex flex-wrap gap-2">
                 {mentions.map(m => {
                     const Icon = ICON[m.type]
@@ -30,8 +30,8 @@ export function MencionadoAcervo({ mentions, title = 'Mencionado no acervo' }: P
                                     <Icon size={13} className="text-muted" />
                                 )}
                             </span>
-                            <span className="text-[12px] leading-tight">
-                                <span className="block font-mono text-[10px] uppercase tracking-wide text-muted">{LABEL[m.type]}</span>
+                            <span className="text-sz-12 leading-tight">
+                                <span className="block font-mono text-sz-10 uppercase tracking-wide text-muted">{LABEL[m.type]}</span>
                                 <span className="font-bold group-hover:text-accent transition-colors">{m.title}</span>
                             </span>
                         </Link>

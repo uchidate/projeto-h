@@ -19,17 +19,17 @@ export function LojaCategorias({ categorias, todosHref, todasAtiva }: { categori
             <FaixaComSetas className="gap-3 pb-1 sm:gap-4" rotuloAnterior="Categorias anteriores" rotuloProximo="Mais categorias">
                 <a href={todosHref} aria-current={todasAtiva ? 'true' : undefined} className={bloco}>
                     <span className={`${quadro(todasAtiva, 'bg-foreground')} flex items-center justify-center`}>
-                        <span className="font-[family-name:var(--font-playfair)] text-[22px] font-semibold text-background">Tudo</span>
+                        <span className="font-[family-name:var(--font-playfair)] text-sz-22 font-semibold text-background">Tudo</span>
                     </span>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.1em] text-foreground">Ver tudo</span>
+                    <span className="font-mono text-sz-10 font-bold uppercase tracking-[0.1em] text-foreground">Ver tudo</span>
                 </a>
                 {categorias.map(c => (
                     <a key={c.chave} href={c.href} aria-current={c.ativa ? 'true' : undefined} className={bloco}>
                         <span className={quadro(c.ativa)}>
                             {c.imagem && <Image src={c.imagem} alt="" fill sizes="112px" className="object-contain p-2" />}
                         </span>
-                        <span className={`truncate font-mono text-[10px] font-bold uppercase tracking-[0.1em] ${c.ativa ? 'text-accent-a11y' : 'text-foreground group-hover:text-accent-a11y'}`}>{c.rotulo}</span>
-                        <span className="-mt-1 font-mono text-[10px] text-muted">{c.total}</span>
+                        <span className={`truncate font-mono text-sz-10 font-bold uppercase tracking-[0.1em] ${c.ativa ? 'text-accent-a11y' : 'text-foreground group-hover:text-accent-a11y'}`}>{c.rotulo}</span>
+                        <span className="-mt-1 font-mono text-sz-10 text-muted">{c.total}</span>
                     </a>
                 ))}
             </FaixaComSetas>

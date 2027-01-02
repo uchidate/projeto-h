@@ -11,8 +11,8 @@ export function OutrosTemas({ t, emPt }: { t: T; emPt: boolean }) {
             <Link href="/comidas" className="group flex items-center gap-4 border-2 px-5 py-4 transition-colors hover:bg-surface" style={{ borderColor: COR_COMIDA }}>
                 <span className="shrink-0 text-[36px] leading-none" aria-hidden="true">🍜</span>
                 <span className="min-w-0">
-                    <span className={`block text-[10px] ${MONO}`} style={{ color: COR_COMIDA }}>{t('foodKicker')}</span>
-                    <span className="block font-serif text-[20px] font-medium leading-tight text-foreground group-hover:text-accent">{t('foodTitle')}</span>
+                    <span className={`block text-sz-10 ${MONO}`} style={{ color: COR_COMIDA }}>{t('foodKicker')}</span>
+                    <span className="block font-serif text-sz-20 font-medium leading-tight text-foreground group-hover:text-accent">{t('foodTitle')}</span>
                     <span className={`mt-2 block text-foreground ${MONO}`}>{t('foodCta')}</span>
                 </span>
             </Link>
@@ -21,8 +21,8 @@ export function OutrosTemas({ t, emPt }: { t: T; emPt: boolean }) {
             <Link href="/merch" className="group flex items-center gap-4 border-2 px-5 py-4 transition-colors hover:bg-surface" style={{ borderColor: COR_MERCH }}>
                 <span className="shrink-0 text-[36px] leading-none" aria-hidden="true">🪄</span>
                 <span className="min-w-0">
-                    <span className={`block text-[10px] ${MONO}`} style={{ color: COR_MERCH }}>Merch</span>
-                    <span className="block font-serif text-[20px] font-medium leading-tight text-foreground group-hover:text-accent">{t('merchTitle')}</span>
+                    <span className={`block text-sz-10 ${MONO}`} style={{ color: COR_MERCH }}>Merch</span>
+                    <span className="block font-serif text-sz-20 font-medium leading-tight text-foreground group-hover:text-accent">{t('merchTitle')}</span>
                     <span className={`mt-2 block text-foreground ${MONO}`}>{t('merchCta')}</span>
                 </span>
             </Link>

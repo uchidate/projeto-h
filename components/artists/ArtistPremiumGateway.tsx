@@ -66,11 +66,11 @@ export function ArtistPremiumGateway({ name, essencia, groups, productions, disc
                 {entries.map((entry, index) => {
                     const content = (
                         <div className="flex h-full gap-4 p-4 sm:p-5">
-                            <span className="mt-0.5 font-mono text-[10px] font-black text-muted">{String(index + 1).padStart(2, '0')}</span>
+                            <span className="mt-0.5 font-mono text-sz-10 font-black text-muted">{String(index + 1).padStart(2, '0')}</span>
                             <div className="min-w-0">
                                 <p className="profile-kicker">{entry.label}</p>
                                 <h3 className="mt-1.5 text-[1rem] font-black leading-snug tracking-[-0.02em] text-foreground">{entry.title}</h3>
-                                <p className="mt-2 text-[13px] leading-5 text-muted">{entry.text}</p>
+                                <p className="mt-2 text-sz-13 leading-5 text-muted">{entry.text}</p>
                             </div>
                         </div>
                     )

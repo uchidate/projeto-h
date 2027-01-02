@@ -58,7 +58,7 @@ export function AmazonForaDoBrasil({ tipo, slug, nome }: Props) {
                                 className="group flex items-center justify-between gap-3 rounded-lg border border-border bg-background px-3.5 py-2.5 transition hover:border-[#FF9900] hover:bg-[#FF9900]/5 focus-visible:outline-2 focus-visible:outline-[#FF9900]"
                             >
                                 <span className="min-w-0">
-                                    <span className="block text-[11px] font-semibold uppercase tracking-wide text-muted-foreground">{item.categoria}</span>
+                                    <span className="block text-sz-11 font-semibold uppercase tracking-wide text-muted-foreground">{item.categoria}</span>
                                     <span className="block truncate text-sm font-medium">{item.nome}</span>
                                 </span>
                                 <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-full bg-[#FF9900] text-black transition group-hover:bg-[#FFB84D]">
@@ -69,7 +69,7 @@ export function AmazonForaDoBrasil({ tipo, slug, nome }: Props) {
                     ))}
                 </ul>
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
-                    <p className="text-[11px] text-muted-foreground">As an Amazon Associate, HallyuHub earns from qualifying purchases.</p>
+                    <p className="text-sz-11 text-muted-foreground">As an Amazon Associate, HallyuHub earns from qualifying purchases.</p>
                     <a href={href('loja', undefined, 'en')} className="text-xs font-semibold underline underline-offset-2 hover:text-[#B36B00]">See all picks</a>
                 </div>
             </div>

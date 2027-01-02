@@ -17,7 +17,7 @@ export function FandomSidebarFicha({ lightstick, outras }: Props) {
             {lightstick && (
                 <div className="border-2 border-border bg-surface p-4">
                     <p className="rotulo text-muted">Lightstick</p>
-                    <p className="mt-1 text-[18px] font-black leading-tight">💡 {lightstick}</p>
+                    <p className="mt-1 text-sz-18 font-black leading-tight">💡 {lightstick}</p>
                 </div>
             )}
             <OutrasTorcidas torcidas={outras.slice(0, 5)} coluna />

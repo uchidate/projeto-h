@@ -51,7 +51,7 @@ export function GroupErasTimeline({ historico, accent, groupName }: Props) {
     return (
         <section id="timeline">
             <div className="mb-5 border-b border-foreground pb-3">
-                <p className="font-mono text-[10px] font-black uppercase leading-4 tracking-[0.12em] text-muted">{t('dossier')}</p>
+                <p className="font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.12em] text-muted">{t('dossier')}</p>
                 <h2 className="text-xl font-black tracking-[-0.03em]">{t('timelineTitle')}</h2>
             </div>
 
@@ -74,11 +74,11 @@ export function GroupErasTimeline({ historico, accent, groupName }: Props) {
                                     background: 'transparent',
                                 }}
                             >
-                                <span className="font-mono text-[10px] font-black uppercase tracking-widest whitespace-nowrap"
+                                <span className="font-mono text-sz-10 font-black uppercase tracking-widest whitespace-nowrap"
                                     style={{ color: isActive ? accent : toRgba(accent, 0.6) }}>
                                     {era.label}
                                 </span>
-                                <span className="whitespace-nowrap font-mono text-[10px] leading-4"
+                                <span className="whitespace-nowrap font-mono text-sz-10 leading-4"
                                     style={{ color: isActive ? toRgba(accent, 0.8) : 'var(--color-muted)' }}>
                                     {era.years} · {t('milestones', { count: era.items.length })}
                                 </span>
@@ -94,7 +94,7 @@ export function GroupErasTimeline({ historico, accent, groupName }: Props) {
                     <div key={`${item.year}-${i}`}
                         className="flex gap-4 p-4 border border-border bg-background">
                         <div className="shrink-0 flex flex-col items-center pt-0.5">
-                            <span className="font-mono text-[22px] font-black leading-none tabular-nums"
+                            <span className="font-mono text-sz-22 font-black leading-none tabular-nums"
                                 style={{ color: accent }}>
                                 {item.year}
                             </span>
@@ -103,14 +103,14 @@ export function GroupErasTimeline({ historico, accent, groupName }: Props) {
                                     style={{ background: toRgba(accent, 0.2) }} />
                             )}
                         </div>
-                        <p className="text-[13px] leading-relaxed text-foreground pt-1">
+                        <p className="text-sz-13 leading-relaxed text-foreground pt-1">
                             {item.text}
                         </p>
                     </div>
                 ))}
             </div>
 
-            <p className="mt-3 text-right font-mono text-[10px] uppercase leading-4 tracking-widest text-muted">
+            <p className="mt-3 text-right font-mono text-sz-10 uppercase leading-4 tracking-widest text-muted">
                 {groupName} · {t('milestones', { count: items.length })} · {t('erasCount', { count: eras.length })}
             </p>
         </section>

@@ -185,8 +185,8 @@ export function EntityGrid({ items, kind, locale, limite, emPortugues = false, s
                                     <span className="absolute left-2 top-2 border border-white/25 bg-black/60 px-1.5 py-0.5 rotulo text-white">{selo}</span>
                                 )}
                             </div>
-                            <p className="mt-2 text-[14px] font-bold leading-tight transition-colors group-hover:text-accent">{name}</p>
-                            {meta && <p className="mt-0.5 font-mono text-[10px] uppercase tracking-[0.06em] text-muted">{meta}</p>}
+                            <p className="mt-2 text-sz-14 font-bold leading-tight transition-colors group-hover:text-accent">{name}</p>
+                            {meta && <p className="mt-0.5 font-mono text-sz-10 uppercase tracking-[0.06em] text-muted">{meta}</p>}
                         </Link>
                     </li>
                 )
@@ -206,8 +206,8 @@ export async function LocalizedCatalog({ kind, locale, pageParam }: { kind: Cata
         <div className="page-wrap py-10 sm:py-14">
             <header className="mb-8 border-b border-border pb-6">
                 <h1 className="text-[32px] font-black leading-tight tracking-[-0.03em] sm:text-[44px]">{t(`${kind}.title`)}</h1>
-                <p className="mt-3 max-w-2xl text-[15px] leading-relaxed text-foreground/70">{t(`${kind}.description`)}</p>
-                {total > 0 && <p className="mt-3 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{t('count', { count: total })}</p>}
+                <p className="mt-3 max-w-2xl text-sz-15 leading-relaxed text-foreground/70">{t(`${kind}.description`)}</p>
+                {total > 0 && <p className="mt-3 font-mono text-sz-11 uppercase tracking-[0.08em] text-muted">{t('count', { count: total })}</p>}
             </header>
 
             {traduzidas.length > 0 && (
@@ -222,11 +222,11 @@ export async function LocalizedCatalog({ kind, locale, pageParam }: { kind: Cata
             {originais.length > 0 ? (
                 <section aria-labelledby="catalogo-originais">
                     <h2 id="catalogo-originais" className="rotulo-md text-muted">{t('originalHeading')}</h2>
-                    <p className="mb-4 mt-1 text-[13px] text-muted">{t('originalNote')}</p>
+                    <p className="mb-4 mt-1 text-sz-13 text-muted">{t('originalNote')}</p>
                     <EntityGrid items={originais} kind={kind} locale={locale} emPortugues selo={t('badge')} />
                 </section>
             ) : traduzidas.length === 0 && (
-                <p className="text-[15px] text-muted">
+                <p className="text-sz-15 text-muted">
                     {t('empty')}{' '}
                     <Link href={href(kind)} hrefLang={LOCALE_META[DEFAULT_LOCALE].htmlLang} className="font-semibold text-accent hover:underline">
                         {t('emptyLink')} →
@@ -235,7 +235,7 @@ export async function LocalizedCatalog({ kind, locale, pageParam }: { kind: Cata
             )}
 
             {totalPages > 1 && (
-                <nav className="mt-10 flex items-center justify-between border-t border-border pt-4 font-mono text-[12px]" aria-label={t('pageOf', { page, total: totalPages })}>
+                <nav className="mt-10 flex items-center justify-between border-t border-border pt-4 font-mono text-sz-12" aria-label={t('pageOf', { page, total: totalPages })}>
                     {page > 1 ? <Link href={pageUrl(kind, locale, page - 1).replace(SITE_URL, '')} className="hover:text-accent">{t('previous')}</Link> : <span />}
                     <span className="text-muted">{t('pageOf', { page, total: totalPages })}</span>
                     {page < totalPages ? <Link href={pageUrl(kind, locale, page + 1).replace(SITE_URL, '')} className="hover:text-accent">{t('next')}</Link> : <span />}

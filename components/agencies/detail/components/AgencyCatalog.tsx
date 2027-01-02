@@ -22,16 +22,16 @@ export function AgencyCatalog({ view }: { view: AgencyView }) {
                     </div>
                 </div>
                 <div className="flex items-center gap-3">
-                    <span className="font-mono text-[10px] text-muted tabular-nums">{t('catalog.total', { count: allGroups.length })}</span>
+                    <span className="font-mono text-sz-10 text-muted tabular-nums">{t('catalog.total', { count: allGroups.length })}</span>
                     {activeGroups.length > 0 && (
-                        <span className="font-mono text-[10px] px-2 py-0.5 [background:var(--ac-08)] text-(--ac) border border-(--ac-15)">
+                        <span className="font-mono text-sz-10 px-2 py-0.5 [background:var(--ac-08)] text-(--ac) border border-(--ac-15)">
                             {t('catalog.active', { count: activeGroups.length })}
                         </span>
                     )}
                 </div>
             </div>
 
-            <p className="mt-4 max-w-3xl text-[13px] leading-6 text-muted">
+            <p className="mt-4 max-w-3xl text-sz-13 leading-6 text-muted">
                 {t('catalog.intro')}
             </p>
 
@@ -73,15 +73,15 @@ export function AgencyCatalog({ view }: { view: AgencyView }) {
                                     </EtiquetaSobreFoto>
                                 )}
                                 <div className={`absolute inset-x-0 bottom-0 ${index === 0 ? 'p-5 sm:p-7' : 'p-4'}`}>
-                                    <div className={`inline-block px-1.5 py-0.5 font-mono text-[10px] font-black text-white mb-2 ${isActive ? '[background:var(--gc,var(--ac))]' : 'bg-muted/60'}`}>
+                                    <div className={`inline-block px-1.5 py-0.5 font-mono text-sz-10 font-black text-white mb-2 ${isActive ? '[background:var(--gc,var(--ac))]' : 'bg-muted/60'}`}>
                                         {isActive ? t('catalog.activeBadge') : t('catalog.inactiveBadge')}
                                     </div>
-                                    <p className={`font-black leading-tight text-white ${index === 0 ? 'text-2xl sm:text-3xl' : 'text-[17px]'}`}>{gname}</p>
+                                    <p className={`font-black leading-tight text-white ${index === 0 ? 'text-2xl sm:text-3xl' : 'text-sz-17'}`}>{gname}</p>
                                     {group.acf?.name_hangul && (
-                                        <p className="text-white/50 font-mono text-[10px] mt-0.5">{group.acf.name_hangul}</p>
+                                        <p className="text-white/50 font-mono text-sz-10 mt-0.5">{group.acf.name_hangul}</p>
                                     )}
                                     {debutYear && (
-                                        <p className="font-mono text-[10px] text-white/35 mt-1.5">{t('catalog.since', { year: debutYear })}</p>
+                                        <p className="font-mono text-sz-10 text-white/35 mt-1.5">{t('catalog.since', { year: debutYear })}</p>
                                     )}
                                 </div>
                             </div>
@@ -100,8 +100,8 @@ export function AgencyCatalog({ view }: { view: AgencyView }) {
                                     style={{ borderColor: toRgba(interfaceAccent, 0.4), color: interfaceAccent }}>
                                     {t(`generations.${gen.id}.short`)}
                                 </span>
-                                <span className="font-mono text-[11px] font-semibold text-muted">{t(`generations.${gen.id}.label`)}</span>
-                                <span className="font-mono text-[10px] text-muted/40">
+                                <span className="font-mono text-sz-11 font-semibold text-muted">{t(`generations.${gen.id}.label`)}</span>
+                                <span className="font-mono text-sz-10 text-muted/40">
                                     {gen.from}–{gen.to === 9999 ? t('catalog.today') : gen.to}
                                 </span>
                             </div>
@@ -121,7 +121,7 @@ export function AgencyCatalog({ view }: { view: AgencyView }) {
                         <span className="border border-border px-2 py-1 rotulo text-muted">
                             {t('catalog.others')}
                         </span>
-                        <span className="font-mono text-[11px] text-muted">{t('catalog.noGeneration')}</span>
+                        <span className="font-mono text-sz-11 text-muted">{t('catalog.noGeneration')}</span>
                     </div>
                     <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5">
                         {groupsWithoutGeneration.map(group => (
@@ -138,8 +138,8 @@ export function AgencyCatalog({ view }: { view: AgencyView }) {
                         <span className="rotulo border border-border/30 px-2 py-1 text-muted">
                             {t('catalog.legacy')}
                         </span>
-                        <span className="font-mono text-[11px] text-muted">{t('catalog.inactiveGroups')}</span>
-                        <span className="font-mono text-[10px] text-muted/40">{inactiveGroups.length}</span>
+                        <span className="font-mono text-sz-11 text-muted">{t('catalog.inactiveGroups')}</span>
+                        <span className="font-mono text-sz-10 text-muted/40">{inactiveGroups.length}</span>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 gap-3 opacity-60">
                         {inactiveGroups.map(group => (

@@ -15,10 +15,10 @@ export function SecaoCarreira({ f }: { f: Ficha }) {
                         <ol className="mt-8 grid border-t-2 md:grid-cols-3" style={{ borderColor: accent }}>
                             {fases.map((f, i) => (
                                 <li key={`${i}-${f.periodo}`} className="pb-2 pr-6 pt-[22px]">
-                                    <span className="font-mono text-[12px]" style={{ color: accent }}>{f.periodo}</span>
-                                    <span className={`mt-1.5 block ${SERIF} text-[24px] font-bold leading-tight`}>{f.titulo}</span>
-                                    <span className="mt-2 line-clamp-3 block text-[14px] leading-[1.55] text-muted">{f.texto}</span>
-                                    <a href="#carreira-completa" className="mt-3 inline-block text-[13px]">→ {t('readChapter').replace(' →', '')}</a>
+                                    <span className="font-mono text-sz-12" style={{ color: accent }}>{f.periodo}</span>
+                                    <span className={`mt-1.5 block ${SERIF} text-sz-24 font-bold leading-tight`}>{f.titulo}</span>
+                                    <span className="mt-2 line-clamp-3 block text-sz-14 leading-[1.55] text-muted">{f.texto}</span>
+                                    <a href="#carreira-completa" className="mt-3 inline-block text-sz-13">→ {t('readChapter').replace(' →', '')}</a>
                                 </li>
                             ))}
                         </ol>
@@ -36,9 +36,9 @@ export function SecaoCarreira({ f }: { f: Ficha }) {
                     <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
                         {awards.map((a, i) => (
                             <li key={i} className="border border-border p-4">
-                                <span className={`${KICKER} text-[10px] text-muted`}>{a.year}</span>
+                                <span className={`${KICKER} text-sz-10 text-muted`}>{a.year}</span>
                                 <span className="mt-1.5 block font-bold">{a.category}{a.title ? ` · ${a.title}` : ''}</span>
-                                {a.event && <span className="mt-1 block text-[12px] text-muted">{a.event}</span>}
+                                {a.event && <span className="mt-1 block text-sz-12 text-muted">{a.event}</span>}
                             </li>
                         ))}
                     </ul>

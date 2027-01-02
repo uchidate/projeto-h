@@ -39,7 +39,7 @@ interface Props {
 
 function Marca({ tipo, posicao }: { tipo?: 'posicao'; posicao: number }) {
     if (tipo !== 'posicao') return null
-    return <span className="absolute right-0 top-0 z-10 flex h-6 min-w-6 items-center justify-center rounded-bl-md rounded-tr-md bg-foreground px-1.5 font-mono text-[11px] font-bold leading-none text-background" aria-label={`${posicao}º mais vendido`}>{posicao}</span>
+    return <span className="absolute right-0 top-0 z-10 flex h-6 min-w-6 items-center justify-center rounded-bl-md rounded-tr-md bg-foreground px-1.5 font-mono text-sz-11 font-bold leading-none text-background" aria-label={`${posicao}º mais vendido`}>{posicao}</span>
 }
 
 /** Faixa de produtos da /loja, no estilo editorial do portal: filete fino no topo, título em serifa e "ver todos" em mono. */
@@ -50,13 +50,13 @@ export function LojaFaixa({ titulo, subtitulo, produtos, contexto, productLinks,
             <div className={`mb-4 flex items-end justify-between gap-4 ${forte ? '' : 'border-t-2 pt-3'}`} style={forte ? undefined : { borderColor: TEMAS_DA_LOJA[tema] }}>
                 <div className="min-w-0">
                     {forte
-                        ? <span className="mb-1.5 inline-block rounded-sm bg-white px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em]" style={{ color: TEMAS_DA_LOJA[tema] }}>{SELOS[tema]}</span>
-                        : <span className="mb-1.5 inline-block rounded-sm px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-white" style={{ backgroundColor: TEMAS_DA_LOJA[tema] }}>{SELOS[tema]}</span>}
-                    <h2 className={`font-[family-name:var(--font-playfair)] text-[24px] font-semibold leading-tight ${forte ? 'text-white' : ''}`}>{titulo}</h2>
-                    <p className={`mt-0.5 text-[12.5px] ${forte ? 'text-white/85' : 'text-muted'}`}>{subtitulo}</p>
+                        ? <span className="mb-1.5 inline-block rounded-sm bg-white px-2 py-0.5 font-mono text-sz-10 font-bold uppercase tracking-[0.14em]" style={{ color: TEMAS_DA_LOJA[tema] }}>{SELOS[tema]}</span>
+                        : <span className="mb-1.5 inline-block rounded-sm px-2 py-0.5 font-mono text-sz-10 font-bold uppercase tracking-[0.14em] text-white" style={{ backgroundColor: TEMAS_DA_LOJA[tema] }}>{SELOS[tema]}</span>}
+                    <h2 className={`font-[family-name:var(--font-playfair)] text-sz-24 font-semibold leading-tight ${forte ? 'text-white' : ''}`}>{titulo}</h2>
+                    <p className={`mt-0.5 text-sz-13 ${forte ? 'text-white/85' : 'text-muted'}`}>{subtitulo}</p>
                 </div>
                 {href && verTudo && (
-                    <Link href={href} className={`shrink-0 whitespace-nowrap font-mono text-[11px] font-bold uppercase tracking-[0.12em] hover:underline ${forte ? 'text-white' : 'text-accent-a11y'}`}>
+                    <Link href={href} className={`shrink-0 whitespace-nowrap font-mono text-sz-11 font-bold uppercase tracking-[0.12em] hover:underline ${forte ? 'text-white' : 'text-accent-a11y'}`}>
                         {verTudo} →
                     </Link>
                 )}

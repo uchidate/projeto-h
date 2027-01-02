@@ -65,7 +65,7 @@ export function MobileMais({ links, destacado = false }: { links: NavLink[]; des
         // O respiro de baixo deixa o conteúdo rolar acima do anúncio âncora em tela baixa.
         <div data-bloco="menu-folha" className="fixed inset-0 z-9999 overflow-y-auto overscroll-contain bg-background pb-36 lg:hidden" role="dialog" aria-modal="true" aria-label={t('nav.menu')}>
             <div className="flex items-center gap-1 pl-5 pr-2 pt-[max(10px,env(safe-area-inset-top))]">
-                <button type="button" onClick={buscar} className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-border-strong bg-surface px-4 text-left text-[15px] text-muted">
+                <button type="button" onClick={buscar} className="flex h-11 min-w-0 flex-1 items-center gap-2.5 rounded-full border border-border-strong bg-surface px-4 text-left text-sz-15 text-muted">
                     <Search size={18} className="shrink-0" aria-hidden /><span className="truncate">{t('nav.searchShort')}</span>
                 </button>
                 <button type="button" onClick={() => setAberto(false)} aria-label={t('nav.closeMenu')} className="flex h-11 w-11 shrink-0 items-center justify-center text-muted hover:text-foreground">
@@ -81,7 +81,7 @@ export function MobileMais({ links, destacado = false }: { links: NavLink[]; des
                                 <li key={href} className="min-w-0">
                                     <Link href={href} aria-current={ativo(href) ? 'page' : undefined} className="flex flex-col items-center gap-1.5 text-center">
                                         <span className={`flex h-[60px] w-[60px] items-center justify-center rounded-full ${ativo(href) ? 'bg-accent text-[#0d0b0f]' : 'bg-accent/10 text-accent-a11y'}`}><Icone size={25} aria-hidden /></span>
-                                        <span className={`line-clamp-2 text-[12.5px] font-bold leading-tight ${ativo(href) ? 'text-accent-a11y' : 'text-foreground'}`}>{label}</span>
+                                        <span className={`line-clamp-2 text-sz-13 font-bold leading-tight ${ativo(href) ? 'text-accent-a11y' : 'text-foreground'}`}>{label}</span>
                                     </Link>
                                 </li>
                             )
@@ -98,7 +98,7 @@ export function MobileMais({ links, destacado = false }: { links: NavLink[]; des
                                 const Icone = iconeDe(href)
                                 return (
                                     <li key={href} className="min-w-0">
-                                        <Link href={href} aria-current={ativo(href) ? 'page' : undefined} className={`flex h-16 flex-col items-center justify-center gap-1.5 rounded-[10px] border bg-surface px-1 text-center text-[13px] font-semibold leading-tight ${ativo(href) ? 'border-accent-a11y text-accent-a11y' : 'border-border text-foreground'}`}>
+                                        <Link href={href} aria-current={ativo(href) ? 'page' : undefined} className={`flex h-16 flex-col items-center justify-center gap-1.5 rounded-[10px] border bg-surface px-1 text-center text-sz-13 font-semibold leading-tight ${ativo(href) ? 'border-accent-a11y text-accent-a11y' : 'border-border text-foreground'}`}>
                                             <Icone size={20} className="shrink-0 text-accent-a11y" aria-hidden /><span className="line-clamp-1 max-w-full">{label}</span>
                                         </Link>
                                     </li>
@@ -111,8 +111,8 @@ export function MobileMais({ links, destacado = false }: { links: NavLink[]; des
                     <Link href="/loja" aria-current={ativo('/loja') ? 'page' : undefined} className="mt-3 flex h-[60px] items-center gap-3 rounded-xl bg-linear-to-r from-[#b80f60] to-[#d6146f] px-4 text-white">
                         <ShoppingBag size={23} className="shrink-0" aria-hidden />
                         <span className="min-w-0">
-                            <span className="block text-[16px] font-extrabold leading-tight">{t('nav.shop')}</span>
-                            <span className="block truncate text-[12px]">{t('nav.shopHint')}</span>
+                            <span className="block text-sz-16 font-extrabold leading-tight">{t('nav.shop')}</span>
+                            <span className="block truncate text-sz-12">{t('nav.shopHint')}</span>
                         </span>
                         <ArrowRight size={20} className="ml-auto shrink-0" aria-hidden />
                     </Link>
@@ -127,7 +127,7 @@ export function MobileMais({ links, destacado = false }: { links: NavLink[]; des
                 <SeletorIdioma />
             </div>
             {isDefaultLocale && (
-                <Link href="/about" className="mx-auto mt-2 block w-fit px-3 py-1 text-[12px] text-muted hover:text-foreground">{t('nav.about', { site: SITE_NAME })}</Link>
+                <Link href="/about" className="mx-auto mt-2 block w-fit px-3 py-1 text-sz-12 text-muted hover:text-foreground">{t('nav.about', { site: SITE_NAME })}</Link>
             )}
         </div>,
         document.body,
@@ -140,7 +140,7 @@ export function MobileMais({ links, destacado = false }: { links: NavLink[]; des
                 onClick={() => { setAberto(true); trackMenuOpen() }}
                 aria-expanded={aberto}
                 aria-haspopup="dialog"
-                className={`flex min-w-0 items-center justify-center gap-1 border-b-2 px-0.5 text-[12px] tracking-[-0.01em] transition-colors min-[360px]:gap-1.5 min-[360px]:text-[13px] ${destacado ? 'border-accent-a11y font-extrabold text-accent-a11y' : 'border-transparent font-semibold text-foreground hover:text-accent'}`}
+                className={`flex min-w-0 items-center justify-center gap-1 border-b-2 px-0.5 text-sz-12 tracking-[-0.01em] transition-colors min-[360px]:gap-1.5 min-[360px]:text-sz-13 ${destacado ? 'border-accent-a11y font-extrabold text-accent-a11y' : 'border-transparent font-semibold text-foreground hover:text-accent'}`}
             >
                 <Menu size={15} aria-hidden className="shrink-0" />
                 <span className="truncate">{t('nav.menuButton')}</span>

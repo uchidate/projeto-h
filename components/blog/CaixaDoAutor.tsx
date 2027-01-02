@@ -13,14 +13,14 @@ interface Props {
 export function CaixaDoAutor({ assinatura, coluna, date, modified, wasUpdated }: Props) {
     return (
         <div id="blog-suggested-stop" className="mt-10 flex items-start gap-4 rounded-md border border-border bg-surface p-5">
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-foreground text-[15px] font-black text-background">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-foreground text-sz-15 font-black text-background">
                 {assinatura.charAt(0)}
             </div>
             <div className="min-w-0">
                 <p className="rotulo text-muted mb-0.5">Escrito por</p>
-                <p className="font-bold text-foreground text-[14px]">{assinatura}</p>
-                {coluna && <p className="text-[12px] text-muted mt-0.5">Coluna: texto de opinião.</p>}
-                <p className="text-[12px] text-muted mt-0.5">Publicado em {formatDateTime(date)}{wasUpdated && modified ? ` · Atualizado em ${formatDateTime(modified)}` : ''}</p>
+                <p className="font-bold text-foreground text-sz-14">{assinatura}</p>
+                {coluna && <p className="text-sz-12 text-muted mt-0.5">Coluna: texto de opinião.</p>}
+                <p className="text-sz-12 text-muted mt-0.5">Publicado em {formatDateTime(date)}{wasUpdated && modified ? ` · Atualizado em ${formatDateTime(modified)}` : ''}</p>
             </div>
         </div>
     )

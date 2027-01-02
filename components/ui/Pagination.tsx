@@ -28,7 +28,7 @@ export function janelaDePaginas(currentPage: number, totalPages: number): (numbe
     return pages
 }
 
-const CAIXA = 'inline-flex min-h-11 min-w-11 items-center justify-center px-3 text-center text-[12px] font-semibold transition-all sm:min-h-9 sm:min-w-9'
+const CAIXA = 'inline-flex min-h-11 min-w-11 items-center justify-center px-3 text-center text-sz-12 font-semibold transition-all sm:min-h-9 sm:min-w-9'
 const SETA = `${CAIXA} border border-border text-muted hover:border-foreground hover:text-foreground`
 
 /** A paginação de todas as listagens: setas, números com a atual marcada e, se quiser, uma linha de resumo. */
@@ -41,7 +41,7 @@ export function Pagination({ currentPage, totalPages, buildHref, ariaLabel = 'Pa
             )}
             {janelaDePaginas(currentPage, totalPages).map((p, i) =>
                 p === '…'
-                    ? <span key={`e${i}`} className="px-1 text-[12px] text-muted/40">…</span>
+                    ? <span key={`e${i}`} className="px-1 text-sz-12 text-muted/40">…</span>
                     : <Link key={p} href={buildHref(p)} aria-current={p === currentPage ? 'page' : undefined}
                         className={`${CAIXA} ${p === currentPage ? 'bg-foreground text-background' : 'border border-border text-muted hover:border-foreground hover:text-foreground'}`}>
                         {p}
@@ -50,7 +50,7 @@ export function Pagination({ currentPage, totalPages, buildHref, ariaLabel = 'Pa
             {currentPage < totalPages && (
                 <Link href={buildHref(currentPage + 1)} aria-label={labels.next} className={SETA}>→</Link>
             )}
-            {resumo && <span className="mt-1 w-full text-center font-mono text-[10px] text-muted/50">{resumo}</span>}
+            {resumo && <span className="mt-1 w-full text-center font-mono text-sz-10 text-muted/50">{resumo}</span>}
         </nav>
     )
 }

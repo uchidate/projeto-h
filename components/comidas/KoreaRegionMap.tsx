@@ -73,10 +73,10 @@ export async function KoreaRegionMap({ activeRegion, locale = DEFAULT_LOCALE }: 
         <details open={isFiltering} className="group rounded-2xl border border-border bg-surface/30 open:pb-5 sm:open:pb-8">
             <summary className="flex items-center justify-between gap-3 cursor-pointer list-none p-5 sm:p-8 sm:pb-5">
                 <div>
-                    <h2 className="text-[15px] font-black tracking-tight">{t('regionTitle')}</h2>
-                    <p className="text-[12px] text-muted mt-0.5">{t('regionHint')}</p>
+                    <h2 className="text-sz-15 font-black tracking-tight">{t('regionTitle')}</h2>
+                    <p className="text-sz-12 text-muted mt-0.5">{t('regionHint')}</p>
                 </div>
-                <span className="font-mono text-[11px] text-muted shrink-0 transition-transform group-open:rotate-180">▾</span>
+                <span className="font-mono text-sz-11 text-muted shrink-0 transition-transform group-open:rotate-180">▾</span>
             </summary>
             <div className="px-5 sm:px-8">
                 <svg viewBox="-60 0 680 1160" className="w-full max-w-[400px] mx-auto block">
@@ -99,7 +99,7 @@ export async function KoreaRegionMap({ activeRegion, locale = DEFAULT_LOCALE }: 
                                 <text
                                     x={pos.x} y={pos.y}
                                     textAnchor={pos.anchor ?? 'middle'}
-                                    className={`pointer-events-none font-bold text-[26px] ${hasFood ? 'fill-foreground' : 'fill-muted/50'}`}
+                                    className={`pointer-events-none font-bold text-sz-26 ${hasFood ? 'fill-foreground' : 'fill-muted/50'}`}
                                 >
                                     {LABELS[region]}
                                 </text>
@@ -131,7 +131,7 @@ export async function KoreaRegionMap({ activeRegion, locale = DEFAULT_LOCALE }: 
                                 <text
                                     x={pos.x} y={pos.y}
                                     textAnchor={pos.anchor ?? 'middle'}
-                                    className={`pointer-events-none font-bold text-[20px] ${hasFood ? 'fill-foreground' : 'fill-muted/50'}`}
+                                    className={`pointer-events-none font-bold text-sz-20 ${hasFood ? 'fill-foreground' : 'fill-muted/50'}`}
                                 >
                                     {LABELS.Sejong}
                                 </text>
@@ -152,7 +152,7 @@ export async function KoreaRegionMap({ activeRegion, locale = DEFAULT_LOCALE }: 
                                 key={region}
                                 href={`${lista}?region=${region}`}
                                 scroll={false}
-                                className={`inline-flex items-center gap-1 px-2 py-1 rounded-full border font-mono text-[10px] transition-colors ${
+                                className={`inline-flex items-center gap-1 px-2 py-1 rounded-full border font-mono text-sz-10 transition-colors ${
                                     isActive
                                         ? 'bg-accent-a11y text-white border-accent-a11y'
                                         : 'border-border text-muted hover:text-foreground hover:border-border-strong'
@@ -166,7 +166,7 @@ export async function KoreaRegionMap({ activeRegion, locale = DEFAULT_LOCALE }: 
                         <Link
                             href={lista}
                             scroll={false}
-                            className="inline-flex items-center gap-1 px-2 py-1 rounded-full border border-border font-mono text-[10px] text-muted hover:text-foreground transition-colors"
+                            className="inline-flex items-center gap-1 px-2 py-1 rounded-full border border-border font-mono text-sz-10 text-muted hover:text-foreground transition-colors"
                         >
                             {t('regionClear')}
                         </Link>

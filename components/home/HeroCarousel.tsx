@@ -138,7 +138,7 @@ export function HeroCarousel({ children }: { children: ReactNode }) {
                         </button>
                     ))}
                 </div>
-                <span className="font-mono text-[11px] tabular-nums text-muted" aria-hidden="true">{atual + 1} / {total}</span>
+                <span className="font-mono text-sz-11 tabular-nums text-muted" aria-hidden="true">{atual + 1} / {total}</span>
             </div>
         </div>
     )

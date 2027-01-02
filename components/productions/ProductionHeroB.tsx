@@ -71,9 +71,9 @@ export function ProductionHeroB({
                         </div>
                     )}
                     <div className="min-w-0 flex-1">
-                        <div className="mb-3 flex flex-wrap items-center gap-2 text-[12px] font-bold sm:mb-4 sm:text-[13px]">
+                        <div className="mb-3 flex flex-wrap items-center gap-2 text-sz-12 font-bold sm:mb-4 sm:text-sz-13">
                             {typeLabel && (
-                                <span className="border border-white/30 px-2 py-1 rotulo text-white sm:px-2.5 sm:text-[11px]">{typeLabel}</span>
+                                <span className="border border-white/30 px-2 py-1 rotulo text-white sm:px-2.5 sm:text-sz-11">{typeLabel}</span>
                             )}
                             {year && <span className="text-accent">{year}</span>}
                             {genres.length > 0 && <span className="hidden text-white/75 sm:inline">{genres.map(g => g.name).join(' · ')}</span>}
@@ -81,14 +81,14 @@ export function ProductionHeroB({
                         <h1 id="titulo-producao" className={`font-serif font-bold leading-[1.05] tracking-tight text-balance text-white ${classeDoTituloHero(title)}`}>{title}</h1>
                         {(originalTitle || subtitle) && (
                             <p className="mt-2 flex flex-wrap items-baseline gap-x-4 sm:mt-3">
-                                {originalTitle && <span className="break-keep text-[16px] font-bold text-balance text-accent sm:text-[20px]">{originalTitle}</span>}
-                                {subtitle && <span className="hidden text-[15px] italic text-white/75 sm:inline">&ldquo;{subtitle}&rdquo;</span>}
+                                {originalTitle && <span className="break-keep text-sz-16 font-bold text-balance text-accent sm:text-sz-20">{originalTitle}</span>}
+                                {subtitle && <span className="hidden text-sz-15 italic text-white/75 sm:inline">&ldquo;{subtitle}&rdquo;</span>}
                             </p>
                         )}
-                        <div className="mt-4 hidden flex-wrap items-center gap-x-5 gap-y-2 text-[15px] text-white/80 sm:flex lg:mt-5">
+                        <div className="mt-4 hidden flex-wrap items-center gap-x-5 gap-y-2 text-sz-15 text-white/80 sm:flex lg:mt-5">
                             {rating != null && <NotaProducao nota={Number(rating)} votos={votos} tone="photo" />}
                             {episodes != null && episodes > 0 && <span>{episodes} ep.{durationMinutes ? ` · ${durationMinutes} min` : ''}</span>}
-                            {status && <span className={`px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider ${status.color}`}>{status.label}</span>}
+                            {status && <span className={`px-2 py-0.5 font-mono text-sz-10 font-black uppercase tracking-wider ${status.color}`}>{status.label}</span>}
                         </div>
                         {platforms.length > 0 && (
                             <p className="mt-3 hidden flex-wrap items-center gap-2 sm:flex">
@@ -100,14 +100,14 @@ export function ProductionHeroB({
                         )}
                         <div className="mt-5 hidden flex-wrap items-center gap-3 sm:flex lg:mt-6">
                             {platforms.length > 0 && (
-                                <a href="#onde-assistir" className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap bg-accent px-5 text-[14px] font-bold text-[#0d0b0f] transition-colors hover:bg-accent-strong">
+                                <a href="#onde-assistir" className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap bg-accent px-5 text-sz-14 font-bold text-[#0d0b0f] transition-colors hover:bg-accent-strong">
                                     <MapPin size={15} /> {t('production.summary.whereToWatch')}
                                 </a>
                             )}
                             {hasTrailer && (
                                 <a href="#trailer" className={platforms.length > 0
-                                    ? 'inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap border border-white/40 px-5 text-[14px] font-bold text-white transition-colors hover:border-accent hover:text-accent'
-                                    : 'inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap bg-accent px-5 text-[14px] font-bold text-[#0d0b0f] transition-colors hover:bg-accent-strong'}>
+                                    ? 'inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap border border-white/40 px-5 text-sz-14 font-bold text-white transition-colors hover:border-accent hover:text-accent'
+                                    : 'inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap bg-accent px-5 text-sz-14 font-bold text-[#0d0b0f] transition-colors hover:bg-accent-strong'}>
                                     <Play size={15} fill="currentColor" /> {t('production.watchTrailer')}
                                 </a>
                             )}
@@ -133,18 +133,18 @@ export function ProductionHeroBMobile({
     const t = useTranslations('profile')
     return (
         <div className="page-wrap pt-4 sm:hidden">
-            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[14px] text-muted">
+            <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sz-14 text-muted">
                 {/* Com a contagem de votos a nota ocupa a própria linha: na mesma linha o botão de compartilhar caía sozinho para baixo. */}
                 {rating != null && <span className={votos != null ? 'w-full' : undefined}><NotaProducao nota={Number(rating)} votos={votos} size={15} /></span>}
                 {episodes != null && episodes > 0 && <span>{episodes} ep.{durationMinutes ? ` · ${durationMinutes} min` : ''}</span>}
-                {status && <span className={`px-2 py-0.5 font-mono text-[10px] font-black uppercase tracking-wider ${status.color}`}>{status.label}</span>}
+                {status && <span className={`px-2 py-0.5 font-mono text-sz-10 font-black uppercase tracking-wider ${status.color}`}>{status.label}</span>}
                 <span className="ml-auto"><CompartilharBotao url={productionUrl} title={title} menuAlign="end" size="sm" /></span>
             </div>
             {/* Dois botões do mesmo tamanho, mesma altura e mesma fonte: o par "assistir trailer" /
                 "adicionar à lista" quebrava em duas linhas com larguras diferentes. */}
             <div className="mt-4 grid grid-cols-2 gap-2.5">
                 {hasTrailer ? (
-                    <a href="#trailer" className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-3 text-[13px] font-bold text-[#0d0b0f]">
+                    <a href="#trailer" className="inline-flex h-12 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-accent px-3 text-sz-13 font-bold text-[#0d0b0f]">
                         <Play size={15} fill="currentColor" /> {t('production.watchTrailer')}
                     </a>
                 ) : <span />}

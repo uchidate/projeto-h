@@ -16,7 +16,7 @@ export function ProdutosConhecidos({ products, vitrine, indEmoji, slug, ui }: Pr
     return (
         <div className="border-b border-border/40 bg-surface/20">
             <div className="page-wrap py-6">
-                <h2 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted mb-4">{ui('knownProducts')}</h2>
+                <h2 className="font-mono text-sz-11 font-bold uppercase tracking-[0.08em] text-muted mb-4">{ui('knownProducts')}</h2>
                 <div className="flex gap-3 overflow-x-auto overflow-y-visible pb-1 scrollbar-none">
                     {products.map(p => {
                         const nucleo = nucleoProduto(p.name)

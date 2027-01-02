@@ -3,7 +3,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import type { WPGroup } from '@/lib/wordpress/types'
 import { stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 
-const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.14em]'
+const MONO = 'font-mono text-sz-10 font-bold uppercase tracking-[0.14em]'
 const TIPO: Record<string, string> = { girl_group: 'Girl group', boy_group: 'Boy group', co_ed: 'Grupo misto', solo: 'Solo' }
 
 const data = (d?: string) => {
@@ -35,22 +35,22 @@ export function GrupoDestaque({ group, agencia, exIntegrantes, integrantes }: { 
                 <div>
                     <p className={`text-accent ${MONO}`}>{TIPO[a?.type ?? ''] ?? 'Grupo'}</p>
                     <h2 className="mt-2 font-[family-name:var(--font-playfair)] text-[32px] font-bold leading-tight sm:text-[40px]">
-                        {nome}{a?.name_hangul && <span className="ml-3 text-[18px] font-normal text-muted">{a.name_hangul}</span>}
+                        {nome}{a?.name_hangul && <span className="ml-3 text-sz-18 font-normal text-muted">{a.name_hangul}</span>}
                     </h2>
                 </div>
-                {a?.name_meaning && <p className="max-w-2xl border-l-2 border-accent pl-4 text-[15px] leading-7 text-foreground/80">{stripHtml(a.name_meaning)}</p>}
+                {a?.name_meaning && <p className="max-w-2xl border-l-2 border-accent pl-4 text-sz-15 leading-7 text-foreground/80">{stripHtml(a.name_meaning)}</p>}
                 {marcos.length > 0 && (
                     <dl className="grid gap-px border border-border bg-border sm:grid-cols-3">
                         {marcos.map(m => (
                             <div key={`${m.value}-${m.label}`} className="bg-background p-3.5">
-                                <dt className="font-[family-name:var(--font-playfair)] text-[22px] font-bold leading-none text-foreground">{m.value}</dt>
-                                <dd className="mt-1.5 text-[12px] leading-snug text-muted">{m.label}</dd>
+                                <dt className="font-[family-name:var(--font-playfair)] text-sz-22 font-bold leading-none text-foreground">{m.value}</dt>
+                                <dd className="mt-1.5 text-sz-12 leading-snug text-muted">{m.label}</dd>
                             </div>
                         ))}
                     </dl>
                 )}
                 {ficha.length > 0 && (
-                    <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-[13px] lg:grid-cols-3">
+                    <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sz-13 lg:grid-cols-3">
                         {ficha.map(f => (
                             <div key={f.k}>
                                 <dt className={`text-muted ${MONO}`}>{f.k}</dt>
@@ -59,9 +59,9 @@ export function GrupoDestaque({ group, agencia, exIntegrantes, integrantes }: { 
                         ))}
                     </dl>
                 )}
-                {exIntegrantes.length > 0 && <p className="text-[13px] leading-6 text-muted"><span className={`mr-2 ${MONO}`}>Ex-integrantes</span>{exIntegrantes.join(', ')}</p>}
+                {exIntegrantes.length > 0 && <p className="text-sz-13 leading-6 text-muted"><span className={`mr-2 ${MONO}`}>Ex-integrantes</span>{exIntegrantes.join(', ')}</p>}
                 <div className="mt-auto pt-1">
-                    <Link href={`/groups/${group.slug}`} className="touch-target inline-flex h-11 items-center border border-foreground px-5 text-[14px] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
+                    <Link href={`/groups/${group.slug}`} className="touch-target inline-flex h-11 items-center border border-foreground px-5 text-sz-14 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
                         Ver página do grupo →
                     </Link>
                 </div>

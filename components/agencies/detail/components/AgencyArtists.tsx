@@ -38,19 +38,19 @@ export function AgencyArtists({ view }: { view: AgencyView }) {
                                 <span className="rotulo text-(--ac) mb-3 block">
                                     {t('featuredProfile')}
                                 </span>
-                                <p className="text-[24px] sm:text-[32px] font-black leading-tight tracking-tight group-hover:text-(--ac) transition-colors">{aname}</p>
+                                <p className="text-sz-24 sm:text-[32px] font-black leading-tight tracking-tight group-hover:text-(--ac) transition-colors">{aname}</p>
                                 {topArtist.acf?.name_hangul && (
-                                    <p className="font-mono text-[13px] text-muted mt-1">{topArtist.acf.name_hangul}</p>
+                                    <p className="font-mono text-sz-13 text-muted mt-1">{topArtist.acf.name_hangul}</p>
                                 )}
                                 {roles.length > 0 && (
                                     <div className="flex flex-wrap gap-1.5 mt-3">
                                         {roles.slice(0, 3).map(r => (
-                                            <span key={r} className="font-mono text-[10px] uppercase tracking-wider border border-border px-2 py-1 text-muted">{r}</span>
+                                            <span key={r} className="font-mono text-sz-10 uppercase tracking-wider border border-border px-2 py-1 text-muted">{r}</span>
                                         ))}
                                     </div>
                                 )}
                             </div>
-                            <p className="font-mono text-[11px] text-muted/60 mt-4 flex items-center gap-1 group-hover:text-muted transition-colors">
+                            <p className="font-mono text-sz-11 text-muted/60 mt-4 flex items-center gap-1 group-hover:text-muted transition-colors">
                                 {t('fullProfile')} <ChevronRight size={11} />
                             </p>
                         </div>

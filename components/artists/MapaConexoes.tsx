@@ -136,7 +136,7 @@ export function MapaConexoes({ centro: centroInicial, nos: nosIniciais, accent, 
                 </div>
             </nav>
             {historico.length > 0 && (
-                <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-[13px]">
+                <div className="mt-3 flex flex-wrap items-center justify-center gap-3 text-sz-13">
                     <button type="button" disabled={carregando} onClick={() => { const h = historico[historico.length - 1]; setEstado(h); setHistorico(historico.slice(0, -1)) }}
                         className="touch-target border border-border px-4 py-2 font-semibold text-muted hover:border-accent hover:text-accent">
                         {textos.voltar}

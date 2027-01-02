@@ -43,7 +43,7 @@ export function BotaoTorcida({ grupoId, ink, cor }: { grupoId: number | null; in
 
     return (
         <button type="button" aria-pressed={marcada} onClick={alternar} disabled={!pronto}
-            className="touch-target inline-flex items-center px-5 py-3 text-[14px] font-black disabled:opacity-60"
+            className="touch-target inline-flex items-center px-5 py-3 text-sz-14 font-black disabled:opacity-60"
             style={marcada ? { background: '#ffe14d', color: '#15102b' } : { background: ink, color: cor }}>
             {marcada ? t('yourFanClubBtn') : t('imOnBtn')}
         </button>

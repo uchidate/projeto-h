@@ -49,7 +49,7 @@ export function LinhaDeEras({ chapters, accent, groupName }: Props) {
                     <p className="rotulo" style={{ color: accent }}>{tc('eras.title')}</p>
                     <p className="mt-1 text-sm font-bold text-foreground/75">{tc('profile.erasOf', { name: groupName })}</p>
                 </div>
-                <span className="shrink-0 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{tc('common.swipe')}</span>
+                <span className="shrink-0 font-mono text-sz-10 uppercase tracking-[0.12em] text-muted">{tc('common.swipe')}</span>
             </div>
 
             {/* Indicador estilo "stories": um segmento por era, preenchendo conforme o scroll */}
@@ -91,7 +91,7 @@ export function LinhaDeEras({ chapters, accent, groupName }: Props) {
                                 <span className="block rotulo text-white/60 transition-colors group-hover/era:text-white">
                                     {chapter.period}
                                 </span>
-                                <span className="mt-1 block text-[13px] font-black leading-tight text-white">{chapter.title}</span>
+                                <span className="mt-1 block text-sz-13 font-black leading-tight text-white">{chapter.title}</span>
                             </div>
                             <span
                                 aria-hidden="true"

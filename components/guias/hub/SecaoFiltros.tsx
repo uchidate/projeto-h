@@ -6,7 +6,7 @@ import { FilterChip, TYPE_LABELS, KNOWN_YEARS, KNOWN_TYPES, KNOWN_PLATFORMS } fr
 function LinhaDeFiltro({ rotulo, children }: { rotulo: string; children: ReactNode }) {
     return (
         <div className="-mx-4 flex items-center gap-1.5 overflow-x-auto px-4 lg:mx-0 lg:flex-wrap lg:overflow-visible lg:px-0">
-            <span className="font-mono text-[10px] font-black uppercase tracking-widest text-muted shrink-0">{rotulo}</span>
+            <span className="font-mono text-sz-10 font-black uppercase tracking-widest text-muted shrink-0">{rotulo}</span>
             {children}
         </div>
     )

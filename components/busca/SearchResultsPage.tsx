@@ -43,13 +43,13 @@ function ResultCard({ result, query, position }: { result: SearchResult; query: 
                 )}
             </div>
             <div className="min-w-0 flex-1">
-                <p className="text-[14px] font-bold text-foreground group-hover:text-accent transition-colors line-clamp-2 leading-snug">
+                <p className="text-sz-14 font-bold text-foreground group-hover:text-accent transition-colors line-clamp-2 leading-snug">
                     {result.title}
                 </p>
                 {result.subtitle && (
-                    <p className="text-[12px] text-muted truncate mt-0.5">{result.subtitle}</p>
+                    <p className="text-sz-12 text-muted truncate mt-0.5">{result.subtitle}</p>
                 )}
-                <p className="font-mono text-[10px] text-muted uppercase tracking-[0.06em] mt-1">
+                <p className="font-mono text-sz-10 text-muted uppercase tracking-[0.06em] mt-1">
                     {t(`types.${result.type}`)}
                 </p>
             </div>
@@ -110,7 +110,7 @@ export function SearchResultsPage({ query, results, suggestions = [] }: Props) {
                         placeholder={t('placeholder')}
                         aria-label={t('aria')}
                         autoFocus
-                        className="w-full h-12 pl-11 pr-10 border border-border bg-background text-[16px] text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden transition-colors"
+                        className="w-full h-12 pl-11 pr-10 border border-border bg-background text-sz-16 text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden transition-colors"
                     />
                     {value && (
                         <button type="button" aria-label={t('clear')} onClick={() => { setValue(''); navigate('') }}
@@ -121,7 +121,7 @@ export function SearchResultsPage({ query, results, suggestions = [] }: Props) {
                 </div>
 
                 {hasQuery && (
-                    <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em]">
+                    <p className="font-mono text-sz-11 text-muted uppercase tracking-[0.06em]">
                         {t('results', { count: total })} <span className="text-foreground font-bold">&ldquo;{query}&rdquo;</span>
                     </p>
                 )}
@@ -136,7 +136,7 @@ export function SearchResultsPage({ query, results, suggestions = [] }: Props) {
                     <EmptyState icon={<Search size={48} />} title={t('noneTitle')} description={t('noneDesc')} />
                     {suggestions.length > 0 && (
                         <div className="mt-8">
-                            <p className="font-mono text-[11px] font-black uppercase tracking-widest text-muted mb-3">
+                            <p className="font-mono text-sz-11 font-black uppercase tracking-widest text-muted mb-3">
                                 {t('hot')}
                             </p>
                             <div data-bloco="busca-sugestoes" className="grid sm:grid-cols-2 gap-2">
@@ -160,10 +160,10 @@ export function SearchResultsPage({ query, results, suggestions = [] }: Props) {
                         <section key={section.type}>
                             <div className="flex items-center gap-2 mb-3 pb-2 border-b border-border">
                                 {section.icon}
-                                <h2 className="font-mono text-[11px] font-black uppercase tracking-widest text-foreground">
+                                <h2 className="font-mono text-sz-11 font-black uppercase tracking-widest text-foreground">
                                     {t(`sections.${section.type}`)}
                                 </h2>
-                                <span className="font-mono text-[10px] text-muted ml-auto">{sectionResults.length}</span>
+                                <span className="font-mono text-sz-10 text-muted ml-auto">{sectionResults.length}</span>
                             </div>
                             <div data-bloco="busca-resultados" className="grid sm:grid-cols-2 gap-2">
                                 {sectionResults.map(result => (

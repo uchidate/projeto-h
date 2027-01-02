@@ -133,7 +133,7 @@ export function ContentStateButton({
                 onClick={handleClick}
                 disabled={isPending}
                 aria-pressed={active}
-                className={`touch-target inline-flex items-center gap-1.5 border transition-colors disabled:opacity-60 ${variant === 'primary' ? 'h-12 px-7 text-[15px] font-extrabold' : variant === 'outline' ? (compactMobile ? 'h-11 px-3 text-[14px] font-semibold sm:h-12 sm:px-6 sm:text-[15px]' : 'h-12 px-6 text-[15px] font-semibold') : 'px-3 py-2 text-[11px] font-black uppercase tracking-wider'} ${active
+                className={`touch-target inline-flex items-center gap-1.5 border transition-colors disabled:opacity-60 ${variant === 'primary' ? 'h-12 px-7 text-sz-15 font-extrabold' : variant === 'outline' ? (compactMobile ? 'h-11 px-3 text-sz-14 font-semibold sm:h-12 sm:px-6 sm:text-sz-15' : 'h-12 px-6 text-sz-15 font-semibold') : 'px-3 py-2 text-sz-11 font-black uppercase tracking-wider'} ${active
                     ? 'border-accent-a11y bg-accent-a11y text-white'
                     : variant === 'primary'
                         ? 'border-accent bg-accent text-[#0d0b0f] hover:opacity-90'
@@ -148,7 +148,7 @@ export function ContentStateButton({
                 {active ? activeLabel : label}
             </button>
             {notice && variant !== 'dark' && (
-                <span className="text-[11px] font-semibold text-muted" role="status" aria-live="polite">{notice}</span>
+                <span className="text-sz-11 font-semibold text-muted" role="status" aria-live="polite">{notice}</span>
             )}
             {/*
               * O convite a criar conta só aparece DEPOIS do primeiro clique, e
@@ -159,7 +159,7 @@ export function ContentStateButton({
             {!session && active && (
                 <Link
                     href={`/entrar?callbackUrl=${encodeURIComponent(callbackUrl)}`}
-                    className={`inline-flex items-center gap-1 text-[11px] font-semibold underline underline-offset-2 ${variant === 'dark' ? 'text-white/80 hover:text-white' : 'text-muted hover:text-accent'
+                    className={`inline-flex items-center gap-1 text-sz-11 font-semibold underline underline-offset-2 ${variant === 'dark' ? 'text-white/80 hover:text-white' : 'text-muted hover:text-accent'
                         }`}
                 >
                     <LogIn size={11} /> {signedOutLabel}

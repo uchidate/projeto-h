@@ -11,9 +11,9 @@ export const anosDoPeriodo = (periodo: string) => (periodo.match(/\d{4}/g) ?? []
 export const ROSA = 'var(--color-accent)'
 export const KICKER = 'rotulo-md'
 export const SERIF = 'font-[family-name:var(--font-playfair)]'
-export const H2 = `${SERIF} text-[28px] font-bold leading-[1.05] sm:text-[38px]`
+export const H2 = `${SERIF} text-sz-28 font-bold leading-[1.05] sm:text-[38px]`
 export const COL = 'page-wrap'
-export const BOTAO = 'touch-target mt-6 inline-flex h-11 items-center border px-5 text-[14px] font-bold hover:bg-accent/10'
+export const BOTAO = 'touch-target mt-6 inline-flex h-11 items-center border px-5 text-sz-14 font-bold hover:bg-accent/10'
 
 export function Sec({ id, kicker, title, children, className = '' }: { id?: string; kicker: string; title: string; children: ReactNode; className?: string }) {
     return (

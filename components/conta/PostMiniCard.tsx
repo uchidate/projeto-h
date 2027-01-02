@@ -18,10 +18,10 @@ export function PostMiniCard({ post, nota }: { post: WPPost; nota?: string }) {
                 <div className="h-full min-h-[80px] bg-surface" />
             )}
             <div className="p-3">
-                <p className="line-clamp-2 text-[13px] font-black leading-tight text-foreground group-hover:text-accent transition-colors">
+                <p className="line-clamp-2 text-sz-13 font-black leading-tight text-foreground group-hover:text-accent transition-colors">
                     {tituloDe(post)}
                 </p>
-                {nota && <p className="mt-1 text-[11px] font-semibold text-muted">{nota}</p>}
+                {nota && <p className="mt-1 text-sz-11 font-semibold text-muted">{nota}</p>}
             </div>
         </Link>
     )

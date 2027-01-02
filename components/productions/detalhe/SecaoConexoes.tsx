@@ -12,7 +12,7 @@ export function SecaoConexoes({ title, slug, poster, nos }: { title: string; slu
             <section id="conexoes" className={ANCORA} data-bloco="producao-conexoes">
             <BlockHeader title={t('production.mapTitle', { title })} eyebrow={t('production.mapKicker')} tone="muted" size="lg" />
             <MapaConexoes centro={{ label: title, img: poster, href: `/productions/${slug}`, tipo: 'production' }} nos={nos} accent="#ff2d78" ariaLabel={t('production.mapAria', { title })} textos={{ voltar: t('artistC.mapBack'), abrir: t('artistC.mapOpen', { name: '{name}' }) }} />
-            <p className="mx-auto mt-4 max-w-[560px] text-center text-[13px] text-muted">{t('production.mapHint')}</p>
+            <p className="mx-auto mt-4 max-w-[560px] text-center text-sz-13 text-muted">{t('production.mapHint')}</p>
         </section>
     )
 }

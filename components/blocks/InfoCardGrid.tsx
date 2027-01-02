@@ -14,8 +14,8 @@ export function InfoCardGrid({ items, columns = 2, className = '' }: { items: In
             {items.map(item => (
                 <article key={item.key} className="border border-border bg-surface p-5">
                     {item.meta && <div className="mb-2 rotulo text-muted">{item.meta}</div>}
-                    <h3 className="text-[14px] font-black leading-snug text-foreground">{item.title}</h3>
-                    <div className="mt-2 text-[13px] leading-6 text-muted">{item.body}</div>
+                    <h3 className="text-sz-14 font-black leading-snug text-foreground">{item.title}</h3>
+                    <div className="mt-2 text-sz-13 leading-6 text-muted">{item.body}</div>
                 </article>
             ))}
         </div>

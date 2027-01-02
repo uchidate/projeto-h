@@ -19,21 +19,21 @@ export function TrilhasDeGuias({ t, trilhas }: Props) {
                 const item = (g: Guia) => (
                     <li key={g.href} className="border-t border-border first:border-t-0">
                         <Link href={g.href} className="group flex items-center gap-2.5 py-2.5">
-                            <span className="w-6 shrink-0 text-center text-[18px] leading-none" aria-hidden="true">{g.emoji}</span>
-                            <span className="text-[14px] font-semibold leading-snug text-foreground group-hover:text-accent">{g.label}</span>
+                            <span className="w-6 shrink-0 text-center text-sz-18 leading-none" aria-hidden="true">{g.emoji}</span>
+                            <span className="text-sz-14 font-semibold leading-snug text-foreground group-hover:text-accent">{g.label}</span>
                         </Link>
                     </li>
                 )
                 return (
                     <div key={tr.id} className="border-t-4 pt-3" style={{ borderColor: tr.cor }}>
-                        <h3 className="mb-1 flex items-baseline justify-between gap-2 font-serif text-[20px] font-medium leading-tight text-foreground">
+                        <h3 className="mb-1 flex items-baseline justify-between gap-2 font-serif text-sz-20 font-medium leading-tight text-foreground">
                             {t(`trails.${tr.id as 'language'}`)}
-                            <span className={`text-[10px] text-muted ${MONO}`}>{tr.guias.length}</span>
+                            <span className={`text-sz-10 text-muted ${MONO}`}>{tr.guias.length}</span>
                         </h3>
                         <ul>{visiveis.map(item)}</ul>
                         {demais.length > 0 && (
                             <details className="group/mais">
-                                <summary className={`cursor-pointer border-t border-border py-2.5 text-[10px] text-muted hover:text-foreground ${MONO}`}>
+                                <summary className={`cursor-pointer border-t border-border py-2.5 text-sz-10 text-muted hover:text-foreground ${MONO}`}>
                                     <span className="group-open/mais:hidden">{t('more', { count: demais.length })}</span>
                                     <span className="hidden group-open/mais:inline">{t('less')}</span>
                                 </summary>

@@ -40,36 +40,36 @@ export function ProductionCard({ production, priority, sizes = '(max-width: 640p
                     )}
                     <div className="absolute inset-0 bg-black/0 transition-colors duration-300 group-hover:bg-black/30" />
                     {acf.rating != null && (
-                        <div className="absolute right-2 top-2 flex items-center gap-0.5 bg-black/70 px-1.5 py-0.5 text-[11px] font-bold text-gold backdrop-blur-xs">
+                        <div className="absolute right-2 top-2 flex items-center gap-0.5 bg-black/70 px-1.5 py-0.5 text-sz-11 font-bold text-gold backdrop-blur-xs">
                             <Star size={9} fill="currentColor" />{formatarNota(acf.rating, locale)}
                         </div>
                     )}
                     <div className="absolute left-2 top-2 flex flex-col items-start gap-1">
                         {acf.type && (
-                            <div className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 text-[10px] font-bold text-white/80 backdrop-blur-xs">
+                            <div className="flex items-center gap-1 bg-black/70 px-1.5 py-0.5 text-sz-10 font-bold text-white/80 backdrop-blur-xs">
                                 {acf.type === 'movie' ? <Film size={10} /> : <Tv size={10} />}{labels.productionType(acf.type)}
                             </div>
                         )}
                         {acf.age_rating && (
-                            <div className="rounded-sm bg-foreground/90 px-1 py-0.5 text-[10px] font-black text-background">{acf.age_rating}</div>
+                            <div className="rounded-sm bg-foreground/90 px-1 py-0.5 text-sz-10 font-black text-background">{acf.age_rating}</div>
                         )}
                     </div>
                     {gancho && (
                         <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 via-55% to-transparent px-2.5 pb-2.5 pt-10 text-white">
                             {(gancho.rede || gancho.noAr) && (
-                                <span className="flex items-center gap-1.5 whitespace-nowrap font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-white/85 [text-shadow:0_1px_3px_rgba(0,0,0,.9)]">
+                                <span className="flex items-center gap-1.5 whitespace-nowrap font-mono text-sz-10 font-bold uppercase tracking-[0.12em] text-white/85 [text-shadow:0_1px_3px_rgba(0,0,0,.9)]">
                                     <span aria-hidden className="h-1.5 w-1.5 rounded-full bg-accent" />
                                     {[gancho.rede, gancho.noAr ? labels.productionStatus('airing') : undefined].filter(Boolean).join(' · ')}
                                 </span>
                             )}
-                            <span className={`mt-1 line-clamp-2 block ${SERIF} text-[14px] font-bold italic leading-[1.1] [text-shadow:0_0_8px_rgba(0,0,0,.6)]`}>{gancho.elenco}</span>
+                            <span className={`mt-1 line-clamp-2 block ${SERIF} text-sz-14 font-bold italic leading-[1.1] [text-shadow:0_0_8px_rgba(0,0,0,.6)]`}>{gancho.elenco}</span>
                         </div>
                     )}
                 </div>
-                <h2 className="line-clamp-2 text-[13px] font-bold leading-snug text-foreground transition-colors group-hover:text-accent">{title}</h2>
+                <h2 className="line-clamp-2 text-sz-13 font-bold leading-snug text-foreground transition-colors group-hover:text-accent">{title}</h2>
                 <div className="mt-1 flex flex-wrap items-center gap-1.5">
-                    {acf.year && <span className="text-[11px] text-muted">{acf.year}</span>}
-                    {firstGenre && genreMap[firstGenre] && <><span className="text-muted/30">·</span><span className="text-[11px] text-muted">{genreMap[firstGenre]}</span></>}
+                    {acf.year && <span className="text-sz-11 text-muted">{acf.year}</span>}
+                    {firstGenre && genreMap[firstGenre] && <><span className="text-muted/30">·</span><span className="text-sz-11 text-muted">{genreMap[firstGenre]}</span></>}
                 </div>
             </Link>
         )
@@ -87,19 +87,19 @@ export function ProductionCard({ production, priority, sizes = '(max-width: 640p
                     </div>
                 )}
                 {acf.rating != null && (
-                    <div className="absolute bottom-2 left-2 flex items-center gap-0.5 bg-black/70 px-1.5 py-0.5 text-[10px] font-bold text-yellow-400">
+                    <div className="absolute bottom-2 left-2 flex items-center gap-0.5 bg-black/70 px-1.5 py-0.5 text-sz-10 font-bold text-yellow-400">
                         <Star size={8} fill="currentColor" /> {formatarNota(acf.rating, locale)}
                     </div>
                 )}
                 {acf.type && (
-                    <div className="absolute top-2 right-2 bg-foreground/80 text-background font-mono text-[10px] uppercase tracking-wider px-1.5 py-0.5 flex items-center gap-0.5">
+                    <div className="absolute top-2 right-2 bg-foreground/80 text-background font-mono text-sz-10 uppercase tracking-wider px-1.5 py-0.5 flex items-center gap-0.5">
                         {acf.type === 'movie' ? <Film size={8} /> : <Tv size={8} />}
                         {labels.productionType(acf.type)}
                     </div>
                 )}
             </div>
-            <p className="text-[12px] font-semibold leading-snug line-clamp-2 group-hover:text-accent transition-colors">{title}</p>
-            {acf.year && <p className="font-mono text-[10px] text-muted mt-0.5">{acf.year}</p>}
+            <p className="text-sz-12 font-semibold leading-snug line-clamp-2 group-hover:text-accent transition-colors">{title}</p>
+            {acf.year && <p className="font-mono text-sz-10 text-muted mt-0.5">{acf.year}</p>}
         </Link>
     )
 }

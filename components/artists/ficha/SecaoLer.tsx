@@ -21,8 +21,8 @@ export function SecaoLer({ f }: { f: Ficha }) {
                                             {capa && <Image src={capa.src} alt="" fill sizes="(min-width: 768px) 33vw, 100vw" className="object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />}
                                         </span>
                                         <span className="block p-5">
-                                            <span className="block text-[16px] font-bold leading-snug">{stripHtml(p.title?.rendered ?? '')}</span>
-                                            <span className="mt-1.5 block text-[13px] text-muted">{t('article')}</span>
+                                            <span className="block text-sz-16 font-bold leading-snug">{stripHtml(p.title?.rendered ?? '')}</span>
+                                            <span className="mt-1.5 block text-sz-13 text-muted">{t('article')}</span>
                                         </span>
                                     </Link>
                                 </li>

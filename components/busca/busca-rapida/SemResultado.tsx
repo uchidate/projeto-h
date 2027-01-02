@@ -18,9 +18,9 @@ export function SemResultado({ query, sugestoes, close }: Props) {
                     <div className="flex flex-wrap gap-2">
                         {sugestoes.map(s => (
                             <Link key={s.id} href={s.href} onClick={close}
-                                className="border border-border bg-surface px-3 py-1.5 text-[13px] font-semibold text-foreground transition-colors hover:border-accent/60 hover:text-accent">
+                                className="border border-border bg-surface px-3 py-1.5 text-sz-13 font-semibold text-foreground transition-colors hover:border-accent/60 hover:text-accent">
                                 {s.title}
-                                {s.subtitle && <span className="ml-1.5 text-[11px] font-normal text-muted">{s.subtitle}</span>}
+                                {s.subtitle && <span className="ml-1.5 text-sz-11 font-normal text-muted">{s.subtitle}</span>}
                             </Link>
                         ))}
                     </div>

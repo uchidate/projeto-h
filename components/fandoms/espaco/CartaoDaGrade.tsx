@@ -21,8 +21,8 @@ export function CartaoDaGrade({ c, marcada, onAlternar, t }: Props) {
             </span>
             <span className="min-w-0 flex-1">
                 <Link href={`/fandoms/${c.slug}`} className="block truncate text-[19px] font-black leading-tight after:absolute after:inset-0 after:content-['']">{c.nome}</Link>
-                <span className="block truncate text-[12px] font-bold opacity-85">{legenda}{c.ano ? ` · ${c.ano}` : ''}</span>
-                {c.encerrado && <span className="block text-[10px] font-black uppercase tracking-widest opacity-75">{t('ended')}</span>}
+                <span className="block truncate text-sz-12 font-bold opacity-85">{legenda}{c.ano ? ` · ${c.ano}` : ''}</span>
+                {c.encerrado && <span className="block text-sz-10 font-black uppercase tracking-widest opacity-75">{t('ended')}</span>}
                 <SeloData dias={c.diasProximaData} />
             </span>
             <span className="relative z-10"><BotaoSou grupoId={c.grupoId} marcada={marcada} onAlternar={onAlternar} cor={c.nome} /></span>

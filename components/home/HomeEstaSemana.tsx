@@ -4,7 +4,7 @@ import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import type { AniversariosHome } from '@/lib/home/aniversarios'
 
 const MARROM = 'text-[#8a5a00]'
-const ROTULO = 'font-mono text-[11px] font-bold uppercase tracking-[0.12em]'
+const ROTULO = 'font-mono text-sz-11 font-bold uppercase tracking-[0.12em]'
 
 function diaRotulo(data: string, locale: Locale) {
     const d = new Date(`${data}T12:00:00Z`)
@@ -24,7 +24,7 @@ export async function HomeEstaSemana({ aniversarios, locale = DEFAULT_LOCALE }: 
     return (
         <section aria-label={t('rotulo')} className="border border-border bg-[var(--color-home-card)] px-4 py-4 lg:hidden">
             <div className="mb-3 flex flex-wrap items-center gap-3">
-                <h2 className="font-serif text-[24px] font-medium leading-none tracking-[-0.02em] text-foreground">{t('estaSemana')}</h2>
+                <h2 className="font-serif text-sz-24 font-medium leading-none tracking-[-0.02em] text-foreground">{t('estaSemana')}</h2>
                 <span className={`border border-[#8a5a00] px-[7px] py-1 leading-none ${MARROM} ${ROTULO}`}>{t('tag')}</span>
                 {locale === DEFAULT_LOCALE && <Link href="/calendario" className={`ml-auto text-muted hover:text-accent ${ROTULO}`}>{t('abrir')}</Link>}
             </div>
@@ -32,7 +32,7 @@ export async function HomeEstaSemana({ aniversarios, locale = DEFAULT_LOCALE }: 
                 {dias.map(d => (
                     <div key={d.data} className="min-w-0 border-t border-border pt-2">
                         <p className={`${ROTULO} text-foreground`}>{diaRotulo(d.data, locale)}</p>
-                        <ul className="mt-1.5 space-y-0.5 text-[13px] text-foreground">
+                        <ul className="mt-1.5 space-y-0.5 text-sz-13 text-foreground">
                             {d.nomes.map(n => <li key={n}>{n}</li>)}
                         </ul>
                     </div>

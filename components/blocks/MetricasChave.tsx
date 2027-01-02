@@ -19,13 +19,13 @@ function MetricCard({ metric, className = '' }: { metric: Metric, className?: st
         // base comum entre as colunas. A inversão é só visual (order-*) — no
         // DOM o termo continua antes da definição, como a <dl> exige.
         <div className={`group/metric flex flex-col py-5 pr-8 ${className}`}>
-            <dt className="order-2 mt-2.5 block max-w-[34ch] font-mono text-[10px] font-black uppercase leading-4 tracking-[0.12em] text-muted">{metric.label}</dt>
+            <dt className="order-2 mt-2.5 block max-w-[34ch] font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.12em] text-muted">{metric.label}</dt>
             <dd className="order-1">
                 <strong className="block text-2xl font-black leading-none tracking-[-0.035em] transition-colors sm:text-3xl group-hover/metric:text-(--gkm-accent)">{metric.value}</strong>
             </dd>
             <dd className="order-3">
-                {metric.context && <span className="mt-2 block max-w-[36ch] text-[12px] leading-5 text-foreground/60">{metric.context}</span>}
-                <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] font-black uppercase tracking-[0.11em]">
+                {metric.context && <span className="mt-2 block max-w-[36ch] text-sz-12 leading-5 text-foreground/60">{metric.context}</span>}
+                <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sz-10 font-black uppercase tracking-[0.11em]">
                     {metric.as_of && <span className="text-muted">{t('asOf', { date: metric.as_of })}</span>}
                     {metric.source_url && (
                         <LinkExterno href={metric.source_url} className="inline-flex items-center gap-1 py-1.5 text-muted underline decoration-border underline-offset-4 hover:text-foreground">
@@ -59,8 +59,8 @@ export function MetricasChave({ metrics, accent }: Props) {
                 <>
                     {/* Mobile: carrossel com swipe e "espiada" do próximo card */}
                     <div className="flex items-center justify-between px-5 pt-3 sm:hidden">
-                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{t('moreNumbers')}</span>
-                        <span className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{t('swipe')}</span>
+                        <span className="font-mono text-sz-10 uppercase tracking-[0.12em] text-muted">{t('moreNumbers')}</span>
+                        <span className="font-mono text-sz-10 uppercase tracking-[0.12em] text-muted">{t('swipe')}</span>
                     </div>
                     <dl className="no-scrollbar flex snap-x snap-mandatory divide-x divide-border overflow-x-auto sm:hidden">
                         {rest.map((metric, index) => (

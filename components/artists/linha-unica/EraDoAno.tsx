@@ -38,17 +38,17 @@ export function EraDoAno({ ano, indice, idade, estreia, historia, trofeus, desta
                         <div key={m.titulo} className="mt-2">
                             <h3 className="font-[family-name:var(--font-playfair)] text-[21px] font-bold leading-tight sm:text-[30px]">{m.titulo}</h3>
                             {m.fala && (
-                                <blockquote className="mt-2 border-l-2 border-white/60 pl-3 text-[13px] leading-5 text-white/90">
-                                    “{m.fala}”{m.quem && <footer className="text-[11px] text-white/70">{m.quem}</footer>}
+                                <blockquote className="mt-2 border-l-2 border-white/60 pl-3 text-sz-13 leading-5 text-white/90">
+                                    “{m.fala}”{m.quem && <footer className="text-sz-11 text-white/70">{m.quem}</footer>}
                                 </blockquote>
                             )}
-                            <a href="#carreira-completa" className="mt-1 inline-block text-[12px] font-bold underline underline-offset-2">{t('capitulo')}</a>
+                            <a href="#carreira-completa" className="mt-1 inline-block text-sz-12 font-bold underline underline-offset-2">{t('capitulo')}</a>
                         </div>
                     ))}
                     {trofeus.length > 0 && (
                         <ul className="mt-3 flex flex-wrap gap-2">
                             {trofeus.map((p, j) => (
-                                <li key={j} className="rounded-xl bg-linear-to-br from-[#ffe7a3] to-[#d9a21b] px-3 py-1.5 text-[12px] text-[#3a2a00]">🏆 <strong>{p.categoria}</strong>{p.obra ? ` · ${p.obra}` : ''}{p.evento && ` · ${p.evento}`}</li>
+                                <li key={j} className="rounded-xl bg-linear-to-br from-[#ffe7a3] to-[#d9a21b] px-3 py-1.5 text-sz-12 text-[#3a2a00]">🏆 <strong>{p.categoria}</strong>{p.obra ? ` · ${p.obra}` : ''}{p.evento && ` · ${p.evento}`}</li>
                             ))}
                         </ul>
                     )}

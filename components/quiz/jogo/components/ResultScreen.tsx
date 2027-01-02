@@ -152,17 +152,17 @@ export function ResultScreen({ questions, answers, points, timeHistory, maxTime,
             <div className="mx-auto max-w-[1100px] px-4 py-8 sm:px-6 lg:px-8 lg:py-10">
                 <div className="mb-8 flex flex-wrap items-start justify-between gap-4">
                     <div>
-                        <span className="inline-block -rotate-2 bg-[#ffe14d] px-3 py-1 text-[12px] font-black tracking-[0.08em] text-[#15102b]">{result.sub.toUpperCase()}</span>
+                        <span className="inline-block -rotate-2 bg-[#ffe14d] px-3 py-1 text-sz-12 font-black tracking-[0.08em] text-[#15102b]">{result.sub.toUpperCase()}</span>
                         <h1 className="mt-3 font-[family-name:var(--font-playfair)] text-[40px] font-extrabold leading-none sm:text-[56px]">
                             {perfect ? '🏆 ' : pct >= 0.6 ? '🎉 ' : '💪 '}{result.title}
                         </h1>
                     </div>
                     {bestStreak >= 3 && (
                         <div className={`flex items-center gap-2 bg-[#ffe14d] px-3 py-2 text-[#15102b] ${SOMBRA}`}>
-                            <span className="text-[18px]">🔥</span>
+                            <span className="text-sz-18">🔥</span>
                             <div>
-                                <p className="text-[14px] font-black">{t('res.sequenciaDe', { n: bestStreak })}</p>
-                                <p className="text-[11px] font-bold">{t('res.melhorSequencia')}</p>
+                                <p className="text-sz-14 font-black">{t('res.sequenciaDe', { n: bestStreak })}</p>
+                                <p className="text-sz-11 font-bold">{t('res.melhorSequencia')}</p>
                             </div>
                         </div>
                     )}
@@ -214,15 +214,15 @@ export function ResultScreen({ questions, answers, points, timeHistory, maxTime,
                 {/* Actions */}
                 <div className="flex flex-col sm:flex-row gap-3 flex-wrap mb-10">
                     <button type="button" onClick={onReset}
-                        className="flex items-center justify-center gap-2 bg-[#ff5fa2] px-6 py-3.5 text-[15px] font-black text-[#15102b] transition-transform hover:-translate-y-0.5 ${SOMBRA}">
+                        className="flex items-center justify-center gap-2 bg-[#ff5fa2] px-6 py-3.5 text-sz-15 font-black text-[#15102b] transition-transform hover:-translate-y-0.5 ${SOMBRA}">
                         <RotateCcw className="w-4 h-4" />{t('res.novamente')}
                     </button>
                     <button type="button" onClick={handleShare}
-                        className="flex items-center justify-center gap-2 bg-[#38e1c0] px-6 py-3.5 text-[15px] font-black text-[#15102b] transition-transform hover:-translate-y-0.5 shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]">
+                        className="flex items-center justify-center gap-2 bg-[#38e1c0] px-6 py-3.5 text-sz-15 font-black text-[#15102b] transition-transform hover:-translate-y-0.5 shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]">
                         <Share2 className="w-4 h-4" />{t('res.compartilhar')}
                     </button>
                     <Link href={exploreHref}
-                        className="flex items-center justify-center gap-2 bg-[#ffe14d] px-6 py-3.5 text-[15px] font-black text-[#15102b] transition-transform hover:-translate-y-0.5 shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]">
+                        className="flex items-center justify-center gap-2 bg-[#ffe14d] px-6 py-3.5 text-sz-15 font-black text-[#15102b] transition-transform hover:-translate-y-0.5 shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]">
                         <Flame className="w-4 h-4" />{exploreLabel}
                     </Link>
                 </div>

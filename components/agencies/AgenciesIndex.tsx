@@ -128,7 +128,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
     const activeLabel = [searchLabel, typeLabel, sortLabel].filter(Boolean).join(', ') || undefined
 
     const chipClass = (active: boolean) =>
-        `h-8 shrink-0 rounded-md px-3 text-[12px] font-bold transition-colors ${
+        `h-8 shrink-0 rounded-md px-3 text-sz-12 font-bold transition-colors ${
             active ? 'bg-foreground text-background' : 'text-muted hover:bg-surface hover:text-foreground'
         }`
 
@@ -158,7 +158,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                 <div className="space-y-3 lg:flex lg:w-full lg:items-center lg:gap-4 lg:space-y-0">
                     {/* Tipo */}
                     <div className="flex shrink-0 items-center gap-1.5">
-                        <span className="flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
+                        <span className="flex items-center gap-1 font-mono text-sz-10 font-bold uppercase tracking-[0.12em] text-muted">
                             <SlidersHorizontal className="h-3 w-3" />
                             Tipo
                         </span>
@@ -176,7 +176,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
 
                     {/* Ordenação */}
                     <div className="flex shrink-0 items-center gap-1.5">
-                        <span className="flex items-center gap-1 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted">
+                        <span className="flex items-center gap-1 font-mono text-sz-10 font-bold uppercase tracking-[0.12em] text-muted">
                             <ArrowUpDown className="h-3 w-3" />
                             Ordenar
                         </span>
@@ -188,7 +188,7 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                     </div>
 
                     {activeLabel && (
-                        <Link href="/agencies" className="ml-auto shrink-0 font-mono text-[11px] text-muted underline underline-offset-2 hover:text-foreground">
+                        <Link href="/agencies" className="ml-auto shrink-0 font-mono text-sz-11 text-muted underline underline-offset-2 hover:text-foreground">
                             Limpar
                         </Link>
                     )}
@@ -199,11 +199,11 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
             <div className="relative z-10 border-b border-border/40 max-sm:has-[button[aria-expanded=false]]:-mb-12 max-sm:has-[button[aria-expanded=false]]:border-0 max-sm:has-[button[aria-expanded=false]]:pointer-events-none max-sm:[&_button]:pointer-events-auto">
                 <div className="page-wrap flex flex-wrap items-center justify-end gap-2 py-2 sm:block sm:py-10">
                     <div className="max-sm:sr-only sm:mt-4">
-                        <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1 max-sm:hidden">Entretenimento</p>
-                        <h1 className="font-serif text-[26px] sm:text-[44px] font-bold leading-none">
+                        <p className="font-mono text-sz-11 text-muted uppercase tracking-[0.06em] mb-1 max-sm:hidden">Entretenimento</p>
+                        <h1 className="font-serif text-sz-26 sm:text-[44px] font-bold leading-none">
                             Agências<span className="max-sm:sr-only"> K-Pop</span><span className="text-accent">.</span>
                         </h1>
-                        <p className="text-[14px] text-muted mt-2 max-w-lg max-sm:hidden">
+                        <p className="text-sz-14 text-muted mt-2 max-w-lg max-sm:hidden">
                             As empresas por trás dos maiores artistas e grupos da Coreia do Sul — das Big 4 às independentes.
                         </p>
                     </div>
@@ -219,12 +219,12 @@ export default async function AgenciesPage({ searchParams }: { searchParams: Sea
                                 name="search"
                                 defaultValue={search}
                                 placeholder="Buscar agência..."
-                                className="h-10 w-full min-w-0 max-w-xs max-sm:max-w-none sm:h-9 rounded-md border border-border bg-surface px-3 text-[13px] placeholder:text-muted/60 focus:border-foreground focus:outline-hidden"
+                                className="h-10 w-full min-w-0 max-w-xs max-sm:max-w-none sm:h-9 rounded-md border border-border bg-surface px-3 text-sz-13 placeholder:text-muted/60 focus:border-foreground focus:outline-hidden"
                             />
-                            <button type="submit" className="h-9 shrink-0 rounded-md bg-foreground px-3 text-[12px] font-bold text-background max-sm:sr-only">Buscar</button>
+                            <button type="submit" className="h-9 shrink-0 rounded-md bg-foreground px-3 text-sz-12 font-bold text-background max-sm:sr-only">Buscar</button>
                         </form>
                         {sorted.length > 0 && (
-                            <p className="shrink-0 font-mono text-[11px] text-muted max-sm:sr-only" aria-live="polite">
+                            <p className="shrink-0 font-mono text-sz-11 text-muted max-sm:sr-only" aria-live="polite">
                                 {sorted.length} {sorted.length === 1 ? 'agência encontrada' : 'agências encontradas'}
                             </p>
                         )}

@@ -17,7 +17,7 @@ function Motivo({ atual, candidato, categoria }: { atual: WPPost; candidato: WPP
     const motivo = motivoDaSugestao(atual, candidato, { categoria })
     if (!motivo) return null
     return (
-        <span className="mb-2 flex items-center gap-2 text-[12px] font-semibold text-accent">
+        <span className="mb-2 flex items-center gap-2 text-sz-12 font-semibold text-accent">
             {motivo.imagem && (
                 <span className="relative block h-5 w-5 shrink-0 overflow-hidden rounded-full bg-surface">
                     <Image src={motivo.imagem} alt="" fill sizes="20px" className="object-cover object-top" />
@@ -77,13 +77,13 @@ export function BlogContinuar({ atual, candidatos, verMaisHref }: Props) {
                 </div>
                 <div className="flex min-w-0 flex-col justify-center p-4 sm:py-5 sm:pl-0 sm:pr-6">
                     <Motivo atual={atual} candidato={destaque} categoria />
-                    <span className="block text-[22px] font-black leading-tight tracking-[-0.02em] text-foreground transition-colors group-hover:text-accent sm:text-[24px]">
+                    <span className="block text-sz-22 font-black leading-tight tracking-[-0.02em] text-foreground transition-colors group-hover:text-accent sm:text-sz-24">
                         {d.titulo}
                     </span>
                     {d.resumo && (
-                        <span className="mt-2 line-clamp-2 text-[14px] leading-relaxed text-muted">{d.resumo}</span>
+                        <span className="mt-2 line-clamp-2 text-sz-14 leading-relaxed text-muted">{d.resumo}</span>
                     )}
-                    <span className="mt-3 flex items-center gap-1.5 text-[12px] text-muted">
+                    <span className="mt-3 flex items-center gap-1.5 text-sz-12 text-muted">
                         <Clock size={11} className="shrink-0" />
                         {d.minutos} min de leitura
                     </span>
@@ -105,7 +105,7 @@ export function BlogContinuar({ atual, candidatos, verMaisHref }: Props) {
                                 </div>
                                 <div className="min-w-0 self-center sm:self-start">
                                     <Motivo atual={atual} candidato={post} categoria={false} />
-                                    <span className="line-clamp-3 block text-[15px] font-bold leading-tight text-foreground transition-colors group-hover:text-accent">
+                                    <span className="line-clamp-3 block text-sz-15 font-bold leading-tight text-foreground transition-colors group-hover:text-accent">
                                         {o.titulo}
                                     </span>
                                 </div>

@@ -15,7 +15,7 @@ export function CompanyGallery({ name, urls }: Props) {
     return (
         <section id="galeria">
             <div className="mb-5 border-b border-foreground pb-3">
-                <p className="font-mono text-[10px] font-black uppercase leading-4 tracking-[0.12em] text-muted">{t('galleryEyebrow')}</p>
+                <p className="font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.12em] text-muted">{t('galleryEyebrow')}</p>
                 <h2 className="text-xl font-black tracking-[-0.03em]">{t('gallery')}</h2>
             </div>
             <div className="grid grid-cols-2 gap-2 sm:grid-cols-3">

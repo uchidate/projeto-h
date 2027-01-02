@@ -23,7 +23,7 @@ export function BlogCompactCard({ post, rank, categoryMap, locale = DEFAULT_LOCA
         <Link href={`/blog/${slugPublicoDoPost(post.translations, post.slug)}`}
             className="group flex items-center gap-3.5 overflow-hidden border-t border-border py-3 transition-colors hover:border-accent hover:bg-surface/40">
             {rank !== undefined && (
-                <span className="text-[15px] font-black w-5 shrink-0 tabular-nums text-muted/25 group-hover:text-accent/50 transition-colors">
+                <span className="text-sz-15 font-black w-5 shrink-0 tabular-nums text-muted/25 group-hover:text-accent/50 transition-colors">
                     {rank}
                 </span>
             )}
@@ -35,15 +35,15 @@ export function BlogCompactCard({ post, rank, categoryMap, locale = DEFAULT_LOCA
             )}
             <div className="flex-1 min-w-0">
                 {cat && (
-                    <span className="px-1.5 py-0.5 font-mono font-bold uppercase tracking-[0.12em] text-[10px] whitespace-nowrap mb-1 inline-block"
+                    <span className="px-1.5 py-0.5 font-mono font-bold uppercase tracking-[0.12em] text-sz-10 whitespace-nowrap mb-1 inline-block"
                         style={{ backgroundColor: cs.bg, color: cs.color }}>
                         {cat.name}
                     </span>
                 )}
-                <p className="font-serif text-[14px] font-medium leading-[1.1] tracking-[-0.02em] text-foreground line-clamp-2 group-hover:text-accent transition-colors">
+                <p className="font-serif text-sz-14 font-medium leading-[1.1] tracking-[-0.02em] text-foreground line-clamp-2 group-hover:text-accent transition-colors">
                     {title}
                 </p>
-                <p className="text-[10px] text-muted mt-1 flex items-center gap-1">
+                <p className="text-sz-10 text-muted mt-1 flex items-center gap-1">
                     {mins !== null && <><Clock size={9} /> {mins} min · </>}{formatDatePt(post.date, LOCALE_META[locale].intl)}
                 </p>
             </div>

@@ -19,12 +19,12 @@ export function ArtistAtalhos({ destinos, accent }: Props) {
                     <li key={d.id} className="shrink-0 sm:shrink">
                         <Link href={`#${d.id}`} data-posicao={i + 1}
                             className="touch-target flex h-full w-[220px] flex-col gap-1 border border-border bg-surface px-4 py-3 transition-colors hover:border-accent/60 sm:w-auto">
-                            <span className="flex items-center gap-2 text-[14px] font-black sm:text-[15px]">
-                                <span className="font-mono text-[11px]" style={{ color: accent }}>{String(i + 1).padStart(2, '0')}</span>
+                            <span className="flex items-center gap-2 text-sz-14 font-black sm:text-sz-15">
+                                <span className="font-mono text-sz-11" style={{ color: accent }}>{String(i + 1).padStart(2, '0')}</span>
                                 {t(d.tipo)}
-                                <span aria-hidden className="ml-auto text-[13px]" style={{ color: accent }}>→</span>
+                                <span aria-hidden className="ml-auto text-sz-13" style={{ color: accent }}>→</span>
                             </span>
-                            {d.detalhe && <span className="line-clamp-2 text-[12px] leading-4 text-muted sm:text-[13px] sm:leading-5">{d.detalhe}</span>}
+                            {d.detalhe && <span className="line-clamp-2 text-sz-12 leading-4 text-muted sm:text-sz-13 sm:leading-5">{d.detalhe}</span>}
                         </Link>
                     </li>
                 ))}

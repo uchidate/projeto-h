@@ -10,9 +10,9 @@ export async function HomeAssuntos({ hubs, locale = DEFAULT_LOCALE }: { hubs: Ho
     return (
         <nav aria-label={t('rotulo')} className="border-b border-border bg-background">
             <div className="no-scrollbar flex items-center gap-5 overflow-x-auto whitespace-nowrap px-4 py-2.5 sm:px-6 lg:px-5">
-                <span className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted">{t('rotulo')}</span>
+                <span className="shrink-0 font-mono text-sz-10 font-bold uppercase tracking-[0.14em] text-muted">{t('rotulo')}</span>
                 {hubs.map(h => (
-                    <Link key={`${h.label}-${h.href}`} href={h.href} className="shrink-0 text-[12px] font-bold text-foreground transition-colors hover:text-accent">{h.label}</Link>
+                    <Link key={`${h.label}-${h.href}`} href={h.href} className="shrink-0 text-sz-12 font-bold text-foreground transition-colors hover:text-accent">{h.label}</Link>
                 ))}
             </div>
         </nav>

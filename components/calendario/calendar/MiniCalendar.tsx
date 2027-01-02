@@ -25,7 +25,7 @@ export function MiniCalendar({ year, month, events, todayStr }: {
             </p>
             <div className="mb-1 grid grid-cols-7">
                 {WEEKDAYS_SHORT.map((d, i) => (
-                    <div key={i} className="py-0.5 text-center font-mono text-[10px] text-muted/60">{d}</div>
+                    <div key={i} className="py-0.5 text-center font-mono text-sz-10 text-muted/60">{d}</div>
                 ))}
             </div>
             <div className="grid grid-cols-7">
@@ -35,7 +35,7 @@ export function MiniCalendar({ year, month, events, todayStr }: {
                     const isToday = isCurrentMonth && day === todayDay
                     return (
                         <div key={day} className="relative flex flex-col items-center pb-1">
-                            <span className={`w-5 text-center font-mono text-[10px] leading-5 ${
+                            <span className={`w-5 text-center font-mono text-sz-10 leading-5 ${
                                 isToday ? 'bg-accent-a11y font-bold text-white' : 'text-foreground/70'
                             }`}>{day}</span>
                             <div className="flex h-1.5 items-center gap-0.5">

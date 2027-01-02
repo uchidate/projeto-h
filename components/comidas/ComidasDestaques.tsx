@@ -23,8 +23,8 @@ export function ComidasDestaques({ pratos, rotulos, rotuloCategoria }: { pratos:
     return (
         <section data-bloco="comidas-destaques" aria-labelledby="comidas-destaques-titulo" className="border-b border-border/40">
             <div className="page-wrap py-8 sm:py-10">
-                <p className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-accent">{rotulos.kicker}</p>
-                <h2 id="comidas-destaques-titulo" className="mb-5 mt-1 font-serif text-[24px] font-semibold leading-tight sm:text-[30px]">{rotulos.titulo}</h2>
+                <p className="font-mono text-sz-10 font-bold uppercase tracking-[0.14em] text-accent">{rotulos.kicker}</p>
+                <h2 id="comidas-destaques-titulo" className="mb-5 mt-1 font-serif text-sz-24 font-semibold leading-tight sm:text-[30px]">{rotulos.titulo}</h2>
 
                 <div className="grid gap-4 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)]">
                     <CartaoPrincipal prato={principal} rotulos={rotulos} rotuloCategoria={rotuloCategoria} />
@@ -37,9 +37,9 @@ export function ComidasDestaques({ pratos, rotulos, rotuloCategoria }: { pratos:
                                             className="object-cover transition-transform duration-500 group-hover:scale-[1.05]" />
                                     </span>
                                     <span className="flex flex-1 flex-col p-2.5">
-                                        <span className="block text-[14px] font-bold leading-tight text-foreground group-hover:text-accent">{p.nome}</span>
-                                        {p.coreano && <span className="mt-0.5 block text-[11px] text-muted">{p.coreano}</span>}
-                                        {p.gancho && <span className="mt-1.5 line-clamp-3 text-[12px] leading-snug text-foreground/70">{p.gancho}</span>}
+                                        <span className="block text-sz-14 font-bold leading-tight text-foreground group-hover:text-accent">{p.nome}</span>
+                                        {p.coreano && <span className="mt-0.5 block text-sz-11 text-muted">{p.coreano}</span>}
+                                        {p.gancho && <span className="mt-1.5 line-clamp-3 text-sz-12 leading-snug text-foreground/70">{p.gancho}</span>}
                                     </span>
                                 </Link>
                             </li>
@@ -59,19 +59,19 @@ function CartaoPrincipal({ prato, rotulos, rotuloCategoria }: { prato: ReturnTyp
             <span className="absolute inset-0 bg-linear-to-t from-black/85 via-black/35 to-transparent" aria-hidden="true" />
             <span className="relative flex flex-col gap-1.5 p-5 text-white">
                 {prato.categoria && (
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-white/80">
+                    <span className="font-mono text-sz-10 font-bold uppercase tracking-[0.12em] text-white/80">
                         {FOOD_CATEGORY_EMOJI[prato.categoria] ?? '🍽️'} {rotuloCategoria(prato.categoria)}
                     </span>
                 )}
-                <span className="text-[26px] font-black leading-none tracking-[-0.02em] sm:text-[32px]">{prato.nome}</span>
-                {prato.coreano && <span className="text-[13px] text-white/80">{prato.coreano}</span>}
+                <span className="text-sz-26 font-black leading-none tracking-[-0.02em] sm:text-[32px]">{prato.nome}</span>
+                {prato.coreano && <span className="text-sz-13 text-white/80">{prato.coreano}</span>}
                 {prato.gancho && (
-                    <span className="mt-1 line-clamp-4 text-[14px] leading-snug text-white/90">
-                        <strong className="font-mono text-[10px] uppercase tracking-[0.1em] text-white">{rotulos.didYouKnow} </strong>
+                    <span className="mt-1 line-clamp-4 text-sz-14 leading-snug text-white/90">
+                        <strong className="font-mono text-sz-10 uppercase tracking-[0.1em] text-white">{rotulos.didYouKnow} </strong>
                         {prato.gancho}
                     </span>
                 )}
-                <span className="mt-2 inline-flex w-fit items-center bg-accent-a11y px-3 py-1.5 font-mono text-[11px] font-black uppercase tracking-wide text-white">{rotulos.seeDish} →</span>
+                <span className="mt-2 inline-flex w-fit items-center bg-accent-a11y px-3 py-1.5 font-mono text-sz-11 font-black uppercase tracking-wide text-white">{rotulos.seeDish} →</span>
             </span>
         </Link>
     )

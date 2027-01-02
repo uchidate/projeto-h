@@ -42,9 +42,9 @@ export function LojaEmLinha({ products, bloco, contexto, title = 'Da nossa Loja'
             <div className="mb-3">
                 <div className="flex items-center justify-between gap-3">
                     <p className="line-clamp-2 min-w-0 rotulo-md text-accent"><ShoppingBag className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />{title}</p>
-                    <Link href={href} className="shrink-0 whitespace-nowrap text-[12px] font-bold text-accent hover:underline">{verTudoLabel} →</Link>
+                    <Link href={href} className="shrink-0 whitespace-nowrap text-sz-12 font-bold text-accent hover:underline">{verTudoLabel} →</Link>
                 </div>
-                <p className="mt-1 text-[11px] leading-tight text-foreground-subtle">Links de afiliado: o HallyuHub pode receber comissão.</p>
+                <p className="mt-1 text-sz-11 leading-tight text-foreground-subtle">Links de afiliado: o HallyuHub pode receber comissão.</p>
             </div>
             {/* Celular: três cartões lado a lado (foto em cima), ~240 px de altura em vez de ~400 px empilhados. */}
             <VitrineVista contexto={contexto} produtoIds={itens.map(p => p.id)} className="grid grid-cols-3 gap-2 sm:gap-3">
@@ -62,23 +62,23 @@ export function LojaEmLinha({ products, bloco, contexto, title = 'Da nossa Loja'
                             <span className="relative aspect-square w-full shrink-0 overflow-hidden bg-surface sm:h-24 sm:w-24">
                                 {acf.image_url && <Image src={acf.image_url} alt={nome} fill sizes="(min-width: 640px) 96px, 33vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />}
                                 {desconto !== null && <SeloDesconto percentual={desconto} className="absolute left-0 top-0" />}
-                                {selo && <span className="absolute inset-x-0 bottom-0 bg-foreground/80 px-1 py-0.5 text-center text-[10px] font-bold leading-tight text-background sm:hidden">{selo}</span>}
+                                {selo && <span className="absolute inset-x-0 bottom-0 bg-foreground/80 px-1 py-0.5 text-center text-sz-10 font-bold leading-tight text-background sm:hidden">{selo}</span>}
                             </span>
                             <span className="flex min-w-0 flex-1 flex-col px-0.5 sm:px-0">
-                                {selo && <span className="mb-0.5 hidden text-[10px] font-black uppercase tracking-wider text-accent sm:block">{selo}</span>}
-                                <span className="line-clamp-2 text-[12px] font-semibold leading-snug sm:text-[13px]">{nome}</span>
+                                {selo && <span className="mb-0.5 hidden text-sz-10 font-black uppercase tracking-wider text-accent sm:block">{selo}</span>}
+                                <span className="line-clamp-2 text-sz-12 font-semibold leading-snug sm:text-sz-13">{nome}</span>
                                 {/* "a partir de" tem linha própria, ocupada ou não: preço e botão alinham entre os cartões. */}
                                 <span className="mt-auto block pt-1">
-                                    <span className="block h-4 text-[11px] font-medium leading-4 text-muted">{faixa ? 'a partir de' : ''}</span>
+                                    <span className="block h-4 text-sz-11 font-medium leading-4 text-muted">{faixa ? 'a partir de' : ''}</span>
                                     <span className="flex h-6 items-baseline gap-x-1.5 overflow-hidden whitespace-nowrap">
-                                        <span className="text-[15px] font-black leading-6 tabular-nums sm:text-lg">{faixa ? faixa[1] : acf.price}</span>
-                                        {desconto !== null && acf.original_price && <span className="hidden truncate text-[12px] text-muted line-through sm:inline">{acf.original_price}</span>}
+                                        <span className="text-sz-15 font-black leading-6 tabular-nums sm:text-lg">{faixa ? faixa[1] : acf.price}</span>
+                                        {desconto !== null && acf.original_price && <span className="hidden truncate text-sz-12 text-muted line-through sm:inline">{acf.original_price}</span>}
                                     </span>
                                 </span>
                             </span>
                             </span>
                             {/* No celular só o nome da loja: três cartões lado a lado não comportam a frase. */}
-                            <span className="flex h-9 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-accent-a11y px-1 text-[11px] font-bold text-accent-a11y transition-colors group-hover:bg-accent-a11y group-hover:text-white sm:text-[13px]">
+                            <span className="flex h-9 items-center justify-center gap-1 whitespace-nowrap rounded-md border border-accent-a11y px-1 text-sz-11 font-bold text-accent-a11y transition-colors group-hover:bg-accent-a11y group-hover:text-white sm:text-sz-13">
                                 <span className="sm:hidden">{nomeDaLoja(acf.store) ?? 'Ver'}</span>
                                 <span className="hidden sm:inline">{chamadaDaLoja(acf.store)}</span>
                                 <ExternalLink size={12} className="shrink-0 max-sm:hidden" aria-hidden />

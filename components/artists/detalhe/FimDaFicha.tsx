@@ -24,8 +24,8 @@ export function FimDaFicha({ relatedArtists, connectionGroup, agency, accent, lo
             <div className="border-t border-border/40">
                 <div className="page-wrap py-6">
                     <div className="flex flex-wrap gap-4">
-                        <Link href={href('artists', undefined, locale)} className="touch-target inline-flex items-center font-mono text-[12px] text-muted transition-colors hover:text-accent">{t('artist.allArtists')}</Link>
-                        <Link href={href('groups', undefined, locale)} className="touch-target inline-flex items-center font-mono text-[12px] text-muted transition-colors hover:text-accent">{t('artist.kpopGroups')}</Link>
+                        <Link href={href('artists', undefined, locale)} className="touch-target inline-flex items-center font-mono text-sz-12 text-muted transition-colors hover:text-accent">{t('artist.allArtists')}</Link>
+                        <Link href={href('groups', undefined, locale)} className="touch-target inline-flex items-center font-mono text-sz-12 text-muted transition-colors hover:text-accent">{t('artist.kpopGroups')}</Link>
                     </div>
                 </div>
             </div>

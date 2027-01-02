@@ -42,11 +42,11 @@ export function LeiaTambem({ posts, categoriaSlug }: { posts: WPPost[]; categori
                                         {rpCat.name}
                                     </span>
                                 )}
-                                <span className="line-clamp-3 block text-[15px] font-bold leading-tight text-foreground transition-colors group-hover:text-accent sm:text-[16px]">
+                                <span className="line-clamp-3 block text-sz-15 font-bold leading-tight text-foreground transition-colors group-hover:text-accent sm:text-sz-16">
                                     {rpTitle}
                                 </span>
                                 {rpExcerpt && (
-                                    <span className="mt-1.5 hidden text-[12px] leading-relaxed text-muted sm:line-clamp-2">
+                                    <span className="mt-1.5 hidden text-sz-12 leading-relaxed text-muted sm:line-clamp-2">
                                         {rpExcerpt}
                                     </span>
                                 )}

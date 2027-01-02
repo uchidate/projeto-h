@@ -13,7 +13,7 @@ import { intlLocale } from '@/lib/i18n/format'
 import { instanteDoPost } from '@/lib/blog/tempoRelativo'
 import type { Locale } from '@/lib/i18n/config'
 
-const MONO = 'font-mono text-[11px] font-bold uppercase tracking-[0.12em]'
+const MONO = 'font-mono text-sz-11 font-bold uppercase tracking-[0.12em]'
 
 function quando(iso: string, hoje: string, ontem: string, locale: Locale) {
     const dia = instanteDoPost(iso)
@@ -50,20 +50,20 @@ export function HomeSeguindo() {
             <BlockHeader title={t('titulo')} tag={t('caixa')} className="mb-3" />
             <ul className="mb-4 flex flex-wrap gap-2">
                 {dados.nomes.map(n => (
-                    <li key={n} className="rounded-full border border-accent px-3 py-1 text-[12px] font-bold text-accent">{n} ✓</li>
+                    <li key={n} className="rounded-full border border-accent px-3 py-1 text-sz-12 font-bold text-accent">{n} ✓</li>
                 ))}
-                <li><Link href={href('artists', undefined, locale)} className="rounded-full border border-dashed border-border px-3 py-1 text-[12px] font-bold text-muted hover:text-accent">{t('seguirMais')}</Link></li>
+                <li><Link href={href('artists', undefined, locale)} className="rounded-full border border-dashed border-border px-3 py-1 text-sz-12 font-bold text-muted hover:text-accent">{t('seguirMais')}</Link></li>
             </ul>
             <div className="grid gap-4 sm:grid-cols-3">
                 {dados.novidades.map(n => (
                     <Link key={n.id} href={href('post', { slug: n.slug }, locale)} className="group block border border-border bg-background">
                         <span className="relative block aspect-video overflow-hidden bg-surface">
                             {n.imagem && <Image src={n.imagem} alt="" fill sizes="(max-width: 640px) 100vw, 33vw" className="object-cover" />}
-                            <span className={`absolute left-0 top-0 bg-accent px-2 py-1 leading-none text-white ${MONO} text-[11px]`}>{t('novo')} · {quando(n.data, t('hoje'), t('ontem'), locale)}</span>
+                            <span className={`absolute left-0 top-0 bg-accent px-2 py-1 leading-none text-white ${MONO} text-sz-11`}>{t('novo')} · {quando(n.data, t('hoje'), t('ontem'), locale)}</span>
                         </span>
                         <span className="block px-3 py-3">
-                            <span className="block font-serif text-[16px] font-medium leading-snug text-foreground group-hover:text-accent">{n.titulo}</span>
-                            <span className={`mt-1.5 block ${MONO} text-[11px] text-muted`}>{t('sobre', { nome: n.sobre })}</span>
+                            <span className="block font-serif text-sz-16 font-medium leading-snug text-foreground group-hover:text-accent">{n.titulo}</span>
+                            <span className={`mt-1.5 block ${MONO} text-sz-11 text-muted`}>{t('sobre', { nome: n.sobre })}</span>
                         </span>
                     </Link>
                 ))}

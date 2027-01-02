@@ -27,9 +27,9 @@ export function SecaoBlog({ f }: { f: Hub }) {
                                     </div>
                                 )}
                                 <div className="p-4">
-                                    <HtmlDoWordPress tag="h3" className="text-[13px] font-black leading-snug text-foreground line-clamp-2 group-hover:text-accent transition-colors"
+                                    <HtmlDoWordPress tag="h3" className="text-sz-13 font-black leading-snug text-foreground line-clamp-2 group-hover:text-accent transition-colors"
                                         html={post.title.rendered} />
-                                    {excerpt && <p className="mt-1.5 text-[12px] leading-5 text-muted line-clamp-2">{excerpt}</p>}
+                                    {excerpt && <p className="mt-1.5 text-sz-12 leading-5 text-muted line-clamp-2">{excerpt}</p>}
                                 </div>
                             </Link>
                         )

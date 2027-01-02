@@ -142,9 +142,9 @@ export function PerfilClient({ user, stats, torcidas = [] }: Props) {
                     <div className="border border-border bg-surface p-4">
                         <div className="mb-2 flex items-center gap-2">
                             <ShieldCheck size={15} className="text-accent" />
-                            <p className="text-[10px] font-black uppercase tracking-widest text-muted">{t('synced')}</p>
+                            <p className="text-sz-10 font-black uppercase tracking-widest text-muted">{t('synced')}</p>
                         </div>
-                        <p className="text-[13px] leading-relaxed text-muted">
+                        <p className="text-sz-13 leading-relaxed text-muted">
                             {t('syncedDesc')}
                         </p>
                     </div>

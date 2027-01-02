@@ -36,14 +36,14 @@ export function CabecalhoComida({ name, img, imageCredit, catEmoji, catLabel, sp
                             )}
                         </div>
                         {img && imageCredit && (
-                            <p className="font-mono text-[10px] text-muted/60 mt-1.5 leading-snug">{imageCredit}</p>
+                            <p className="font-mono text-sz-10 text-muted/60 mt-1.5 leading-snug">{imageCredit}</p>
                         )}
                     </div>
 
                     {/* Info */}
                     <div className="flex-1 min-w-0">
                         {catLabel && (
-                            <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-2">
+                            <p className="font-mono text-sz-11 text-muted uppercase tracking-[0.06em] mb-2">
                                 {catEmoji} {catLabel}
                             </p>
                         )}
@@ -51,37 +51,37 @@ export function CabecalhoComida({ name, img, imageCredit, catEmoji, catLabel, sp
                             {name}
                         </h1>
                         {acf.name_korean && (
-                            <p className="text-[20px] text-muted mt-1">{acf.name_korean}</p>
+                            <p className="text-sz-20 text-muted mt-1">{acf.name_korean}</p>
                         )}
                         {acf.name_romanized && acf.name_romanized !== name && (
-                            <p className="font-mono text-[13px] text-muted/70 mt-0.5 italic">{acf.name_romanized}</p>
+                            <p className="font-mono text-sz-13 text-muted/70 mt-0.5 italic">{acf.name_romanized}</p>
                         )}
 
                         {excerpt && (
-                            <HtmlDoWordPress className="text-[15px] leading-relaxed text-foreground/80 mt-4 max-w-xl"
+                            <HtmlDoWordPress className="text-sz-15 leading-relaxed text-foreground/80 mt-4 max-w-xl"
                                 html={excerpt} />
                         )}
 
                         {/* Badges rápidos */}
                         <div className="flex flex-wrap gap-2 mt-5">
                             {spicy >= 0 && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px]">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11">
                                     {spicy === 0 ? '✅' : '🌶️'.repeat(Math.min(spicy, 3))}
                                     <span className="text-muted">{ui(`spicy${Math.min(spicy, 5)}` as 'spicy2')}</span>
                                 </span>
                             )}
                             {acf.is_vegan && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-green-600/40 bg-green-600/10 font-mono text-[11px] text-green-600">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-green-600/40 bg-green-600/10 font-mono text-sz-11 text-green-600">
                                     🌱 {ui('vegan')}
                                 </span>
                             )}
                             {!acf.is_vegan && acf.is_vegetarian && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-green-600/40 bg-green-600/10 font-mono text-[11px] text-green-600">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-green-600/40 bg-green-600/10 font-mono text-sz-11 text-green-600">
                                     🥦 {ui('vegetarian')}
                                 </span>
                             )}
                             {acf.price_range && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-muted">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-muted">
                                     {acf.price_range}
                                 </span>
                             )}
@@ -89,12 +89,12 @@ export function CabecalhoComida({ name, img, imageCredit, catEmoji, catLabel, sp
                                 (KOREA_REGIONS as readonly string[]).includes(acf.region) ? (
                                     <Link
                                         href={`${href('foods', undefined, locale)}?region=${acf.region}`}
-                                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-muted hover:text-foreground hover:border-border-strong transition-colors"
+                                        className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-muted hover:text-foreground hover:border-border-strong transition-colors"
                                     >
                                         📍 {acf.region}
                                     </Link>
                                 ) : (
-                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-muted">
+                                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-muted">
                                         📍 {acf.region}
                                     </span>
                                 )

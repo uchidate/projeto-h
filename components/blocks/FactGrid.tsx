@@ -22,7 +22,7 @@ export function FactGrid({
                 <div key={index} className={isList ? 'border-b border-border/70 py-3.5 last:border-b-0' : 'profile-fact-card'}>
                     <dt className="profile-kicker">{item.label}</dt>
                     <dd className="mt-1.5 text-[0.95rem] font-black leading-snug tracking-[-0.01em] text-foreground sm:text-base">{item.value}</dd>
-                    {item.description && <p className="mt-1 text-[12px] leading-5 text-muted">{item.description}</p>}
+                    {item.description && <p className="mt-1 text-sz-12 leading-5 text-muted">{item.description}</p>}
                 </div>
             ))}
         </dl>

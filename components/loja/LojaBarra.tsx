@@ -2,8 +2,8 @@ import { Truck } from 'lucide-react'
 import { chipCompacto } from '@/lib/ui/listagem'
 import { FAIXAS_DE_PRECO, ORDENS_DA_LOJA, montarHref, type ChaveFiltroLoja, type ParamsLoja } from '@/lib/wordpress/store-filtro'
 
-const ROTULO = 'shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted'
-const TAB = 'shrink-0 whitespace-nowrap border-b-2 px-0.5 pb-1 pt-1 text-[13px] font-semibold transition-colors'
+const ROTULO = 'shrink-0 font-mono text-sz-10 font-bold uppercase tracking-[0.14em] text-muted'
+const TAB = 'shrink-0 whitespace-nowrap border-b-2 px-0.5 pb-1 pt-1 text-sz-13 font-semibold transition-colors'
 
 /** Ordem e filtros da /loja: ordem como abas sublinhadas; frete grátis e faixas de preço como chips. Tudo é link (funciona sem JavaScript). */
 export function LojaBarra({ sp, total }: { sp: ParamsLoja; total: number }) {
@@ -17,7 +17,7 @@ export function LojaBarra({ sp, total }: { sp: ParamsLoja; total: number }) {
                     const ativo = (sp.ordem ?? '') === o.chave
                     return <a key={o.rotulo} href={href('ordem', o.chave)} aria-current={ativo ? 'true' : undefined} className={`${TAB} ${ativo ? 'border-accent-a11y text-foreground' : 'border-transparent text-muted hover:text-foreground'}`}>{o.rotulo}</a>
                 })}
-                <span className="ml-auto hidden shrink-0 font-mono text-[11px] text-muted lg:block" aria-live="polite">{total} produtos</span>
+                <span className="ml-auto hidden shrink-0 font-mono text-sz-11 text-muted lg:block" aria-live="polite">{total} produtos</span>
             </div>
             <div className="no-scrollbar mt-2.5 flex items-center gap-2 overflow-x-auto">
                 <span className={ROTULO}>Filtrar</span>

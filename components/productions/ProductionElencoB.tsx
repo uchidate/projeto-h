@@ -34,7 +34,7 @@ export function ProductionElencoB({ title, cast, castRoles }: Props) {
                 eyebrow={`01 · ${t('nav.cast')}`}
                 tone="muted"
                 title={t('summary.castOf', { title })}
-                action={<span className="hidden text-[13px] text-muted lg:inline">{t('summary.castCount', { count: cast.length })}</span>}
+                action={<span className="hidden text-sz-13 text-muted lg:inline">{t('summary.castCount', { count: cast.length })}</span>}
             />
 
             <ul className="hidden grid-cols-4 gap-x-5 gap-y-7 lg:grid">
@@ -50,8 +50,8 @@ export function ProductionElencoB({ title, cast, castRoles }: Props) {
                                         <span className="flex h-full items-center justify-center font-serif text-[64px] text-border-strong">{nome[0]}</span>
                                     )}
                                 </span>
-                                <span className="mt-3 block text-[16px] font-bold text-foreground group-hover:text-accent">{nome}</span>
-                                {papel && <span className="mt-0.5 block text-[13px] text-muted">{papel}</span>}
+                                <span className="mt-3 block text-sz-16 font-bold text-foreground group-hover:text-accent">{nome}</span>
+                                {papel && <span className="mt-0.5 block text-sz-13 text-muted">{papel}</span>}
                             </Link>
                         </li>
                     )

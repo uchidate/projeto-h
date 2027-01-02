@@ -5,7 +5,7 @@ const VARIANTES = {
     /** Rótulo curto em caixa-alta e fonte mono: tipo de agência, classificação, "comece por aqui", origem. */
     rotulo: 'border-white/25 bg-black/45 px-2.5 py-1 rotulo text-white',
     /** Nome em texto corrido: plataformas onde assistir, atores em destaque. */
-    nome: 'border-white/35 bg-black/35 px-2.5 py-1 text-[12px] font-bold text-white',
+    nome: 'border-white/35 bg-black/35 px-2.5 py-1 text-sz-12 font-bold text-white',
 } as const
 
 interface Props {

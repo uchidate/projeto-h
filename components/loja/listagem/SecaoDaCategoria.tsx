@@ -23,11 +23,11 @@ export function SecaoDaCategoria({ cat, items, cor, hrefDaCategoria, productLink
                             <div className={CABECALHO_DE_SECAO}>
                                 <h2 className={TITULO_DE_SECAO}><span className="mr-2 inline-block h-3 w-3 align-[-1px]" style={{ backgroundColor: cor }} aria-hidden />{formatCategory(cat)}</h2>
                                 {items.length > ITENS_POR_CATEGORIA ? (
-                                    <a href={hrefDaCategoria} className="hidden shrink-0 whitespace-nowrap rounded-sm border border-accent-a11y/40 bg-background px-3.5 py-1.5 font-mono text-[11px] uppercase tracking-[0.1em] font-bold text-accent-a11y transition-colors hover:bg-accent-a11y hover:text-white lg:block">
+                                    <a href={hrefDaCategoria} className="hidden shrink-0 whitespace-nowrap rounded-sm border border-accent-a11y/40 bg-background px-3.5 py-1.5 font-mono text-sz-11 uppercase tracking-[0.1em] font-bold text-accent-a11y transition-colors hover:bg-accent-a11y hover:text-white lg:block">
                                         Ver todos os {items.length} →
                                     </a>
                                 ) : (
-                                    <span className="text-[12px] font-semibold text-muted">{items.length} produto{items.length !== 1 ? 's' : ''}</span>
+                                    <span className="text-sz-12 font-semibold text-muted">{items.length} produto{items.length !== 1 ? 's' : ''}</span>
                                 )}
                             </div>
                             <VitrineVista contexto={`loja:categoria:${cat}`} produtoIds={items.slice(0, 8).map(p => p.id)} className={GRADE}>
@@ -35,7 +35,7 @@ export function SecaoDaCategoria({ cat, items, cor, hrefDaCategoria, productLink
                             </VitrineVista>
                             {items.length > ITENS_POR_CATEGORIA_CELULAR && (
                                 <a href={hrefDaCategoria}
-                                    className={`mt-4 h-11 ${items.length > ITENS_POR_CATEGORIA ? 'flex lg:hidden' : 'flex sm:hidden'} items-center justify-center rounded-full border border-border-strong text-[13px] font-bold text-foreground transition-colors hover:border-accent hover:text-accent`}>
+                                    className={`mt-4 h-11 ${items.length > ITENS_POR_CATEGORIA ? 'flex lg:hidden' : 'flex sm:hidden'} items-center justify-center rounded-full border border-border-strong text-sz-13 font-bold text-foreground transition-colors hover:border-accent hover:text-accent`}>
                                     Ver todos os {items.length} de {formatCategory(cat)} →
                                 </a>
                             )}

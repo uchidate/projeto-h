@@ -155,7 +155,7 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
                                 </p>
                                 <div className="flex-1 h-px bg-border" />
                                 {isFiltered && (
-                                    <Link href="/blog" className="font-mono text-[10px] text-accent hover:underline shrink-0">{t('clearFilter')}</Link>
+                                    <Link href="/blog" className="font-mono text-sz-10 text-accent hover:underline shrink-0">{t('clearFilter')}</Link>
                                 )}
                             </div>
 

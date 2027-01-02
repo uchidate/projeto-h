@@ -17,8 +17,8 @@ export function ArtigosDoTema({ artigos, locale, t }: Props) {
             <section data-bloco="comidas-artigos" className="border-b border-border/40">
                 <div className="page-wrap py-8">
                     <div className="mb-4 flex items-baseline gap-3">
-                        <h2 className="font-serif text-[24px] font-semibold leading-tight sm:text-[28px]">{t('articlesTitle')}</h2>
-                        <Link href="/blog?category=comida" className="ml-auto shrink-0 font-mono text-[11px] text-muted transition-colors hover:text-accent">{t('articlesAll')}</Link>
+                        <h2 className="font-serif text-sz-24 font-semibold leading-tight sm:text-sz-28">{t('articlesTitle')}</h2>
+                        <Link href="/blog?category=comida" className="ml-auto shrink-0 font-mono text-sz-11 text-muted transition-colors hover:text-accent">{t('articlesAll')}</Link>
                     </div>
                     <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
                         {artigos.posts.map(p => <BlogGuiaCard key={p.id} post={p} categoryMap={artigos.categoryMap} locale={locale} />)}

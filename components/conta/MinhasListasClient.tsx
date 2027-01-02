@@ -99,26 +99,26 @@ export function MinhasListasClient({
                     <h1 className="text-[32px] font-black leading-tight tracking-[-0.03em]">
                         {t('title')}<BrandDot />
                     </h1>
-                    <p className="mt-2 max-w-2xl text-[14px] leading-relaxed text-muted">
+                    <p className="mt-2 max-w-2xl text-sz-14 leading-relaxed text-muted">
                         {t('intro')}
                     </p>
                 </div>
                 <div className="grid grid-cols-4 border border-border bg-surface">
                     <div className="border-r border-border p-4">
-                        <span className="block text-[24px] font-black leading-none">{favoriteIds.length}</span>
-                        <span className="mt-1 block text-[10px] font-black uppercase tracking-wider text-muted">{t('statFavorites')}</span>
+                        <span className="block text-sz-24 font-black leading-none">{favoriteIds.length}</span>
+                        <span className="mt-1 block text-sz-10 font-black uppercase tracking-wider text-muted">{t('statFavorites')}</span>
                     </div>
                     <div className="border-r border-border p-4">
-                        <span className="block text-[24px] font-black leading-none">{watchlistIds.length}</span>
-                        <span className="mt-1 block text-[10px] font-black uppercase tracking-wider text-muted">{t('statWant')}</span>
+                        <span className="block text-sz-24 font-black leading-none">{watchlistIds.length}</span>
+                        <span className="mt-1 block text-sz-10 font-black uppercase tracking-wider text-muted">{t('statWant')}</span>
                     </div>
                     <div className="border-r border-border p-4">
-                        <span className="block text-[24px] font-black leading-none">{watchingIds.length}</span>
-                        <span className="mt-1 block text-[10px] font-black uppercase tracking-wider text-muted">{t('statWatching')}</span>
+                        <span className="block text-sz-24 font-black leading-none">{watchingIds.length}</span>
+                        <span className="mt-1 block text-sz-10 font-black uppercase tracking-wider text-muted">{t('statWatching')}</span>
                     </div>
                     <div className="p-4">
-                        <span className="block text-[24px] font-black leading-none">{totalSaved}</span>
-                        <span className="mt-1 block text-[10px] font-black uppercase tracking-wider text-muted">{t('statJourney')}</span>
+                        <span className="block text-sz-24 font-black leading-none">{totalSaved}</span>
+                        <span className="mt-1 block text-sz-10 font-black uppercase tracking-wider text-muted">{t('statJourney')}</span>
                     </div>
                 </div>
             </div>
@@ -132,7 +132,7 @@ export function MinhasListasClient({
                         key={id}
                         type="button"
                         onClick={() => setTab(id)}
-                        className={`flex flex-1 items-center justify-center gap-2 px-5 py-3 text-[13px] font-black transition-colors
+                        className={`flex flex-1 items-center justify-center gap-2 px-5 py-3 text-sz-13 font-black transition-colors
                             ${tab === id
                                 ? 'bg-accent-a11y text-white'
                                 : 'bg-background text-muted hover:text-foreground'
@@ -140,7 +140,7 @@ export function MinhasListasClient({
                     >
                         <Icon size={14} />
                         {item.label}
-                        <span className={`text-[11px] px-1.5 py-0.5 font-black ${tab === id ? 'bg-white/20 text-white' : 'bg-surface text-muted'}`}>
+                        <span className={`text-sz-11 px-1.5 py-0.5 font-black ${tab === id ? 'bg-white/20 text-white' : 'bg-surface text-muted'}`}>
                             {item.count}
                         </span>
                     </button>
@@ -151,10 +151,10 @@ export function MinhasListasClient({
             <div className="mb-5 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
                 <div>
                     <p className="rotulo text-accent">{t('collection')}</p>
-                    <h2 className="text-[22px] font-black tracking-tight">{activeCopy.title}</h2>
-                    <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">{activeCopy.description}</p>
+                    <h2 className="text-sz-22 font-black tracking-tight">{activeCopy.title}</h2>
+                    <p className="mt-1 max-w-xl text-sz-13 leading-relaxed text-muted">{activeCopy.description}</p>
                 </div>
-                <Link href="/productions" className="inline-flex items-center justify-center gap-2 border border-border px-4 py-2 text-[12px] font-black uppercase tracking-wider text-muted transition-colors hover:border-accent hover:text-accent">
+                <Link href="/productions" className="inline-flex items-center justify-center gap-2 border border-border px-4 py-2 text-sz-12 font-black uppercase tracking-wider text-muted transition-colors hover:border-accent hover:text-accent">
                     <Compass size={14} /> {t('explore')}
                 </Link>
             </div>
@@ -165,20 +165,20 @@ export function MinhasListasClient({
                         : tab === 'assistindo' ? <PlayCircle className="mx-auto mb-4 h-10 w-10 text-muted" />
                         : tab === 'assistidos' ? <CheckCircle2 className="mx-auto mb-4 h-10 w-10 text-muted" />
                         : <ListChecks className="mx-auto mb-4 h-10 w-10 text-muted" />}
-                    <h2 className="text-[18px] font-black mb-2">
+                    <h2 className="text-sz-18 font-black mb-2">
                         {activeCopy.emptyTitle}
                     </h2>
-                    <p className="text-[14px] text-muted mb-6 max-w-xs mx-auto">
+                    <p className="text-sz-14 text-muted mb-6 max-w-xs mx-auto">
                         {activeCopy.emptyDescription}
                     </p>
                     <Link href="/productions"
-                        className="inline-flex items-center gap-2 bg-accent-a11y px-5 py-2.5 text-[13px] font-black text-white hover:opacity-90 transition-opacity">
+                        className="inline-flex items-center gap-2 bg-accent-a11y px-5 py-2.5 text-sz-13 font-black text-white hover:opacity-90 transition-opacity">
                         <Film size={14} /> {t('exploreProductions')}
                     </Link>
                 </div>
             ) : (
                 <>
-                    <p className="mb-4 text-[12px] text-muted font-semibold">
+                    <p className="mb-4 text-sz-12 text-muted font-semibold">
                         {t('count', { count })}
                     </p>
                     <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6">

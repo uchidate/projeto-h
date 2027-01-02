@@ -55,7 +55,7 @@ export function BlockHeader({
             <div className="flex min-w-0 items-center">
                 <div className="min-w-0">
                     {eyebrow && (
-                        <p className={`font-mono text-[10px] font-black uppercase leading-4 tracking-[0.16em] ${tone === 'accent' ? 'text-accent' : 'text-muted'}`}>
+                        <p className={`font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.16em] ${tone === 'accent' ? 'text-accent' : 'text-muted'}`}>
                             {eyebrow}
                         </p>
                     )}
@@ -64,7 +64,7 @@ export function BlockHeader({
                             {title}{brandDot && <BrandDot />}
                         </Heading>
                         {tag && (
-                            <span className={`inline-block whitespace-nowrap border border-current px-[7px] py-1 font-mono text-[10px] font-bold uppercase leading-none tracking-[0.12em] ${tagColor ? '' : 'text-accent'}`}
+                            <span className={`inline-block whitespace-nowrap border border-current px-[7px] py-1 font-mono text-sz-10 font-bold uppercase leading-none tracking-[0.12em] ${tagColor ? '' : 'text-accent'}`}
                                 style={tagColor ? { color: tagColor } : undefined}>
                                 {tag}
                             </span>

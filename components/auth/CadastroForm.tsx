@@ -70,7 +70,7 @@ export function CadastroForm({ googleAtivo = false }: { googleAtivo?: boolean })
                     <h1 className="text-[32px] font-black leading-tight tracking-[-0.03em]">
                         {t('title')}<BrandDot />
                     </h1>
-                    <p className="mt-2 text-[14px] text-muted">
+                    <p className="mt-2 text-sz-14 text-muted">
                         {t('intro')}
                     </p>
                 </div>
@@ -83,33 +83,33 @@ export function CadastroForm({ googleAtivo = false }: { googleAtivo?: boolean })
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                        <label className="block text-[11px] font-black uppercase tracking-wider text-muted mb-1.5">{t('nameLabel')}</label>
+                        <label className="block text-sz-11 font-black uppercase tracking-wider text-muted mb-1.5">{t('nameLabel')}</label>
                         <input
                             type="text"
                             required
                             autoComplete="name"
                             value={form.name}
                             onChange={e => setForm(f => ({ ...f, name: e.target.value }))}
-                            className="w-full border border-border bg-surface px-3 py-2.5 text-[14px] text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden"
+                            className="w-full border border-border bg-surface px-3 py-2.5 text-sz-14 text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden"
                             placeholder={t('namePlaceholder')}
                         />
                     </div>
 
                     <div>
-                        <label className="block text-[11px] font-black uppercase tracking-wider text-muted mb-1.5">{t('emailLabel')}</label>
+                        <label className="block text-sz-11 font-black uppercase tracking-wider text-muted mb-1.5">{t('emailLabel')}</label>
                         <input
                             type="email"
                             required
                             autoComplete="email"
                             value={form.email}
                             onChange={e => setForm(f => ({ ...f, email: e.target.value }))}
-                            className="w-full border border-border bg-surface px-3 py-2.5 text-[14px] text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden"
+                            className="w-full border border-border bg-surface px-3 py-2.5 text-sz-14 text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden"
                             placeholder={t('emailPlaceholder')}
                         />
                     </div>
 
                     <div>
-                        <label className="block text-[11px] font-black uppercase tracking-wider text-muted mb-1.5">{t('passwordLabel')}</label>
+                        <label className="block text-sz-11 font-black uppercase tracking-wider text-muted mb-1.5">{t('passwordLabel')}</label>
                         <div className="relative">
                             <input
                                 type={showPwd ? 'text' : 'password'}
@@ -117,7 +117,7 @@ export function CadastroForm({ googleAtivo = false }: { googleAtivo?: boolean })
                                 autoComplete="new-password"
                                 value={form.password}
                                 onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
-                                className="w-full border border-border bg-surface px-3 py-2.5 pr-10 text-[14px] text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden"
+                                className="w-full border border-border bg-surface px-3 py-2.5 pr-10 text-sz-14 text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden"
                                 placeholder={t('passwordPlaceholder')}
                             />
                             <button type="button" onClick={() => setShowPwd(v => !v)} aria-label={t('togglePassword')}
@@ -127,19 +127,19 @@ export function CadastroForm({ googleAtivo = false }: { googleAtivo?: boolean })
                         </div>
                     </div>
 
-                    {error && <p className="text-[13px] text-red-500 font-semibold">{error}</p>}
+                    {error && <p className="text-sz-13 text-red-500 font-semibold">{error}</p>}
 
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full flex items-center justify-center gap-2 bg-accent-a11y px-4 py-3 text-[13px] font-black text-white hover:opacity-90 transition-opacity disabled:opacity-60"
+                        className="w-full flex items-center justify-center gap-2 bg-accent-a11y px-4 py-3 text-sz-13 font-black text-white hover:opacity-90 transition-opacity disabled:opacity-60"
                     >
                         <UserPlus size={15} />
                         {loading ? t('submitting') : t('submit')}
                     </button>
                 </form>
 
-                <p className="mt-6 text-center text-[13px] text-muted">
+                <p className="mt-6 text-center text-sz-13 text-muted">
                     {t('hasAccount')}{' '}
                     <Link href={loginHref} className="text-accent font-bold hover:underline">
                         {t('signIn')}

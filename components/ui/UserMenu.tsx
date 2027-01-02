@@ -47,7 +47,7 @@ export function UserMenu() {
         return (
             <Link href={callbackUrl} prefetch={false}
                 aria-label={t('signInAria')}
-                className="flex items-center gap-1.5 border border-border px-2.5 py-1.5 text-[12px] font-black uppercase tracking-wider text-muted hover:border-accent hover:text-accent transition-colors">
+                className="flex items-center gap-1.5 border border-border px-2.5 py-1.5 text-sz-12 font-black uppercase tracking-wider text-muted hover:border-accent hover:text-accent transition-colors">
                 <LogIn size={13} />
                 <span className="hidden sm:inline">{t('signIn')}</span>
             </Link>
@@ -68,7 +68,7 @@ export function UserMenu() {
                 {session.user.image ? (
                     <Image src={session.user.image} alt={session.user.name ?? ''} width={32} height={32} className="object-cover" />
                 ) : (
-                    <span className="text-[13px] font-black text-accent">{initial}</span>
+                    <span className="text-sz-13 font-black text-accent">{initial}</span>
                 )}
             </button>
 
@@ -80,8 +80,8 @@ export function UserMenu() {
                     style={{ '--menu-top': `${pos.top}px`, '--menu-right': `${pos.right}px` }}
                 >
                     <div className="border-b border-border px-3 py-2.5">
-                        <p className="text-[12px] font-black text-foreground truncate">{session.user.name}</p>
-                        <p className="text-[10px] text-muted truncate">{session.user.email}</p>
+                        <p className="text-sz-12 font-black text-foreground truncate">{session.user.name}</p>
+                        <p className="text-sz-10 text-muted truncate">{session.user.email}</p>
                     </div>
                     <nav className="py-1">
                         {[
@@ -94,7 +94,7 @@ export function UserMenu() {
                             { href: '/dashboard#leituras-salvas', label: 'Leituras', icon: BookOpen },
                         ].map(({ href, label, icon: Icon }) => (
                             <Link key={href} href={href} onClick={() => setOpen(false)}
-                                className="flex items-center gap-2.5 px-3 py-2 text-[13px] font-semibold text-foreground hover:bg-surface hover:text-accent transition-colors">
+                                className="flex items-center gap-2.5 px-3 py-2 text-sz-13 font-semibold text-foreground hover:bg-surface hover:text-accent transition-colors">
                                 <Icon size={13} className="text-muted" />
                                 {label}
                             </Link>
@@ -103,7 +103,7 @@ export function UserMenu() {
                     <div className="border-t border-border py-1">
                         <button type="button"
                             onClick={() => { setOpen(false); signOut({ callbackUrl: '/' }) }}
-                            className="flex w-full items-center gap-2.5 px-3 py-2 text-[13px] font-semibold text-muted hover:bg-surface hover:text-red-500 transition-colors">
+                            className="flex w-full items-center gap-2.5 px-3 py-2 text-sz-13 font-semibold text-muted hover:bg-surface hover:text-red-500 transition-colors">
                             <LogOut size={13} />
                             Sair
                         </button>

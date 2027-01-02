@@ -20,7 +20,7 @@ export function AgencyLensPanel({ view }: { view: AgencyView }) {
                     <h2 id="chave-leitura-agencia" className="mt-3 max-w-3xl text-lg font-black leading-tight tracking-tight sm:text-2xl">
                         {editorialLens.title}
                     </h2>
-                    <p className="mt-3 max-w-3xl text-[13px] leading-6 text-foreground/70 sm:text-[14px] sm:leading-7">
+                    <p className="mt-3 max-w-3xl text-sz-13 leading-6 text-foreground/70 sm:text-sz-14 sm:leading-7">
                         {editorialLens.body}
                     </p>
                 </div>
@@ -29,7 +29,7 @@ export function AgencyLensPanel({ view }: { view: AgencyView }) {
                         <Network size={14} />
                         <span className="rotulo">{t('lensPanel.scope')}</span>
                     </div>
-                    <p className="mt-3 text-[12px] leading-5 text-muted">
+                    <p className="mt-3 text-sz-12 leading-5 text-muted">
                         {network.organizations.length > 1
                             ? t('lensPanel.many', { orgs: network.organizations.length, groups: allGroups.length, artists: allArtists.length })
                             : t('lensPanel.one', { groups: allGroups.length, artists: allArtists.length })}

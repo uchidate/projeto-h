@@ -11,7 +11,7 @@ import { dataRelativa } from '@/lib/home/data-relativa'
 import type { FichaDoTema, TemaHome } from '@/lib/home/temas'
 import { tituloDe, imagemDe } from '@/lib/utils'
 
-const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.12em]'
+const MONO = 'font-mono text-sz-10 font-bold uppercase tracking-[0.12em]'
 
 interface Props {
     tema: TemaHome
@@ -30,8 +30,8 @@ function Ficha({ ficha, base, naLoja, cor }: { ficha: FichaDoTema; base: string;
                 <Image src={ficha.imagem} alt={ficha.nome} fill sizes="(max-width: 1024px) 45vw, 14vw" className="object-contain p-2 group-hover:scale-[1.03] transition-transform" />
             </span>
             <span className="block px-3 py-2.5">
-                <span className="block text-[14px] font-bold leading-tight text-foreground">{ficha.nome}</span>
-                {ficha.naLoja > 0 && <span className={`mt-1 block ${MONO} text-[10px]`} style={{ color: cor }}>{naLoja}</span>}
+                <span className="block text-sz-14 font-bold leading-tight text-foreground">{ficha.nome}</span>
+                {ficha.naLoja > 0 && <span className={`mt-1 block ${MONO} text-sz-10`} style={{ color: cor }}>{naLoja}</span>}
             </span>
         </Link>
     )
@@ -59,7 +59,7 @@ export async function HomeTema({ tema, chave, cor, href, bloco, locale = DEFAULT
                 tagColor={cor}
                 action={(
                     <span className="flex items-center gap-3">
-                        {contagens && <span className="text-[13px] text-muted">{contagens}</span>}
+                        {contagens && <span className="text-sz-13 text-muted">{contagens}</span>}
                         <Link href={href} className={`border-b pb-0.5 text-foreground ${MONO}`} style={{ borderColor: cor }}>{t('abrir')}</Link>
                     </span>
                 )}
@@ -69,7 +69,7 @@ export async function HomeTema({ tema, chave, cor, href, bloco, locale = DEFAULT
             <div className="grid gap-5 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)_minmax(0,1fr)]">
                 {artigos.length > 0 && (
                     <div>
-                        <p className={`mb-2 ${MONO} text-[10px]`} style={{ color: cor }}>{t('paraLer')}</p>
+                        <p className={`mb-2 ${MONO} text-sz-10`} style={{ color: cor }}>{t('paraLer')}</p>
                         <ul>
                             {artigos.map(post => {
                                 const imagem = imagemDe(post)
@@ -81,8 +81,8 @@ export async function HomeTema({ tema, chave, cor, href, bloco, locale = DEFAULT
                                                 {imagem && <Image src={imagem.src} alt="" fill sizes="80px" className="object-cover" />}
                                             </span>
                                             <span className="min-w-0">
-                                                <span className="block font-serif text-[15px] font-medium leading-snug text-foreground group-hover:text-accent line-clamp-3">{titulo}</span>
-                                                <span className={`mt-1 block ${MONO} text-[10px] text-muted`}>{dataRelativa(post.date, locale)}</span>
+                                                <span className="block font-serif text-sz-15 font-medium leading-snug text-foreground group-hover:text-accent line-clamp-3">{titulo}</span>
+                                                <span className={`mt-1 block ${MONO} text-sz-10 text-muted`}>{dataRelativa(post.date, locale)}</span>
                                             </span>
                                         </Link>
                                     </li>
@@ -93,7 +93,7 @@ export async function HomeTema({ tema, chave, cor, href, bloco, locale = DEFAULT
                 )}
                 {pratos.length > 0 && (
                     <div>
-                        <p className={`mb-2 ${MONO} text-[10px]`} style={{ color: cor }}>{t('pratos')}</p>
+                        <p className={`mb-2 ${MONO} text-sz-10`} style={{ color: cor }}>{t('pratos')}</p>
                         <div className="-mx-4 grid auto-cols-[44%] grid-flow-col gap-3 overflow-x-auto px-4 pb-1 no-scrollbar sm:-mx-6 sm:px-6 lg:mx-0 lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-2 lg:overflow-visible lg:px-0 lg:pb-0">
                             {pratos.map(f => <Ficha key={f.slug} ficha={f} base={rota('foods', undefined, locale)} cor={cor} naLoja={t('naLoja', { n: f.naLoja })} />)}
                         </div>
@@ -101,7 +101,7 @@ export async function HomeTema({ tema, chave, cor, href, bloco, locale = DEFAULT
                 )}
                 {marcas.length > 0 && (
                     <div className={chave === 'beleza' ? 'lg:col-span-2' : ''}>
-                        <p className={`mb-2 ${MONO} text-[10px]`} style={{ color: cor }}>{t('marcas')}</p>
+                        <p className={`mb-2 ${MONO} text-sz-10`} style={{ color: cor }}>{t('marcas')}</p>
                         <div className={`-mx-4 grid auto-cols-[44%] grid-flow-col gap-3 overflow-x-auto px-4 pb-1 no-scrollbar sm:-mx-6 sm:px-6 lg:mx-0 lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-2 lg:overflow-visible lg:px-0 lg:pb-0 ${chave === 'beleza' ? 'lg:grid-cols-4' : ''}`}>
                             {marcas.map(f => <Ficha key={f.slug} ficha={f} base={rota('companies', undefined, locale)} cor={cor} naLoja={t('naLoja', { n: f.naLoja })} />)}
                         </div>
@@ -112,8 +112,8 @@ export async function HomeTema({ tema, chave, cor, href, bloco, locale = DEFAULT
             {produtos.length > 0 && (
                 <div className="mt-5 border-2 border-[#ff246e] bg-[#fff0f5] p-3 dark:bg-[#2a1018]">
                     <div className="mb-2.5 flex items-center justify-between gap-3">
-                        <p className={`${MONO} text-[10px] text-muted`}>{t('prateleira')}</p>
-                        <Link href="/loja" className="shrink-0 px-3 py-2 font-mono text-[10px] font-black uppercase leading-none tracking-[0.1em] text-white bg-[#ff246e]">{t('verPrateleira')}</Link>
+                        <p className={`${MONO} text-sz-10 text-muted`}>{t('prateleira')}</p>
+                        <Link href="/loja" className="shrink-0 px-3 py-2 font-mono text-sz-10 font-black uppercase leading-none tracking-[0.1em] text-white bg-[#ff246e]">{t('verPrateleira')}</Link>
                     </div>
                     <div className="grid grid-cols-2 gap-3 lg:hidden">
                         {produtos.slice(0, 2).map((p, i) => <HomeProdutoMini key={p.id} product={p} posicao={i + 1} contexto={`home_${chave}`} />)}

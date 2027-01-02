@@ -21,13 +21,13 @@ export function CompreEnMexico({ locale, contexto }: { locale: string; contexto:
             <p className="flex items-center gap-2 rotulo text-accent">
                 <ShoppingBag className="h-3.5 w-3.5" aria-hidden /> Compra en México
             </p>
-            <h2 className="mt-1 text-[18px] font-black tracking-[-0.03em]">Encuentra productos coreanos en Shopee México</h2>
+            <h2 className="mt-1 text-sz-18 font-black tracking-[-0.03em]">Encuentra productos coreanos en Shopee México</h2>
             <ul className="mt-4 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
                 {SHOPEE_MX_LINKS.map((l, i) => (
                     <li key={l.sub}>
                         <LinkExterno tipo="patrocinado-nofollow" href={l.url}
                             onClick={() => trackProductClick({ productId: 0, store: 'shopee_mx', contexto: `${contexto}:${l.sub}`, posicao: i + 1 })}
-                            className="touch-target flex items-center justify-between border border-border bg-surface px-4 py-3 text-[14px] font-bold transition-colors hover:border-accent/60 hover:bg-accent/5">
+                            className="touch-target flex items-center justify-between border border-border bg-surface px-4 py-3 text-sz-14 font-bold transition-colors hover:border-accent/60 hover:bg-accent/5">
                             {l.titulo}
                             <span aria-hidden className="text-accent">→</span>
                         </LinkExterno>
@@ -35,7 +35,7 @@ export function CompreEnMexico({ locale, contexto }: { locale: string; contexto:
                 ))}
             </ul>
             <details className="mt-4 border border-border bg-surface">
-                <summary className="touch-target cursor-pointer px-4 py-3 text-[14px] font-black">Ver más búsquedas ({SHOPEE_MX_MAIS.length})</summary>
+                <summary className="touch-target cursor-pointer px-4 py-3 text-sz-14 font-black">Ver más búsquedas ({SHOPEE_MX_MAIS.length})</summary>
                 <div className="space-y-5 px-4 pb-4">
                     {(Object.keys(ROTULO_CATEGORIA_MX) as CategoriaMx[]).map((cat) => (
                         <section key={cat}>
@@ -45,7 +45,7 @@ export function CompreEnMexico({ locale, contexto }: { locale: string; contexto:
                                     <li key={l.sub}>
                                         <LinkExterno tipo="patrocinado-nofollow" href={l.url}
                                             onClick={() => trackProductClick({ productId: 0, store: 'shopee_mx', contexto: `${contexto}:${l.sub}`, posicao: i + 1 })}
-                                            className="touch-target inline-block border border-border px-3 py-2 text-[13px] font-bold transition-colors hover:border-accent/60 hover:bg-accent/5">
+                                            className="touch-target inline-block border border-border px-3 py-2 text-sz-13 font-bold transition-colors hover:border-accent/60 hover:bg-accent/5">
                                             {l.titulo}
                                         </LinkExterno>
                                     </li>
@@ -55,7 +55,7 @@ export function CompreEnMexico({ locale, contexto }: { locale: string; contexto:
                     ))}
                 </div>
             </details>
-            <p className="mt-3 text-[12px] text-foreground-subtle">Enlaces de afiliado: HallyuHub puede recibir una comisión por las compras realizadas a través de ellos, sin costo adicional para ti.</p>
+            <p className="mt-3 text-sz-12 text-foreground-subtle">Enlaces de afiliado: HallyuHub puede recibir una comisión por las compras realizadas a través de ellos, sin costo adicional para ti.</p>
         </aside>
     )
 }

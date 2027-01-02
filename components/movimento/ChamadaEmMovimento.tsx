@@ -14,10 +14,10 @@ export function ChamadaEmMovimento({ item }: { item?: ItemDoIndice | null }) {
                 className="h-[72px] w-[112px] shrink-0 object-cover transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none" />
             <span className="min-w-0 flex-1">
                 <span className="block rotulo text-accent">Especial</span>
-                <span className={`mt-0.5 block text-[15px] font-extrabold leading-tight ${grupo ? 'text-featured-fg' : 'text-foreground'}`}>{item.nome} em movimento</span>
-                <span className={`mt-0.5 block text-[12px] leading-snug ${grupo ? 'text-featured-fg/70' : 'text-muted'}`}>{grupo ? 'A história do grupo em vídeos que andam com a rolagem' : 'Role a página e veja o ensaio ganhar vida'}</span>
+                <span className={`mt-0.5 block text-sz-15 font-extrabold leading-tight ${grupo ? 'text-featured-fg' : 'text-foreground'}`}>{item.nome} em movimento</span>
+                <span className={`mt-0.5 block text-sz-12 leading-snug ${grupo ? 'text-featured-fg/70' : 'text-muted'}`}>{grupo ? 'A história do grupo em vídeos que andam com a rolagem' : 'Role a página e veja o ensaio ganhar vida'}</span>
             </span>
-            <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-black text-[#0d0b0f]">▶</span>
+            <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-sz-13 font-black text-[#0d0b0f]">▶</span>
         </Link>
     )
 }

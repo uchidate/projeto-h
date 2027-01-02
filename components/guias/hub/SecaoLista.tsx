@@ -21,7 +21,7 @@ export function SecaoLista({ f }: { f: Hub }) {
                 title={listaTitulo?.title ?? (page > 1 ? `Explorar — página ${page}` : 'Explorar')}
                 action={
                     hasActiveFilter
-                        ? <Link href={baseUrl} className="text-[10px] font-mono font-black uppercase tracking-widest text-muted hover:text-accent transition-colors">Limpar ×</Link>
+                        ? <Link href={baseUrl} className="text-sz-10 font-mono font-black uppercase tracking-widest text-muted hover:text-accent transition-colors">Limpar ×</Link>
                         : undefined
                 }
             />
@@ -53,7 +53,7 @@ export function SecaoLista({ f }: { f: Hub }) {
                                 )}
                             </div>
                             <div className="py-2 border-b border-border/50">
-                                <h3 className="truncate text-[13px] font-bold text-foreground group-hover:text-accent transition-colors">{g.title.rendered}</h3>
+                                <h3 className="truncate text-sz-13 font-bold text-foreground group-hover:text-accent transition-colors">{g.title.rendered}</h3>
                             </div>
                         </Link>
                     )) : []),

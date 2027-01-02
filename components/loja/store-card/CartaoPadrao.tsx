@@ -48,60 +48,60 @@ export function CartaoPadrao({ product, dados, url, registrarClique, link }: Pro
                         <SeloDesconto percentual={desconto} tom="contraste" />
                     )}
                     {badgeTexto && (
-                        <span className="bg-accent-a11y px-1.5 py-0.5 font-mono text-[10px] font-black uppercase tracking-wide text-white">
+                        <span className="bg-accent-a11y px-1.5 py-0.5 font-mono text-sz-10 font-black uppercase tracking-wide text-white">
                             {badgeTexto}
                         </span>
                     )}
                 </div>
-                <span className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center gap-1 bg-accent py-1.5 text-[11px] font-black uppercase tracking-wide text-white transition-transform duration-200 group-hover:translate-y-0">
+                <span className="absolute inset-x-0 bottom-0 flex translate-y-full items-center justify-center gap-1 bg-accent py-1.5 text-sz-11 font-black uppercase tracking-wide text-white transition-transform duration-200 group-hover:translate-y-0">
                     Ver oferta <ExternalLink className="h-3 w-3" />
                 </span>
             </div>
             <div className="mt-2 flex h-5 items-center justify-between gap-2">
                 <div className="flex items-center gap-1.5">
-                    <span className={`px-1 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wide ${cfg.color}`}>{cfg.label}</span>
+                    <span className={`px-1 py-0.5 font-mono text-sz-10 font-bold uppercase tracking-wide ${cfg.color}`}>{cfg.label}</span>
                     {novo && (
-                        <span className="bg-accent px-1 py-0.5 font-mono text-[10px] font-black uppercase tracking-wide text-white">
+                        <span className="bg-accent px-1 py-0.5 font-mono text-sz-10 font-black uppercase tracking-wide text-white">
                             Novo
                         </span>
                     )}
                 </div>
                 {acf.rating && acf.rating > 0 && (
-                    <span className="flex items-center gap-1 text-[11px] font-bold text-muted">
+                    <span className="flex items-center gap-1 text-sz-11 font-bold text-muted">
                         <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                         {acf.rating.toFixed(1)}
                     </span>
                 )}
             </div>
-            <span className="mt-1 line-clamp-2 min-h-[2.5em] text-[14px] font-bold leading-tight text-foreground transition-colors group-hover:text-accent sm:text-[15px]">
+            <span className="mt-1 line-clamp-2 min-h-[2.5em] text-sz-14 font-bold leading-tight text-foreground transition-colors group-hover:text-accent sm:text-sz-15">
                 {name}
             </span>
             {(acf.price || acf.original_price) && (
                 <div className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5">
-                    {acf.price && <span className="whitespace-nowrap text-[17px] font-black tracking-tight text-foreground sm:text-[18px]"><Preco valor={acf.price} /></span>}
-                    {acf.original_price && <span className="whitespace-nowrap text-[11px] text-muted line-through">{acf.original_price}</span>}
-                    {product.precoVistoEm && <span className="whitespace-nowrap text-[11px] text-muted">visto em {product.precoVistoEm}</span>}
+                    {acf.price && <span className="whitespace-nowrap text-sz-17 font-black tracking-tight text-foreground sm:text-sz-18"><Preco valor={acf.price} /></span>}
+                    {acf.original_price && <span className="whitespace-nowrap text-sz-11 text-muted line-through">{acf.original_price}</span>}
+                    {product.precoVistoEm && <span className="whitespace-nowrap text-sz-11 text-muted">visto em {product.precoVistoEm}</span>}
                 </div>
             )}
             {/* Altura reservada só a partir do sm, onde a grade alinha os cartões; no celular a faixa rola de lado e o espaço vazio só alongava o cartão. */}
             <div className="mt-auto flex flex-col justify-end pt-1 sm:min-h-[3.6rem]">
             {queda && (
-                <span className="mt-0.5 text-[11px] font-bold text-accent">
+                <span className="mt-0.5 text-sz-11 font-bold text-accent">
                     Caiu {queda.percentual}% (era {queda.de.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' })})
                 </span>
             )}
             {menorPreco && (
-                <span className="mt-0.5 text-[10px] font-bold uppercase tracking-wide text-accent">
+                <span className="mt-0.5 text-sz-10 font-bold uppercase tracking-wide text-accent">
                     Menor preço em 30 dias
                 </span>
             )}
             {/* "Curadoria HallyuHub" no lugar de vendas zeradas era só enchimento: ocupava uma linha em todo cartão. */}
-            {vendidos ? <span className="mt-1 truncate text-[11px] font-medium text-muted">{vendidos} vendidos</span> : null}
+            {vendidos ? <span className="mt-1 truncate text-sz-11 font-medium text-muted">{vendidos} vendidos</span> : null}
             </div>
         </LinkExterno>
         {link && (
             <Link href={link.type === 'company' ? `/empresas/${link.slug}` : `/comidas/${link.slug}`}
-                className="mt-1 block truncate px-1 pt-1.5 text-[11px] font-semibold text-accent hover:underline">
+                className="mt-1 block truncate px-1 pt-1.5 text-sz-11 font-semibold text-accent hover:underline">
                 {link.type === 'company' ? <Building2 className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden /> : <Utensils className="mr-1 inline h-3.5 w-3.5 align-[-2px]" aria-hidden />}Sobre {link.title}
             </Link>
         )}

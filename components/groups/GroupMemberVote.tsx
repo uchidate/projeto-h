@@ -61,7 +61,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
     return (
         <section id="votacao" className="scroll-mt-(--scroll-anchor-offset,106px)">
             <div className="mb-5 border-b border-foreground pb-3">
-                <p className="font-mono text-[10px] font-black uppercase leading-4 tracking-[0.12em] text-muted">Fandom</p>
+                <p className="font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.12em] text-muted">Fandom</p>
                 <h2 className="text-xl font-black tracking-[-0.03em]">
                     {voted === null
                         ? tc('vote.question', { group: groupName })
@@ -97,16 +97,16 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
                                     <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200"
                                         style={{ background: toRgba(accent, 0.82) }}>
                                         <span className="text-2xl">♡</span>
-                                        <span className="font-mono text-[11px] font-black uppercase tracking-widest text-white">
+                                        <span className="font-mono text-sz-11 font-black uppercase tracking-widest text-white">
                                             {tc('vote.vote')}
                                         </span>
                                     </div>
 
                                     {/* Name always visible at bottom */}
                                     <div className="absolute inset-x-0 bottom-0 p-2.5 group-hover:opacity-0 transition-opacity">
-                                        <p className="text-[13px] font-bold text-white leading-tight">{mName}</p>
+                                        <p className="text-sz-13 font-bold text-white leading-tight">{mName}</p>
                                         {member.acf?.name_hangul && (
-                                            <p className="font-mono text-[10px] text-white/70">{member.acf.name_hangul}</p>
+                                            <p className="font-mono text-sz-10 text-white/70">{member.acf.name_hangul}</p>
                                         )}
                                     </div>
                                 </div>
@@ -137,7 +137,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
                                             )}
                                         </div>
                                         <div>
-                                            <p className="font-mono text-[10px] uppercase leading-4 tracking-widest" style={{ color: accent }}>
+                                            <p className="font-mono text-sz-10 uppercase leading-4 tracking-widest" style={{ color: accent }}>
                                                 {tc('vote.thanks')}
                                             </p>
                                             <p className="font-bold text-sm text-foreground">{tc('vote.favorite', { name: votedName ?? '' })}</p>
@@ -167,7 +167,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
                                         borderLeft: isVoted ? `3px solid ${accent}` : '3px solid transparent',
                                     }}>
                                     {/* Rank */}
-                                    <span className="font-mono text-[11px] font-black w-7 shrink-0 text-center"
+                                    <span className="font-mono text-sz-11 font-black w-7 shrink-0 text-center"
                                         style={{ color: isFirst ? accent : 'var(--color-muted)' }}>
                                         {isFirst ? '★' : `#${rank}`}
                                     </span>
@@ -187,7 +187,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
 
                                     {/* Name + bar */}
                                     <div className="flex-1 min-w-0">
-                                        <p className="text-[13px] font-bold truncate leading-tight">{mName}</p>
+                                        <p className="text-sz-13 font-bold truncate leading-tight">{mName}</p>
                                         <div className="mt-1.5 h-1.5 bg-border overflow-hidden">
                                             <div className="h-full transition-all duration-700 ease-out"
                                                 style={{
@@ -198,7 +198,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
                                     </div>
 
                                     {/* Percent */}
-                                    <span className="font-mono text-[14px] font-black shrink-0 tabular-nums"
+                                    <span className="font-mono text-sz-14 font-black shrink-0 tabular-nums"
                                         style={{ color: isVoted ? accent : 'var(--color-muted)' }}>
                                         {pct}%
                                     </span>
@@ -209,7 +209,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
                 </div>
             )}
 
-            <p className="mt-3 text-center font-mono text-[10px] uppercase leading-4 tracking-widest text-muted">
+            <p className="mt-3 text-center font-mono text-sz-10 uppercase leading-4 tracking-widest text-muted">
                 {voted !== null
                     ? tc('vote.total', { count: total })
                     : tc('vote.onePerDevice')}

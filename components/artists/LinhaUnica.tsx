@@ -105,7 +105,7 @@ export function LinhaUnica({ titulo, nome: nomeDoArtista, anoDeNascimento, itens
             <FiltrosDaLinha t={t} faixas={faixas} temPremios={premios.length > 0} ocultas={ocultas} antigas={antigas} nome={nome}
                 alternar={alternar} inverter={() => setAntigas(a => !a)} />
 
-            {anos.length === 0 && <p className="py-8 text-center text-[14px] text-muted">{t('nenhum')}</p>}
+            {anos.length === 0 && <p className="py-8 text-center text-sz-14 text-muted">{t('nenhum')}</p>}
 
             <ol className="mt-5">
                 {anos.map((ano, indice) => {
@@ -129,7 +129,7 @@ export function LinhaUnica({ titulo, nome: nomeDoArtista, anoDeNascimento, itens
                                 </ul>
                             )}
                             {!aberto && resto.length > POR_ANO && (
-                                <button type="button" onClick={() => setAbertos(a => [...a, ano])} className="mt-2 min-h-9 px-4 text-[12.5px] font-extrabold" style={{ color: accent }}>
+                                <button type="button" onClick={() => setAbertos(a => [...a, ano])} className="mt-2 min-h-9 px-4 text-sz-13 font-extrabold" style={{ color: accent }}>
                                     {t('maisNoAno', { count: resto.length - POR_ANO, ano: String(ano) })} ▾
                                 </button>
                             )}
@@ -139,7 +139,7 @@ export function LinhaUnica({ titulo, nome: nomeDoArtista, anoDeNascimento, itens
             </ol>
 
             {!tudo && !filtrando && anos.length > ANOS_INICIAIS && (
-                <button type="button" onClick={() => setTudo(true)} className="min-h-11 w-full border text-[13px] font-extrabold" style={{ borderColor: accent }}>
+                <button type="button" onClick={() => setTudo(true)} className="min-h-11 w-full border text-sz-13 font-extrabold" style={{ borderColor: accent }}>
                     {t('verMais', { de: String(anos[anos.length - 1]), ate: String(anos[ANOS_INICIAIS]) })}
                 </button>
             )}

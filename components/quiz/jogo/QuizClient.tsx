@@ -26,39 +26,39 @@ export function PersonalStats({ stats }: { stats: QuizStats }) {
 
     return (
         <div className="border border-border bg-surface p-4">
-            <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted mb-4 flex items-center gap-1.5">
+            <p className="text-sz-10 font-black uppercase tracking-[0.15em] text-muted mb-4 flex items-center gap-1.5">
                 <BarChart3 className="w-3.5 h-3.5" />{t('estat.titulo')}
             </p>
             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-4">
                 <div className="text-center">
-                    <p className="text-[24px] font-black tabular-nums">{stats.totalGames}</p>
-                    <p className="text-[10px] text-muted">{t('estat.partidas')}</p>
+                    <p className="text-sz-24 font-black tabular-nums">{stats.totalGames}</p>
+                    <p className="text-sz-10 text-muted">{t('estat.partidas')}</p>
                 </div>
                 <div className="text-center">
-                    <p className="text-[24px] font-black tabular-nums text-accent">{avgPct}%</p>
-                    <p className="text-[10px] text-muted">{t('estat.taxa')}</p>
+                    <p className="text-sz-24 font-black tabular-nums text-accent">{avgPct}%</p>
+                    <p className="text-sz-10 text-muted">{t('estat.taxa')}</p>
                 </div>
                 <div className="text-center">
-                    <p className="text-[24px] font-black tabular-nums text-amber-400">{best?.points.toLocaleString(locale) ?? '—'}</p>
-                    <p className="text-[10px] text-muted">{t('estat.melhorPts')}</p>
+                    <p className="text-sz-24 font-black tabular-nums text-amber-400">{best?.points.toLocaleString(locale) ?? '—'}</p>
+                    <p className="text-sz-10 text-muted">{t('estat.melhorPts')}</p>
                 </div>
                 <div className="text-center">
                     {bestStreak >= 2 ? (
                         <>
-                            <p className="text-[24px] font-black tabular-nums text-orange-400">🔥{bestStreak}</p>
-                            <p className="text-[10px] text-muted">{t('estat.melhorStreak')}</p>
+                            <p className="text-sz-24 font-black tabular-nums text-orange-400">🔥{bestStreak}</p>
+                            <p className="text-sz-10 text-muted">{t('estat.melhorStreak')}</p>
                         </>
                     ) : bestCat ? (
                         <>
-                            <p className={`text-[13px] font-black ${CATEGORY_META[bestCat[0]]?.color ?? 'text-foreground'}`}>
+                            <p className={`text-sz-13 font-black ${CATEGORY_META[bestCat[0]]?.color ?? 'text-foreground'}`}>
                                 {ehTema(bestCat[0]) ? t(`categorias.${bestCat[0]}`) : bestCat[0]}
                             </p>
-                            <p className="text-[10px] text-muted">{t('estat.catForte')}</p>
+                            <p className="text-sz-10 text-muted">{t('estat.catForte')}</p>
                         </>
                     ) : (
                         <>
-                            <p className="text-[13px] font-black text-muted">—</p>
-                            <p className="text-[10px] text-muted">{t('estat.catForte')}</p>
+                            <p className="text-sz-13 font-black text-muted">—</p>
+                            <p className="text-sz-10 text-muted">{t('estat.catForte')}</p>
                         </>
                     )}
                 </div>

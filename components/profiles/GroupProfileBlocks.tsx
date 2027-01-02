@@ -165,7 +165,7 @@ export function buildGroupProfileEntries({
                 {totalEx > 0 && <div className="mt-6">
                     <p className="rotulo text-muted mb-3">Ex-integrantes · {totalEx}</p>
                     {formerMembers.length > 0 && <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4">{formerMembers.map(member => <CartaoDeIntegrante variante="completo" key={member.id} member={toMemberSummary(member)} accent={accent} positions={memberPositions[member.slug]} isFormer />)}</div>}
-                    {formerSemFicha.length > 0 && <p className={`text-[13px] leading-relaxed text-muted ${formerMembers.length > 0 ? 'mt-4' : ''}`}>{formerSemFicha.map(e => e.name).join(' · ')}</p>}
+                    {formerSemFicha.length > 0 && <p className={`text-sz-13 leading-relaxed text-muted ${formerMembers.length > 0 ? 'mt-4' : ''}`}>{formerSemFicha.map(e => e.name).join(' · ')}</p>}
                 </div>}
             </section>,
         },

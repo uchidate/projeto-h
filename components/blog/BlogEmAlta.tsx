@@ -19,12 +19,12 @@ function Lista({ posts, marcador, locale, tempo }: { posts: WPPost[]; marcador: 
                     <li key={p.id} className="border-b border-border/70">
                         <Link href={`/blog/${slugPublicoDoPost(p.translations, p.slug)}`} data-posicao={i + 1} className="group flex items-center gap-3 py-3.5 lg:gap-4 lg:py-4">
                             {marcador === 'numero' && (
-                                <span className="w-6 shrink-0 font-serif text-[24px] font-bold leading-none text-accent lg:w-7 lg:text-[30px]">{i + 1}</span>
+                                <span className="w-6 shrink-0 font-serif text-sz-24 font-bold leading-none text-accent lg:w-7 lg:text-[30px]">{i + 1}</span>
                             )}
                             <span className="min-w-0 flex-1">
-                                <span className="block text-[14px] font-bold leading-snug text-foreground transition-colors group-hover:text-accent lg:text-[17px]">{titulo}</span>
+                                <span className="block text-sz-14 font-bold leading-snug text-foreground transition-colors group-hover:text-accent lg:text-sz-17">{titulo}</span>
                                 {marcador === 'data' && (
-                                    <time dateTime={dataComFuso(p.date)}className="mt-1 block font-mono text-[10px] uppercase tracking-[0.1em] text-muted">{tempoRelativo(p.date, locale, tempo)}</time>
+                                    <time dateTime={dataComFuso(p.date)}className="mt-1 block font-mono text-sz-10 uppercase tracking-[0.1em] text-muted">{tempoRelativo(p.date, locale, tempo)}</time>
                                 )}
                             </span>
                             {/* Guia sem imagem destacada: só o texto, sem quadrado vazio. */}

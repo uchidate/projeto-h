@@ -14,7 +14,7 @@ interface Props {
 export function PainelDeCategorias({ scoreByCategory, relatedContent, color, nomeCat, t }: Props) {
     return (
             <div className={`border-[3px] border-[#15102b] bg-surface p-6 dark:border-white/30 ${SOMBRA}`}>
-                <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted mb-4 flex items-center gap-1.5">
+                <p className="text-sz-10 font-black uppercase tracking-[0.15em] text-muted mb-4 flex items-center gap-1.5">
                     <BarChart3 className="w-3.5 h-3.5" />{t('res.porCategoria')}
                 </p>
                 <div className="space-y-4">
@@ -40,7 +40,7 @@ export function PainelDeCategorias({ scoreByCategory, relatedContent, color, nom
                 </div>
                 {relatedContent.length > 0 && (
                     <div className="mt-5 pt-4 border-t border-border">
-                        <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted mb-3 flex items-center gap-1.5">
+                        <p className="text-sz-10 font-black uppercase tracking-[0.15em] text-muted mb-3 flex items-center gap-1.5">
                             <BookOpen className="w-3.5 h-3.5" />{t('res.saibaErrou')}
                         </p>
                         <div className="space-y-2">
@@ -54,7 +54,7 @@ export function PainelDeCategorias({ scoreByCategory, relatedContent, color, nom
                                                 <meta.Icon className={`w-4 h-4 ${meta.color}`} />
                                             </div>
                                         )}
-                                        <span className="text-[12px] font-semibold text-foreground group-hover:text-accent transition-colors line-clamp-2 leading-snug flex-1">
+                                        <span className="text-sz-12 font-semibold text-foreground group-hover:text-accent transition-colors line-clamp-2 leading-snug flex-1">
                                             {item.label}
                                         </span>
                                         <ArrowRight className="w-3.5 h-3.5 shrink-0 text-muted group-hover:text-accent transition-colors" />

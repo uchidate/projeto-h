@@ -173,8 +173,8 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
     }
 
     const aba = (ativo: boolean) =>
-        `flex h-9 shrink-0 items-center px-3.5 text-[14px] font-semibold transition-colors ${ativo ? 'bg-foreground text-background' : 'text-foreground-subtle hover:text-foreground'}`
-    const seletor = 'h-11 min-w-0 flex-1 border border-border-strong bg-background px-3 py-0 text-[14px] leading-none text-foreground-subtle lg:h-9 lg:w-[176px] lg:flex-none'
+        `flex h-9 shrink-0 items-center px-3.5 text-sz-14 font-semibold transition-colors ${ativo ? 'bg-foreground text-background' : 'text-foreground-subtle hover:text-foreground'}`
+    const seletor = 'h-11 min-w-0 flex-1 border border-border-strong bg-background px-3 py-0 text-sz-14 leading-none text-foreground-subtle lg:h-9 lg:w-[176px] lg:flex-none'
     const proximaPagina = currentPage < totalPages ? buildHref({ page: String(currentPage + 1) }) : null
 
     return (
@@ -195,9 +195,9 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
             {/* ── Topo: título, busca e atalhos por atuação numa faixa só ── */}
             <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
-                    <h1 className={`${SERIF} whitespace-nowrap max-sm:sr-only text-[26px] font-bold leading-none sm:text-[44px]`}>
+                    <h1 className={`${SERIF} whitespace-nowrap max-sm:sr-only text-sz-26 font-bold leading-none sm:text-[44px]`}>
                         {t('heading')}<span className="sr-only">{t('headingSr')}</span><span className="text-accent">.</span>
-                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{numero(total)}</span>
+                        <span className="ml-3.5 font-sans text-sz-13 font-semibold text-muted max-sm:hidden sm:text-sz-14">{numero(total)}</span>
                     </h1>
                     <BuscaRecolhivel rotulo={t('searchAria')} aberta={Boolean(searchVal)} className="min-w-0 flex-1 lg:contents">
                         <div className="flex h-11 min-w-0 flex-1 items-center gap-2 border border-border-strong bg-surface px-3 sm:h-12 sm:gap-3 sm:px-4 transition-colors focus-within:border-foreground lg:max-w-[560px] lg:flex-1">
@@ -209,16 +209,16 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
                             onChange={e => setSearchVal(e.target.value)}
                             placeholder={t('searchPlaceholder')}
                             aria-label={t('searchAria')}
-                            className="min-w-0 flex-1 input-embutido border-0 bg-transparent p-0 text-[15px] text-foreground shadow-none placeholder:text-muted focus:outline-hidden"
+                            className="min-w-0 flex-1 input-embutido border-0 bg-transparent p-0 text-sz-15 text-foreground shadow-none placeholder:text-muted focus:outline-hidden"
                         />
                         {hasActive && (
-                            <button type="button" onClick={clear} className="flex h-7 shrink-0 items-center justify-center bg-background px-2 text-[11px] font-bold text-muted hover:text-foreground" aria-label={t('clearFilters')}>
+                            <button type="button" onClick={clear} className="flex h-7 shrink-0 items-center justify-center bg-background px-2 text-sz-11 font-bold text-muted hover:text-foreground" aria-label={t('clearFilters')}>
                                 <X className="h-3 w-3" /><span className="ml-1 hidden sm:inline">{t('clear')}</span>
                             </button>
                         )}
                     </div>
                     </BuscaRecolhivel>
-                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-[13px] lg:ml-auto lg:overflow-visible" role="group" aria-label={t('shortcutsAria')}>
+                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-sz-13 lg:ml-auto lg:overflow-visible" role="group" aria-label={t('shortcutsAria')}>
                         <button type="button" onClick={() => setRoleVal('')} aria-pressed={roleVal === ''} className={chipListagem(roleVal === '')}>{t('all')}</button>
                         {ROLE_OPTIONS.map(o => (
                             <button key={o.value} type="button" onClick={() => setRoleVal(roleVal === o.value ? '' : o.value)} aria-pressed={roleVal === o.value} className={chipListagem(roleVal === o.value)}>{o.label}</button>
@@ -251,8 +251,8 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
             {/* ── Diretório completo ───────────────────────────────── */}
             <section id="diretorio" className="scroll-mt-24 border-t border-border/70 pb-10 pt-8 sm:pt-9">
                 <div className="page-wrap">
-                    <h2 className={`${SERIF} text-[28px] font-semibold leading-tight sm:text-[38px]`}>{grupoAtivo ? t('groupMembers', { group: grupoAtivo.nome }) : t('allArtists')}</h2>
-                    {grupoAtivo && <Link href={`/groups/${grupoAtivo.slug}`} className="mt-2 inline-block text-[14px] font-semibold text-accent">{t('groupPage')}</Link>}
+                    <h2 className={`${SERIF} text-sz-28 font-semibold leading-tight sm:text-[38px]`}>{grupoAtivo ? t('groupMembers', { group: grupoAtivo.nome }) : t('allArtists')}</h2>
+                    {grupoAtivo && <Link href={`/groups/${grupoAtivo.slug}`} className="mt-2 inline-block text-sz-14 font-semibold text-accent">{t('groupPage')}</Link>}
                 </div>
 
                 <div className="page-wrap">
@@ -267,7 +267,7 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
                             ))}
                         </div>
                             <button type="button" onClick={() => { window.scrollTo({ top: 0, behavior: 'smooth' }); campoBusca.current?.focus({ preventScroll: true }) }}
-                                className="touch-target flex h-9 shrink-0 items-center gap-1.5 border border-border-strong px-3 text-[13px] font-semibold text-foreground lg:hidden">
+                                className="touch-target flex h-9 shrink-0 items-center gap-1.5 border border-border-strong px-3 text-sz-13 font-semibold text-foreground lg:hidden">
                                 <SlidersHorizontal className="h-3.5 w-3.5" aria-hidden />{t('filter')}
                             </button>
                         </div>
@@ -290,7 +290,7 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
                     {letter && (
                         <div className="flex items-baseline gap-5 pt-8">
                             <span className={`${SERIF} text-[72px] font-black leading-[0.85] tracking-[-0.06em] text-accent sm:text-[88px]`}>{letter}</span>
-                            <p className="font-mono text-[11px] uppercase tracking-[0.06em] text-muted">{t('letterLine', { count: numero(letterCounts[letter] ?? total), letter })}</p>
+                            <p className="font-mono text-sz-11 uppercase tracking-[0.06em] text-muted">{t('letterLine', { count: numero(letterCounts[letter] ?? total), letter })}</p>
                         </div>
                     )}
 
@@ -312,14 +312,14 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
 
                     {!gradeInteira && grade.length > 24 && (
                         <div className="mt-8 sm:hidden">
-                            <button type="button" onClick={() => setGradeInteira(true)} className="touch-target flex h-[52px] w-full items-center justify-center border border-accent px-8 text-[15px] font-bold text-accent hover:bg-accent/10">
+                            <button type="button" onClick={() => setGradeInteira(true)} className="touch-target flex h-[52px] w-full items-center justify-center border border-accent px-8 text-sz-15 font-bold text-accent hover:bg-accent/10">
                                 {t('seeMore', { count: numero(grade.length - 24) })}
                             </button>
                         </div>
                     )}
                     {proximaPagina && (
                         <div className={`mt-10 flex justify-center ${!gradeInteira && grade.length > 24 ? 'max-sm:hidden' : ''}`}>
-                            <Link href={proximaPagina} className="touch-target flex h-[52px] w-full items-center justify-center border border-accent px-8 text-[15px] font-bold text-accent hover:bg-accent/10 sm:w-auto">
+                            <Link href={proximaPagina} className="touch-target flex h-[52px] w-full items-center justify-center border border-accent px-8 text-sz-15 font-bold text-accent hover:bg-accent/10 sm:w-auto">
                                 {t('seeMore', { count: numero(perPage) })}
                             </Link>
                         </div>

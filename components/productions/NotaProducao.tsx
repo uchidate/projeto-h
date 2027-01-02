@@ -33,7 +33,7 @@ export function NotaProducao({ nota, votos = null, tone = 'page', size = 16 }: P
                 {formatarNota(nota, locale)}<span className={`font-normal ${suave}`}>/10</span>
             </span>
             {votos != null && (
-                <span className={`font-mono text-[11px] ${suave}`}>
+                <span className={`font-mono text-sz-11 ${suave}`}>
                     {t(poucos ? 'ratingFewVotes' : 'ratingVotes', { count: votos })}
                 </span>
             )}

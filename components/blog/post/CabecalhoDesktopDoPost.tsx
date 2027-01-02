@@ -40,17 +40,17 @@ export function CabecalhoDesktopDoPost({ post, cat, cs, title, summary, coluna, 
                 {title}<BrandDot />
             </h1>
             {summary && (
-                <p className="mb-7 max-w-[900px] text-[17px] leading-[1.6] text-muted xl:text-[19px]">
+                <p className="mb-7 max-w-[900px] text-sz-17 leading-[1.6] text-muted xl:text-[19px]">
                     {summary.slice(0, 240)}
                 </p>
             )}
 
             {/* Byline — logo abaixo do subtítulo, antes da imagem */}
             <div className="hidden lg:flex flex-wrap items-center justify-between gap-3 border-b border-border py-3 mb-6">
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[12px] text-muted">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-sz-12 text-muted">
                     {coluna && <SeloColuna />}
                     <span className="flex items-center gap-2 font-semibold text-foreground">
-                        <span className="font-mono text-[10px] font-black text-accent">{assinatura.charAt(0)}</span>
+                        <span className="font-mono text-sz-10 font-black text-accent">{assinatura.charAt(0)}</span>
                         {assinatura}
                     </span>
                     <time dateTime={dataComFuso(post.date)} className="flex items-center gap-1.5">

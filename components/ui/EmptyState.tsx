@@ -17,10 +17,10 @@ export function EmptyState({ icon, title, description, actionHref, actionLabel, 
     return (
         <div className={`flex flex-col ${layoutClass} ${bordered ? 'border border-dashed border-border' : ''} ${className}`}>
             {icon && <div className="mb-4 text-muted/20">{icon}</div>}
-            {title && <p className="mb-1 text-[16px] font-bold text-foreground">{title}</p>}
-            <p className={layout === 'compact' ? 'text-sm text-muted' : 'text-[13px] text-muted'}>{description}</p>
+            {title && <p className="mb-1 text-sz-16 font-bold text-foreground">{title}</p>}
+            <p className={layout === 'compact' ? 'text-sm text-muted' : 'text-sz-13 text-muted'}>{description}</p>
             {actionHref && actionLabel && (
-                <Link href={actionHref} className="mt-4 text-[13px] font-semibold text-accent hover:underline">
+                <Link href={actionHref} className="mt-4 text-sz-13 font-semibold text-accent hover:underline">
                     {actionLabel}
                 </Link>
             )}

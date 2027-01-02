@@ -98,11 +98,11 @@ export async function LocalizedPost({ post: postOriginal, locale }: { post: WPPo
                 inLanguage: LOCALE_META[locale].htmlLang,
             })} />
             <article className="page-wrap mx-auto max-w-3xl py-10 sm:py-14">
-                <Link href={href('blog', undefined, locale)} className="font-mono text-[12px] uppercase tracking-[0.08em] text-muted hover:text-accent">← {t('back')}</Link>
+                <Link href={href('blog', undefined, locale)} className="font-mono text-sz-12 uppercase tracking-[0.08em] text-muted hover:text-accent">← {t('back')}</Link>
                 <header className="mt-4 border-b border-border pb-6">
                     <h1 className="text-[30px] font-black leading-tight tracking-[-0.03em] sm:text-[42px]">{titulo}</h1>
-                    {subtitulo && <p className="mt-3 text-[17px] leading-relaxed text-foreground/70">{subtitulo}</p>}
-                    <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{t('publishedOn', { date: data })}</p>
+                    {subtitulo && <p className="mt-3 text-sz-17 leading-relaxed text-foreground/70">{subtitulo}</p>}
+                    <p className="mt-4 font-mono text-sz-11 uppercase tracking-[0.08em] text-muted">{t('publishedOn', { date: data })}</p>
                 </header>
                 {imagem && (
                     <div className="relative my-6 aspect-16/9 overflow-hidden bg-surface">
@@ -110,7 +110,7 @@ export async function LocalizedPost({ post: postOriginal, locale }: { post: WPPo
                     </div>
                 )}
                 {corpo(post, produtos)}
-                <footer className="mt-10 border-t border-border pt-4 text-[13px] text-muted">
+                <footer className="mt-10 border-t border-border pt-4 text-sz-13 text-muted">
                     <p>{t('translatedNote')}</p>
                     {slugPt && (
                         <p className="mt-1">

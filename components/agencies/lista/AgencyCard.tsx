@@ -77,7 +77,7 @@ export function AgencyCard({ agency, agencyGroups, agencyArtists, featured }: Ag
                         <span className="absolute font-black tracking-[-0.08em] text-[clamp(52px,7vw,84px)] text-foreground/[0.07] transition-transform duration-500 group-hover:scale-105 text-(--card-ac,var(--color-foreground))">
                             {mark}
                         </span>
-                        <span className="relative mb-8 border border-foreground/10 bg-background/60 px-3 py-1.5 font-mono text-[11px] font-black tracking-[0.18em] text-foreground/45 backdrop-blur-xs">
+                        <span className="relative mb-8 border border-foreground/10 bg-background/60 px-3 py-1.5 font-mono text-sz-11 font-black tracking-[0.18em] text-foreground/45 backdrop-blur-xs">
                             {mark}
                         </span>
                     </div>
@@ -92,9 +92,9 @@ export function AgencyCard({ agency, agencyGroups, agencyArtists, featured }: Ag
                 )}
                 <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-3 p-4 max-sm:p-2.5">
                     <div className="min-w-0">
-                        <h3 className="text-[14px] sm:truncate sm:text-[17px] font-black leading-tight text-white">{name}</h3>
+                        <h3 className="text-sz-14 sm:truncate sm:text-sz-17 font-black leading-tight text-white">{name}</h3>
                         {acf.name_hangul && (
-                            <p className="mt-0.5 font-mono text-[10px] text-white/50">{acf.name_hangul}</p>
+                            <p className="mt-0.5 font-mono text-sz-10 text-white/50">{acf.name_hangul}</p>
                         )}
                     </div>
                     {image && roster.length > 0 && (
@@ -107,9 +107,9 @@ export function AgencyCard({ agency, agencyGroups, agencyArtists, featured }: Ag
 
             <div className={`flex flex-1 flex-col p-4 ${featured ? 'max-sm:hidden' : ''}`}>
                 {description && (
-                    <p className="mb-3 line-clamp-2 text-[12px] leading-relaxed text-muted">{description}</p>
+                    <p className="mb-3 line-clamp-2 text-sz-12 leading-relaxed text-muted">{description}</p>
                 )}
-                <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border/40 pt-3 font-mono text-[10px] text-muted">
+                <div className="mt-auto flex flex-wrap items-center gap-x-4 gap-y-1.5 border-t border-border/40 pt-3 font-mono text-sz-10 text-muted">
                     {acf.founded_year && (
                         <span className="flex items-center gap-1.5">
                             <Calendar size={10} /> {acf.founded_year}

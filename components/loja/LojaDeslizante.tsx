@@ -91,18 +91,18 @@ export function LojaDeslizante({ product, bloco, contexto }: { product?: StorePr
                         {acf.image_url && <Image src={acf.image_url} alt={nome} fill sizes="96px" className="object-cover transition-transform duration-300 group-hover:scale-105" />}
                     </span>
                     <span className="flex min-w-0 flex-1 flex-col justify-between">
-                        <span className="line-clamp-2 text-[13px] font-semibold leading-snug text-foreground">{nome}</span>
+                        <span className="line-clamp-2 text-sz-13 font-semibold leading-snug text-foreground">{nome}</span>
                         <span className="flex flex-wrap items-baseline gap-x-1.5">
-                            {acf.price && <span className="text-[24px] font-black leading-none text-accent"><Preco valor={acf.price} /></span>}
+                            {acf.price && <span className="text-sz-24 font-black leading-none text-accent"><Preco valor={acf.price} /></span>}
                             {desconto !== null && <SeloDesconto percentual={desconto} tamanho="md" />}
-                            {acf.original_price && desconto !== null && <span className="text-[11px] text-muted line-through">{acf.original_price}</span>}
+                            {acf.original_price && desconto !== null && <span className="text-sz-11 text-muted line-through">{acf.original_price}</span>}
                         </span>
                     </span>
                 </span>
-                <span className="mx-3 mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#e91562] py-2.5 text-[14px] font-black text-white transition-[filter] group-hover:brightness-110">
+                <span className="mx-3 mt-3 flex items-center justify-center gap-2 rounded-lg bg-[#e91562] py-2.5 text-sz-14 font-black text-white transition-[filter] group-hover:brightness-110">
                     {chamadaDaLoja(acf.store)} <ExternalLink size={14} aria-hidden />
                 </span>
-                <span className="block px-3 py-2 text-center text-[10px] text-foreground-subtle">Link de afiliado: o HallyuHub pode receber comissão.</span>
+                <span className="block px-3 py-2 text-center text-sz-10 text-foreground-subtle">Link de afiliado: o HallyuHub pode receber comissão.</span>
             </LinkExterno>
         </aside>
     )

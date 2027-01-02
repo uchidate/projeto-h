@@ -36,9 +36,9 @@ export function ComidasRelacionadas({ relatedFoods, loja, naLojaMatcher, locale,
                                 )}
                             </div>
                             <div className="p-2.5">
-                                <p className="text-[12px] font-bold leading-tight group-hover:text-accent transition-colors line-clamp-2">{fname}</p>
+                                <p className="text-sz-12 font-bold leading-tight group-hover:text-accent transition-colors line-clamp-2">{fname}</p>
                                 {f.acf?.name_korean && (
-                                    <p className="text-[10px] text-muted mt-0.5">{f.acf.name_korean}</p>
+                                    <p className="text-sz-10 text-muted mt-0.5">{f.acf.name_korean}</p>
                                 )}
                                 {loja && naLojaMatcher([fname, ...(f.acf?.main_ingredients ?? [])]) && (
                                     <SeloNaLoja className="mt-0.5">{ui('inStore')}</SeloNaLoja>

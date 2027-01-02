@@ -12,7 +12,7 @@ function LinkDoMenu({ link, isActive }: { link: ItemDoMenu; isActive: (href: str
         <Link
             href={link.href}
             aria-current={isActive(link.href) ? 'page' : undefined}
-            className={`nav-link-underline flex h-full shrink-0 items-center text-[15px] font-bold tracking-[-0.02em] transition-colors ${isActive(link.href) ? 'is-active nav-link-active' : 'is-inactive nav-link-inactive'}`}
+            className={`nav-link-underline flex h-full shrink-0 items-center text-sz-15 font-bold tracking-[-0.02em] transition-colors ${isActive(link.href) ? 'is-active nav-link-active' : 'is-inactive nav-link-inactive'}`}
         >
             {link.label}
         </Link>

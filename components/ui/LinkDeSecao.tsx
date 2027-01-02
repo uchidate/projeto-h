@@ -8,9 +8,9 @@ import Link from '@/components/i18n/LocalizedLink'
  * - `discreto`: mono em cinza, no pé de um bloco de cartões.
  */
 const TOM = {
-    mono: 'font-mono text-[11px] text-accent hover:underline uppercase tracking-[0.06em]',
-    texto: 'text-[13px] font-semibold text-accent sm:text-[14px]',
-    discreto: 'font-mono text-[12px] font-semibold text-muted transition-colors hover:text-foreground',
+    mono: 'font-mono text-sz-11 text-accent hover:underline uppercase tracking-[0.06em]',
+    texto: 'text-sz-13 font-semibold text-accent sm:text-sz-14',
+    discreto: 'font-mono text-sz-12 font-semibold text-muted transition-colors hover:text-foreground',
 } as const
 
 export function LinkDeSecao({ href, children, tom = 'mono' }: { href: string; children: ReactNode; tom?: keyof typeof TOM }) {

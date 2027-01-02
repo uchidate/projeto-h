@@ -29,16 +29,16 @@ export function TopoFicha({ f }: { f: Ficha }) {
                         <h1 className={`mt-2 ${SERIF} text-[40px] font-bold leading-[.96] sm:text-[88px]`}>{name}<span style={{ color: accent }}>.</span></h1>
                     </div>
                     <div className="col-span-2 max-sm:col-span-1 sm:col-span-1 sm:self-start xl:col-start-2">
-                        {careerStatement && <p className={`${SERIF} max-w-[760px] max-sm:hidden text-[20px] leading-[1.2] sm:text-[28px]`}>{careerStatement}</p>}
-                        <p className="flex flex-wrap gap-x-5 gap-y-1 pt-3 text-[13px] text-foreground-subtle sm:mt-5 sm:gap-x-7 sm:pt-0 sm:text-[15px]">
+                        {careerStatement && <p className={`${SERIF} max-w-[760px] max-sm:hidden text-sz-20 leading-[1.2] sm:text-sz-28`}>{careerStatement}</p>}
+                        <p className="flex flex-wrap gap-x-5 gap-y-1 pt-3 text-sz-13 text-foreground-subtle sm:mt-5 sm:gap-x-7 sm:pt-0 sm:text-sz-15">
                             {idade != null && <span><b className="text-foreground">{t('ageYears', { count: idade })}</b>{lugarCurto ? ` · ${lugarCurto}` : ''}</span>}
                             {acf.debut_date && <span>{t('debutLabel')} <b className="text-foreground">{String(acf.debut_date).slice(0, 4)}</b></span>}
                             {nomeGrupo && <span>{t('groupFact')} <b className="text-foreground">{nomeGrupo}</b></span>}
                         </p>
                         <div className="mt-3 flex flex-wrap items-center gap-2 max-sm:[&>a]:rounded-full sm:mt-[22px] sm:gap-3">
                             {(() => {
-                                const primario = 'touch-target inline-flex h-11 min-w-0 flex-1 items-center justify-center bg-accent px-3 text-[14px] font-extrabold text-[#0d0b0f] hover:opacity-90 sm:h-12 sm:flex-none sm:px-7 sm:text-[15px]'
-                                const secundario = 'touch-target inline-flex h-11 min-w-0 flex-1 items-center justify-center border border-border-strong px-3 text-[14px] font-semibold hover:border-accent/60 sm:h-12 sm:flex-none sm:px-6 sm:text-[15px]'
+                                const primario = 'touch-target inline-flex h-11 min-w-0 flex-1 items-center justify-center bg-accent px-3 text-sz-14 font-extrabold text-[#0d0b0f] hover:opacity-90 sm:h-12 sm:flex-none sm:px-7 sm:text-sz-15'
+                                const secundario = 'touch-target inline-flex h-11 min-w-0 flex-1 items-center justify-center border border-border-strong px-3 text-sz-14 font-semibold hover:border-accent/60 sm:h-12 sm:flex-none sm:px-6 sm:text-sz-15'
                                 const ouvir = (estilo: string) => temMusica && <a href="#musica" className={estilo}>{estilo === primario && <span aria-hidden className="max-sm:hidden">▶&nbsp;</span>}{t('listenNow')}</a>
                                 // No celular o rótulo encurta ("Ver obras" -> "Obras"), para os três botões caberem numa linha.
                                 const assistir = (estilo: string) => productions.length > 0 && <a href="#obras" className={estilo}><span className="sm:hidden">{t('filmography')}</span><span className="max-sm:hidden">{t('watchWorks')}</span></a>
@@ -52,8 +52,8 @@ export function TopoFicha({ f }: { f: Ficha }) {
                         {comPoster.length > 1 && (
                             <div data-bloco="ficha-artista-capas" className="mt-5 sm:hidden">
                                 <div className="flex items-baseline justify-between">
-                                    <h2 className={`${SERIF} text-[20px] font-bold`}>{t('heroWorks')}</h2>
-                                    <a href="#obras" className="text-[12px] font-bold text-accent">{t('heroSeeAll')} →</a>
+                                    <h2 className={`${SERIF} text-sz-20 font-bold`}>{t('heroWorks')}</h2>
+                                    <a href="#obras" className="text-sz-12 font-bold text-accent">{t('heroSeeAll')} →</a>
                                 </div>
                                 <ul className="-mx-4 mt-3 flex gap-2.5 overflow-x-auto px-4 pb-1">
                                     {[...comPoster].sort((a, b) => nota(b.p) - nota(a.p) || anoDe(b.p) - anoDe(a.p)).slice(0, 10).map((x, i) => (
@@ -62,7 +62,7 @@ export function TopoFicha({ f }: { f: Ficha }) {
                                                 <span className="relative block aspect-2/3 overflow-hidden rounded-lg bg-surface">
                                                     <Image src={x.img!.src} alt="" fill sizes="100px" className="object-cover" />
                                                 </span>
-                                                <span className="mt-1.5 block truncate text-[11px] font-bold">{tituloDe(x.p)}</span>
+                                                <span className="mt-1.5 block truncate text-sz-11 font-bold">{tituloDe(x.p)}</span>
                                             </Link>
                                         </li>
                                     ))}
@@ -79,14 +79,14 @@ export function TopoFicha({ f }: { f: Ficha }) {
                                             <span className="flex items-center gap-1.5 rotulo text-muted">
                                                 <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />{t('heroTopWork')}
                                             </span>
-                                            <span className={`mt-1 line-clamp-2 block ${SERIF} text-[17px] font-bold italic leading-[1.1]`}>{tituloDe(destaques[0].p)}</span>
-                                            {anoDe(destaques[0].p) > 0 && <span className="mt-0.5 block font-mono text-[11px] text-muted">{anoDe(destaques[0].p)}</span>}
+                                            <span className={`mt-1 line-clamp-2 block ${SERIF} text-sz-17 font-bold italic leading-[1.1]`}>{tituloDe(destaques[0].p)}</span>
+                                            {anoDe(destaques[0].p) > 0 && <span className="mt-0.5 block font-mono text-sz-11 text-muted">{anoDe(destaques[0].p)}</span>}
                                         </span>
-                                        <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-[14px] font-black text-[#0d0b0f]" style={{ background: accent }}>→</span>
+                                        <span aria-hidden className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sz-14 font-black text-[#0d0b0f]" style={{ background: accent }}>→</span>
                                     </Link>
                                 )}
                                 {awards[0] && (
-                                    <p className="mt-2 flex items-start gap-2 px-2.5 py-2 text-[12px] leading-snug" style={{ background: 'color-mix(in srgb, #f5b301 14%, transparent)', boxShadow: 'inset 3px 0 0 #f5b301' }}>
+                                    <p className="mt-2 flex items-start gap-2 px-2.5 py-2 text-sz-12 leading-snug" style={{ background: 'color-mix(in srgb, #f5b301 14%, transparent)', boxShadow: 'inset 3px 0 0 #f5b301' }}>
                                         <span aria-hidden className="leading-none">🏆</span>
                                         <span className="min-w-0 text-foreground"><span className="font-semibold">{[awards[0].title, awards[0].category].filter(Boolean).join(' · ')}</span>{awards[0].year ? ` (${awards[0].year})` : ''}</span>
                                     </p>
@@ -105,24 +105,24 @@ export function TopoFicha({ f }: { f: Ficha }) {
                                         <span className="flex items-center gap-1.5 rotulo text-muted">
                                             <span aria-hidden className="h-1.5 w-1.5 rounded-full" style={{ background: accent }} />{t('heroTopWork')}
                                         </span>
-                                        <span className={`mt-1.5 block ${SERIF} text-[22px] font-bold italic leading-[1.08] group-hover:underline`}>{tituloDe(destaques[0].p)}</span>
-                                        {anoDe(destaques[0].p) > 0 && <span className="mt-1.5 block font-mono text-[12px] text-muted">{anoDe(destaques[0].p)}</span>}
+                                        <span className={`mt-1.5 block ${SERIF} text-sz-22 font-bold italic leading-[1.08] group-hover:underline`}>{tituloDe(destaques[0].p)}</span>
+                                        {anoDe(destaques[0].p) > 0 && <span className="mt-1.5 block font-mono text-sz-12 text-muted">{anoDe(destaques[0].p)}</span>}
                                     </span>
                                 </Link>
                             )}
                             {awards[0] && (
                                 <div className="flex items-start gap-3 p-3" style={{ background: 'color-mix(in srgb, #f5b301 14%, transparent)', boxShadow: 'inset 3px 0 0 #f5b301' }}>
-                                    <span aria-hidden className="text-[18px] leading-none">🏆</span>
+                                    <span aria-hidden className="text-sz-18 leading-none">🏆</span>
                                     <span className="min-w-0">
                                         <span className="block rotulo text-muted">{t('heroAward')}</span>
-                                        <span className="mt-1 block text-[14px] font-semibold leading-snug text-foreground">{[awards[0].title, awards[0].category].filter(Boolean).join(' · ')}{awards[0].year ? ` (${awards[0].year})` : ''}</span>
+                                        <span className="mt-1 block text-sz-14 font-semibold leading-snug text-foreground">{[awards[0].title, awards[0].category].filter(Boolean).join(' · ')}{awards[0].year ? ` (${awards[0].year})` : ''}</span>
                                     </span>
                                 </div>
                             )}
                         </aside>
                     )}
                 </div>
-                {image?.credit && <p className={`${COL} pb-2 font-mono text-[10px] leading-snug text-muted/70`}>{image.credit}</p>}
+                {image?.credit && <p className={`${COL} pb-2 font-mono text-sz-10 leading-snug text-muted/70`}>{image.credit}</p>}
             </header>
     )
 }

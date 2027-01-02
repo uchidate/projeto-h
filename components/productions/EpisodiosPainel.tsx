@@ -53,16 +53,16 @@ export function EpisodiosPainel({ episodios, ariaLabel, textos, accent }: Props)
                             aria-label={fmt(textos.episodio, { n: e.n }) + `: ${e.nota}`}
                             className="flex h-full min-w-0 flex-1 flex-col items-center justify-end gap-1"
                         >
-                            <span className={`hidden text-[11px] sm:block ${e.n === selecionado ? 'font-bold text-foreground' : 'text-muted'}`}>{e.nota}</span>
+                            <span className={`hidden text-sz-11 sm:block ${e.n === selecionado ? 'font-bold text-foreground' : 'text-muted'}`}>{e.nota}</span>
                             <span
                                 aria-hidden className="block w-full rounded-t-md transition-[filter] hover:brightness-125 motion-reduce:transition-none"
                                 style={{ height: `${altura(e.nota)}%`, background: e.n === selecionado ? accent : 'color-mix(in srgb, var(--foreground, #fff) 28%, transparent)' }}
                             />
-                            <span className="text-[11px] text-muted">{e.n}</span>
+                            <span className="text-sz-11 text-muted">{e.n}</span>
                         </button>
                     ))}
                 </div>
-                <div className="mt-3 flex flex-wrap justify-between gap-x-4 text-[12px] text-muted">
+                <div className="mt-3 flex flex-wrap justify-between gap-x-4 text-sz-12 text-muted">
                     <span>{textos.estreia}</span>
                     <span>{fmt(textos.pico, { n: pico.n, nota: pico.nota })} · {fmt(textos.menor, { n: menor.n, nota: menor.nota })}</span>
                     <span>{textos.final}</span>
@@ -74,21 +74,21 @@ export function EpisodiosPainel({ episodios, ariaLabel, textos, accent }: Props)
                     {atual.imagem && <Image src={atual.imagem} alt="" fill sizes="(min-width: 640px) 40vw, 100vw" className="object-cover" />}
                 </div>
                 <div className="p-4 sm:p-5">
-                    <p className="text-[13px] text-muted">
+                    <p className="text-sz-13 text-muted">
                         {fmt(textos.episodio, { n: atual.n })}
                         {atual.minutos ? ` · ${fmt(textos.minutos, { min: atual.minutos })}` : ''}
                         {atual.data ? ` · ${atual.data}` : ''}
                     </p>
                     {atual.titulo && <h3 className="mt-1 text-[19px] font-bold leading-snug">{atual.titulo}</h3>}
-                    <p className="mt-2 flex flex-wrap items-center gap-2 text-[13px]">
+                    <p className="mt-2 flex flex-wrap items-center gap-2 text-sz-13">
                         <span className="font-black" style={{ color: accent }}>★ {atual.nota}</span>
                         <span className="rounded-full border border-border px-2.5 py-0.5 text-muted">{fmt(textos.votos, { n: atual.votos })}</span>
                         <span className="rounded-full border border-border px-2.5 py-0.5 text-muted">
                             {fmt(textos.posicao, { n: ranking.indexOf(atual.n) + 1, total: episodios.length })}
                         </span>
                     </p>
-                    <p className="mt-3 text-[15px] leading-7 text-foreground-subtle">{atual.sinopse || textos.semSinopse}</p>
-                    <p className="mt-3 text-[12px] text-muted">{textos.fonte}</p>
+                    <p className="mt-3 text-sz-15 leading-7 text-foreground-subtle">{atual.sinopse || textos.semSinopse}</p>
+                    <p className="mt-3 text-sz-12 text-muted">{textos.fonte}</p>
                 </div>
             </article>
         </div>

@@ -13,14 +13,14 @@ export function CompletarPerfil({ completion, profileTasks, t }: Props) {
             <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <p className="rotulo text-accent">{t('personalized')}</p>
-                    <h2 className="mt-1 text-[20px] font-black tracking-tight">{t('completeTitle')}</h2>
-                    <p className="mt-1 max-w-xl text-[13px] leading-relaxed text-muted">
+                    <h2 className="mt-1 text-sz-20 font-black tracking-tight">{t('completeTitle')}</h2>
+                    <p className="mt-1 max-w-xl text-sz-13 leading-relaxed text-muted">
                         {t('completeDesc')}
                     </p>
                 </div>
                 <div className="shrink-0 text-left sm:text-right">
-                    <span className="block text-[28px] font-black leading-none text-foreground">{completion}%</span>
-                    <span className="text-[10px] font-black uppercase tracking-wider text-muted">{t('completePct')}</span>
+                    <span className="block text-sz-28 font-black leading-none text-foreground">{completion}%</span>
+                    <span className="text-sz-10 font-black uppercase tracking-wider text-muted">{t('completePct')}</span>
                 </div>
             </div>
             <div className="mb-4 h-2 overflow-hidden bg-background">
@@ -34,7 +34,7 @@ export function CompletarPerfil({ completion, profileTasks, t }: Props) {
                         ) : (
                             <span className="h-3.5 w-3.5 shrink-0 border border-border" />
                         )}
-                        <span className={`text-[12px] font-bold ${task.done ? 'text-foreground' : 'text-muted'}`}>{task.label}</span>
+                        <span className={`text-sz-12 font-bold ${task.done ? 'text-foreground' : 'text-muted'}`}>{task.label}</span>
                     </div>
                 ))}
             </div>

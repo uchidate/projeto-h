@@ -37,7 +37,7 @@ export function ArtistCinematicMoment({ statement, sub, accent, quote, quoteAuth
                 quatro linhas curtas, com o travessão órfão abrindo linha. */}
             <div className="grid gap-8 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-16">
                 <div>
-                    <p className="font-mono text-[10px] font-black uppercase tracking-[0.2em]" style={{ color: accent }}>
+                    <p className="font-mono text-sz-10 font-black uppercase tracking-[0.2em]" style={{ color: accent }}>
                         {t('inOneSentence')}
                     </p>
                     <h2 className="mt-5 max-w-[26ch] font-serif text-[clamp(1.75rem,4.2vw,3rem)] font-medium leading-[1.08] tracking-[-0.02em] text-foreground">
@@ -45,12 +45,12 @@ export function ArtistCinematicMoment({ statement, sub, accent, quote, quoteAuth
                     </h2>
                     {/* Com citação, a coluna direita é dela — o apoio volta para cá. */}
                     {sub && hasQuote && (
-                        <p className="mt-6 max-w-[58ch] text-[15px] leading-[1.75] text-foreground/70">{sub}</p>
+                        <p className="mt-6 max-w-[58ch] text-sz-15 leading-[1.75] text-foreground/70">{sub}</p>
                     )}
                 </div>
 
                 {sub && !hasQuote && (
-                    <p className="max-w-[46ch] text-[15px] leading-[1.75] text-foreground/70 lg:pt-2">{sub}</p>
+                    <p className="max-w-[46ch] text-sz-15 leading-[1.75] text-foreground/70 lg:pt-2">{sub}</p>
                 )}
 
                 {hasQuote && (
@@ -59,15 +59,15 @@ export function ArtistCinematicMoment({ statement, sub, accent, quote, quoteAuth
                             “{quote}”
                         </p>
                         <footer className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1">
-                            <cite className="font-mono text-[10px] font-black uppercase not-italic tracking-widest" style={{ color: accent }}>
+                            <cite className="font-mono text-sz-10 font-black uppercase not-italic tracking-widest" style={{ color: accent }}>
                                 {quoteAuthor}
                             </cite>
                             {quoteContext && (
-                                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">{quoteContext}</span>
+                                <span className="font-mono text-sz-10 uppercase tracking-widest text-muted">{quoteContext}</span>
                             )}
                             {quoteSourceUrl && (
                                 <LinkExterno href={quoteSourceUrl}
-                                    className="font-mono text-[10px] font-black uppercase tracking-widest text-muted underline decoration-border underline-offset-4 hover:text-foreground">
+                                    className="font-mono text-sz-10 font-black uppercase tracking-widest text-muted underline decoration-border underline-offset-4 hover:text-foreground">
                                     {t('readSource')}
                                 </LinkExterno>
                             )}

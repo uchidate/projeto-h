@@ -17,14 +17,14 @@ export function CompanyFounderQuote({ quote, author, context, accent }: Props) {
                 &ldquo;
             </span>
             <blockquote className="relative mx-auto max-w-3xl">
-                <p className="font-serif text-[19px] font-bold leading-[1.35] tracking-[-0.02em] sm:text-[26px]">
+                <p className="font-serif text-[19px] font-bold leading-[1.35] tracking-[-0.02em] sm:text-sz-26">
                     {quote}
                 </p>
                 <footer className="mt-6 flex flex-wrap items-center gap-x-3 gap-y-1">
-                    <cite className="not-italic font-mono text-[11px] font-black uppercase tracking-widest" style={{ color: accent }}>
+                    <cite className="not-italic font-mono text-sz-11 font-black uppercase tracking-widest" style={{ color: accent }}>
                         {author}
                     </cite>
-                    {context && <span className="font-mono text-[10px] uppercase tracking-widest text-featured-muted">{context}</span>}
+                    {context && <span className="font-mono text-sz-10 uppercase tracking-widest text-featured-muted">{context}</span>}
                 </footer>
             </blockquote>
         </section>

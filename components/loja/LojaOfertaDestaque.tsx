@@ -27,17 +27,17 @@ export function LojaOfertaDestaque({ product }: { product: StoreProduct }) {
             className="group grid overflow-hidden rounded-md border-2 border-foreground bg-background sm:grid-cols-[minmax(0,260px)_minmax(0,1fr)]">
             <span className="relative block aspect-[4/3] bg-white sm:aspect-auto sm:min-h-[220px]">
                 {acf.image_url && <Image src={acf.image_url} alt={name} fill sizes="(max-width: 640px) 100vw, 260px" className="object-contain p-4" priority />}
-                {desconto !== null && <span style={{ backgroundColor: COR.desconto, color: '#fff' }} className="absolute left-3 top-3 rounded-sm px-2.5 py-1.5 text-[15px] font-black tabular-nums leading-none">-{desconto}%</span>}
+                {desconto !== null && <span style={{ backgroundColor: COR.desconto, color: '#fff' }} className="absolute left-3 top-3 rounded-sm px-2.5 py-1.5 text-sz-15 font-black tabular-nums leading-none">-{desconto}%</span>}
             </span>
             <span className="flex flex-col justify-center gap-2 border-t-2 border-foreground p-4 sm:border-l-2 sm:border-t-0 sm:p-6">
-                <span style={{ backgroundColor: COR.desconto, color: '#fff' }} className="w-fit rounded-sm px-2 py-0.5 font-mono text-[10px] font-bold uppercase tracking-[0.14em]">Maior queda de preço</span>
-                <span className="line-clamp-2 font-[family-name:var(--font-playfair)] text-[22px] font-semibold leading-tight group-hover:text-accent-a11y sm:text-[26px]">{name}</span>
+                <span style={{ backgroundColor: COR.desconto, color: '#fff' }} className="w-fit rounded-sm px-2 py-0.5 font-mono text-sz-10 font-bold uppercase tracking-[0.14em]">Maior queda de preço</span>
+                <span className="line-clamp-2 font-[family-name:var(--font-playfair)] text-sz-22 font-semibold leading-tight group-hover:text-accent-a11y sm:text-sz-26">{name}</span>
                 <span className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
                     <span style={{ color: COR.preco }} className="text-[30px] font-black leading-none tracking-tight tabular-nums sm:text-[36px]">{acf.price}</span>
-                    {de && <span className="text-[14px] text-muted line-through">{de}</span>}
+                    {de && <span className="text-sz-14 text-muted line-through">{de}</span>}
                 </span>
-                {queda && <span style={{ color: COR.preco }} className="text-[13px] font-semibold">Caiu {queda.percentual}% nos últimos 30 dias</span>}
-                <span style={{ backgroundColor: COR.compra, color: COR.texto }} className="mt-1 inline-flex h-11 w-fit items-center gap-2 rounded-full px-7 text-[14px] font-bold transition group-hover:brightness-95">
+                {queda && <span style={{ color: COR.preco }} className="text-sz-13 font-semibold">Caiu {queda.percentual}% nos últimos 30 dias</span>}
+                <span style={{ backgroundColor: COR.compra, color: COR.texto }} className="mt-1 inline-flex h-11 w-fit items-center gap-2 rounded-full px-7 text-sz-14 font-bold transition group-hover:brightness-95">
                     {chamadaDaLoja(acf.store)} <ExternalLink className="h-4 w-4" aria-hidden />
                 </span>
             </span>

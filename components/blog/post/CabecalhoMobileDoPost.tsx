@@ -50,9 +50,9 @@ export function CabecalhoMobileDoPost({ post, cat, cs, title, summary, coluna, a
                     {title}<BrandDot />
                 </p>
                 {summary && (
-                    <p className="text-[14px] leading-relaxed text-muted mb-3">{summary}</p>
+                    <p className="text-sz-14 leading-relaxed text-muted mb-3">{summary}</p>
                 )}
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[11px] text-muted border-t border-border pt-2">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sz-11 text-muted border-t border-border pt-2">
                     {coluna && <SeloColuna />}
                     <span className="font-semibold text-foreground">{assinatura}</span>
                     <time dateTime={dataComFuso(post.date)} className="flex items-center gap-1">
@@ -76,7 +76,7 @@ export function CabecalhoMobileDoPost({ post, cat, cs, title, summary, coluna, a
                 </div>
             )}
             {image && creditoCapaHtml && (
-                <HtmlDoWordPress tag="p" className="lg:hidden px-4 pt-1.5 text-[11px] leading-snug text-muted [&_a]:underline" html={creditoCapaHtml} />
+                <HtmlDoWordPress tag="p" className="lg:hidden px-4 pt-1.5 text-sz-11 leading-snug text-muted [&_a]:underline" html={creditoCapaHtml} />
             )}
         </>
     )

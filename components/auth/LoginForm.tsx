@@ -53,7 +53,7 @@ export function LoginForm({ googleAtivo = false }: { googleAtivo?: boolean }) {
                     <h1 className="text-[32px] font-black leading-tight tracking-[-0.03em]">
                         {t('title')}<BrandDot />
                     </h1>
-                    <p className="mt-2 text-[14px] text-muted">
+                    <p className="mt-2 text-sz-14 text-muted">
                         {t('intro')}
                     </p>
                 </div>
@@ -66,7 +66,7 @@ export function LoginForm({ googleAtivo = false }: { googleAtivo?: boolean }) {
 
                 <form onSubmit={handleSubmit} className="space-y-4">
                     <div>
-                        <label htmlFor="login-username" className="block text-[11px] font-black uppercase tracking-wider text-muted mb-1.5">
+                        <label htmlFor="login-username" className="block text-sz-11 font-black uppercase tracking-wider text-muted mb-1.5">
                             {t('usernameLabel')}
                         </label>
                         <input
@@ -76,13 +76,13 @@ export function LoginForm({ googleAtivo = false }: { googleAtivo?: boolean }) {
                             required
                             value={form.username}
                             onChange={e => setForm(f => ({ ...f, username: e.target.value }))}
-                            className="w-full border border-border bg-surface px-3 py-2.5 text-[14px] text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden"
+                            className="w-full border border-border bg-surface px-3 py-2.5 text-sz-14 text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden"
                             placeholder={t('usernamePlaceholder')}
                         />
                     </div>
 
                     <div>
-                        <label htmlFor="login-password" className="block text-[11px] font-black uppercase tracking-wider text-muted mb-1.5">
+                        <label htmlFor="login-password" className="block text-sz-11 font-black uppercase tracking-wider text-muted mb-1.5">
                             {t('passwordLabel')}
                         </label>
                         <div className="relative">
@@ -93,7 +93,7 @@ export function LoginForm({ googleAtivo = false }: { googleAtivo?: boolean }) {
                                 required
                                 value={form.password}
                                 onChange={e => setForm(f => ({ ...f, password: e.target.value }))}
-                                className="w-full border border-border bg-surface px-3 py-2.5 pr-10 text-[14px] text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden"
+                                className="w-full border border-border bg-surface px-3 py-2.5 pr-10 text-sz-14 text-foreground placeholder:text-muted focus:border-accent focus:outline-hidden"
                                 placeholder="••••••••"
                             />
                             <button type="button" onClick={() => setShowPwd(v => !v)} aria-label={t('togglePassword')}
@@ -104,20 +104,20 @@ export function LoginForm({ googleAtivo = false }: { googleAtivo?: boolean }) {
                     </div>
 
                     {error && (
-                        <p className="text-[13px] text-red-500 font-semibold">{error}</p>
+                        <p className="text-sz-13 text-red-500 font-semibold">{error}</p>
                     )}
 
                     <button
                         type="submit"
                         disabled={loading}
-                        className="w-full flex items-center justify-center gap-2 bg-accent-a11y px-4 py-3 text-[13px] font-black text-white hover:opacity-90 transition-opacity disabled:opacity-60"
+                        className="w-full flex items-center justify-center gap-2 bg-accent-a11y px-4 py-3 text-sz-13 font-black text-white hover:opacity-90 transition-opacity disabled:opacity-60"
                     >
                         <LogIn size={15} />
                         {loading ? t('submitting') : t('submit')}
                     </button>
                 </form>
 
-                <p className="mt-6 text-center text-[13px] text-muted">
+                <p className="mt-6 text-center text-sz-13 text-muted">
                     {t('noAccount')}{' '}
                     <Link href={cadastroHref} className="text-accent font-bold hover:underline">
                         {t('createAccount')}

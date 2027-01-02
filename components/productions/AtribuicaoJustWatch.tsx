@@ -11,7 +11,7 @@ export function AtribuicaoJustWatch({ className = '' }: { className?: string }) 
     const t = useTranslations('profile.ui')
     return (
         <LinkExterno tipo="nofollow" href="https://www.justwatch.com"
-            className={`font-mono text-[10px] uppercase tracking-[0.12em] text-muted hover:text-foreground ${className}`}>
+            className={`font-mono text-sz-10 uppercase tracking-[0.12em] text-muted hover:text-foreground ${className}`}>
             {t('sidebar.justWatch')}
         </LinkExterno>
     )

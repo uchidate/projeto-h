@@ -49,26 +49,26 @@ export function PerguntaDoDia({ pergunta, chave, dataExtenso, variante = 'padrao
         return (
             <section aria-labelledby="dia-titulo" data-bloco="pergunta-do-dia" className="flex flex-col gap-5 bg-[#ffe14d] p-5 text-[#15102b] shadow-[10px_10px_0_#15102b] dark:shadow-[10px_10px_0_#000] sm:p-8">
                 <div className="flex flex-wrap items-center gap-3">
-                    <span className="bg-[#15102b] px-3 py-1 text-[12px] font-black tracking-[0.12em] text-[#ffe14d]">{t('titulo').toUpperCase()}</span>
-                    <span id="dia-titulo" className="text-[14px] font-bold">{dataExtenso} · {sequencia > 0 ? `🔥 ${t('sequencia', { n: sequencia })}` : t('comece')}</span>
+                    <span className="bg-[#15102b] px-3 py-1 text-sz-12 font-black tracking-[0.12em] text-[#ffe14d]">{t('titulo').toUpperCase()}</span>
+                    <span id="dia-titulo" className="text-sz-14 font-bold">{dataExtenso} · {sequencia > 0 ? `🔥 ${t('sequencia', { n: sequencia })}` : t('comece')}</span>
                 </div>
-                <p className={`${SERIF} text-[26px] font-extrabold leading-[1.12] sm:text-[36px]`}>{pergunta.question}</p>
+                <p className={`${SERIF} text-sz-26 font-extrabold leading-[1.12] sm:text-[36px]`}>{pergunta.question}</p>
                 <div className="grid gap-3 sm:grid-cols-2">
                     {pergunta.options.map((op, i) => {
                         const certa = respondida && i === pergunta.correct
                         const errada = marcada === i && i !== pergunta.correct
                         return (
                             <button key={i} type="button" onClick={() => responder(i)} disabled={respondida}
-                                className={`touch-target flex min-h-[56px] items-center gap-3 border-[3px] border-[#15102b] px-4 py-2 text-left text-[16px] font-extrabold transition-transform sm:text-[18px] ${certa ? 'bg-[#38e1c0]' : errada ? 'bg-[#ff5fa2]' : 'bg-white hover:-translate-y-0.5 hover:bg-accent/5 disabled:opacity-70'}`}>
-                                <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center text-[14px]" style={{ background: CORES[i] }}>{LETRAS[i]}</span>
+                                className={`touch-target flex min-h-[56px] items-center gap-3 border-[3px] border-[#15102b] px-4 py-2 text-left text-sz-16 font-extrabold transition-transform sm:text-sz-18 ${certa ? 'bg-[#38e1c0]' : errada ? 'bg-[#ff5fa2]' : 'bg-white hover:-translate-y-0.5 hover:bg-accent/5 disabled:opacity-70'}`}>
+                                <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center text-sz-14" style={{ background: CORES[i] }}>{LETRAS[i]}</span>
                                 <span className="flex-1">{op}</span>
-                                {certa && <span className="text-[12px]">{t('certoExcl')}</span>}
+                                {certa && <span className="text-sz-12">{t('certoExcl')}</span>}
                             </button>
                         )
                     })}
                 </div>
                 {respondida && (
-                    <p aria-live="polite" className="text-[14px] font-medium leading-relaxed">{pergunta.explanation}</p>
+                    <p aria-live="polite" className="text-sz-14 font-medium leading-relaxed">{pergunta.explanation}</p>
                 )}
                 {respondida && <AvisoConsentimento recurso="sequencia" />}
             </section>
@@ -79,10 +79,10 @@ export function PerguntaDoDia({ pergunta, chave, dataExtenso, variante = 'padrao
         <section aria-labelledby="dia-titulo" data-bloco="pergunta-do-dia" className="flex min-w-0 flex-col justify-center border border-l-[3px] border-border border-l-[#8a5a00] bg-[var(--color-home-card)] p-4 sm:p-5">
             <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between lg:gap-8">
                 <div className="min-w-0 lg:flex-1">
-                    <p className={`${SERIF} text-[21px] font-semibold leading-tight lg:text-[22px]`}>{pergunta.question}</p>
+                    <p className={`${SERIF} text-[21px] font-semibold leading-tight lg:text-sz-22`}>{pergunta.question}</p>
                     <div className="mt-3 flex flex-wrap items-center gap-2.5">
-                        <span className="border border-[#8a5a00] px-1.5 py-1 font-mono text-[11px] font-black uppercase leading-none tracking-[0.12em] text-[#8a5a00]">{t('titulo')}</span>
-                        <h2 id="dia-titulo" className="font-mono text-[11px] font-bold uppercase tracking-[0.1em] text-[#8a5a00]">{dataExtenso}</h2>
+                        <span className="border border-[#8a5a00] px-1.5 py-1 font-mono text-sz-11 font-black uppercase leading-none tracking-[0.12em] text-[#8a5a00]">{t('titulo')}</span>
+                        <h2 id="dia-titulo" className="font-mono text-sz-11 font-bold uppercase tracking-[0.1em] text-[#8a5a00]">{dataExtenso}</h2>
                     </div>
                 </div>
                 <div className="grid grid-cols-2 gap-2 lg:w-[400px] lg:shrink-0">
@@ -91,11 +91,11 @@ export function PerguntaDoDia({ pergunta, chave, dataExtenso, variante = 'padrao
                         const errada = marcada === i && i !== pergunta.correct
                         return (
                             <button key={i} type="button" onClick={() => responder(i)} disabled={respondida}
-                                className={`touch-target flex items-center justify-center gap-2 border-2 px-3 py-3.5 text-center text-[15px] font-bold leading-snug transition-colors ${
+                                className={`touch-target flex items-center justify-center gap-2 border-2 px-3 py-3.5 text-center text-sz-15 font-bold leading-snug transition-colors ${
                                     certa ? 'border-green-500 bg-green-500/10' : errada ? 'border-red-500 bg-red-500/10' : 'border-border bg-background hover:border-accent/60 hover:bg-accent/5 disabled:opacity-70'
                                 }`}>
                                 <span>{op}</span>
-                                {certa && <span className="text-[11px] text-green-500">{t('certo')}</span>}
+                                {certa && <span className="text-sz-11 text-green-500">{t('certo')}</span>}
                             </button>
                         )
                     })}
@@ -103,11 +103,11 @@ export function PerguntaDoDia({ pergunta, chave, dataExtenso, variante = 'padrao
             </div>
             {respondida && (
                 <div aria-live="polite" className="mt-3">
-                    <p className="text-[14px] leading-relaxed text-muted">{pergunta.explanation}</p>
-                    <p className="mt-1 text-[13px] text-muted">
+                    <p className="text-sz-14 leading-relaxed text-muted">{pergunta.explanation}</p>
+                    <p className="mt-1 text-sz-13 text-muted">
                         {sequencia > 0 ? `🔥 ${t('sequencia', { n: sequencia })}. ${t('volte')}` : t('voltePrimeira')}
                     </p>
-                    {quizHref && <Link href={quizHref} className="touch-target mt-1 inline-flex items-center text-[14px] font-black text-accent hover:underline">{t('jogar')}</Link>}
+                    {quizHref && <Link href={quizHref} className="touch-target mt-1 inline-flex items-center text-sz-14 font-black text-accent hover:underline">{t('jogar')}</Link>}
                     <AvisoConsentimento recurso="sequencia" className="mt-2 text-muted" />
                 </div>
             )}

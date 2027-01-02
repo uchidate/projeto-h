@@ -75,7 +75,7 @@ export function Discografia({ albums, accent }: Props) {
                             <List className="h-3.5 w-3.5" />
                         </button>
                     </div>
-                    <p className="shrink-0 font-mono text-[10px] uppercase tracking-widest text-muted">
+                    <p className="shrink-0 font-mono text-sz-10 uppercase tracking-widest text-muted">
                         {tc('discography.releases', { count: albums.length })}
                     </p>
                 </div>} />
@@ -86,7 +86,7 @@ export function Discografia({ albums, accent }: Props) {
                     {tabs.map(t => (
                         <button type="button" key={t.key}
                             onClick={() => setTab(t.key)}
-                            className={`touch-target px-3 py-1.5 font-mono text-[10px] font-black uppercase tracking-[0.08em] border transition-colors ${tab === t.key ? '' : 'border-border text-muted hover:text-foreground'}`}
+                            className={`touch-target px-3 py-1.5 font-mono text-sz-10 font-black uppercase tracking-[0.08em] border transition-colors ${tab === t.key ? '' : 'border-border text-muted hover:text-foreground'}`}
                             style={tab === t.key ? { background: accent, borderColor: accent, color: '#fff' } : undefined}>
                             {t.label}
                             {t.key !== 'all' && <span className="ml-1 opacity-70">({t.count})</span>}
@@ -120,11 +120,11 @@ export function Discografia({ albums, accent }: Props) {
                             <div className="p-2">
                                 <p className="text-xs font-bold leading-snug line-clamp-1">{album.title}</p>
                                 {album.articleHref && (
-                                    <Link href={album.articleHref} className="mt-0.5 inline-block font-mono text-[10px] font-bold uppercase tracking-wide text-accent hover:underline">
+                                    <Link href={album.articleHref} className="mt-0.5 inline-block font-mono text-sz-10 font-bold uppercase tracking-wide text-accent hover:underline">
                                         Ler o artigo
                                     </Link>
                                 )}
-                                <p className="mt-0.5 font-mono text-[10px] text-muted">
+                                <p className="mt-0.5 font-mono text-sz-10 text-muted">
                                     {TYPE_LABEL[album.type]}{album.releaseYear ? ` · ${album.releaseYear}` : ''}
                                 </p>
                             </div>
@@ -156,23 +156,23 @@ export function Discografia({ albums, accent }: Props) {
                                     </div>
                                     <div className="flex-1 min-w-0 p-4">
                                         <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                                            <span className="px-2 py-0.5 font-mono text-[10px] font-black uppercase leading-4 text-white"
+                                            <span className="px-2 py-0.5 font-mono text-sz-10 font-black uppercase leading-4 text-white"
                                                 style={{ background: accent }}>
                                                 {TYPE_LABEL[album.type]}
                                             </span>
                                             {album.releaseYear && (
-                                                <span className="inline-flex items-center gap-1 font-mono text-[10px] text-muted">
+                                                <span className="inline-flex items-center gap-1 font-mono text-sz-10 text-muted">
                                                     <CalendarDays className="h-3 w-3" />
                                                     {album.releaseYear}
                                                 </span>
                                             )}
                                             {album.tracks.length > 0 && (
-                                                <span className="font-mono text-[10px] text-muted">
+                                                <span className="font-mono text-sz-10 text-muted">
                                                     {album.tracks.length} faixa{album.tracks.length !== 1 ? 's' : ''}
                                                 </span>
                                             )}
                                             <LinkExterno href={album.spotifyUrl}
-                                                className="ml-auto inline-flex items-center gap-1 px-2 py-1 text-[10px] font-bold text-[#1DB954] hover:underline">
+                                                className="ml-auto inline-flex items-center gap-1 px-2 py-1 text-sz-10 font-bold text-[#1DB954] hover:underline">
                                                 <Play className="h-3 w-3" /> Spotify
                                                 <ExternalLink className="h-2.5 w-2.5" />
                                             </LinkExterno>
@@ -189,11 +189,11 @@ export function Discografia({ albums, accent }: Props) {
                                                 {visible.map(track => (
                                                     <div key={track.id}
                                                         className="grid grid-cols-[20px_minmax(0,1fr)_auto_auto] items-center gap-2 py-1 text-sm">
-                                                        <span className="font-mono text-[10px] text-muted text-right tabular-nums">
+                                                        <span className="font-mono text-sz-10 text-muted text-right tabular-nums">
                                                             {track.trackNumber}
                                                         </span>
-                                                        <span className="truncate text-[13px]">{track.title}</span>
-                                                        <span className="font-mono text-[10px] text-muted tabular-nums">
+                                                        <span className="truncate text-sz-13">{track.title}</span>
+                                                        <span className="font-mono text-sz-10 text-muted tabular-nums">
                                                             {formatDuration(track.durationMs)}
                                                         </span>
                                                         <LinkExterno href={track.spotifyUrl}
@@ -211,7 +211,7 @@ export function Discografia({ albums, accent }: Props) {
                                                             else next.add(album.id)
                                                             return next
                                                         })}
-                                                        className="mt-1.5 font-mono text-[10px] font-bold text-muted hover:text-foreground uppercase tracking-wider">
+                                                        className="mt-1.5 font-mono text-sz-10 font-bold text-muted hover:text-foreground uppercase tracking-wider">
                                                         {isExpanded ? tc('discography.less') : tc('discography.more', { count: remaining })}
                                                     </button>
                                                 )}

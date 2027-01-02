@@ -30,7 +30,7 @@ export function CampoDeBusca({ inputRef, isLoading, query, setQuery, setActiveIn
                     onChange={e => { setQuery(e.target.value); setActiveIndex(-1) }}
                     onKeyDown={handleInputKeyDown}
                     placeholder="Buscar artistas, doramas, grupos, artigos..."
-                    className="flex-1 bg-transparent text-[16px] text-foreground placeholder:text-muted outline-hidden border-none p-0"
+                    className="flex-1 bg-transparent text-sz-16 text-foreground placeholder:text-muted outline-hidden border-none p-0"
                     autoComplete="off"
                     autoCorrect="off"
                     spellCheck="false"
@@ -52,7 +52,7 @@ export function CampoDeBusca({ inputRef, isLoading, query, setQuery, setActiveIn
                 <button
                     type="button"
                     onClick={close}
-                    className="hidden sm:flex h-7 items-center gap-1 border border-border px-2 text-[11px] font-mono font-bold text-muted hover:text-foreground"
+                    className="hidden sm:flex h-7 items-center gap-1 border border-border px-2 text-sz-11 font-mono font-bold text-muted hover:text-foreground"
                     aria-label="Fechar"
                 >
                     ESC

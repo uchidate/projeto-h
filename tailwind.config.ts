@@ -13,6 +13,21 @@ const config: Config = {
             // Fluida via clamp(): uma classe cobre mobile→desktop, sem
             // precisar empilhar sm:/lg: text-[Npx] em cada componente.
             fontSize: {
+                // ── Escala de texto em px (sem altura de linha). Mude aqui, não em cada componente. ──
+                'sz-10': '10px',
+                'sz-11': '11px',
+                'sz-12': '12px',
+                'sz-13': '13px',
+                'sz-14': '14px',
+                'sz-15': '15px',
+                'sz-16': '16px',
+                'sz-17': '17px',
+                'sz-18': '18px',
+                'sz-20': '20px',
+                'sz-22': '22px',
+                'sz-24': '24px',
+                'sz-26': '26px',
+                'sz-28': '28px',
                 'home-hero':     ['clamp(2rem, 1.35rem + 3vw, 3rem)',       { lineHeight: '0.97', letterSpacing: '-0.04em' }],
                 'home-hero-xl':  ['clamp(2rem, 1rem + 5vw, 3.5rem)',        { lineHeight: '0.95', letterSpacing: '-0.045em' }],
                 'home-title-lg': ['clamp(1.25rem, 1rem + 1vw, 1.5rem)',     { lineHeight: '1.1', letterSpacing: '-0.03em' }],

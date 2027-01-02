@@ -20,7 +20,7 @@ export function WpAdminBar() {
     const siteKitUrl = `${WORDPRESS_ADMIN_URL}/admin.php?page=googlesitekit-dashboard&permaURL=${encodeURIComponent(SITE_URL + pathname)}`
 
     return (
-        <div className="fixed top-0 left-0 right-0 z-9999 flex h-7 items-center gap-0 bg-[#1d2327] text-[11px] text-[#a7aaad] font-sans">
+        <div className="fixed top-0 left-0 right-0 z-9999 flex h-7 items-center gap-0 bg-[#1d2327] text-sz-11 text-[#a7aaad] font-sans">
             <LinkExterno
                 href={WORDPRESS_ADMIN_URL}
                

@@ -16,7 +16,7 @@ export function ListaDeResultados({ results, query, activeIndex, setActiveIndex,
     <div id="quick-search-results" role="listbox" className="py-2">
         {groupByType(results).map(({ type, items }) => (
             <div key={type}>
-                <p className="px-4 pt-3 pb-1 text-[10px] font-black uppercase tracking-widest text-muted">
+                <p className="px-4 pt-3 pb-1 text-sz-10 font-black uppercase tracking-widest text-muted">
                     {TYPE_LABEL[type].plural}
                 </p>
                 {items.map((result) => {
@@ -52,11 +52,11 @@ export function ListaDeResultados({ results, query, activeIndex, setActiveIndex,
                                 )}
                             </div>
                             <div className="min-w-0 flex-1">
-                                <p className="truncate text-[13px] font-semibold text-foreground">
+                                <p className="truncate text-sz-13 font-semibold text-foreground">
                                     <Destacado texto={result.title} consulta={query} />
                                 </p>
                                 {(result.alias || result.subtitle) && (
-                                    <p className="truncate text-[11px] text-muted">
+                                    <p className="truncate text-sz-11 text-muted">
                                         {result.alias && <Destacado texto={result.alias} consulta={query} />}
                                         {result.alias && result.subtitle && ' · '}
                                         {result.subtitle}

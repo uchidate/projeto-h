@@ -19,8 +19,8 @@ export function CabecalhoDoCapitulo({ capitulo, barra }: { capitulo: DoCapitulo;
                 ))}
             </div>
             <div className="mt-2.5 flex items-center justify-between gap-3">
-                <p className="truncate text-[13px] font-bold [text-shadow:0_1px_8px_rgba(0,0,0,.6)]">{capitulo.numero} de {capitulo.total} · {capitulo.nome}</p>
-                <a href={`#cap-${capitulo.numero}-fim`} className="shrink-0 rounded-full bg-black/45 px-3.5 py-1.5 text-[12px] font-bold text-white backdrop-blur">Pular vídeo ↓</a>
+                <p className="truncate text-sz-13 font-bold [text-shadow:0_1px_8px_rgba(0,0,0,.6)]">{capitulo.numero} de {capitulo.total} · {capitulo.nome}</p>
+                <a href={`#cap-${capitulo.numero}-fim`} className="shrink-0 rounded-full bg-black/45 px-3.5 py-1.5 text-sz-12 font-bold text-white backdrop-blur">Pular vídeo ↓</a>
             </div>
         </div>
     )
@@ -30,7 +30,7 @@ export function CabecalhoDoCapitulo({ capitulo, barra }: { capitulo: DoCapitulo;
 export function NomeDoCapitulo({ capitulo, nome }: { capitulo: DoCapitulo; nome: RefObject<HTMLDivElement | null> }) {
     return (
         <div ref={nome} className="pointer-events-none absolute bottom-[9vh] left-[7vw] right-[7vw] [text-shadow:0_2px_24px_rgba(0,0,0,.75)]">
-            <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#ffd9a8]">{capitulo.obra}</p>
+            <p className="text-sz-11 font-bold uppercase tracking-[0.22em] text-[#ffd9a8]">{capitulo.obra}</p>
             <h2 className={`${anton.className} mt-2 text-[clamp(60px,18vw,128px)] uppercase leading-[0.95] text-white`}>
                 {capitulo.nome.split(' ').map((parte, k) => <span key={k} className="block whitespace-nowrap">{parte} </span>)}
             </h2>
@@ -42,7 +42,7 @@ export function NomeDoCapitulo({ capitulo, nome }: { capitulo: DoCapitulo; nome:
 /** Tela de espera enquanto os quadros baixam (progresso de 0 a 1). */
 export function Carregando({ progresso }: { progresso: number }) {
     return (
-        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3.5 bg-[#0b0908] text-[12px] tracking-[0.25em]">
+        <div role="status" className="absolute inset-0 flex flex-col items-center justify-center gap-3.5 bg-[#0b0908] text-sz-12 tracking-[0.25em]">
             <span>CARREGANDO</span>
             <span aria-hidden className="block h-0.5 w-[180px] bg-white/15">
                 <span className="block h-full bg-[#ffb27a]" style={{ width: `${progresso * 100}%` }} />

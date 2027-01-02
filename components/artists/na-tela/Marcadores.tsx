@@ -1,7 +1,7 @@
 import type { Marca, Marcas } from '@/lib/obras/marcadas'
 import type { ObraNaTela } from '@/lib/artists/naTela'
 
-const BOTAO = 'inline-flex min-h-10 items-center justify-center gap-1 whitespace-nowrap border px-3 text-[12px] font-extrabold transition-colors'
+const BOTAO = 'inline-flex min-h-10 items-center justify-center gap-1 whitespace-nowrap border px-3 text-sz-12 font-extrabold transition-colors'
 
 /** Botões "Já vi" e "Quero ver" de uma obra; o estado fica no aparelho (lib/obras/marcadas). */
 export function Marcadores({ obra, marcas, marcar, claro, accent, vi, quero }: {

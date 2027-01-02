@@ -23,19 +23,19 @@ export function ReceitaPreparo({ nome, receita, locale = 'pt' }: { nome: string;
     const [base, ...conferem] = receita.fontes
     return (
         <section id="como-preparar" className="mt-10" aria-labelledby="como-preparar-titulo">
-            <h2 id="como-preparar-titulo" className="text-[24px] font-black tracking-[-0.02em]">
+            <h2 id="como-preparar-titulo" className="text-sz-24 font-black tracking-[-0.02em]">
                 {x.titulo(nome)}
             </h2>
 
-            <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-3 font-mono text-[12px]">
-                <div><dt className="text-muted uppercase tracking-[0.06em]">{x.rende}</dt><dd className="text-[15px] font-bold">{receita.rendimento ?? x.porcoes(receita.porcoes)}</dd></div>
-                <div><dt className="text-muted uppercase tracking-[0.06em]">{x.preparo}</dt><dd className="text-[15px] font-bold">{formatarTempo(receita.preparoMin, locale)}</dd></div>
-                <div><dt className="text-muted uppercase tracking-[0.06em]">{x.cozimento}</dt><dd className="text-[15px] font-bold">{formatarTempo(receita.cozimentoMin, locale)}</dd></div>
-                <div><dt className="text-muted uppercase tracking-[0.06em]">{x.total}</dt><dd className="text-[15px] font-bold">{formatarTempo(total, locale)}</dd></div>
+            <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-3 font-mono text-sz-12">
+                <div><dt className="text-muted uppercase tracking-[0.06em]">{x.rende}</dt><dd className="text-sz-15 font-bold">{receita.rendimento ?? x.porcoes(receita.porcoes)}</dd></div>
+                <div><dt className="text-muted uppercase tracking-[0.06em]">{x.preparo}</dt><dd className="text-sz-15 font-bold">{formatarTempo(receita.preparoMin, locale)}</dd></div>
+                <div><dt className="text-muted uppercase tracking-[0.06em]">{x.cozimento}</dt><dd className="text-sz-15 font-bold">{formatarTempo(receita.cozimentoMin, locale)}</dd></div>
+                <div><dt className="text-muted uppercase tracking-[0.06em]">{x.total}</dt><dd className="text-sz-15 font-bold">{formatarTempo(total, locale)}</dd></div>
             </dl>
 
-            <h3 className="mt-8 text-[18px] font-bold">{x.ingredientes}</h3>
-            <ul className="mt-3 space-y-2 text-[15px]">
+            <h3 className="mt-8 text-sz-18 font-bold">{x.ingredientes}</h3>
+            <ul className="mt-3 space-y-2 text-sz-15">
                 {receita.ingredientes.map(i => (
                     <li key={i.item} className="grid grid-cols-[7rem_1fr] sm:grid-cols-[11rem_1fr] gap-x-3">
                         <span className="font-semibold tabular-nums">{i.quantidade}</span>
@@ -44,11 +44,11 @@ export function ReceitaPreparo({ nome, receita, locale = 'pt' }: { nome: string;
                 ))}
             </ul>
 
-            <h3 className="mt-8 text-[18px] font-bold">{x.modo}</h3>
-            <ol className="mt-3 space-y-3 text-[15px] leading-relaxed">
+            <h3 className="mt-8 text-sz-18 font-bold">{x.modo}</h3>
+            <ol className="mt-3 space-y-3 text-sz-15 leading-relaxed">
                 {receita.passos.map((passo, i) => (
                     <li key={i} className="flex gap-3">
-                        <span className="w-6 shrink-0 font-mono text-[12px] font-black text-accent pt-1">{String(i + 1).padStart(2, '0')}</span>
+                        <span className="w-6 shrink-0 font-mono text-sz-12 font-black text-accent pt-1">{String(i + 1).padStart(2, '0')}</span>
                         <span>{passo}</span>
                     </li>
                 ))}
@@ -56,14 +56,14 @@ export function ReceitaPreparo({ nome, receita, locale = 'pt' }: { nome: string;
 
             {receita.dicas && receita.dicas.length > 0 && (
                 <>
-                    <h3 className="mt-8 text-[18px] font-bold">{x.dicas}</h3>
-                    <ul className="mt-3 list-disc pl-5 space-y-1.5 text-[15px] text-foreground/80">
+                    <h3 className="mt-8 text-sz-18 font-bold">{x.dicas}</h3>
+                    <ul className="mt-3 list-disc pl-5 space-y-1.5 text-sz-15 text-foreground/80">
                         {receita.dicas.map(d => <li key={d}>{d}</li>)}
                     </ul>
                 </>
             )}
 
-            <p className="mt-6 font-mono text-[11px] text-muted leading-relaxed">
+            <p className="mt-6 font-mono text-sz-11 text-muted leading-relaxed">
                 {x.adaptada} <LinkExterno href={base.url} className="underline hover:text-foreground">{base.nome}</LinkExterno>
                 {conferem.length > 0 && <>{x.conferidos}{conferem.map((f, i) => (
                     <span key={f.url}>{i > 0 && (i === conferem.length - 1 ? x.e : ', ')}<LinkExterno href={f.url} className="underline hover:text-foreground">{f.nome}</LinkExterno></span>

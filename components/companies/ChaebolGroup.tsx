@@ -65,9 +65,9 @@ export default async function ChaebolGroupPage({ params }: { params: Params }) {
             <JsonLd data={breadcrumbSchema} />
             <div className="border-b border-border/40">
                 <div className="page-wrap py-6 sm:py-10">
-                    <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1">Grupo empresarial</p>
-                    <h1 className="text-[28px] sm:text-[40px] font-black tracking-[-0.03em] leading-tight">{groupName}</h1>
-                    <p className="text-[14px] leading-relaxed text-foreground/70 mt-3 max-w-2xl">
+                    <p className="font-mono text-sz-11 text-muted uppercase tracking-[0.06em] mb-1">Grupo empresarial</p>
+                    <h1 className="text-sz-28 sm:text-[40px] font-black tracking-[-0.03em] leading-tight">{groupName}</h1>
+                    <p className="text-sz-14 leading-relaxed text-foreground/70 mt-3 max-w-2xl">
                         {companies.length} empresa{companies.length !== 1 ? 's' : ''} ligada{companies.length !== 1 ? 's' : ''} ao {groupName} no acervo.
                     </p>
                 </div>
@@ -89,13 +89,13 @@ export default async function ChaebolGroupPage({ params }: { params: Params }) {
                                     {img ? (
                                         <Image src={img} alt={name} fill className="object-contain p-1" sizes="56px" />
                                     ) : (
-                                        <span className="text-[24px]">{indEmoji}</span>
+                                        <span className="text-sz-24">{indEmoji}</span>
                                     )}
                                 </div>
                                 <div className="flex-1 min-w-0">
-                                    <p className="text-[14px] font-bold leading-tight group-hover:text-accent transition-colors line-clamp-1">{name}</p>
+                                    <p className="text-sz-14 font-bold leading-tight group-hover:text-accent transition-colors line-clamp-1">{name}</p>
                                     {indLabel && (
-                                        <p className="font-mono text-[10px] text-muted/70 mt-1">{indLabel}</p>
+                                        <p className="font-mono text-sz-10 text-muted/70 mt-1">{indLabel}</p>
                                     )}
                                 </div>
                             </Link>
@@ -105,7 +105,7 @@ export default async function ChaebolGroupPage({ params }: { params: Params }) {
                 <LojaEmLinha products={vitrine} bloco="empresas-grupo-ficha" contexto={`empresas-grupo:${slug}`} title={`Produtos do ${groupName}`} />
 
                 <div className="mt-6">
-                    <Link href="/empresas" className="font-mono text-[12px] font-semibold text-muted hover:text-foreground transition-colors">
+                    <Link href="/empresas" className="font-mono text-sz-12 font-semibold text-muted hover:text-foreground transition-colors">
                         ← Ver todas as empresas
                     </Link>
                 </div>

@@ -73,12 +73,12 @@ export function ContinueDeOndeParou({ apenas, preferido, semMargem = false }: Pr
             <span className="relative h-8 w-8 shrink-0 overflow-hidden rounded-full bg-surface">
                 {r.foto && <Image src={r.foto} alt="" fill sizes="32px" className="object-cover object-top" />}
             </span>
-            <span className="min-w-0 truncate text-[13px] font-semibold group-hover:text-accent">{r.nome}</span>
-            <span className={`shrink-0 text-[11.5px] ${pelaMetade(r) ? 'font-semibold text-accent' : 'text-muted'}`}>{detalhe(r)}</span>
+            <span className="min-w-0 truncate text-sz-13 font-semibold group-hover:text-accent">{r.nome}</span>
+            <span className={`shrink-0 text-sz-12 ${pelaMetade(r) ? 'font-semibold text-accent' : 'text-muted'}`}>{detalhe(r)}</span>
         </Link>
     )
     const tirar = (r: Recente) => (
-        <button type="button" onClick={() => esquecer(r)} aria-label={t('remover', { nome: r.nome })} className="h-11 w-9 shrink-0 text-[15px] text-muted hover:text-foreground">×</button>
+        <button type="button" onClick={() => esquecer(r)} aria-label={t('remover', { nome: r.nome })} className="h-11 w-9 shrink-0 text-sz-15 text-muted hover:text-foreground">×</button>
     )
 
     return (
@@ -86,11 +86,11 @@ export function ContinueDeOndeParou({ apenas, preferido, semMargem = false }: Pr
             <div className="border-b border-border">
                 <div className="flex items-center gap-3">
                     <span className="hidden shrink-0 rotulo text-muted sm:block">{t('titulo')}</span>
-                    <span aria-hidden className="shrink-0 text-[15px] text-muted sm:hidden">↺</span>
+                    <span aria-hidden className="shrink-0 text-sz-15 text-muted sm:hidden">↺</span>
                     {linha(primeiro, 1)}
                     {resto.length > 0 && (
                         <button type="button" aria-expanded={aberto} aria-label={aberto ? t('menos') : t('mais', { n: resto.length })} onClick={() => setAberto(!aberto)}
-                            className="h-11 shrink-0 px-2 text-[12px] font-bold text-muted hover:text-foreground">
+                            className="h-11 shrink-0 px-2 text-sz-12 font-bold text-muted hover:text-foreground">
                             {aberto ? '▴' : `+${resto.length} ▾`}
                         </button>
                     )}
@@ -106,7 +106,7 @@ export function ContinueDeOndeParou({ apenas, preferido, semMargem = false }: Pr
                                 </li>
                             ))}
                         </ul>
-                        <button type="button" onClick={limparRecentes} className="touch-target text-[12px] text-muted underline hover:text-foreground">{t('limpar')}</button>
+                        <button type="button" onClick={limparRecentes} className="touch-target text-sz-12 text-muted underline hover:text-foreground">{t('limpar')}</button>
                     </div>
                 )}
             </div>

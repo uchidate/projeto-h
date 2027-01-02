@@ -184,7 +184,7 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
 
     const trilha = caminho && (
         <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
-            <ol className="flex min-w-0 items-center gap-1 text-[12.5px] text-muted">
+            <ol className="flex min-w-0 items-center gap-1 text-sz-13 text-muted">
                 {caminho.map((p, i) => (
                     <li key={p.href} className={`flex shrink-0 items-center gap-1 ${i === 0 ? 'max-sm:hidden' : 'max-w-[34%]'}`}>
                         <Link href={p.href} className="truncate hover:text-foreground">{p.label}</Link>
@@ -236,7 +236,7 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                 <Link
                     href={backHref}
                     onClick={aoVoltar}
-                    className={`touch-target flex min-w-0 items-center gap-1 text-[13px] font-bold text-foreground transition-colors hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent ${guiaCelular ? 'shrink-0' : 'max-w-[40%] shrink-0'}`}
+                    className={`touch-target flex min-w-0 items-center gap-1 text-sz-13 font-bold text-foreground transition-colors hover:text-accent focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent ${guiaCelular ? 'shrink-0' : 'max-w-[40%] shrink-0'}`}
                     aria-label={tc('readingBar.back', { label: rotuloDoVoltar })}
                 >
                     <ChevronLeft className="shrink-0" size={16} />
@@ -246,7 +246,7 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                 {trilha}
 
                 {!trilha && !guiaCelular && !hasAnchors && (
-                    <span className="min-w-0 flex-1 truncate text-[13px] font-semibold text-muted">{title}</span>
+                    <span className="min-w-0 flex-1 truncate text-sz-13 font-semibold text-muted">{title}</span>
                 )}
 
                 {guiaCelular}
@@ -257,7 +257,7 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
                         <select
                             value={selectedAnchor}
                             onChange={event => navigateToAnchor(event.target.value)}
-                            className="touch-target w-full min-w-0 cursor-pointer truncate border border-border bg-background px-3 font-mono text-[10px] font-black uppercase tracking-widest text-foreground transition-colors hover:border-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
+                            className="touch-target w-full min-w-0 cursor-pointer truncate border border-border bg-background px-3 font-mono text-sz-10 font-black uppercase tracking-widest text-foreground transition-colors hover:border-foreground focus-visible:outline-hidden focus-visible:ring-2 focus-visible:ring-accent"
                             aria-label={t('jumpToSection')}
                         >
                             {pageAnchors.map(anchor => <option key={anchor.href} value={anchor.href}>{anchor.label}</option>)}

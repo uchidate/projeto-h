@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 
 const MARROM = 'text-[#8a5a00]'
-const ROTULO = 'font-mono text-[11px] font-bold uppercase tracking-[0.12em]'
+const ROTULO = 'font-mono text-sz-11 font-bold uppercase tracking-[0.12em]'
 
 export interface ItemDia {
     nome: string
@@ -58,8 +58,8 @@ export function HomeCalendarioDias({ dias, rotulos }: { dias: DiaCalendario[]; r
                             onClick={() => setSel(i)}
                             className={`flex cursor-pointer flex-col items-center border py-1 leading-none transition-colors focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[#8a5a00] ${ativo ? 'border-[#8a5a00] bg-[#8a5a00] text-white' : 'border-border text-foreground hover:border-[#8a5a00]'}`}
                         >
-                            <span className="font-mono text-[11px] font-bold uppercase tracking-[0.06em] opacity-80">{d.semana}</span>
-                            <span className="mt-1 text-[14px] font-black">{d.dia}</span>
+                            <span className="font-mono text-sz-11 font-bold uppercase tracking-[0.06em] opacity-80">{d.semana}</span>
+                            <span className="mt-1 text-sz-14 font-black">{d.dia}</span>
                             <span aria-hidden className={`mt-1 h-1 w-1 rounded-full ${d.itens.length > 0 ? (ativo ? 'bg-white' : 'bg-[#8a5a00]') : 'bg-transparent'}`} />
                         </button>
                     )
@@ -80,19 +80,19 @@ export function HomeCalendarioDias({ dias, rotulos }: { dias: DiaCalendario[]; r
                                         {a.foto && <Image src={a.foto} alt="" fill sizes="40px" className="object-cover" />}
                                     </span>
                                     <span className="min-w-0 flex-1">
-                                        <span className="block truncate text-[14px] font-black leading-tight text-foreground group-hover:text-accent">{a.nome}</span>
-                                        {a.hangul && <span className="block truncate text-[11px] text-muted">{a.hangul}</span>}
+                                        <span className="block truncate text-sz-14 font-black leading-tight text-foreground group-hover:text-accent">{a.nome}</span>
+                                        {a.hangul && <span className="block truncate text-sz-11 text-muted">{a.hangul}</span>}
                                     </span>
                                     <span className="shrink-0 text-right leading-none">
-                                        <span className={`block text-[22px] font-black ${MARROM}`}>{a.idade}</span>
-                                        <span className="mt-1 block font-mono text-[11px] font-bold uppercase tracking-[0.12em] text-muted">{rotulos.anos}</span>
+                                        <span className={`block text-sz-22 font-black ${MARROM}`}>{a.idade}</span>
+                                        <span className="mt-1 block font-mono text-sz-11 font-bold uppercase tracking-[0.12em] text-muted">{rotulos.anos}</span>
                                     </span>
                                 </Link>
                             </li>
                         ))}
                     </ul>
                 ) : (
-                    <p className="py-3 text-[13px] text-muted">
+                    <p className="py-3 text-sz-13 text-muted">
                         {rotulos.semAniversario}
                         {rotulos.abrirHref && <> <Link href={rotulos.abrirHref} className="font-semibold text-foreground hover:text-accent hover:underline">{rotulos.abrir}</Link></>}
                     </p>
@@ -109,7 +109,7 @@ export function HomeCalendarioDias({ dias, rotulos }: { dias: DiaCalendario[]; r
                         {seguintes.map(({ d, i }) => (
                             <li key={d.data} className="flex gap-3 border-b border-border py-2.5 last:border-b-0">
                                 <button type="button" onClick={() => setSel(i)} className={`w-[46px] shrink-0 cursor-pointer whitespace-nowrap pt-0.5 text-left hover:underline ${ROTULO} ${MARROM}`}>{d.semana} {d.dia}</button>
-                                <span className="text-[13px] font-semibold leading-snug text-foreground">
+                                <span className="text-sz-13 font-semibold leading-snug text-foreground">
                                     {d.itens.slice(0, 3).map((a, k) => (
                                         <span key={a.href}>
                                             {k > 0 && ', '}

@@ -101,14 +101,14 @@ export function ArtistBiography({ name, label, contentBefore, contentAfter, fact
                                 <span aria-hidden="true" className="pointer-events-none absolute -left-3 -top-6 select-none font-serif text-[130px] font-black leading-none sm:text-[170px]" style={{ color: accent, opacity: 0.12 }}>
                                     &ldquo;
                                 </span>
-                                <p className="relative font-serif text-[22px] font-bold leading-[1.28] tracking-[-0.02em] text-foreground sm:text-[30px]">
+                                <p className="relative font-serif text-sz-22 font-bold leading-[1.28] tracking-[-0.02em] text-foreground sm:text-[30px]">
                                     {bioQuote.text}
                                 </p>
                                 <footer className="relative mt-4">
-                                    <cite className="not-italic font-mono text-[11px] font-black uppercase tracking-widest" style={{ color: accent }}>
+                                    <cite className="not-italic font-mono text-sz-11 font-black uppercase tracking-widest" style={{ color: accent }}>
                                         {bioQuote.author}
                                     </cite>
-                                    {bioQuote.context && <span className="ml-2 font-mono text-[10px] uppercase tracking-widest text-muted">{bioQuote.context}</span>}
+                                    {bioQuote.context && <span className="ml-2 font-mono text-sz-10 uppercase tracking-widest text-muted">{bioQuote.context}</span>}
                                 </footer>
                             </blockquote>
                         )}

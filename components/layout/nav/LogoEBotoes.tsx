@@ -23,13 +23,13 @@ export function LogoEBotoes({ logoSubtitles, homeHref, isDefaultLocale, lojaAtiv
                 <div className="flex items-center gap-2 pb-2">
                     <button
                         type="button"
-                        className="flex h-9 min-w-[300px] items-center gap-2 border border-border bg-background px-3 text-left text-[12px] font-semibold text-muted transition-colors hover:border-foreground hover:text-foreground"
+                        className="flex h-9 min-w-[300px] items-center gap-2 border border-border bg-background px-3 text-left text-sz-12 font-semibold text-muted transition-colors hover:border-foreground hover:text-foreground"
                         onClick={onOpenSearch}
                         aria-label={t('nav.openSearch')}
                     >
                         <Search className="h-4 w-4 shrink-0 opacity-70" />
                         <span className="min-w-0 flex-1 truncate">{t('nav.searchPlaceholder')}</span>
-                        <span className="inline-flex items-center gap-1 border-l border-border pl-2 font-mono text-[10px] font-black uppercase">
+                        <span className="inline-flex items-center gap-1 border-l border-border pl-2 font-mono text-sz-10 font-black uppercase">
                             <Command className="h-2.5 w-2.5" /> K
                         </span>
                     </button>
@@ -37,7 +37,7 @@ export function LogoEBotoes({ logoSubtitles, homeHref, isDefaultLocale, lojaAtiv
                         <Link
                             href="/loja"
                             aria-current={lojaAtiva ? 'page' : undefined}
-                            className={`flex h-9 items-center gap-2 border px-3 text-[12px] font-black uppercase tracking-[0.06em] transition-colors ${
+                            className={`flex h-9 items-center gap-2 border px-3 text-sz-12 font-black uppercase tracking-[0.06em] transition-colors ${
                                 lojaAtiva
                                     ? 'border-accent text-accent'
                                     : 'border-border text-foreground hover:border-foreground hover:bg-surface'

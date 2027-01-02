@@ -46,10 +46,10 @@ function DatasDaTorcida({ groups, artists, cor, ink }: { groups: Fandom['groups'
                 {datas.map(d => (
                     <li key={`${d.tipo}-${d.quem}`} className="flex items-center gap-4 border-2 border-border bg-surface p-4">
                         <span className="flex w-[64px] shrink-0 flex-col items-center justify-center py-1.5" style={{ background: cor, color: ink }}>
-                            <span className="text-[20px] font-black leading-none">{d.dia}</span>
-                            <span className="mt-0.5 text-[10px] font-black uppercase">{d.dias === 0 ? 'hoje' : d.dias === 1 ? 'amanhã' : `em ${d.dias} d`}</span>
+                            <span className="text-sz-20 font-black leading-none">{d.dia}</span>
+                            <span className="mt-0.5 text-sz-10 font-black uppercase">{d.dias === 0 ? 'hoje' : d.dias === 1 ? 'amanhã' : `em ${d.dias} d`}</span>
                         </span>
-                        <span className="text-[15px] font-bold leading-snug">
+                        <span className="text-sz-15 font-bold leading-snug">
                             {d.tipo === 'estreia' ? `${d.quem} completa ${d.anos} ${d.anos === 1 ? 'ano' : 'anos'} de estreia` : `${d.quem} faz ${d.anos} anos`}
                         </span>
                     </li>
@@ -59,7 +59,7 @@ function DatasDaTorcida({ groups, artists, cor, ink }: { groups: Fandom['groups'
     )
 }
 
-const TITULO = 'font-[family-name:var(--font-playfair)] text-[28px] font-extrabold leading-tight sm:text-[34px]'
+const TITULO = 'font-[family-name:var(--font-playfair)] text-sz-28 font-extrabold leading-tight sm:text-[34px]'
 
 /** Últimos artigos que citam o grupo principal da torcida. Some se não houver nenhum. */
 async function NovidadesDaTorcida({ grupoSlugs, nome, cor, ink }: { grupoSlugs: string[]; nome: string; cor: string; ink: string }) {
@@ -75,9 +75,9 @@ async function NovidadesDaTorcida({ grupoSlugs, nome, cor, ink }: { grupoSlugs: 
                     <Link key={p.id} href={`/blog/${p.slug}`} className="group flex flex-col border-2 border-border bg-surface transition-transform hover:-translate-y-0.5">
                         <span className="relative block aspect-[16/10] overflow-hidden bg-background">
                             {p.featured_image_url && <Image src={p.featured_image_url} alt={tituloDe(p)} fill sizes="(min-width: 640px) 320px, 100vw" className="object-cover object-top" />}
-                            <span className="absolute left-2 top-2 px-2 py-0.5 text-[11px] font-black" style={{ background: cor, color: ink }}>{nome}</span>
+                            <span className="absolute left-2 top-2 px-2 py-0.5 text-sz-11 font-black" style={{ background: cor, color: ink }}>{nome}</span>
                         </span>
-                        <span className="block p-3.5 text-[16px] font-bold leading-snug group-hover:underline">{tituloDe(p)}</span>
+                        <span className="block p-3.5 text-sz-16 font-bold leading-snug group-hover:underline">{tituloDe(p)}</span>
                     </Link>
                 ))}
             </div>
@@ -132,16 +132,16 @@ export function FandomDetailPage({ fandom, artists, outras, shopProducts = [] }:
 
             <div className={`${contorno(accent)}`} style={{ background: accent, color: ink }}>
                 <div className="page-wrap py-8 sm:py-12">
-                    <p className="text-[12px] font-black uppercase tracking-[0.1em]">Torcida · {groups.map(g => tituloDe(g)).slice(0, 3).join(', ')}</p>
+                    <p className="text-sz-12 font-black uppercase tracking-[0.1em]">Torcida · {groups.map(g => tituloDe(g)).slice(0, 3).join(', ')}</p>
                     <h2 className="mt-2 font-[family-name:var(--font-playfair)] text-[64px] font-extrabold leading-[0.95] sm:text-[112px]">{name}</h2>
                     <div className="mt-5 flex flex-wrap items-center gap-2.5">
-                        <span className="bg-[#15102b] px-3 py-1.5 text-[12px] font-black text-white">{groups.length} grupo{groups.length !== 1 ? 's' : ''}</span>
-                        {artists.length > 0 && <span className="bg-[#15102b] px-3 py-1.5 text-[12px] font-black text-white">{artists.length} artistas</span>}
-                        {lightstick && <span className="bg-[#ffe14d] px-3 py-1.5 text-[12px] font-black text-[#15102b]">💡 {lightstick}</span>}
+                        <span className="bg-[#15102b] px-3 py-1.5 text-sz-12 font-black text-white">{groups.length} grupo{groups.length !== 1 ? 's' : ''}</span>
+                        {artists.length > 0 && <span className="bg-[#15102b] px-3 py-1.5 text-sz-12 font-black text-white">{artists.length} artistas</span>}
+                        {lightstick && <span className="bg-[#ffe14d] px-3 py-1.5 text-sz-12 font-black text-[#15102b]">💡 {lightstick}</span>}
                     </div>
                     <div className="mt-6 flex flex-wrap gap-3">
                         <BotaoTorcida grupoId={fandom.groups[0]?.id ?? null} ink={ink} cor={accent} />
-                        <Link href="/quiz" className="touch-target inline-flex items-center bg-[#ffe14d] px-5 py-3 text-[14px] font-black text-[#15102b]">Fazer o quiz 🎯</Link>
+                        <Link href="/quiz" className="touch-target inline-flex items-center bg-[#ffe14d] px-5 py-3 text-sz-14 font-black text-[#15102b]">Fazer o quiz 🎯</Link>
                     </div>
                 </div>
             </div>
@@ -179,7 +179,7 @@ export function FandomDetailPage({ fandom, artists, outras, shopProducts = [] }:
                                                     <span className="relative h-[68px] w-[68px] overflow-hidden rounded-full bg-surface ring-2 transition-transform group-hover:scale-105" style={{ ['--tw-ring-color' as string]: accent }}>
                                                         {img && <Image src={img.src} alt={`Foto de ${nome}, artista da torcida ${name}`} fill sizes="68px" className="object-cover object-top" />}
                                                     </span>
-                                                    <span className="text-[12px] font-bold leading-tight group-hover:underline">{nome}</span>
+                                                    <span className="text-sz-12 font-bold leading-tight group-hover:underline">{nome}</span>
                                                 </Link>
                                             </li>
                                         )

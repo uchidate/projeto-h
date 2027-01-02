@@ -13,7 +13,7 @@ export function TemasDoArtigo({ tags }: { tags: Array<{ id: number; name: string
                     const ts = catStyle(tag.slug)
                     return (
                         <Link key={tag.id} href={`/blog?tag=${tag.slug}`}
-                            className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-[10px] font-bold uppercase tracking-[0.08em] transition-opacity hover:opacity-80"
+                            className="inline-flex items-center gap-1.5 px-3 py-1.5 font-mono text-sz-10 font-bold uppercase tracking-[0.08em] transition-opacity hover:opacity-80"
                             style={{ color: ts.color, backgroundColor: ts.bg }}>
                             <Tag size={9} />
                             {tag.name}

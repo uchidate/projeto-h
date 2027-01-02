@@ -186,7 +186,7 @@ const NavBar = ({
                 <div className="hidden lg:block">
                     <div ref={topoDesktopRef} aria-hidden={recolhido || undefined} inert={recolhido || undefined}>
                     {/* Faixa de data */}
-                    <div className="navbar-dark-strip flex h-8 items-center justify-between border-b border-border px-10 font-mono text-[12px] lowercase tracking-[0.02em]">
+                    <div className="navbar-dark-strip flex h-8 items-center justify-between border-b border-border px-10 font-mono text-sz-12 lowercase tracking-[0.02em]">
                         <span className="text-white/80">{editionDate}</span>
                         <div className="flex shrink-0 items-center gap-5">
                             <span className="text-white/60">{horaSeul}</span>

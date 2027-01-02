@@ -45,10 +45,10 @@ export function LojaDestaque({ product, bloco, contexto, title = 'Da nossa Loja'
                             {acf.image_url && <Image src={acf.image_url} alt={nome} fill sizes="(min-width: 1024px) 420px, 100vw" className="object-cover transition-transform duration-300 group-hover:scale-105" />}
                             {desconto !== null && <SeloDesconto percentual={desconto} tamanho="lg" className="absolute left-0 top-3" />}
                         </span>
-                        <span className="mt-3 line-clamp-2 block text-[15px] font-semibold leading-snug">{nome}</span>
+                        <span className="mt-3 line-clamp-2 block text-sz-15 font-semibold leading-snug">{nome}</span>
                         <span className="mt-2 flex items-baseline gap-2">
                             {acf.price && <span className="text-2xl font-black leading-none"><Preco valor={acf.price} /></span>}
-                            {acf.original_price && desconto !== null && <span className="text-[13px] text-muted line-through">{acf.original_price}</span>}
+                            {acf.original_price && desconto !== null && <span className="text-sz-13 text-muted line-through">{acf.original_price}</span>}
                         </span>
                     </>
                 ) : (
@@ -58,12 +58,12 @@ export function LojaDestaque({ product, bloco, contexto, title = 'Da nossa Loja'
                             {desconto !== null && <SeloDesconto percentual={desconto} className="absolute left-0 top-0" />}
                         </span>
                         <span className="min-w-0 flex-1">
-                            <span className="line-clamp-3 block text-[13px] font-semibold leading-snug">{nome}</span>
+                            <span className="line-clamp-3 block text-sz-13 font-semibold leading-snug">{nome}</span>
                             {acf.price && <span className="mt-1 block text-base font-black"><Preco valor={acf.price} /></span>}
                         </span>
                     </span>
                 )}
-                <span className={`mt-3 flex items-center justify-center gap-1.5 bg-accent font-black text-white transition-[filter] group-hover:brightness-110 ${grande ? 'px-3 py-3 text-[14px]' : 'px-3 py-2 text-[13px]'}`}>
+                <span className={`mt-3 flex items-center justify-center gap-1.5 bg-accent font-black text-white transition-[filter] group-hover:brightness-110 ${grande ? 'px-3 py-3 text-sz-14' : 'px-3 py-2 text-sz-13'}`}>
                     Ver na {LOJAS[loja] ?? 'loja'} <ExternalLink size={grande ? 14 : 13} aria-hidden />
                 </span>
             </LojaClique>

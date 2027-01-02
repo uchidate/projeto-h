@@ -27,8 +27,8 @@ export function MonthSection({ monthKey, events }: { monthKey: string; events: C
                 <h2 className="font-serif text-[1.5rem] font-medium leading-none text-foreground">
                     {MONTH_NAMES[monthNum - 1]}
                 </h2>
-                <span className="font-mono text-[11px] text-muted">{yearNum}</span>
-                <span className="ml-auto font-mono text-[11px] text-muted">
+                <span className="font-mono text-sz-11 text-muted">{yearNum}</span>
+                <span className="ml-auto font-mono text-sz-11 text-muted">
                     {t('eventos', { n: events.length })}
                 </span>
             </div>
@@ -40,10 +40,10 @@ export function MonthSection({ monthKey, events }: { monthKey: string; events: C
                 return (
                     <div key={date} className="grid grid-cols-[3rem_minmax(0,1fr)] gap-x-4 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-x-6">
                         <div className="border-t border-border pt-3">
-                            <p className="font-mono text-[20px] font-black leading-none text-foreground sm:text-[26px]">
+                            <p className="font-mono text-sz-20 font-black leading-none text-foreground sm:text-sz-26">
                                 {String(dayNum).padStart(2, '0')}
                             </p>
-                            <p className="mt-1 font-mono text-[10px] uppercase tracking-widest text-muted">{weekday}</p>
+                            <p className="mt-1 font-mono text-sz-10 uppercase tracking-widest text-muted">{weekday}</p>
                         </div>
                         <div>
                             {evs.map(ev => <EventRow key={`${ev.type}-${ev.id}`} ev={ev} />)}

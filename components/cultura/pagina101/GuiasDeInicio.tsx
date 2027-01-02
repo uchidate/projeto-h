@@ -29,9 +29,9 @@ export function GuiasDeInicio({ t, inicio, capas, resumos }: Props) {
                             <span className="flex items-center gap-4 px-5 py-4">
                                 <span className="shrink-0 text-[36px] leading-none" aria-hidden="true">{g.emoji}</span>
                                 <span className="min-w-0">
-                                    <span className={`block text-[10px] ${MONO}`} style={{ color: COR_CULTURA }}>{t('startHere')}</span>
-                                    <span className="block font-serif text-[22px] font-medium leading-tight text-foreground group-hover:text-accent">{g.label}</span>
-                                    {resumo && <span className="mt-1 line-clamp-2 block text-[13px] leading-snug text-foreground/70">{resumo}</span>}
+                                    <span className={`block text-sz-10 ${MONO}`} style={{ color: COR_CULTURA }}>{t('startHere')}</span>
+                                    <span className="block font-serif text-sz-22 font-medium leading-tight text-foreground group-hover:text-accent">{g.label}</span>
+                                    {resumo && <span className="mt-1 line-clamp-2 block text-sz-13 leading-snug text-foreground/70">{resumo}</span>}
                                 </span>
                             </span>
                         </Link>

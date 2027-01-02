@@ -37,10 +37,10 @@ export function Novidades({ torcidaSlug, ink }: { torcidaSlug: string; ink: stri
         <div className="space-y-4">
             {datas.length > 0 && (
                 <div className="border-t-2 pt-4" style={{ borderColor: `${ink}55` }}>
-                    <p className="text-[12px] font-black uppercase tracking-[0.1em]">{t('nextDates')}</p>
+                    <p className="text-sz-12 font-black uppercase tracking-[0.1em]">{t('nextDates')}</p>
                     <ul className="mt-2 space-y-1.5">
                         {datas.map(d => (
-                            <li key={`${d.tipo}-${d.quem}`} className="text-[15px] font-bold leading-snug">
+                            <li key={`${d.tipo}-${d.quem}`} className="text-sz-15 font-bold leading-snug">
                                 {d.tipo === 'estreia' ? t('debutAnniv', { who: d.quem, years: d.anos }) : t('birthday', { who: d.quem, years: d.anos })}
                                 <span className="font-medium opacity-80"> · {diaLegivel(d.dia)}, {quando(d)}</span>
                             </li>
@@ -50,11 +50,11 @@ export function Novidades({ torcidaSlug, ink }: { torcidaSlug: string; ink: stri
             )}
             {artigos.length > 0 && (
                 <div className="border-t-2 pt-4" style={{ borderColor: `${ink}55` }}>
-                    <p className="text-[12px] font-black uppercase tracking-[0.1em]">{t('news')}</p>
+                    <p className="text-sz-12 font-black uppercase tracking-[0.1em]">{t('news')}</p>
                     <ul className="mt-2 space-y-2">
                         {artigos.map(a => (
                             <li key={a.slug}>
-                                <Link href={`/blog/${a.slug}`} className="block text-[15px] font-bold leading-snug underline-offset-2 hover:underline">{a.titulo}</Link>
+                                <Link href={`/blog/${a.slug}`} className="block text-sz-15 font-bold leading-snug underline-offset-2 hover:underline">{a.titulo}</Link>
                             </li>
                         ))}
                     </ul>

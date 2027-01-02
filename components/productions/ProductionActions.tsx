@@ -150,7 +150,7 @@ export function ProductionActions({ productionId, mode = 'all', variant = 'defau
                     disabled={isPending}
                     aria-label={isFav ? tc('production.removeFav') : tc('production.addFav')}
                     className={`flex items-center gap-1.5 font-bold border transition-colors disabled:opacity-60
-                    ${variant === 'heroB' ? 'h-12 px-4 text-[14px]' : 'px-3 py-1.5 text-[12px]'}
+                    ${variant === 'heroB' ? 'h-12 px-4 text-sz-14' : 'px-3 py-1.5 text-sz-12'}
                     ${isFav
                         ? 'bg-accent-a11y border-accent-a11y text-white'
                         : variant === 'hero' || variant === 'heroB'
@@ -169,10 +169,10 @@ export function ProductionActions({ productionId, mode = 'all', variant = 'defau
                     aria-label={isWatch ? tc('production.removeList') : tc('production.addList')}
                     className={`flex items-center gap-1.5 font-bold border transition-colors disabled:opacity-60
                     ${variant === 'heroB'
-                        ? `h-12 justify-center whitespace-nowrap px-3 max-sm:w-full text-[13px] sm:px-5 sm:text-[14px] ${isWatch ? 'border-white bg-white text-black' : 'border-white/40 bg-black/30 text-white backdrop-blur-xs hover:border-white hover:bg-black/50'}`
+                        ? `h-12 justify-center whitespace-nowrap px-3 max-sm:w-full text-sz-13 sm:px-5 sm:text-sz-14 ${isWatch ? 'border-white bg-white text-black' : 'border-white/40 bg-black/30 text-white backdrop-blur-xs hover:border-white hover:bg-black/50'}`
                         : variant === 'hero'
-                        ? `rounded-lg px-5 py-3 text-[11px] ${isWatch ? 'border-white bg-white text-black' : 'border-white/25 bg-white/90 text-black hover:bg-white'}`
-                        : `px-3 py-1.5 text-[12px] ${isWatch ? 'bg-foreground border-foreground text-background' : 'border-border text-muted hover:border-foreground hover:text-foreground'}`
+                        ? `rounded-lg px-5 py-3 text-sz-11 ${isWatch ? 'border-white bg-white text-black' : 'border-white/25 bg-white/90 text-black hover:bg-white'}`
+                        : `px-3 py-1.5 text-sz-12 ${isWatch ? 'bg-foreground border-foreground text-background' : 'border-border text-muted hover:border-foreground hover:text-foreground'}`
                     }`}
                 >
                     <Bookmark size={13} fill={isWatch ? 'currentColor' : 'none'} />
@@ -181,7 +181,7 @@ export function ProductionActions({ productionId, mode = 'all', variant = 'defau
 
                 {status === 'unauthenticated' && variant === 'default' && (
                     <Link href={`/entrar?callbackUrl=${encodeURIComponent(typeof window !== 'undefined' ? window.location.pathname : '')}`}
-                        className="flex items-center gap-1 text-[11px] text-muted hover:text-accent transition-colors">
+                        className="flex items-center gap-1 text-sz-11 text-muted hover:text-accent transition-colors">
                         <LogIn size={11} /> {tc('common.signInToSync')}
                     </Link>
                 )}
@@ -202,7 +202,7 @@ export function ProductionActions({ productionId, mode = 'all', variant = 'defau
                                 onClick={() => handleStatus(id)}
                                 disabled={isPending}
                                 aria-pressed={active}
-                                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-[11px] font-black transition-colors disabled:opacity-60 ${active
+                                className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 text-sz-11 font-black transition-colors disabled:opacity-60 ${active
                                     ? 'bg-accent-a11y text-white'
                                     : 'bg-background text-muted hover:text-foreground'
                                 }`}
@@ -216,7 +216,7 @@ export function ProductionActions({ productionId, mode = 'all', variant = 'defau
             )}
 
             {notice && variant === 'default' && (
-                <div className="flex flex-wrap items-center gap-2 text-[11px] font-semibold text-muted" role="status" aria-live="polite">
+                <div className="flex flex-wrap items-center gap-2 text-sz-11 font-semibold text-muted" role="status" aria-live="polite">
                     <span className="inline-flex items-center gap-1 text-foreground">
                         <CheckCircle2 size={12} className="text-accent" /> {notice}
                     </span>

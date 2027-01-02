@@ -142,20 +142,20 @@ export default async function GroupPage({ params }: { params: Params }) {
                 <div className="border-b border-border/40">
                     <div className="page-wrap py-6 sm:py-10">
                         <div className="mt-4">
-                            <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1">K-Pop</p>
-                            <h1 className="text-[28px] sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
+                            <p className="font-mono text-sz-11 text-muted uppercase tracking-[0.06em] mb-1">K-Pop</p>
+                            <h1 className="text-sz-28 sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
                                 {tipoConfig.labelPlural}
                             </h1>
-                            <p className="text-[14px] leading-relaxed text-foreground/70 mt-3 max-w-2xl">{tipoConfig.intro}</p>
+                            <p className="text-sz-14 leading-relaxed text-foreground/70 mt-3 max-w-2xl">{tipoConfig.intro}</p>
                         </div>
                         <div className="flex flex-wrap items-center gap-3 mt-5">
-                            <span className="font-mono text-[11px] text-muted">
+                            <span className="font-mono text-sz-11 text-muted">
                                 {groups.length} grupo{groups.length !== 1 ? 's' : ''}
                             </span>
                             <span className="text-muted/30">·</span>
                             {Object.entries(TIPO_CONFIGS).map(([key, c]) => (
                                 <Link key={key} href={`/groups/${key}`}
-                                    className={`font-mono text-[11px] transition-colors ${key === slug ? 'text-accent font-bold' : 'text-muted hover:text-foreground'}`}>
+                                    className={`font-mono text-sz-11 transition-colors ${key === slug ? 'text-accent font-bold' : 'text-muted hover:text-foreground'}`}>
                                     {c.label}
                                 </Link>
                             ))}
@@ -185,24 +185,24 @@ export default async function GroupPage({ params }: { params: Params }) {
                                                     sizes="80px" />
                                             ) : (
                                                 <div className="w-full h-full flex items-center justify-center bg-accent/10">
-                                                    <span className="text-[24px] font-black text-accent/30">{name[0]}</span>
+                                                    <span className="text-sz-24 font-black text-accent/30">{name[0]}</span>
                                                 </div>
                                             )}
                                             {!isActive && (
                                                 <div className="absolute inset-0 bg-black/40 flex items-center justify-center">
-                                                    <span className="font-mono text-[10px] font-bold text-white/80 uppercase">Inativo</span>
+                                                    <span className="font-mono text-sz-10 font-bold text-white/80 uppercase">Inativo</span>
                                                 </div>
                                             )}
                                         </div>
-                                        <p className="text-[13px] font-bold leading-tight group-hover:text-accent transition-colors line-clamp-2">{name}</p>
+                                        <p className="text-sz-13 font-bold leading-tight group-hover:text-accent transition-colors line-clamp-2">{name}</p>
                                         {acf.name_hangul && (
-                                            <p className="text-[10px] text-muted mt-0.5">{acf.name_hangul}</p>
+                                            <p className="text-sz-10 text-muted mt-0.5">{acf.name_hangul}</p>
                                         )}
                                         {debutYear && (
-                                            <p className="font-mono text-[10px] text-muted/60 mt-1">Est. {debutYear}</p>
+                                            <p className="font-mono text-sz-10 text-muted/60 mt-1">Est. {debutYear}</p>
                                         )}
                                         {acf.fandom_name && (
-                                            <p className="font-mono text-[10px] text-accent/70 mt-0.5">{acf.fandom_name}</p>
+                                            <p className="font-mono text-sz-10 text-accent/70 mt-0.5">{acf.fandom_name}</p>
                                         )}
                                     </Link>
                                 )
@@ -211,7 +211,7 @@ export default async function GroupPage({ params }: { params: Params }) {
                     )}
 
                     <div className="mt-10 pt-6 border-t border-border">
-                        <Link href="/groups" className="font-mono text-[12px] font-semibold text-muted hover:text-foreground transition-colors">
+                        <Link href="/groups" className="font-mono text-sz-12 font-semibold text-muted hover:text-foreground transition-colors">
                             ← Ver todos os grupos
                         </Link>
                     </div>

@@ -31,42 +31,42 @@ export function CabecalhoEmpresa({ name, img, indEmoji, indLabel, acf, excerpt, 
                     {/* Info */}
                     <div className="flex-1 min-w-0">
                         {indLabel && (
-                            <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-2">
+                            <p className="font-mono text-sz-11 text-muted uppercase tracking-[0.06em] mb-2">
                                 {indEmoji} {indLabel}
                                 {acf.is_chaebol && <span className="ml-2 text-accent">· {ui('chaebol')}</span>}
                             </p>
                         )}
                         <h1 className="text-[32px] sm:text-[44px] font-black tracking-[-0.03em] leading-none">{name}</h1>
-                        {acf.name_korean && <p className="text-[20px] text-muted mt-1">{acf.name_korean}</p>}
+                        {acf.name_korean && <p className="text-sz-20 text-muted mt-1">{acf.name_korean}</p>}
                         {acf.name_romanized && acf.name_romanized !== name && (
-                            <p className="font-mono text-[13px] text-muted/70 mt-0.5">{acf.name_romanized}</p>
+                            <p className="font-mono text-sz-13 text-muted/70 mt-0.5">{acf.name_romanized}</p>
                         )}
                         {excerpt && (
-                            <HtmlDoWordPress className="text-[15px] leading-relaxed text-foreground/80 mt-4 max-w-xl"
+                            <HtmlDoWordPress className="text-sz-15 leading-relaxed text-foreground/80 mt-4 max-w-xl"
                                 html={excerpt} />
                         )}
 
                         {/* Stats rápidos */}
                         <div className="flex flex-wrap gap-3 mt-5">
                             {acf.headquarters && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px]">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11">
                                     <span className="text-muted">📍 {acf.headquarters}</span>
                                 </span>
                             )}
                             {acf.stock_ticker && (
-                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-muted">
+                                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-muted">
                                     {acf.stock_ticker}
                                 </span>
                             )}
                             {acf.website && (
                                 <LinkExterno href={acf.website}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-accent hover:border-accent transition-colors">
+                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-accent hover:border-accent transition-colors">
                                     <Globe size={12} /> {ui('officialSite')}
                                 </LinkExterno>
                             )}
                             {acf.instagram && (
                                 <LinkExterno href={acf.instagram}
-                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-[11px] text-accent hover:border-accent transition-colors">
+                                    className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full border border-border bg-surface font-mono text-sz-11 text-accent hover:border-accent transition-colors">
                                     <AtSign size={12} /> Instagram
                                 </LinkExterno>
                             )}

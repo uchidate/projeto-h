@@ -94,7 +94,7 @@ export default async function PositionDetailPage({ params, locale = DEFAULT_LOCA
                                             {image ? (
                                                 <Image src={image.src} alt={image.alt || name} width={24} height={24} className="h-6 w-6 rounded-full object-cover" />
                                             ) : (
-                                                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-border text-[10px] font-bold">{name.charAt(0)}</span>
+                                                <span className="flex h-6 w-6 items-center justify-center rounded-full bg-border text-sz-10 font-bold">{name.charAt(0)}</span>
                                             )}
                                             {name}
                                         </Link>

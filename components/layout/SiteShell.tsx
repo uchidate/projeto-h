@@ -115,7 +115,7 @@ export async function SiteShell({ locale, children }: { locale: Locale; children
                 {/* Primeiro item focável: quem navega por teclado pula o cabeçalho e os menus (WCAG 2.4.1). */}
                 <a
                     href="#main-content"
-                    className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[1000] focus:bg-foreground focus:px-4 focus:py-3 focus:text-[14px] focus:font-bold focus:text-background"
+                    className="sr-only focus:not-sr-only focus:fixed focus:left-3 focus:top-3 focus:z-[1000] focus:bg-foreground focus:px-4 focus:py-3 focus:text-sz-14 focus:font-bold focus:text-background"
                 >
                     {messages.client.nav.skipToContent}
                 </a>

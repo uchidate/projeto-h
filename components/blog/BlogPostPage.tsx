@@ -173,7 +173,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
             <div className="page-wrap py-0 sm:py-5 lg:py-6">
                 <div className="oc-article-shell sm:border sm:border-border bg-background">
                     <nav aria-label="Caminho de navegação" className="hidden border-b border-border px-4 py-2 sm:block sm:px-6 lg:px-8">
-                        <ol className="flex flex-wrap items-center gap-2 font-mono text-[10px] text-muted">
+                        <ol className="flex flex-wrap items-center gap-2 font-mono text-sz-10 text-muted">
                             <li><Link href="/" className="transition-colors hover:text-foreground">Início</Link></li>
                             <li className="text-muted/50">/</li>
                             <li><Link href="/blog" className="transition-colors hover:text-foreground">Notícias</Link></li>

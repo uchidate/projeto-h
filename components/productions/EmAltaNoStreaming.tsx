@@ -41,7 +41,7 @@ export function EmAltaNoStreaming({ porPlataforma, credito }: Props) {
     return (
         <section id="em-alta" aria-labelledby="h-em-alta" data-bloco="producao-streaming" className="scroll-mt-(--scroll-anchor-offset,134px)">
             <BlockHeader headingId="h-em-alta" title="Em alta no streaming" className="mb-3" />
-            <p className="text-[13px] text-muted">Séries coreanas populares em cada plataforma no Brasil, segundo o TMDB.</p>
+            <p className="text-sz-13 text-muted">Séries coreanas populares em cada plataforma no Brasil, segundo o TMDB.</p>
 
             <div className="mt-4 flex flex-wrap gap-2">
                 {disponiveis.map(p => (
@@ -50,7 +50,7 @@ export function EmAltaNoStreaming({ porPlataforma, credito }: Props) {
                         type="button"
                         onClick={() => setEscolhida(p)}
                         aria-pressed={p === ativa}
-                        className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-[12px] font-semibold transition-colors ${p === ativa ? 'border-foreground text-foreground' : 'border-border text-muted hover:text-foreground'}`}
+                        className={`flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-sz-12 font-semibold transition-colors ${p === ativa ? 'border-foreground text-foreground' : 'border-border text-muted hover:text-foreground'}`}
                     >
                         <span aria-hidden className="h-2 w-2 rounded-full" style={{ backgroundColor: STREAMING_PLATFORMS[p].hex }} />
                         {STREAMING_PLATFORMS[p].label}
@@ -67,7 +67,7 @@ export function EmAltaNoStreaming({ porPlataforma, credito }: Props) {
                                     <Image src={show.posterUrl} alt="" fill className="object-cover" sizes="(max-width: 640px) 112px, 132px" />
                                 )}
                             </div>
-                            <p className="mt-1.5 line-clamp-2 text-[12px] font-semibold leading-tight text-foreground group-hover:text-accent">
+                            <p className="mt-1.5 line-clamp-2 text-sz-12 font-semibold leading-tight text-foreground group-hover:text-accent">
                                 {show.title}
                             </p>
                         </Link>
@@ -76,7 +76,7 @@ export function EmAltaNoStreaming({ porPlataforma, credito }: Props) {
             </ul>
 
             <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-                <Link href={`/productions?platform=${SLUG_NA_LISTAGEM[ativa]}`} className="text-[13px] font-semibold text-accent hover:underline">
+                <Link href={`/productions?platform=${SLUG_NA_LISTAGEM[ativa]}`} className="text-sz-13 font-semibold text-accent hover:underline">
                     Ver produções na {nome}
                 </Link>
                 {credito}

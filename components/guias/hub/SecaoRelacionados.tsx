@@ -15,10 +15,10 @@ export function SecaoRelacionados({ f }: { f: Hub }) {
                         <li key={related.slug}>
                             <Link href={`/guias/${related.slug}`}
                                 className="flex flex-col gap-1 bg-background p-4 h-full transition-colors hover:bg-surface group">
-                                <span className="text-[13px] font-black text-foreground group-hover:text-accent transition-colors leading-snug">
+                                <span className="text-sz-13 font-black text-foreground group-hover:text-accent transition-colors leading-snug">
                                     {related.shortTitle}
                                 </span>
-                                <p className="text-[11px] line-clamp-2 leading-5 text-muted">{related.description}</p>
+                                <p className="text-sz-11 line-clamp-2 leading-5 text-muted">{related.description}</p>
                             </Link>
                         </li>
                     ))}

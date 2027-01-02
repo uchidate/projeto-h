@@ -55,7 +55,7 @@ interface Props {
 export function GroupHero({ groupId, name, image, acf, accent, agencyName, agencySlug, generation, disbandYear, debutYear, yearsActive, totalMembers, chamada, temClipes = false, rostos = [] }: Props) {
     const t = useTranslations('profile.ui')
     const labels = labelsFor(useLocale())
-    const metaLabelClass = 'font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-featured-muted'
+    const metaLabelClass = 'font-mono text-sz-10 font-bold uppercase tracking-[0.12em] text-featured-muted'
     const metaValueClass = 'mt-1 text-sm font-bold text-featured-fg'
 
     return (
@@ -69,8 +69,8 @@ export function GroupHero({ groupId, name, image, acf, accent, agencyName, agenc
                     )}
                     <div className="absolute inset-0 bg-linear-to-t from-featured/35 via-transparent to-transparent md:bg-linear-to-r md:from-transparent md:via-transparent md:to-featured/20" />
                     <SobreposicaoDeGrao opacity={0.04} />
-                    {image?.credit && <p className="absolute right-2 top-2 max-w-[90%] bg-featured/70 px-1.5 py-0.5 font-mono text-[10px] leading-snug text-featured-fg/80">{image.credit}</p>}
-                    <p className="absolute bottom-4 left-5 max-md:hidden font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-featured-fg/75 md:bottom-6 md:left-8">
+                    {image?.credit && <p className="absolute right-2 top-2 max-w-[90%] bg-featured/70 px-1.5 py-0.5 font-mono text-sz-10 leading-snug text-featured-fg/80">{image.credit}</p>}
+                    <p className="absolute bottom-4 left-5 max-md:hidden font-mono text-sz-10 font-bold uppercase tracking-[0.14em] text-featured-fg/75 md:bottom-6 md:left-8">
                         {t('groupProfileTag')}
                     </p>
                 </div>
@@ -84,7 +84,7 @@ export function GroupHero({ groupId, name, image, acf, accent, agencyName, agenc
                     )}
                     <SobreposicaoDeGrao opacity={0.05} />
 
-                    <div className="relative mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 md:mb-5 md:gap-y-2 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-featured-muted">
+                    <div className="relative mb-2 flex flex-wrap items-center gap-x-3 gap-y-1 md:mb-5 md:gap-y-2 font-mono text-sz-10 font-bold uppercase tracking-[0.12em] text-featured-muted">
                         <span className="border border-featured-border px-2.5 py-1 text-featured-fg">
                             {disbandYear ? labels.t('groupStatus.disbandedIn', { year: disbandYear }) : acf.active ? labels.t('groupStatus.active') : labels.t('groupStatus.disbanded')}
                         </span>
@@ -124,7 +124,7 @@ export function GroupHero({ groupId, name, image, acf, accent, agencyName, agenc
 
                     <div className="relative mt-4 flex items-stretch gap-2 max-md:order-2 md:mt-6">
                         {temClipes && (
-                            <a href="#musica" className="flex flex-1 items-center justify-center rounded-full bg-accent px-4 text-[14px] font-black text-white md:hidden">
+                            <a href="#musica" className="flex flex-1 items-center justify-center rounded-full bg-accent px-4 text-sz-14 font-black text-white md:hidden">
                                 {t('heroClips')}
                             </a>
                         )}
@@ -147,7 +147,7 @@ export function GroupHero({ groupId, name, image, acf, accent, agencyName, agenc
 
                     {rostos.length > 0 && (
                         <div className="relative mt-5 max-md:order-3 md:hidden" data-bloco="ficha-grupo-rostos">
-                            <h2 className="font-serif text-[20px] font-bold">{t('heroMembers')}</h2>
+                            <h2 className="font-serif text-sz-20 font-bold">{t('heroMembers')}</h2>
                             <ul className="-mx-4 mt-3 flex gap-3 overflow-x-auto px-4 pb-1">
                                 {rostos.map(r => (
                                     <li key={r.slug} className="w-[72px] shrink-0 text-center">
@@ -155,10 +155,10 @@ export function GroupHero({ groupId, name, image, acf, accent, agencyName, agenc
                                             <span className="relative block h-[72px] w-[72px] overflow-hidden rounded-full border-2 border-accent">
                                                 {r.foto
                                                     ? <Image src={r.foto} alt="" fill sizes="72px" className="object-cover object-top" />
-                                                    : <span className="flex h-full items-center justify-center font-serif text-[28px] text-accent/60">{r.nome[0]}</span>}
+                                                    : <span className="flex h-full items-center justify-center font-serif text-sz-28 text-accent/60">{r.nome[0]}</span>}
                                             </span>
-                                            <span className="mt-1.5 line-clamp-2 block text-[11px] font-bold leading-tight">{r.nome}</span>
-                                            {r.posicao && <span className="mt-0.5 line-clamp-2 block text-[10px] leading-tight text-featured-muted">{r.posicao}</span>}
+                                            <span className="mt-1.5 line-clamp-2 block text-sz-11 font-bold leading-tight">{r.nome}</span>
+                                            {r.posicao && <span className="mt-0.5 line-clamp-2 block text-sz-10 leading-tight text-featured-muted">{r.posicao}</span>}
                                         </Link>
                                     </li>
                                 ))}

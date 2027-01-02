@@ -47,7 +47,7 @@ const AGE_COLORS: Record<string, string> = {
 function SidebarSection({ label, children }: { label: string; children: React.ReactNode }) {
     return (
         <div className="border border-border bg-surface p-4">
-            <p className="text-[10px] font-black uppercase tracking-widest text-muted mb-3">{label}</p>
+            <p className="text-sz-10 font-black uppercase tracking-widest text-muted mb-3">{label}</p>
             {children}
         </div>
     )
@@ -56,8 +56,8 @@ function SidebarSection({ label, children }: { label: string; children: React.Re
 function MetaRow({ label, value }: { label: string; value: React.ReactNode }) {
     return (
         <div className="flex items-start justify-between gap-2 py-1.5 border-b border-border/40 last:border-b-0">
-            <span className="text-[11px] text-muted shrink-0">{label}</span>
-            <span className="text-[12px] font-semibold text-foreground text-right">{value}</span>
+            <span className="text-sz-11 text-muted shrink-0">{label}</span>
+            <span className="text-sz-12 font-semibold text-foreground text-right">{value}</span>
         </div>
     )
 }
@@ -90,7 +90,7 @@ export function FichaLinhas({ type, year, episodes, durationMinutes, ageRating, 
                         )}
                         {statusInfo && (
                             <Linha label={t('sidebar.status')} value={
-                                <span className={`px-1.5 py-0.5 text-[10px] font-bold ${statusInfo.color}`}>{statusInfo.label}</span>
+                                <span className={`px-1.5 py-0.5 text-sz-10 font-bold ${statusInfo.color}`}>{statusInfo.label}</span>
                             } />
                         )}
                         {year && <Linha label={t('sidebar.year')} value={year} />}
@@ -99,7 +99,7 @@ export function FichaLinhas({ type, year, episodes, durationMinutes, ageRating, 
                         {durationMinutes && <Linha label={t('sidebar.duration')} value={tProduction('durationShort', { count: durationMinutes })} />}
                         {ageRating && (
                             <Linha label={t('sidebar.ageRating')} value={
-                                <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-[10px] font-black ${ageColor}`}>
+                                <span className={`inline-flex items-center gap-1 px-1.5 py-0.5 text-sz-10 font-black ${ageColor}`}>
                                     <ShieldCheck size={9} />{ageRating === 'L' ? tProduction('ageRatingFree') : `${ageRating}+`}
                                 </span>
                             } />
@@ -113,8 +113,8 @@ export function FichaLinhas({ type, year, episodes, durationMinutes, ageRating, 
 function GradeItem({ label, value }: { label: string; value: React.ReactNode }) {
     return (
         <div className="border-b border-border/40 py-3">
-            <dt className="text-[12px] text-muted">{label}</dt>
-            <dd className="mt-0.5 text-[15px] font-semibold text-foreground">{value}</dd>
+            <dt className="text-sz-12 text-muted">{label}</dt>
+            <dd className="mt-0.5 text-sz-15 font-semibold text-foreground">{value}</dd>
         </div>
     )
 }
@@ -140,7 +140,7 @@ export function ProductionSidebar({
                             <Star size={20} fill="currentColor" />
                             <span className="text-[42px] font-black leading-none">{formatarNota(rating, locale)}</span>
                         </div>
-                        <span className="text-[13px] text-muted mb-1">/&nbsp;10</span>
+                        <span className="text-sz-13 text-muted mb-1">/&nbsp;10</span>
                     </div>
                 </SidebarSection>
             )}
@@ -158,9 +158,9 @@ export function ProductionSidebar({
                                         {artistImage && <Image src={artistImage.src} alt={artistName} fill sizes="36px" className="object-cover object-top" />}
                                     </div>
                                     <div className="min-w-0">
-                                        <p className="truncate text-[12px] font-black">{artistName}</p>
+                                        <p className="truncate text-sz-12 font-black">{artistName}</p>
                                         {castRoles?.get(artist.slug) && (
-                                            <p className="truncate text-[10px] text-muted">{castRoles.get(artist.slug)}</p>
+                                            <p className="truncate text-sz-10 text-muted">{castRoles.get(artist.slug)}</p>
                                         )}
                                     </div>
                                 </Link>
@@ -181,7 +181,7 @@ export function ProductionSidebar({
                 <SidebarSection label={t('sidebar.whereToWatch')}>
                     <ul className="space-y-2">
                         {platforms.map(p => (
-                            <li key={p.id} className="flex items-center gap-2 text-[13px] font-semibold text-foreground">
+                            <li key={p.id} className="flex items-center gap-2 text-sz-13 font-semibold text-foreground">
                                 <ExternalLink size={12} className="text-muted shrink-0" />
                                 {p.name}
                             </li>

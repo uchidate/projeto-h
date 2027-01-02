@@ -38,16 +38,16 @@ export function GradeDeNumeros({ id, idTitulo, eyebrow, titulo, nota, numeros, r
                     <p className="rotulo text-(--ac)">{eyebrow}</p>
                     <h2 id={idTitulo} className="mt-1 text-sm font-bold text-foreground/75">{titulo}</h2>
                 </div>
-                {nota && <p className="font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{nota}</p>}
+                {nota && <p className="font-mono text-sz-10 uppercase tracking-[0.12em] text-muted">{nota}</p>}
             </div>
             <dl className="grid sm:grid-cols-2 lg:grid-cols-3">
                 {numeros.map((metric, index) => (
                     <div key={`${metric.label}-${index}`} className="group/metric relative border-b border-border p-5 transition-colors last:border-b-0 hover:bg-(--ac-08) sm:border-r sm:nth-[2n]:border-r-0 lg:nth-[2n]:border-r lg:nth-[3n]:border-r-0 sm:nth-last-[-n+2]:border-b-0 lg:nth-last-[-n+3]:border-b-0 sm:p-6">
-                        <dt className="block font-mono text-[10px] font-black uppercase leading-4 tracking-[0.12em] text-muted">{metric.label}</dt>
+                        <dt className="block font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.12em] text-muted">{metric.label}</dt>
                         <dd className="mt-3">
                             <strong className="block text-3xl font-black leading-none tracking-[-0.04em] transition-colors group-hover/metric:text-(--ac) sm:text-4xl">{metric.value}</strong>
-                            {metric.context && <span className="mt-3 block max-w-[36ch] text-[12px] leading-5 text-foreground/60">{metric.context}</span>}
-                            <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] font-black uppercase tracking-[0.11em]">
+                            {metric.context && <span className="mt-3 block max-w-[36ch] text-sz-12 leading-5 text-foreground/60">{metric.context}</span>}
+                            <span className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sz-10 font-black uppercase tracking-[0.11em]">
                                 {metric.as_of && <span className="text-muted">{rotuloData(metric.as_of)}</span>}
                                 {metric.source_url && (
                                     <LinkExterno href={metric.source_url} className="inline-flex items-center gap-1 py-1.5 text-muted underline decoration-border underline-offset-4 hover:text-(--ac)">

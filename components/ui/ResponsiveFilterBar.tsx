@@ -42,7 +42,7 @@ export function ResponsiveFilterBar({ label, value, children, className = '' }: 
                     onClick={() => setMobileOpen(o => !o)}
                     className={`flex h-10 w-full items-center justify-between gap-3 rounded-md border px-3 text-left transition-colors ${mobileOpen ? 'border-accent/50 bg-surface-hover' : 'border-border bg-surface'}`}
                 >
-                    <span className="flex min-w-0 items-center gap-2 text-[13px] font-black uppercase tracking-[0.08em] text-muted">
+                    <span className="flex min-w-0 items-center gap-2 text-sz-13 font-black uppercase tracking-[0.08em] text-muted">
                         <SlidersHorizontal className="h-[18px] w-[18px] shrink-0" />
                         <span className="truncate">
                             {label}{value ? ': ' : ''}
