@@ -12,7 +12,7 @@ export function SecaoLinhaUnica({ f }: { f: Ficha }) {
     const { accent, acf, anoDe4, discografiaDoGrupo, grafias, grupo, keyMetrics, lancamentos, linhaUnica, momentos, name, nomeGrupo, obrasDaTela, premiosPorAno, semAnuncio, spotify, storyChapters, t, tc, titulos, videos } = f
     return linhaUnica && (
         <>
-            <section id="carreira" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
+            <section id="carreira" className="secao-ficha">
                 <div className={COL}>
                     {/* Âncoras antigas continuam levando a algum lugar. */}
                     <span id="obras" className="block scroll-mt-28" />

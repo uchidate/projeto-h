@@ -11,7 +11,7 @@ export function SecaoMusica({ f }: { f: Ficha }) {
         <>
             {/* Música: player e Spotify lado a lado, discografia abaixo */}
             {emMusica && (
-                <section id="musica" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
+                <section id="musica" className="secao-ficha">
                     <div className={COL}>
                         <EmMusica
                             titulo={tc('emMusica.titulo', { name })}
@@ -26,7 +26,7 @@ export function SecaoMusica({ f }: { f: Ficha }) {
                 </section>
             )}
             {temMusica && !emMusica && (
-                <section id="musica" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
+                <section id="musica" className="secao-ficha">
                     <div className={`${COL} space-y-10`}>
                         {(videos.length > 0 || spotify) && (
                             <div className={`grid gap-8 ${videos.length > 0 && spotify ? 'lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] lg:gap-6' : ''}`}>

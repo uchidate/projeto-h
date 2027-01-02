@@ -7,7 +7,7 @@ import { comDestaque } from '@/lib/ui/corDeDestaque'
 export function SecaoMarcos({ f }: { f: Ficha }) {
     const { accent, anosMarcos, marcos, nObras, nPremios, name, t } = f
     return (
-                <section id="marcos" data-bloco="ficha-linha-do-tempo" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
+                <section id="marcos" data-bloco="ficha-linha-do-tempo" className="secao-ficha">
                     <div className={COL}>
                         <p className={`${KICKER} text-muted`}>{t('marcosKicker')}</p>
                         <h2 className={`mt-2 ${H2}`}>{t('marcosTitle', { name })}</h2>

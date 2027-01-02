@@ -10,7 +10,7 @@ export function SecaoMusica({ f }: { f: Ficha }) {
     return (
         <>
             {temMusica && (
-                <section id="musica" className="scroll-mt-28 border-t border-border py-10 sm:py-12">
+                <section id="musica" className="secao-ficha-compacta">
                     <div className={`${COL} space-y-10`}>
                         <h2 className={H2}>{t('music')}</h2>
                         {(videoList.length > 0 || spotify) && (

@@ -12,7 +12,7 @@ export function SecaoComeceAqui({ f }: { f: Ficha }) {
     return (
         <>
             {comeceAqui && (
-                <section id="comece" className="scroll-mt-28 border-t border-border py-10 sm:py-12" data-bloco="grupo-comece" style={comDestaque(accent)}>
+                <section id="comece" className="secao-ficha-compacta" data-bloco="grupo-comece" style={comDestaque(accent)}>
                     <div className={COL}>
                         <h2 className={H2}>{t('start')}</h2>
                         <p className="mt-2 text-sz-15 text-muted">{t('startSub', { name })}</p>

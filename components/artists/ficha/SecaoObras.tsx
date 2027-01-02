@@ -8,7 +8,7 @@ import { comDestaque } from '@/lib/ui/corDeDestaque'
 export function SecaoObras({ f }: { f: Ficha }) {
     const { accent, destaques, grafias, naTela, name, nodes, obrasDaTela, productions, t, tc, tituloDe } = f
     return naTela ? (
-        <section id="obras" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]" style={comDestaque(accent)}>
+        <section id="obras" className="secao-ficha" style={comDestaque(accent)}>
             <div className={COL}>
                 <NaTela obras={obrasDaTela} accent={accent} kicker={t('marcosKicker')} titulo={tc('filmography.titleNamed', { name })}
                     alternativas={grafias.length > 0 ? tc('filmography.alsoSpelled', { names: grafias.join(', ') }) : undefined} />

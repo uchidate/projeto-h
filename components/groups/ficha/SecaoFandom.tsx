@@ -7,7 +7,7 @@ export function SecaoFandom({ f }: { f: Ficha }) {
     return (
         <>
             {temFandom && (
-                <section id="fandom" className="scroll-mt-28 border-t border-border py-10 sm:py-12">
+                <section id="fandom" className="secao-ficha-compacta">
                     <div className={`${COL} space-y-8`}>
                         <h2 className={H2}>{acf.fandom_name ? t('fandom', { fandom: acf.fandom_name }) : t('fandomPlain')}</h2>
                         {nodes.votacao}

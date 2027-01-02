@@ -8,7 +8,7 @@ export function SecaoCarreira({ f }: { f: Ficha }) {
     return (
         <>
             {temCarreira && (
-                <section id="carreira" className="scroll-mt-28 border-t border-border py-10 sm:py-12" style={comDestaque(accent)}>
+                <section id="carreira" className="secao-ficha-compacta" style={comDestaque(accent)}>
                     <div className={COL}>
                         <h2 className={H2}>{t('career')}</h2>
                         {capitulos.length > 0 && (

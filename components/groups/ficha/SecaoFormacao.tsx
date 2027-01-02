@@ -8,7 +8,7 @@ export function SecaoFormacao({ f }: { f: Ficha }) {
     return (
         <>
             {temFormacao && (
-                <section id="formacao" className="scroll-mt-28 border-t border-border py-10 sm:py-12" data-bloco="grupo-formacao">
+                <section id="formacao" className="secao-ficha-compacta" data-bloco="grupo-formacao">
                     <div className={COL}>
                         <h2 className={H2}>{t('lineupTitle')}</h2>
                         <p className="mt-2 text-sz-15 text-muted">{t('lineupSub')}</p>
