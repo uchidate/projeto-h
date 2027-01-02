@@ -7,3 +7,17 @@ describe('tituloDe', () => {
         expect(tituloDe({ title: { rendered: 'IU' } })).toBe('IU')
     })
 })
+
+import { imagemDe, getWPImage } from './utils'
+
+describe('imagemDe', () => {
+    it('é getWPImage com os campos do próprio item', () => {
+        const item = { featured_image_url: 'https://x/y.jpg', _embedded: undefined }
+        expect(imagemDe(item)).toEqual(getWPImage(item._embedded, item.featured_image_url))
+        expect(imagemDe(item)?.src).toBe('https://x/y.jpg')
+    })
+
+    it('sem imagem devolve null', () => {
+        expect(imagemDe({})).toBeNull()
+    })
+})

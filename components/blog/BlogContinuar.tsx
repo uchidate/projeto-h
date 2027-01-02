@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Clock } from 'lucide-react'
 import type { WPPost } from '@/lib/wordpress/types'
-import { getWPImage, readingTime, stripHtml, tituloDe } from '@/lib/utils'
+import { readingTime, stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 import { motivoDaSugestao } from '@/lib/blog/motivoSugestao'
 
 interface Props {
@@ -34,7 +34,7 @@ const COLUNAS: Record<number, string> = { 1: 'sm:grid-cols-1', 2: 'sm:grid-cols-
 function dadosDe(post: WPPost) {
     return {
         titulo: tituloDe(post),
-        imagem: getWPImage(post._embedded, post.featured_image_url),
+        imagem: imagemDe(post),
         minutos: post.acf?.reading_time ?? readingTime(post.content?.rendered ?? ''),
         resumo: stripHtml(post.excerpt?.rendered ?? ''),
     }

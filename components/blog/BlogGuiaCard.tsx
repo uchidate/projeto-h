@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Clock } from 'lucide-react'
 import type { WPPost } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml, formatDatePt, readingTime, tituloDe } from '@/lib/utils'
+import { stripHtml, formatDatePt, readingTime, tituloDe, imagemDe } from '@/lib/utils'
 import { catStyleTema as catStyle } from '@/lib/blog/catStyle'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { formatDate } from '@/lib/i18n/format'
@@ -10,7 +10,7 @@ import { slugPublicoDoPost } from '@/lib/blog/translations'
 
 /** Cartão de conteúdo-chave: com imagem mostra a foto; sem ela (muitos guias não têm) o texto ocupa o lugar, sem quadrado vazio. */
 export function BlogGuiaCard({ post, categoryMap, locale = DEFAULT_LOCALE }: { post: WPPost; categoryMap: Record<number, { name: string; slug: string }>; locale?: Locale }) {
-    const image = getWPImage(post._embedded, post.featured_image_url)
+    const image = imagemDe(post)
     const titulo = tituloDe(post)
     const resumo = stripHtml(post.excerpt?.rendered ?? '').slice(0, 130)
     const cat = post.categories?.[0] ? categoryMap[post.categories[0]] : undefined

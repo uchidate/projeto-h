@@ -2,7 +2,7 @@ import type { useLocale, useTranslations } from 'next-intl'
 import type { FichaProps } from './tipos'
 import { labelsFor } from '@/lib/i18n/labels'
 import { type NoMapa } from '@/components/artists/MapaConexoes'
-import { extractYoutubeId, getWPImage, stripHtml } from '@/lib/utils'
+import { extractYoutubeId, stripHtml, imagemDe } from '@/lib/utils'
 import { rotuloDaPosicao } from '@/lib/constants/rotulo-posicao'
 import { toMemberSummary } from '@/lib/artists/memberSummary'
 import { linhasIntegrantes } from '@/lib/seo/integrantes'
@@ -40,7 +40,7 @@ export function montarFicha(p: FichaProps, { t, tPos, locale }: Tradutores) {
             slug: m.slug,
             nome: stripHtml(m.title?.rendered ?? ''),
             hangul: m.acf?.name_hangul,
-            foto: getWPImage(m._embedded, m.featured_image_url)?.src,
+            foto: imagemDe(m)?.src,
             idade: idade != null ? t('years', { count: idade }) : null,
             nascimento: nascimento.length === 8
                 ? new Intl.DateTimeFormat(intlLocale(), { day: 'numeric', month: 'long', year: 'numeric', timeZone: 'UTC' }).format(Date.UTC(+nascimento.slice(0, 4), +nascimento.slice(4, 6) - 1, +nascimento.slice(6, 8)))
@@ -52,11 +52,11 @@ export function montarFicha(p: FichaProps, { t, tPos, locale }: Tradutores) {
     const semAnuncio = magra
     const nomeDoGrupo = name
     const nosMapa: NoMapa[] = [
-        ...activeMembers.slice(0, 7).map(m => ({ href: `/artists/${m.slug}`, label: stripHtml(m.title?.rendered ?? ''), img: getWPImage(m._embedded, m.featured_image_url)?.src ?? null, tipo: 'artista' as const })),
-        ...relatedGroups.filter(g => g.acf?.active !== false && !g.acf?.disbandment_date).slice(0, 3).map(g => ({ href: `/groups/${g.slug}`, label: stripHtml(g.title?.rendered ?? ''), img: getWPImage(g._embedded, g.featured_image_url)?.src ?? null, tipo: 'grupo' as const, anel: 'fora' as const })),
+        ...activeMembers.slice(0, 7).map(m => ({ href: `/artists/${m.slug}`, label: stripHtml(m.title?.rendered ?? ''), img: imagemDe(m)?.src ?? null, tipo: 'artista' as const })),
+        ...relatedGroups.filter(g => g.acf?.active !== false && !g.acf?.disbandment_date).slice(0, 3).map(g => ({ href: `/groups/${g.slug}`, label: stripHtml(g.title?.rendered ?? ''), img: imagemDe(g)?.src ?? null, tipo: 'grupo' as const, anel: 'fora' as const })),
     ]
     const clipes = videoList.map(v => ({ ...v, id: extractYoutubeId(v.url) })).filter((v): v is typeof v & { id: string } => !!v.id).slice(0, 3)
-    const porIntegrante = activeMembers.filter(m => getWPImage(m._embedded, m.featured_image_url)).slice(0, 3)
+    const porIntegrante = activeMembers.filter(m => imagemDe(m)).slice(0, 3)
     const hits = (acf.hits ?? []).map(h => ({ ...h, id: extractYoutubeId(h.url) })).filter((h): h is typeof h & { id: string } => !!h.id).slice(0, 3)
     // Os hits não repetem clipes já listados na trilha "Por um clipe".
     const clipesSemHit = hits.length >= 2 ? clipes.filter(c => !hits.some(h => h.id === c.id)) : clipes

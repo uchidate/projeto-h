@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Star, Film, Tv } from 'lucide-react'
 import type { WPProduction } from '@/lib/wordpress/types'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import { formatarNota } from '@/lib/productions/nota'
 import { ganchoProducao } from '@/lib/productions/cartao'
 
@@ -22,7 +22,7 @@ const SERIF = 'font-[family-name:var(--font-playfair)]'
 export function ProductionCard({ production, priority, sizes = '(max-width: 640px) 50vw, (max-width: 1024px) 25vw, 20vw', aspectRatio = 'aspect-2/3', variant = 'default', genreMap = {} }: Props) {
     const locale = useLocale()
     const labels = labelsFor(locale)
-    const image = getWPImage(production._embedded, production.featured_image_url)
+    const image = imagemDe(production)
     const title = tituloDe(production)
     const acf = production.acf ?? {}
 

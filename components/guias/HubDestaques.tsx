@@ -3,7 +3,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Star } from 'lucide-react'
 import type { WPProduction } from '@/lib/wordpress/types'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import { SectionTitleBar } from '@/components/ui/SectionTitleBar'
 import { formatarNota } from '@/lib/productions/nota'
 
@@ -54,7 +54,7 @@ export function HubDestaques({ items, eyebrow, title }: Props) {
 function Destaque({ producao, posicao }: { producao: WPProduction; posicao: number }) {
     const locale = useLocale()
     const acf = producao.acf ?? {}
-    const img = getWPImage(producao._embedded, producao.featured_image_url)
+    const img = imagemDe(producao)
     const nome = tituloDe(producao)
     const detalhes = [acf.year, acf.genre, acf.episodes ? `${acf.episodes} ep.` : null].filter(Boolean).join(' · ')
     return (

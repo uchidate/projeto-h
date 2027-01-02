@@ -12,7 +12,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { Cake } from 'lucide-react'
 import { getArtists } from '@/lib/wordpress/artists'
 import { SITE_URL } from '@/lib/constants/site'
-import { getWPImage, parseAcfDate, hojeEmSaoPaulo, tituloDe } from '@/lib/utils'
+import { parseAcfDate, hojeEmSaoPaulo, tituloDe, imagemDe } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { getVitrineGeral } from '@/lib/wordpress/vitrine'
@@ -89,7 +89,7 @@ export default async function BirthdaysPage({ searchParams, locale = DEFAULT_LOC
                 id: a.id,
                 slug: a.slug,
                 name: tituloDe(a),
-                image: getWPImage(a._embedded, a.featured_image_url),
+                image: imagemDe(a),
                 birthDate,
                 day,
                 age,

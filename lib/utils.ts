@@ -138,6 +138,11 @@ export function getWPImage(
     return { src: media.source_url, alt: media.alt_text ?? '', ...extra }
 }
 
+/** Imagem destacada de um post do WordPress (artista, grupo, produção, artigo…): `getWPImage` com os dois campos do próprio item. */
+export function imagemDe(item: { _embedded?: Parameters<typeof getWPImage>[0]; featured_image_url?: string | null }) {
+    return getWPImage(item._embedded, item.featured_image_url)
+}
+
 /** Extrai termos (categorias/tags) do _embedded */
 export function getWPTerms(
     embedded: { 'wp:term'?: Array<Array<{ id: number; name: string; slug: string; taxonomy: string }>> } | undefined,

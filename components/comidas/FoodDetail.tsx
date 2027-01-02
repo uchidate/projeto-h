@@ -13,7 +13,7 @@ import { notFound } from 'next/navigation'
 import { getFoodBySlug, getFoods, getRelatedFoods, FOOD_CATEGORY_EMOJI } from '@/lib/wordpress/foods'
 import { getProductionsByIds } from '@/lib/wordpress/productions'
 import { SITE_URL } from '@/lib/constants/site'
-import { stripHtml, getWPImage, tituloDe } from '@/lib/utils'
+import { stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { buildBreadcrumbSchema, buildRecipeSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -72,7 +72,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const description = food.meta?.rank_math_description?.trim() || (resumo
         ? metaDescriptionComida(resumo, food.acf?.main_ingredients)
         : t('metaDescription', { name }))
-    const image = getWPImage(food._embedded, food.featured_image_url)
+    const image = imagemDe(food)
     const url = `${SITE_URL}${href('food', { slug }, locale)}`
 
     return buildWordPressMetadata({
@@ -93,7 +93,7 @@ export default async function FoodPage({ params }: { params: Params }) {
 
     const acf = food.acf ?? {}
     const name = tituloDe(food)
-    const img = getWPImage(food._embedded, food.featured_image_url)
+    const img = imagemDe(food)
     const imageCredit = stripHtml(food._embedded?.['wp:featuredmedia']?.[0]?.caption?.rendered ?? '')
     const catLabel = await rotuloDaCategoriaEm(acf.category, locale)
     const catEmoji = acf.category ? FOOD_CATEGORY_EMOJI[acf.category] : '🍽️'

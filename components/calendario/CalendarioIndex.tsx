@@ -5,7 +5,7 @@ import { getArtists } from '@/lib/wordpress/artists'
 import { getGroups } from '@/lib/wordpress/groups'
 import { CalendarPage } from '@/components/calendario/CalendarPage'
 import { compartilhamento } from '@/lib/constants/site'
-import { parseAcfDate, getWPImage, hojeEmSaoPaulo, tituloDe } from '@/lib/utils'
+import { parseAcfDate, getWPImage, hojeEmSaoPaulo, tituloDe, imagemDe } from '@/lib/utils'
 import type { CalendarEvent } from '@/lib/calendario/tipos'
 import { getVitrineGeral } from '@/lib/wordpress/vitrine'
 import { LojaEmLinha } from '@/components/loja/LojaEmLinha'
@@ -109,7 +109,7 @@ export default async function CalendarioPage({ locale = DEFAULT_LOCALE }: { loca
                 name: tituloDe(artist),
                 slug: artist.slug,
                 href: href('artist', { slug: artist.slug }, locale),
-                image: getWPImage(artist._embedded, artist.featured_image_url),
+                image: imagemDe(artist),
                 extra: t('idade', { n: age }),
             })
         } catch { /* skip */ }

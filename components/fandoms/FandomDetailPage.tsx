@@ -7,7 +7,7 @@ import { proximasDatas } from '@/lib/fandoms/datas'
 import { chaveDia } from '@/lib/quiz/dia'
 import type { Fandom } from '@/lib/wordpress/fandoms'
 import type { WPArtist } from '@/lib/wordpress/types'
-import { getWPImage, getYear, tituloDe } from '@/lib/utils'
+import { getYear, tituloDe, imagemDe } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
@@ -171,7 +171,7 @@ export function FandomDetailPage({ fandom, artists, outras, shopProducts = [] }:
                                 <h2 id="artistas-titulo" className={TITULO}>Quem a torcida ama</h2>
                                 <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-4">
                                     {artists.map(artist => {
-                                        const img = getWPImage(artist._embedded, artist.featured_image_url)
+                                        const img = imagemDe(artist)
                                         const nome = tituloDe(artist)
                                         return (
                                             <li key={artist.id}>

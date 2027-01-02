@@ -7,7 +7,7 @@ import { ProfileSidebarAd } from '@/components/profiles/ProfileSidebarAd'
 import { AtribuicaoJustWatch } from '@/components/productions/AtribuicaoJustWatch'
 import { STATUS_LABELS } from '@/lib/productions/labels'
 import { labelsFor } from '@/lib/i18n/labels'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import Image from 'next/image'
 import { formatarNota } from '@/lib/productions/nota'
 
@@ -149,7 +149,7 @@ export function ProductionSidebar({
                 <SidebarSection label={t('sidebar.mainCast')}>
                     <div className="space-y-2">
                         {cast.map(artist => {
-                            const artistImage = getWPImage(artist._embedded, artist.featured_image_url)
+                            const artistImage = imagemDe(artist)
                             const artistName = tituloDe(artist)
                             return (
                                 <Link key={artist.id} href={`/artists/${artist.slug}`}

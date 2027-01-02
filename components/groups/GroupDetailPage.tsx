@@ -5,7 +5,7 @@ import { href } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import type { WPGroup, WPArtist, WPPost, WPAgency } from '@/lib/wordpress/types'
 import type { ArchiveHub } from '@/lib/guias/types'
-import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
+import { getWPImage, stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 import { labelsFor } from '@/lib/i18n/labels'
 import { SITE_URL } from '@/lib/constants/site'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -174,7 +174,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
                 chamada={<ChamadaEmMovimento item={especial} />}
                 rostos={activeMembers.map(m => ({
                     slug: m.slug, nome: stripHtml(m.title?.rendered ?? ''),
-                    foto: getWPImage(m._embedded, m.featured_image_url)?.src,
+                    foto: imagemDe(m)?.src,
                     posicao: (memberPositions[m.slug] ?? []).map(rotuloPosicao).join(', '),
                 }))}
             />

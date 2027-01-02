@@ -2,13 +2,13 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Clock, ChevronRight } from 'lucide-react'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
-import { getWPImage, formatDatePt, tituloDe } from '@/lib/utils'
+import { formatDatePt, tituloDe, imagemDe } from '@/lib/utils'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
 import { catStyleTema as catStyle, postReadingTime } from '@/lib/blog/catStyle'
 
 export function BlogCompactCard({ post, rank, categoryMap, locale = DEFAULT_LOCALE }: { post: WPPost; rank?: number; categoryMap?: Record<number, { name: string; slug: string }>; locale?: Locale }) {
-    const image = getWPImage(post._embedded, post.featured_image_url)
+    const image = imagemDe(post)
     const title = tituloDe(post)
     // Mesmas duas regras do BlogPostCard, que aqui estavam duplicadas e com os
     // mesmos defeitos: tempo de leitura inventado quando falta conteúdo, e

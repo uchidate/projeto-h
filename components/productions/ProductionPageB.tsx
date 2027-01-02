@@ -7,7 +7,7 @@ import type { ArchiveHub } from '@/lib/guias/types'
 import type { ProductionProfileModel } from '@/lib/profiles/productionProfile'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import { ADSENSE } from '@/lib/config/ads'
-import { getWPImage, extractYoutubeId, tituloDe } from '@/lib/utils'
+import { getWPImage, extractYoutubeId, tituloDe, imagemDe } from '@/lib/utils'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 import { NumberedList } from '@/components/blocks/NumberedList'
@@ -81,11 +81,11 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
         title, acf, genres, platforms, contentBefore, contentAfter, sinopseResumo, displayType, galleryUrls, backdropUrl,
         facts, castRoles, statusInfo, hasTrailer,
     } = model
-    const poster = getWPImage(production._embedded, production.featured_image_url)
+    const poster = imagemDe(production)
     // Mapa: elenco com ficha (dentro) e produções relacionadas (fora).
     const nosMapa: NoMapa[] = [
-        ...cast.slice(0, 6).map(a => ({ href: `/artists/${a.slug}`, label: tituloDe(a), img: getWPImage(a._embedded, a.featured_image_url)?.src ?? null, tipo: 'artista' as const })),
-        ...related.slice(0, 3).map(r => ({ href: `/productions/${r.slug}`, label: tituloDe(r), img: getWPImage(r._embedded, r.featured_image_url)?.src ?? null, tipo: 'obra' as const })),
+        ...cast.slice(0, 6).map(a => ({ href: `/artists/${a.slug}`, label: tituloDe(a), img: imagemDe(a)?.src ?? null, tipo: 'artista' as const })),
+        ...related.slice(0, 3).map(r => ({ href: `/productions/${r.slug}`, label: tituloDe(r), img: imagemDe(r)?.src ?? null, tipo: 'obra' as const })),
     ]
     const trailerId = hasTrailer && acf.trailer_url ? extractYoutubeId(acf.trailer_url) : null
     const ficha = {
@@ -112,7 +112,7 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                 <ProductionResumo title={title} synopsis={sinopseResumo} genres={genres} platforms={platforms}
                     rostos={cast.slice(0, 20).map(a => ({
                         slug: a.slug, nome: tituloDe(a), papel: castRoles.get(a.slug),
-                        foto: getWPImage(a._embedded, a.featured_image_url)?.src,
+                        foto: imagemDe(a)?.src,
                     }))} />
                 {especiais}
                 {platforms.length === 0 && <OndeAssistirForaDoBrasil disponibilidade={disponibilidade} className="mt-6" />}

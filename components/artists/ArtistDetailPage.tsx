@@ -8,7 +8,7 @@ import { href } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import type { WPArtist, WPProduction, WPGroup, WPPost, WPAgency } from '@/lib/wordpress/types'
 import type { ArchiveHub } from '@/lib/guias/types'
-import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
+import { stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 import { SITE_URL } from '@/lib/constants/site'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
 import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
@@ -101,7 +101,7 @@ export function ArtistDetailPage({
         name, acf, age, roleLabels, socialEntries, accent,
         storyChapters, hasStoryChapters,
     } = model
-    const image = getWPImage(artist._embedded, artist.featured_image_url)
+    const image = imagemDe(artist)
     const artistUrl = `${SITE_URL}${href('artist', { slug: artist.slug }, locale)}`
 
     // Os relacionados vêm dos integrantes do grupo quando há grupo (ArtistRoute); sem grupo são de outro critério.
@@ -110,7 +110,7 @@ export function ArtistDetailPage({
         ? relatedArtists.filter(r => r.id !== artist.id).map(r => ({
             slug: r.slug,
             nome: tituloDe(r),
-            foto: getWPImage(r._embedded, r.featured_image_url)?.src ?? null,
+            foto: imagemDe(r)?.src ?? null,
             texto: tEntity('suggestions.fromGroup', { grupo: tituloDe(grupoDeReferencia) }),
         }))
         : []

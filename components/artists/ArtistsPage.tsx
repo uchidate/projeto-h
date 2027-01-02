@@ -28,7 +28,7 @@ import { SERIF } from '@/components/artists/lista/comum'
 import { AniversariosSemana } from '@/components/artists/lista/AniversariosSemana'
 import { SalvarContextoLista } from '@/components/artists/lista/SalvarContextoLista'
 import { labelsFor } from '@/lib/i18n/labels'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import type { AniversarianteSemana } from '@/lib/artists/aniversarios'
 import { QuizWidget } from '@/components/quiz/QuizWidget'
 import type { StoreProduct } from '@/lib/wordpress/store'
@@ -167,7 +167,7 @@ export function ArtistsPage({ artists, total, totalPages, currentPage, search, r
         itens: artists.map(a => ({
             slug: a.slug,
             nome: tituloDe(a),
-            foto: getWPImage(a._embedded, a.featured_image_url)?.src ?? null,
+            foto: imagemDe(a)?.src ?? null,
             papel: (a.acf?.roles as string[] | undefined)?.map(r => labels.role(r, a.acf?.gender))[0] ?? null,
         })),
     }

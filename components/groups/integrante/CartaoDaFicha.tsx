@@ -1,12 +1,12 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { stripHtml, imagemDe } from '@/lib/utils'
 import type { WPArtist } from '@/lib/wordpress/types'
 
 /** Cartão do integrante na seção "Integrantes" da ficha do grupo: foto grande, nome, hangul e posição · idade na cor do grupo.
  *  O botão "ver rápido" fica fora do link (o toque na foto continua indo à ficha) e vem como `acao`. */
 export function CartaoDaFicha({ membro, accent, meta, acao }: { membro: WPArtist; accent: string; meta: string; acao?: React.ReactNode }) {
-    const foto = getWPImage(membro._embedded, membro.featured_image_url)
+    const foto = imagemDe(membro)
     const nome = stripHtml(membro.title?.rendered ?? '')
     return (
         <li className="relative">
