@@ -8,7 +8,7 @@ vi.mock('next-intl/server', () => ({ getTranslations: async () => (k: string) =>
 vi.mock('@/lib/config/ads', () => ({ ADSENSE: { slots: { leaderboard: '1', inline: '2' } } }))
 vi.mock('@/lib/home/frescor', () => ({ escolherCapas: m.capas, CAPAS_NO_CARROSSEL: 8 }))
 vi.mock('@/lib/home/editorias', () => ({ montarEditorias: m.editorias }))
-vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: function Anuncio() { return null } }))
+vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: function Anuncio() { return null } }))
 vi.mock('@/components/home/HomeQuizBanner', () => ({ HomeQuizBanner: function Quiz() { return null } }))
 vi.mock('@/components/home/HomeCapitulo', () => ({ HomeCapitulo: function Capitulo() { return null } }))
 vi.mock('@/components/home/AbasCelular', () => ({ AbasCelular: function Abas() { return null } }))

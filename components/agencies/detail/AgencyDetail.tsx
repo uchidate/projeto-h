@@ -3,7 +3,7 @@ import { notFound } from 'next/navigation'
 import { WpEditSetter } from '@/components/ui/WpEditContext'
 import { ReadingBar } from '@/components/ui/ReadingBar'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { AgencyOrganizationMap } from '@/components/agencies/detail/components/AgencyOrganizationMap'
 import { PostsRelacionados } from '@/components/blocks/PostsRelacionados'
 import { PlayerDeVideo } from '@/components/blocks/PlayerDeVideo'
@@ -30,7 +30,7 @@ import { AgencyArtists } from './components/AgencyArtists'
 import { AgencyMilestones } from './components/AgencyMilestones'
 import { AgencySources } from './components/AgencySources'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
-import { QuizFacts } from '@/components/ui/QuizFacts'
+import { QuizFacts } from '@/components/quiz/QuizFacts'
 
 
 type Params = Promise<{ slug: string; locale?: Locale }>

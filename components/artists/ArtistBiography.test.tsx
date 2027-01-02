@@ -5,7 +5,7 @@ import { AdsProvider } from '@/components/providers/AdsProvider'
 import type { MonetizationSettings } from '@/lib/wordpress/monetization'
 import { ArtistBiography } from './ArtistBiography'
 
-vi.mock('@/components/ui/AdSlotInline', () => ({
+vi.mock('@/components/anuncios/AdSlotInline', () => ({
     AdSlotInline: ({ analyticsPlacement }: { analyticsPlacement?: string }) => (
         <aside aria-label="Publicidade" data-placement={analyticsPlacement} />
     ),

@@ -17,7 +17,7 @@ vi.mock('next-intl', async () => {
     }
 })
 vi.mock('@/lib/analytics', () => ({ trackQuizStart: vi.fn(), trackQuizComplete: vi.fn() }))
-vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: () => null }))
+vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: () => null }))
 
 const pool: QuizQuestion[] = Array.from({ length: 12 }, (_, i) => ({
     id: i + 1, question: `Question ${i + 1}?`, options: ['A', 'B', 'C', 'D'], correct: 0,

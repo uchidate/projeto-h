@@ -40,6 +40,8 @@ ou `lib/<dominio>/` quando uma segunda rota precisar.
 1. **Peças básicas (`components/ui/`)**: não conhecem artista, grupo, produção nem loja. Recebem tudo por props.
    Só podem depender de `providers`, `navegacao`, `i18n`, `seo` e `blocks`; o `depcruise` falha o CI se
    alguém quebrar isso (regra `ui-nao-importa-dominio`).
+   Anúncios moram em `components/anuncios/` e o quiz em `components/quiz/`; a loja (`Loja*`, `StoreCard`) ainda
+   está em `ui/` e só muda de lugar com o aval do dono.
 2. **Cartões por entidade**: uma família por endereço (tabela abaixo).
 3. **Blocos de conteúdo (`components/blocks/`, endereço próprio e separado das entidades)**: recebem dado pronto e servem a mais de um tipo de página. Se duas ou mais entidades
    mostram o mesmo tipo de bloco (discografia, métricas, capítulos, prêmios, relacionados), ele é compartilhado,

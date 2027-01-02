@@ -16,7 +16,7 @@ vi.mock('@/components/i18n/LocalizedLink', () => ({
 }))
 vi.mock('@/lib/i18n/labels', () => ({ labelsFor: () => ({ groupType: (t: string) => `tipo:${t}` }) }))
 vi.mock('@/lib/config/ads', () => ({ ADSENSE: { slots: { leaderboard: 'LB', inline: 'IN' } } }))
-vi.mock('@/components/ui/AdSlotInline', () => ({
+vi.mock('@/components/anuncios/AdSlotInline', () => ({
     AdSlotInline: (p: { analyticsPlacement: string }) => <div data-ad={p.analyticsPlacement} />,
 }))
 vi.mock('@/components/profiles/ProfileSidebarAd', () => ({

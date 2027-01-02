@@ -1,6 +1,6 @@
 import { Fragment } from 'react'
 import { SITE_NAME } from '@/lib/constants/site'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'

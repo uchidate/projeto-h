@@ -1,4 +1,4 @@
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import { OutrasTorcidas, type TorcidaVizinha } from './OutrasTorcidas'
 

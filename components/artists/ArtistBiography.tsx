@@ -1,6 +1,6 @@
 import { intlLocale } from '@/lib/i18n/format'
 import { useLocale, useTranslations } from 'next-intl'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import { formatDate } from '@/lib/utils'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
