@@ -3,6 +3,7 @@
 import { useState, type ReactNode } from 'react'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 import type { ShowsByPlatform } from '@/lib/tmdb/streaming'
 import { STREAMING_PLATFORMS, PLATFORM_ORDER } from '@/lib/tmdb/streaming'
 
@@ -39,8 +40,8 @@ export function EmAltaNoStreaming({ porPlataforma, credito }: Props) {
 
     return (
         <section id="em-alta" aria-labelledby="h-em-alta" data-bloco="producao-streaming" className="scroll-mt-(--scroll-anchor-offset,134px)">
-            <h2 id="h-em-alta" className="font-serif text-[26px] font-semibold text-foreground">Em alta no streaming</h2>
-            <p className="mt-1 text-[13px] text-muted">Séries coreanas populares em cada plataforma no Brasil, segundo o TMDB.</p>
+            <BlockHeader headingId="h-em-alta" title="Em alta no streaming" className="mb-3" />
+            <p className="text-[13px] text-muted">Séries coreanas populares em cada plataforma no Brasil, segundo o TMDB.</p>
 
             <div className="mt-4 flex flex-wrap gap-2">
                 {disponiveis.map(p => (

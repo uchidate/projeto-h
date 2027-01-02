@@ -153,7 +153,7 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
 
                         {temFicha && (
                             <section aria-labelledby="h-ficha" className="xl:hidden">
-                                <h2 id="h-ficha" className="font-serif text-[26px] font-semibold text-foreground">{t('ui.sidebar.technical')}</h2>
+                                <BlockHeader headingId="h-ficha" title={t('ui.sidebar.technical')} className="mb-3" />
                                 <FichaLinhas {...ficha} grade />
                             </section>
                         )}
