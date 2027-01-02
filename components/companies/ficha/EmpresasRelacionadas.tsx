@@ -6,6 +6,7 @@ import { stripHtml } from '@/lib/utils'
 import { emojiDoSetor } from '@/lib/wordpress/companies'
 import type { WPCompany } from '@/lib/wordpress/types'
 import type { Ui } from './comum'
+import { SecaoRelacionadas, SeloNaLoja } from '@/components/ui/SecaoRelacionadas'
 
 interface Props {
     relatedCompanies: WPCompany[]
@@ -18,9 +19,7 @@ interface Props {
 
 export function EmpresasRelacionadas({ relatedCompanies, setoresRelacionados, naLojaMatcher, soPt, locale, ui }: Props) {
     return (
-        <>
-            <h2 className="text-[18px] font-black tracking-tight mb-5">{ui('related')}</h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+        <SecaoRelacionadas titulo={ui('related')} grade="grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" verTodosHref={href('companies', undefined, locale)} verTodosRotulo={ui('seeAll')}>
                 {relatedCompanies.map(c => {
                     const cname = stripHtml(c.title.rendered)
                     const cImg = c.featured_image_url
@@ -41,18 +40,12 @@ export function EmpresasRelacionadas({ relatedCompanies, setoresRelacionados, na
                                     <p className="font-mono text-[10px] text-muted">{setoresRelacionados[c.id]}</p>
                                 )}
                                 {soPt && naLojaMatcher([cname, ...(c.acf?.global_brands ?? [])]) && (
-                                    <p className="font-mono text-[10px] font-semibold text-accent">🛍️ {ui('inStore')}</p>
+                                    <SeloNaLoja>{ui('inStore')}</SeloNaLoja>
                                 )}
                             </div>
                         </Link>
                     )
                 })}
-            </div>
-            <div className="mt-6">
-                <Link href={href('companies', undefined, locale)} className="font-mono text-[12px] font-semibold text-muted hover:text-foreground transition-colors">
-                    {ui('seeAll')}
-                </Link>
-            </div>
-        </>
+        </SecaoRelacionadas>
     )
 }
