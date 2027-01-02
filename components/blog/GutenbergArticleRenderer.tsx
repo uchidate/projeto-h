@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import type { ReactNode } from 'react'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
@@ -79,11 +80,11 @@ export function GutenbergArticleRenderer({ model, cardGrupo, sugestaoMeio, lojaM
                         : faixaDoBloco(block.id)
                             ? (
                                 <div className="relative flow-root">
-                                    <div dangerouslySetInnerHTML={{ __html: adiarEmbedsSpotify(block.html) }} />
+                                    <HtmlDoWordPress html={adiarEmbedsSpotify(block.html)} />
                                     <CompartilharFaixa id={block.id} titulo={faixaDoBloco(block.id)!.titulo} />
                                 </div>
                             )
-                            : <div dangerouslySetInnerHTML={{ __html: adiarEmbedsSpotify(block.html) }} />}
+                            : <HtmlDoWordPress html={adiarEmbedsSpotify(block.html)} />}
                     {block.id === primeiraQuebra && cardGrupo}
                     {block.id === idMeio && sugestaoMeio}
                     {block.id === idLoja && <div className="not-prose my-8">{lojaMeio}</div>}

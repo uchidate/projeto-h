@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import { localizarLinksEm } from '@/lib/i18n/localizar-caminho'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
@@ -61,7 +62,7 @@ function corpo(post: WPPost, produtos: StoreProduct[]) {
             // bloco ainda sem suporte no renderizador: cai no HTML do WordPress
         }
     }
-    return <div className="prose dark:prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: post.content.rendered }} />
+    return <HtmlDoWordPress className="prose dark:prose-invert max-w-none" html={post.content.rendered} />
 }
 
 export async function LocalizedPost({ post: postOriginal, locale }: { post: WPPost; locale: Locale }) {

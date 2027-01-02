@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import { SITE_NAME } from '@/lib/constants/site'
 import { useTranslations } from 'next-intl'
 import { TextoRecolhivel } from '@/components/blocks/TextoRecolhivel'
@@ -102,9 +103,9 @@ export function AnaliseEditorial({ content, accent, groupName }: Props) {
                 .editorial-body p { margin: 0 0 0.85rem; line-height: 1.7; font-size: 1rem; color: var(--color-foreground); opacity: 0.87; }
             ` }} />
             <TextoRecolhivel label={t('analysis.read')}>
-                <div
+                <HtmlDoWordPress
                     className="editorial-body profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline dark:prose-invert prose-a:hover:underline"
-                    dangerouslySetInnerHTML={{ __html: highlightedBody }}
+                    html={highlightedBody}
                 />
             </TextoRecolhivel>
 
