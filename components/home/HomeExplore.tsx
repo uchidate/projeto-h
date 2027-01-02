@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server'
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { postLink } from '@/components/home/postLink'
@@ -24,11 +25,12 @@ export async function HomeExplore({ cartoes, locale = DEFAULT_LOCALE }: { cartoe
     const ta = await getTranslations({ locale, namespace: 'home.explore.apoio' })
     return (
         <section aria-label={t('titulo')} className="border-t border-border bg-background px-4 py-5 sm:px-6 lg:px-5">
-            <div className="mb-4 flex flex-wrap items-center gap-3">
-                <h2 className="font-serif text-[26px] font-medium leading-none tracking-[-0.02em] text-foreground sm:text-[32px]">{t('titulo')}</h2>
-                <span className={`border border-accent px-[7px] py-1 leading-none text-accent ${MONO}`}>{t('caixa', { n: cartoes.length })}</span>
-                <Link href={locale === DEFAULT_LOCALE ? '/guias' : rota('blog', undefined, locale)} className={`ml-auto border-b border-foreground pb-0.5 text-foreground ${MONO}`}>{t('verTodos')}</Link>
-            </div>
+            <BlockHeader
+                title={t('titulo')}
+                tag={t('caixa', { n: cartoes.length })}
+                action={<Link href={locale === DEFAULT_LOCALE ? '/guias' : rota('blog', undefined, locale)} className={`border-b border-foreground pb-0.5 text-foreground ${MONO}`}>{t('verTodos')}</Link>}
+                className="mb-4"
+            />
             <div className="-mx-4 grid auto-cols-[230px] grid-flow-col gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:-mx-6 sm:px-6 lg:mx-0 lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-5 lg:overflow-visible lg:px-0">
                 {cartoes.map(c => {
                     const imagem = c.ultimo ? getWPImage(c.ultimo._embedded, c.ultimo.featured_image_url) : null

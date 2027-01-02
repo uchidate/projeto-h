@@ -1,4 +1,5 @@
 import { getTranslations } from 'next-intl/server'
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { href as rota } from '@/lib/i18n/routes'
@@ -106,10 +107,7 @@ export async function HomePopulares({ artistas, grupos, producoes, hoje, locale 
     ].filter(c => c.linhas.length > 0)
     return (
         <section aria-label={t('titulo')}>
-            <div className="mb-4 flex flex-wrap items-center gap-3">
-                <h2 className="font-serif text-[26px] font-medium leading-[1.1] tracking-[-0.01em] text-foreground lg:text-[30px]">{t('titulo')}</h2>
-                <span className="border border-accent px-2 py-1 font-mono text-[11px] font-black uppercase leading-none tracking-[0.12em] text-accent">{t('tag')}</span>
-            </div>
+            <BlockHeader title={t('titulo')} tag={t('tag')} className="mb-4" />
             <AbasCelular rotulo={t('titulo')} abas={colunas.map(c => ({ chave: c.chave, rotulo: c.titulo }))} className="grid gap-3.5 lg:grid-cols-3 lg:gap-5">
                 {colunas.map(c => <Coluna key={c.chave} titulo={c.titulo} verTodos={t('verTodos')} href={c.href} linhas={c.linhas} />)}
             </AbasCelular>
