@@ -28,7 +28,7 @@ import { EM_ALTA_QTD } from '@/lib/constants/em-alta'
 import { SERIF, H2, KICKER } from './lista/comum'
 import { GroupTile } from './lista/GroupTile'
 import { metaTipoAno } from '@/lib/groups/cartao'
-import { abaListagem } from '@/lib/ui/listagem'
+import { abaListagem, hrefDaListagem } from '@/lib/ui/listagem'
 
 const TYPE_FILTERS = ['girl_group', 'boy_group', 'co_ed'] as const
 
@@ -71,18 +71,11 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
     const numero = (n: number) => formatNumber(n, undefined, locale)
 
     function buildHref(overrides: Record<string, string | undefined> = {}) {
-        const params = new URLSearchParams()
         const next = { search, type, active, letter, generation, order, ...overrides }
-        if (next.search) params.set('search', next.search)
-        if (next.type) params.set('type', next.type)
-        if (next.active) params.set('active', next.active)
-        if (next.letter) params.set('letter', next.letter)
-        if (next.generation) params.set('generation', next.generation)
-        if (next.order) params.set('order', next.order)
-        const page = overrides.page
-        if (page && page !== '1') params.set('page', page)
-        const qs = params.toString()
-        return `/groups${qs ? `?${qs}` : ''}`
+        return hrefDaListagem('/groups', [
+            ['search', next.search], ['type', next.type], ['active', next.active],
+            ['letter', next.letter], ['generation', next.generation], ['order', next.order],
+        ], overrides.page)
     }
     const proximaPagina = currentPage < totalPages ? buildHref({ page: String(currentPage + 1) }) : null
     const restantes = Math.max(0, total - currentPage * 48)
