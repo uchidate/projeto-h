@@ -2,6 +2,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPPost } from '@/lib/wordpress/types'
 import { getWPImage, stripHtml } from '@/lib/utils'
+import { BlockHeader } from '@/components/blocks/BlockHeader'
 
 interface Props {
     /** termo da busca do link "ver mais" (ex.: nome da produção) */
@@ -31,12 +32,15 @@ export function ArtigosEmCartoes({ termoDeBusca, titulo: tituloDaSecao, rotuloVe
 
     return (
         <section id={id} data-bloco={bloco} aria-labelledby={`h-${id}`} className="scroll-mt-(--scroll-anchor-offset,134px)">
-            <div className="mb-6 flex items-baseline justify-between gap-4 border-b border-border pb-3.5">
-                <h2 id={`h-${id}`} className="font-serif text-[26px] font-semibold tracking-tight text-foreground lg:text-[34px]">{tituloDaSecao}</h2>
-                <Link href={`/blog?search=${encodeURIComponent(termoDeBusca)}`} className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-accent hover:text-accent-strong lg:text-[11px]">
-                    {rotuloVerMais}
-                </Link>
-            </div>
+            <BlockHeader
+                headingId={`h-${id}`}
+                title={tituloDaSecao}
+                action={(
+                    <Link href={`/blog?search=${encodeURIComponent(termoDeBusca)}`} className="font-mono text-[10px] font-black uppercase tracking-[0.12em] text-accent hover:text-accent-strong lg:text-[11px]">
+                        {rotuloVerMais}
+                    </Link>
+                )}
+            />
             <div className="grid gap-x-7 gap-y-1 lg:grid-cols-3 lg:gap-y-7">
                 {cartoes.map(post => {
                     const imagem = getWPImage(post._embedded, post.featured_image_url)
