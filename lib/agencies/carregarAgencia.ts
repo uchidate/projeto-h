@@ -11,15 +11,14 @@ import { getPostsCitando } from '@/lib/wordpress/posts'
 import { SITE_URL } from '@/lib/constants/site'
 import { stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
-import { type FactItem } from '@/components/blocks/FactGrid'
-import { type EntityFAQItem } from '@/components/seo/EntityFAQ'
+import type { FactItem, EntityFAQItem } from '@/lib/ui/tipos'
 import { splitContentForAd } from '@/lib/utils/injectAd'
 import { entityBelongsToOrganizations, resolveAgencyNetwork } from '@/lib/agencies/network'
 import { getStoreProductsByGroupId, type StoreProduct } from '@/lib/wordpress/store'
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
 import { applyAgencyDirectoryManifestPreview, applyAgencyManifestPreview, applyEntityAffiliationsManifestPreview } from '@/lib/agencies/preview'
 import { agencyMark, accessibleAccent, normalizeAccent, toRgba, type CSSVariableProperties } from '@/lib/agencies/presentation'
-import { BIG4_SLUGS, GENERATIONS } from '@/components/agencies/detail/lib/helpers'
+import { BIG4_SLUGS, GENERATIONS } from '@/lib/agencies/helpers'
 
 const TIPOS = { major: 1, mid: 1, indie: 1, subsidiary: 1 } as const
 const KINDS = { conglomerate: 1, label: 1, agency: 1, joint_venture: 1, division: 1 } as const

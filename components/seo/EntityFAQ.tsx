@@ -2,11 +2,9 @@ import { useTranslations } from 'next-intl'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 import { InfoCardGrid } from '@/components/blocks/InfoCardGrid'
+import type { EntityFAQItem } from '@/lib/ui/tipos'
 
-export type EntityFAQItem = {
-    question: string
-    answer: string
-}
+export type { EntityFAQItem }
 
 interface EntityFAQProps {
     items: EntityFAQItem[]

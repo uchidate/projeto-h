@@ -2,7 +2,7 @@ import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import { useTranslations } from 'next-intl'
 import { TextoRecolhivel } from '@/components/blocks/TextoRecolhivel'
 import { SectionHeader } from '@/components/agencies/detail/components/SectionHeader'
-import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
+import type { AgencyView } from '@/lib/agencies/carregarAgencia'
 
 export function AgencyAbout({ view }: { view: AgencyView }) {
     const t = useTranslations('entity.agency.ui')

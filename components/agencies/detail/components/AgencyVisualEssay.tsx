@@ -5,7 +5,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { ExternalLink, ChevronRight } from 'lucide-react'
 import { tituloDe } from '@/lib/utils'
-import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
+import type { AgencyView } from '@/lib/agencies/carregarAgencia'
 
 export function AgencyVisualEssay({ view }: { view: AgencyView }) {
     const t = useTranslations('entity.agency.ui')

@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 
-import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
+import type { AgencyView } from '@/lib/agencies/carregarAgencia'
 
 export function AgencyJourneyNav({ view }: { view: AgencyView }) {
     const t = useTranslations('entity.agency.ui')
