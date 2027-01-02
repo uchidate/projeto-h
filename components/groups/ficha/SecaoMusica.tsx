@@ -1,7 +1,7 @@
 import type { Ficha } from './modelo'
 import { H2, COL } from './comum'
 import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
-import { GroupDiscography } from '@/components/groups/GroupDiscography'
+import { Discografia } from '@/components/blocks/Discografia'
 import { PlayerSpotify } from '@/components/blocks/PlayerSpotify'
 
 /** Seção da ficha do grupo: Musica. */
@@ -19,7 +19,7 @@ export function SecaoMusica({ f }: { f: Ficha }) {
                                 {spotify && <PlayerSpotify spotifyUrl={spotify} name={name} accent={accent} />}
                             </div>
                         )}
-                        {discography.length > 0 && <GroupDiscography albums={discography} accent={accent} />}
+                        {discography.length > 0 && <Discografia albums={discography} accent={accent} />}
                     </div>
                 </section>
             )}

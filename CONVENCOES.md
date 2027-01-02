@@ -35,6 +35,26 @@ A dependência só desce. **(lint)** O `npm run quality:boundaries` confere de n
 Regra de decisão: comece pela pasta da rota. Só suba para `components/<entidade>/`
 ou `lib/<dominio>/` quando uma segunda rota precisar.
 
+## Camadas de `components/`
+
+1. **Peças básicas (`components/ui/`)**: não conhecem artista, grupo, produção nem loja. Recebem tudo por props.
+   Só podem depender de `providers`, `navegacao`, `i18n`, `seo` e `blocks`; o `depcruise` falha o CI se
+   alguém quebrar isso (regra `ui-nao-importa-dominio`).
+2. **Cartões por entidade**: uma família por endereço (tabela abaixo).
+3. **Blocos de conteúdo (`components/blocks/`, endereço próprio e separado das entidades)**: recebem dado pronto e servem a mais de um tipo de página. Se duas ou mais entidades
+   mostram o mesmo tipo de bloco (discografia, métricas, capítulos, prêmios, relacionados), ele é compartilhado,
+   com um adaptador pequeno por entidade; o que é só de uma página fica na pasta dela.
+   Contrato de todo bloco compartilhado: props tipadas (nada de `any`), sem busca de dados, sem texto fixo de uma
+   entidade (rótulos chegam por props ou i18n), opções para as particularidades de cada página, teste próprio e
+   uma linha na tabela "Uma família, um endereço". `components/blocks/` não importa pastas de entidade (regra
+   `blocks-nao-importa-dominio`); quem converte o dado da entidade em props é um adaptador em `lib/<entidade>/`.
+4. **Páginas** (`app/` e `<Entidade>Detail`): só compõem blocos, sem lógica de dados.
+
+Medição de 02/01/2027 (60 páginas, 527 componentes alcançados): 84 componentes aparecem em 3 ou mais tipos de
+página. Em `ui/` o que mais se repete é anúncio, loja e quiz, que ainda moram ali por acidente. Fora dela, a ficha
+de artista e a de grupo dividem cerca de 17 blocos `Group*` (discografia, métricas, capítulos, troféus, Spotify…)
+que vivem na pasta de grupos; são os primeiros candidatos a bloco compartilhado.
+
 ## Uma família, um endereço
 
 Componente parecido não se copia: vira **uma família** com um só endereço, onde ficam o componente, as
@@ -58,6 +78,7 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 | Chip e pílula de filtro | `lib/ui/listagem.ts` (`chipListagem`, `chipCompacto`, `pilulaFiltro`) | — |
 | Métricas de grupo | `components/groups/GroupKeyMetrics.tsx` | — |
 | Breadcrumb (JSON-LD) | `components/seo/BreadcrumbJsonLd.tsx` | `lib/seo/jsonld` |
+| Discografia | `components/blocks/Discografia.tsx` (tipo `AlbumDaDiscografia`; serve artista e grupo) | — |
 | Degradê sem foto | `lib/ui/gradienteDoNome.ts` | — |
 
 Antes de criar um componente novo, procure a família aqui. Ao unificar, liste o que o antigo mostra e confira

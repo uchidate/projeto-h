@@ -8,7 +8,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { CalendarDays, ExternalLink, LayoutGrid, List, Music, Play } from 'lucide-react'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 
-export interface DiscographyAlbum {
+export interface AlbumDaDiscografia {
     id: string
     title: string
     type: 'ALBUM' | 'EP' | 'SINGLE' | 'COMPILATION'
@@ -21,7 +21,7 @@ export interface DiscographyAlbum {
 }
 
 interface Props {
-    albums: DiscographyAlbum[]
+    albums: AlbumDaDiscografia[]
     accent: string
 }
 
@@ -34,7 +34,7 @@ function formatDuration(ms: number): string {
     return `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`
 }
 
-export function GroupDiscography({ albums, accent }: Props) {
+export function Discografia({ albums, accent }: Props) {
     const tc = useTranslations('client')
     const [tab, setTab] = useState<Tab>('all')
     const [expanded, setExpanded] = useState<Set<string>>(new Set())

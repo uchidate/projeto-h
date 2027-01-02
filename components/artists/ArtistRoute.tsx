@@ -19,7 +19,7 @@ import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
 import { comDescobertas, getVitrineGeral } from '@/lib/wordpress/vitrine'
 import { getMusicReleases, type MusicRelease } from '@/lib/wordpress/music'
 import { getArtigosDeAlbum, ligarArtigosAosAlbuns } from '@/lib/blog/albumArticles'
-import type { DiscographyAlbum } from '@/components/groups/GroupDiscography'
+import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
 import { applyArtistManifestPreview, applyArtistProductionsPreview } from '@/lib/agencies/preview'
 import { RastreioDeRolagem } from '@/components/analytics/RastreioDeRolagem'
 
@@ -42,7 +42,7 @@ import { getMencoesNoAcervo } from '@/lib/wordpress/mentions'
  * Em outro idioma, a ficha só existe com tradução publicada (`hasLocale`) e o
  * texto vem da sobreposição `translations` (lib/i18n/entity-translation.ts).
  */
-function paraAlbum(r: MusicRelease): DiscographyAlbum {
+function paraAlbum(r: MusicRelease): AlbumDaDiscografia {
     return {
         id: String(r.id),
         title: r.title,
@@ -126,11 +126,11 @@ export async function ArtistRoute({ slug, locale }: { slug: string; locale: Loca
     const productions = await applyArtistProductionsPreview(slug, productionsRaw)
     const categoryMap = Object.fromEntries(categories.map(c => [c.id, { name: c.name, slug: c.slug }]))
 
-    const discographyBase: DiscographyAlbum[] = wpReleases.map(paraAlbum)
+    const discographyBase: AlbumDaDiscografia[] = wpReleases.map(paraAlbum)
     // Álbum com artigo no site ganha o link na discografia (só em PT: os artigos EN usam outra rota).
     const artigosDeAlbum = locale === DEFAULT_LOCALE && discographyBase.length > 0 ? await getArtigosDeAlbum('artist', slug) : []
     const ligacoesDeAlbum = ligarArtigosAosAlbuns(discographyBase, artigosDeAlbum)
-    const discography: DiscographyAlbum[] = discographyBase.map(album => ({ ...album, articleHref: ligacoesDeAlbum[album.id] }))
+    const discography: AlbumDaDiscografia[] = discographyBase.map(album => ({ ...album, articleHref: ligacoesDeAlbum[album.id] }))
 
     const connectionGroup = groups.find(group => group.acf?.active !== false) ?? groups[0]
     const groupMemberIds = (connectionGroup?.acf?.members ?? []).filter(id => id !== artist.id)
@@ -144,7 +144,7 @@ export async function ArtistRoute({ slug, locale }: { slug: string; locale: Loca
             : getRelatedArtists(artist.id, artist.acf?.agency ?? undefined, primaryRole),
         grupoDaLinha ? getMusicReleases({ groupId: grupoDaLinha.id, perPage: 100 }) : Promise.resolve([]),
     ])
-    const discografiaDoGrupo: DiscographyAlbum[] = (releasesDoGrupo ?? []).map(paraAlbum)
+    const discografiaDoGrupo: AlbumDaDiscografia[] = (releasesDoGrupo ?? []).map(paraAlbum)
     const groupShopProducts = connectionGroup
         ? ordenarPrateleira(groupShopProductsRaw, `artista:${slug}:grupo:${connectionGroup.slug}`)
         : groupShopProductsRaw

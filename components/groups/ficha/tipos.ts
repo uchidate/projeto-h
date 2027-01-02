@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { type DiscographyAlbum } from '@/components/groups/GroupDiscography'
+import { type AlbumDaDiscografia } from '@/components/blocks/Discografia'
 import type { GroupProfileModel } from '@/lib/profiles/groupProfile'
 import type { WPArtist, WPGroup, WPPost } from '@/lib/wordpress/types'
 
@@ -12,8 +12,8 @@ export interface FichaProps {
     memberPositions: Record<string, string[]>
     relatedGroups: WPGroup[]
     relatedPosts: WPPost[]
-    discography: DiscographyAlbum[]
-    soloReleases: Record<string, DiscographyAlbum[]>
+    discography: AlbumDaDiscografia[]
+    soloReleases: Record<string, AlbumDaDiscografia[]>
     agencyName: string | null
     generation: string | null
     magra: boolean

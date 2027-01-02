@@ -2,7 +2,7 @@ import type { useTranslations } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPAgency, WPArtist, WPGroup, WPPost } from '@/lib/wordpress/types'
 import type { GroupProfileModel } from '@/lib/profiles/groupProfile'
-import type { DiscographyAlbum } from '@/components/groups/GroupDiscography'
+import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
 import type { EntityFAQItem } from '@/components/seo/EntityFAQ'
 import { adensarAnuncios, type ProfileEntry } from './ProfileSection'
 import { formatDate, getWPImage, getYear, slugify, stripHtml } from '@/lib/utils'
@@ -15,7 +15,7 @@ import { AdSlotInline } from '@/components/ui/AdSlotInline'
 import { CollapsibleProse } from './CollapsibleProse'
 import { EntityFAQ } from '@/components/seo/EntityFAQ'
 import { GroupColorIdentity } from '@/components/groups/GroupColorIdentity'
-import { GroupDiscography } from '@/components/groups/GroupDiscography'
+import { Discografia } from '@/components/blocks/Discografia'
 import { GroupEditorialAnalysis } from '@/components/groups/GroupEditorialAnalysis'
 import { GroupFactsTabbed } from '@/components/groups/GroupFactsTabbed'
 import { CartaoDeIntegrante } from '@/components/groups/integrante/CartaoDeIntegrante'
@@ -48,7 +48,7 @@ type GroupProfileBlocksContext = {
     memberPositions: Record<string, string[]>
     relatedPosts: WPPost[]
     relatedGroups: WPGroup[]
-    discography: DiscographyAlbum[]
+    discography: AlbumDaDiscografia[]
     agency?: WPAgency
     agencyName: string | null
     organizationContext?: EntityOrganizationContext
@@ -176,7 +176,7 @@ export function buildGroupProfileEntries({
         // até o fim da página.
         ...(ADSENSE.slots.leaderboard ? [{ key: 'reference-leaderboard', interstitial: <AdSlotInline slot={ADSENSE.slots.leaderboard} layout="leaderboard" analyticsPlacement="group_reference_top" /> }] : []),
         { id: 'numeros', nav: t('blocks.nav.numbers'), present: hasStats, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="numeros" className={anchorClass}><GroupSectionHeading id="numeros-titulo" eyebrow={t('blocks.metrics')} title={t('blocks.groupNumbersTitle')} accent={accent} /><GroupStatsNumbers stats={group.stats!} accent={accent} /></section> },
-        { id: 'discografia', nav: t('blocks.nav.albums'), present: discography.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="discografia" className={anchorClass}><GroupDiscography albums={discography} accent={accent} /></section> },
+        { id: 'discografia', nav: t('blocks.nav.albums'), present: discography.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="discografia" className={anchorClass}><Discografia albums={discography} accent={accent} /></section> },
         { id: 'videos', nav: t('blocks.nav.videos'), present: videoList.length > 0, layout: 'self', weight: 'reference', numbered: false, render: () => <section id="videos" className={anchorClass}><GroupMVPlayer videos={videoList} accent={accent} /></section> },
         ...(acf.spotify ? [{ key: 'spotify', interstitial: <PlayerSpotify spotifyUrl={acf.spotify} name={name} accent={accent} /> }] : []),
         { id: 'conquistas', nav: t('blocks.nav.milestones'), present: hasFacts, layout: 'self', numbered: false, render: () => <GroupFactsTabbed curiosidades={acf.curiosidades!} accent={accent} groupName={name} /> },
