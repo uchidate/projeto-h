@@ -10,7 +10,7 @@ describe('ReadingBar · onde estou', () => {
         render(<ReadingBar {...base} caminho={[{ href: '/', label: 'Início' }, { href: '/groups', label: 'Grupos' }]} />)
         const bar = document.querySelector('[data-reading-bar]') as HTMLElement
         expect(bar.className).toContain('opacity-100')
-        const trilha = screen.getByRole('navigation', { name: 'Breadcrumb' })
+        const trilha = screen.getByRole('navigation', { name: 'Caminho de navegação' })
         expect(trilha.textContent).toContain('Grupos')
         expect(trilha.querySelector('[aria-current="page"]')?.textContent).toBe('BTS')
         expect(screen.getByRole('link', { name: 'Integrantes' })).toBeTruthy()

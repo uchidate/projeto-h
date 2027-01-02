@@ -8,6 +8,7 @@ import { X, ArrowRight } from 'lucide-react'
 import type { WPPost } from '@/lib/wordpress/types'
 import { slugsLidos } from '@/lib/leitura-local'
 import { readingTime, tituloDe, imagemDe } from '@/lib/utils'
+import { useTranslations } from 'next-intl'
 
 interface Props {
     /**
@@ -88,6 +89,7 @@ export function rotuloDaProxima(proxima: WPPost, atual?: WPPost): string {
 }
 
 export function BlogSuggestedNext({ candidatos, atual }: Props) {
+    const ta = useTranslations('client.acessibilidade')
     /**
      * Índice do candidato exibido.
      *
@@ -174,7 +176,7 @@ export function BlogSuggestedNext({ candidatos, atual }: Props) {
 
             {flutuando && !fechado && (
                 <aside
-                    aria-label="Sugestão de leitura"
+                    aria-label={ta('sugestaoLeitura')}
                     className="fixed inset-x-2 bottom-[calc(var(--ancora-h,0px)+8px)] z-200 animate-in slide-in-from-bottom-4 fade-in rounded-xl border border-border bg-surface shadow-[0_12px_40px_rgb(0_0_0/0.28)] duration-300 sm:left-auto sm:right-6 sm:w-[360px] lg:bottom-20"
                 >
                     <Link href={`/blog/${post.slug}`} className="group flex items-center gap-3 p-3 pr-10">
@@ -193,7 +195,7 @@ export function BlogSuggestedNext({ candidatos, atual }: Props) {
                     <button
                         type="button"
                         onClick={fechar}
-                        aria-label="Fechar sugestão"
+                        aria-label={ta('fecharSugestao')}
                         className="absolute right-1.5 top-1.5 flex h-7 w-7 items-center justify-center rounded-full text-muted transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-background hover:text-foreground"
                     >
                         <X size={14} />

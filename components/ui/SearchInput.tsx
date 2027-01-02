@@ -6,6 +6,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { Search, X } from 'lucide-react'
 import { queryAtual } from '@/lib/listagem/query-atual'
 import { consumirFocoBusca, navegarListagem } from '@/lib/listagem/navegar'
+import { useTranslations } from 'next-intl'
 
 interface Props {
     placeholder?: string
@@ -15,6 +16,7 @@ interface Props {
 }
 
 export function SearchInput({ placeholder = 'Buscar...', param = 'search', current = '', className = '' }: Props) {
+    const ta = useTranslations('client.acessibilidade')
     const pathname = usePathname()
     const [value, setValue] = useState(current)
     const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null)
@@ -73,7 +75,7 @@ export function SearchInput({ placeholder = 'Buscar...', param = 'search', curre
                     type="button"
                     onClick={clear}
                     className="flex h-6 shrink-0 items-center justify-center rounded-md bg-surface px-1.5 text-muted hover:text-foreground"
-                    aria-label="Limpar busca"
+                    aria-label={ta('limparBusca')}
                 >
                     <X size={12} />
                 </button>
