@@ -7,7 +7,7 @@ import type { WPProduction } from '@/lib/wordpress/types'
 
 vi.mock('@/components/productions/ProductionCard', () => ({ ProductionCard: ({ production }: { production: WPProduction }) => <div>{production.title.rendered}</div> }))
 vi.mock('@/components/artists/ArtistCard', () => ({ ArtistCard: () => <div /> }))
-vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: () => <div data-testid="ad-slot" /> }))
+vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: () => <div data-testid="ad-slot" /> }))
 vi.mock('@/components/ui/ScrollToTop', () => ({ ScrollToTop: () => null }))
 
 class MockResizeObserver {

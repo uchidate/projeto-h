@@ -9,7 +9,7 @@ import { parseAcfDate, stripHtml, getWPImage, hojeEmSaoPaulo } from '@/lib/utils
 import type { CalendarEvent } from '@/lib/calendario/tipos'
 import { getVitrineGeral } from '@/lib/wordpress/vitrine'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
-import { QuizWidget } from '@/components/ui/QuizWidget'
+import { QuizWidget } from '@/components/quiz/QuizWidget'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { getTranslations } from 'next-intl/server'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'

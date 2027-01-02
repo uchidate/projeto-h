@@ -45,7 +45,7 @@ vi.mock('@/lib/i18n/routes', () => ({ href: (_: string, __: unknown, locale: str
 vi.mock('@/lib/i18n/recursos', () => ({ temRecurso: vi.fn(() => true) }))
 vi.mock('@/lib/listagem', () => ({ metadataDeListagem: vi.fn((a: unknown) => ({ args: a })) }))
 vi.mock('@/lib/config/ads', () => ({ ADSENSE: { slots: { inline: 'slot-inline' } } }))
-vi.mock('@/components/ui/AdSlotInline', () => ({
+vi.mock('@/components/anuncios/AdSlotInline', () => ({
     AdSlotInline: (p: { analyticsPlacement: string }) => <div data-ad={p.analyticsPlacement} />,
 }))
 vi.mock('@/lib/wordpress/foods', () => ({

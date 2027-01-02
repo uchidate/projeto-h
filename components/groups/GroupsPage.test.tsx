@@ -41,7 +41,7 @@ vi.mock('@/components/ui/BarraAncorada', () => ({
 }))
 vi.mock('@/components/artists/lista/ContinueDeOndeParou', () => ({ ContinueDeOndeParou: () => <div data-continue /> }))
 vi.mock('@/components/ui/ShopRelatedSection', () => ({ ShopRelatedSection: () => <div data-shop /> }))
-vi.mock('@/components/ui/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
+vi.mock('@/components/quiz/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
 vi.mock('@/components/ui/SearchInput', () => ({
     SearchInput: ({ current }: { current?: string }) => <input data-search defaultValue={current ?? ''} />,
 }))
@@ -50,7 +50,7 @@ vi.mock('@/components/ui/Pagination', () => ({
         <nav data-pagination data-next={buildHref(currentPage + 1)} />
     ),
 }))
-vi.mock('@/components/ui/AdSlotInline', () => ({
+vi.mock('@/components/anuncios/AdSlotInline', () => ({
     AdSlotInline: ({ analyticsPlacement }: { analyticsPlacement: string }) => <div data-ad={analyticsPlacement} />,
 }))
 vi.mock('@/components/seo/JsonLd', () => ({

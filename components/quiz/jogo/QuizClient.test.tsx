@@ -6,7 +6,7 @@ import { QuizClient } from './QuizClient'
 import type { QuizQuestion } from '@/lib/wordpress/quiz'
 
 vi.mock('@/lib/analytics', () => ({ trackQuizStart: vi.fn(), trackQuizComplete: vi.fn() }))
-vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: () => null }))
+vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: () => null }))
 
 function question(over: Partial<QuizQuestion> = {}): QuizQuestion {
     return {

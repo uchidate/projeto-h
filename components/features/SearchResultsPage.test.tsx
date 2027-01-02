@@ -8,7 +8,7 @@ import type { SearchResult } from '@/lib/search/types'
 
 const pushMock = vi.fn()
 vi.mock('next/navigation', () => ({ useRouter: () => ({ push: pushMock }) }))
-vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: () => <div data-testid="ad-slot" /> }))
+vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: () => <div data-testid="ad-slot" /> }))
 
 function result(overrides: Partial<SearchResult> = {}): SearchResult {
     return { id: 1, type: 'production', title: 'Resultado Teste', href: '/productions/x', thumbnail: undefined, ...overrides }

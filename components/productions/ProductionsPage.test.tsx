@@ -25,7 +25,7 @@ vi.mock('@/components/ui/Pagination', () => ({
         <nav data-paginacao data-atual={p.currentPage} data-total={p.totalPages} data-href3={p.buildHref(3)} />
     ),
 }))
-vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: (p: { analyticsPlacement: string }) => <div data-anuncio={p.analyticsPlacement} /> }))
+vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: (p: { analyticsPlacement: string }) => <div data-anuncio={p.analyticsPlacement} /> }))
 vi.mock('@/components/productions/ProductionsFilterSelects', () => ({ ProductionsFilterSelects: () => <div data-selects /> }))
 vi.mock('@/components/productions/ProductionCard', () => ({
     ProductionCard: (p: { production: { id: number }; variant?: string; priority?: boolean }) => (
@@ -35,7 +35,7 @@ vi.mock('@/components/productions/ProductionCard', () => ({
 vi.mock('@/components/ui/EmptyState', () => ({ EmptyState: (p: { description: string }) => <div data-vazio data-descricao={p.description} /> }))
 vi.mock('@/components/analytics/RastreioDeFiltros', () => ({ RastreioDeFiltros: () => null }))
 vi.mock('@/components/ui/ShopRelatedSection', () => ({ ShopRelatedSection: () => <div data-loja /> }))
-vi.mock('@/components/ui/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
+vi.mock('@/components/quiz/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
 
 import { ProductionsPage } from './ProductionsPage'
 

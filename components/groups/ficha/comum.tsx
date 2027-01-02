@@ -1,5 +1,5 @@
 import { ADSENSE } from '@/lib/config/ads'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 
 export const KICKER = 'font-mono text-[11px] font-black uppercase tracking-[0.14em]'
 export const SERIF = 'font-[family-name:var(--font-playfair)]'

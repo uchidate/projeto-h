@@ -8,7 +8,7 @@ import { stripHtml } from '@/lib/utils'
 import { SITE_URL, baseOG, baseTwitter } from '@/lib/constants/site'
 import { FandomsPage } from '@/components/fandoms/FandomsPage'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
-import { QuizWidget } from '@/components/ui/QuizWidget'
+import { QuizWidget } from '@/components/quiz/QuizWidget'
 
 
 type SearchParams = Promise<{ search?: string }>

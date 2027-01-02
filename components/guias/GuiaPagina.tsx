@@ -20,7 +20,7 @@ import { getProductionGenres } from '@/lib/wordpress/productions'
 import { getVitrineGeral, getVitrineMaratona, getVitrinePorTermos } from '@/lib/wordpress/vitrine'
 import { getStoreProductsByArtistId, getStoreProductsByGroupId } from '@/lib/wordpress/store'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
-import { QuizWidget } from '@/components/ui/QuizWidget'
+import { QuizWidget } from '@/components/quiz/QuizWidget'
 import { getMapaDeGuias } from '@/lib/guias/i18n'
 import { HubPageContent } from '@/components/features/HubPageContent'
 

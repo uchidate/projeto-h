@@ -39,7 +39,7 @@ vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => <n
 vi.mock('@/components/ui/LojaEmLinha', () => ({
     LojaEmLinha: (p: { products: { id: number }[]; bloco: string }) => <div data-loja={p.bloco} data-ids={p.products.map(x => x.id).join(',')} />,
 }))
-vi.mock('@/components/ui/QuizWidget', () => ({ QuizWidget: (p: { category: string }) => <div data-quiz={p.category} /> as ReactNode }))
+vi.mock('@/components/quiz/QuizWidget', () => ({ QuizWidget: (p: { category: string }) => <div data-quiz={p.category} /> as ReactNode }))
 
 type Obj = Record<string, unknown>
 const artista = (id: number, nome: string, birth?: string, acf: Obj = {}) => ({

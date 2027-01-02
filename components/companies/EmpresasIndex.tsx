@@ -1,7 +1,7 @@
 import { defaultCatalogLanguages } from '@/components/features/LocalizedCatalog'
 import { urlPublica } from '@/lib/i18n/url-publica'
 import type { Metadata } from 'next'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'

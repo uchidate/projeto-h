@@ -34,7 +34,7 @@ vi.mock('@/lib/i18n/routes', () => ({
 }))
 vi.mock('@/lib/i18n/rotulos-ficha', () => ({ rotuloDaCategoriaEm: async (c?: string) => (c ? `cat:${c}` : undefined) }))
 vi.mock('@/lib/i18n/recursos', () => ({ temRecurso: vi.fn(() => true) }))
-vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: (p: { slot: string }) => <div data-ad={p.slot} /> }))
+vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: (p: { slot: string }) => <div data-ad={p.slot} /> }))
 vi.mock('@/lib/config/ads', () => ({ ADSENSE: { slots: { inline: 'slot-1' as string | undefined } } }))
 vi.mock('next/navigation', () => ({
     notFound: () => { throw new Error('NEXT_NOT_FOUND') },
