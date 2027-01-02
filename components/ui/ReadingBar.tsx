@@ -13,6 +13,8 @@ import { marcarPainelVisto, usePainelVisto } from '@/components/ui/leitura/paine
 import { PainelDeSugestoes } from '@/components/ui/leitura/PainelDeSugestoes'
 import { AbasDaBarra } from '@/components/ui/leitura/AbasDaBarra'
 import { LinhaDesktop } from '@/components/ui/leitura/LinhaDesktop'
+import { useAlturaDaBarra } from '@/components/ui/leitura/useAlturaDaBarra'
+import { useSecaoAtiva } from '@/components/ui/leitura/useSecaoAtiva'
 import { CompartilharFlutuante } from '@/components/ui/leitura/CompartilharFlutuante'
 
 export type { SugestaoDaFaixa, Sugestoes } from '@/components/ui/leitura/tipos'
@@ -49,7 +51,6 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
     const { rotulo: rotuloDoVoltar, aoClicar: aoVoltar } = useDestinoDoVoltar(backLabel)
     const [progress, setProgress] = useState(0)
     const [visible, setVisible] = useState(fixa)
-    const [activeAnchor, setActiveAnchor] = useState<string>('')
     const [shared, setShared] = useState(false)
     const [painel, setPainel] = useState(false)
     const destaque = sugestoes?.itens.find(i => i.href === sugestoes.proximo?.href) ?? sugestoes?.itens[0]
@@ -72,88 +73,9 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
         return () => window.removeEventListener('scroll', onScroll)
     }, [onScroll])
 
-    /**
-     * Publica a altura desta barra em `--reading-bar-h`.
-     *
-     * Quatro componentes já liam essa variável — as fichas de grupo e fandom, o
-     * calendário e a barra lateral do blog — mas NINGUÉM a definia: todos caíam
-     * no fallback de 42px, um número chutado que ninguém media. Quando a barra
-     * some, o valor tem que ir a zero, senão o que vem abaixo fica com um vão.
-     *
-     * Mesmo contrato do `--site-header-h`: quem ocupa espaço fixo publica sua
-     * altura, e quem se posiciona abaixo lê — em vez de cada um adivinhar.
-     */
-    useEffect(() => {
-        const raiz = document.documentElement
-        const barra = barraRef.current
-        if (!barra) return
-        const atualizar = () => {
-            raiz.style.setProperty(
-                '--reading-bar-h',
-                visible ? `${Math.ceil(barra.offsetHeight)}px` : '0px',
-            )
-            raiz.style.setProperty('--reading-bar-abas-h', vidro && navRef.current ? `${Math.ceil(navRef.current.offsetHeight)}px` : '0px')
-        }
-        atualizar()
-        const ro = new ResizeObserver(atualizar)
-        ro.observe(barra)
-        return () => {
-            ro.disconnect()
-            raiz.style.removeProperty('--reading-bar-h')
-            raiz.style.removeProperty('--reading-bar-abas-h')
-        }
-    }, [visible, vidro])
+    useAlturaDaBarra(barraRef, navRef, visible, vidro)
 
-    // Fichas: a seção atual é a última cujo topo já passou da linha de leitura. Mais firme que observar
-    // interseção, que deixa a aba vazia nos vãos entre seções e depois de um salto de rolagem.
-    useEffect(() => {
-        if (!fixa || pageAnchors.length === 0) return
-        let quadro = 0
-        const medir = () => {
-            quadro = 0
-            let achada = ''
-            for (const a of pageAnchors) {
-                const el = document.getElementById(a.href.slice(1))
-                if (el && el.getBoundingClientRect().top <= 180) achada = a.href
-            }
-            setActiveAnchor(achada)
-        }
-        const aoRolar = () => { if (!quadro) quadro = requestAnimationFrame(medir) }
-        medir()
-        window.addEventListener('scroll', aoRolar, { passive: true })
-        return () => { window.removeEventListener('scroll', aoRolar); if (quadro) cancelAnimationFrame(quadro) }
-    }, [fixa, pageAnchors])
-
-    // Track active section via IntersectionObserver
-    useEffect(() => {
-        if (fixa || pageAnchors.length === 0) return
-        const ids = pageAnchors.map(a => a.href.replace('#', ''))
-        const elements = ids.map(id => document.getElementById(id)).filter(Boolean) as HTMLElement[]
-        if (elements.length === 0) return
-
-        // Persistent map so every callback sees the full picture, not just changed entries
-        const visibilityMap = new Map<string, boolean>()
-        elements.forEach(el => visibilityMap.set(el.id, false))
-
-        const observer = new IntersectionObserver(
-            (entries) => {
-                entries.forEach(e => visibilityMap.set(e.target.id, e.isIntersecting))
-                // Always pick the first section in DOM order that's in the active zone
-                const first = elements.find(el => visibilityMap.get(el.id))
-                if (first) setActiveAnchor('#' + first.id)
-            },
-            { rootMargin: '-10% 0px -60% 0px', threshold: 0 }
-        )
-        elements.forEach(el => observer.observe(el))
-        return () => observer.disconnect()
-    }, [fixa, pageAnchors])
-
-    // Scroll active anchor into view in the nav bar
-    useEffect(() => {
-        if (!activeAnchor || !navRef.current) return
-        const btn = navRef.current.querySelector(`[data-anchor="${activeAnchor}"]`) as HTMLElement | null
-        if (btn) btn.scrollIntoView?.({ behavior: 'smooth', block: 'nearest', inline: 'center' })
-    }, [activeAnchor])
+    const [activeAnchor, setActiveAnchor] = useSecaoAtiva(pageAnchors, fixa, navRef)
 
     const hasAnchors = pageAnchors.length > 0
     const selectedAnchor = activeAnchor || pageAnchors[0]?.href || ''
