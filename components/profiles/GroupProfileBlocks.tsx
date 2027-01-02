@@ -35,7 +35,7 @@ import { LinhaDeEras } from '@/components/blocks/LinhaDeEras'
 import { CitacaoDestacada } from '@/components/blocks/CitacaoDestacada'
 import { TituloDeSecao } from '@/components/blocks/TituloDeSecao'
 import { FactGrid, type FactItem } from '@/components/blocks/FactGrid'
-import { EntityOrganizationTrail } from '@/components/agency/EntityOrganizationTrail'
+import { EntityOrganizationTrail } from '@/components/agencies/EntityOrganizationTrail'
 import type { EntityOrganizationContext } from '@/lib/agencies/network'
 
 type GroupProfileBlocksContext = {
