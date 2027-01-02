@@ -5,7 +5,7 @@ import { getAgencies } from '@/lib/wordpress/agencies'
 import { stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 import { agencyMark, optionalAccent, type CSSVariableProperties } from '@/lib/agencies/presentation'
 import type { WPArtist, WPGroup } from '@/lib/wordpress/types'
-import { BIG4_SLUGS } from './comum'
+import { BIG4_SLUGS } from '@/lib/agencies/helpers'
 import { EtiquetaSobreFoto } from '@/components/ui/EtiquetaSobreFoto'
 
 type AgencyCardProps = {
