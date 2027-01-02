@@ -17,3 +17,16 @@ export const pilulaFiltro = (ativo: boolean) =>
 /** Aba sublinhada das listagens (Grupos, Produções, Blog): texto com traço de cor embaixo da ativa. */
 export const abaListagem = (ativa: boolean) =>
     `flex h-11 shrink-0 items-center border-b-2 text-[14px] font-semibold transition-colors ${ativa ? 'border-accent text-accent' : 'border-transparent text-foreground-subtle hover:text-foreground'}`
+
+/**
+ * Endereço de uma listagem com filtros: `base?a=1&b=2`. Só entram os valores preenchidos, na ordem
+ * recebida (a ordem é o endereço que o Google vê, então cada página escolhe a sua), e `page` só
+ * quando não é a primeira. Quem tem valor padrão (ex.: ordem "trending") passa `undefined` nele.
+ */
+export function hrefDaListagem(base: string, filtros: ReadonlyArray<readonly [string, string | undefined]>, page?: string): string {
+    const params = new URLSearchParams()
+    for (const [nome, valor] of filtros) if (valor) params.set(nome, valor)
+    if (page && page !== '1') params.set('page', page)
+    const qs = params.toString()
+    return `${base}${qs ? `?${qs}` : ''}`
+}

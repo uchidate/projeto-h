@@ -3,7 +3,7 @@ import { EM_ALTA_QTD, PRODUCOES_POR_PAGINA } from '@/lib/constants/em-alta'
 import { BuscaRecolhivel } from '@/components/ui/BuscaRecolhivel'
 import { stripHtml } from '@/lib/utils'
 import { DestaqueListagem } from '@/components/ui/DestaqueListagem'
-import { chipListagem, marcaSecao } from '@/lib/ui/listagem'
+import { chipListagem, marcaSecao, hrefDaListagem } from '@/lib/ui/listagem'
 import { Fragment } from 'react'
 import Image from 'next/image'
 import { Film } from 'lucide-react'
@@ -65,17 +65,11 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
     const inicio = currentPage === 1 && !search && !currentType && !currentGenre && !currentPlatform && currentOrder === 'trending'
 
     function buildHref(overrides: Record<string, string | undefined> = {}) {
-        const params = new URLSearchParams()
         const next = { genre: currentGenre, platform: currentPlatform, type: currentType, order: currentOrder, search, ...overrides }
-        if (next.type) params.set('type', next.type)
-        if (next.genre) params.set('genre', next.genre)
-        if (next.platform) params.set('platform', next.platform)
-        if (next.order && next.order !== 'trending') params.set('order', next.order)
-        if (next.search) params.set('search', next.search)
-        const page = overrides.page
-        if (page && page !== '1') params.set('page', page)
-        const qs = params.toString()
-        return `/productions${qs ? `?${qs}` : ''}`
+        return hrefDaListagem('/productions', [
+            ['type', next.type], ['genre', next.genre], ['platform', next.platform],
+            ['order', next.order !== 'trending' ? next.order : undefined], ['search', next.search],
+        ], overrides.page)
     }
     // Na página inicial os primeiros já estão em "Em alta": a grade segue dali, sem repetir.
     const grade = inicio && emAlta.length > 0 ? productions.slice(EM_ALTA_QTD) : productions

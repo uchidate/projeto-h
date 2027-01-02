@@ -2,6 +2,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { AgendaSecao } from '@/components/agenda/AgendaSecao'
 import { ContinueDeOndeParou } from '@/components/artists/lista/ContinueDeOndeParou'
 import { BookOpen, Sparkles, ArrowRight } from 'lucide-react'
+import { hrefDaListagem } from '@/lib/ui/listagem'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
 import type { ArchiveHub } from '@/lib/guias'
 import { BlogPostCard } from '@/components/blog/BlogPostCard'
@@ -55,17 +56,11 @@ export async function BlogPage({ locale = DEFAULT_LOCALE, posts, total, totalPag
     const emPt = locale === DEFAULT_LOCALE
     const categoryMap = Object.fromEntries(categories.map(c => [c.id, { name: c.name, slug: c.slug }]))
     function buildHref(overrides: Record<string, string | undefined> = {}) {
-        const params = new URLSearchParams()
         const next = { category: currentCategory, tag: currentTag, search: currentSearch, order, tipo, ...overrides }
-        if (next.order) params.set('order', next.order)
-        if (next.tipo) params.set('tipo', next.tipo)
-        if (next.category) params.set('category', next.category)
-        if (next.tag) params.set('tag', next.tag)
-        if (next.search) params.set('search', next.search)
-        const page = overrides.page
-        if (page && page !== '1') params.set('page', page)
-        const qs = params.toString()
-        return `/blog${qs ? `?${qs}` : ''}`
+        return hrefDaListagem('/blog', [
+            ['order', next.order], ['tipo', next.tipo], ['category', next.category],
+            ['tag', next.tag], ['search', next.search],
+        ], overrides.page)
     }
 
     const isFiltered = !!(currentCategory || currentTag || currentSearch)
