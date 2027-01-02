@@ -1,5 +1,5 @@
 import type { StoreProduct } from '@/lib/wordpress/store'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { ordenarPrateleira } from '@/lib/wordpress/store-ranking'
 
 /**
@@ -31,7 +31,7 @@ function normalizar(texto: string): string {
 /** Um produto por ícone, na ordem da lista curada; produto repetido em dois ícones só conta uma vez. */
 export function produtosIcones(produtos: StoreProduct[], limite = 8, contexto?: string): StoreProduct[] {
     const vendaveis = ordenarPrateleira(produtos.filter(p => !p.acf.is_hidden && p.acf.affiliate_url && p.acf.price), contexto)
-    const titulos = new Map(vendaveis.map(p => [p.id, normalizar(stripHtml(p.title.rendered))]))
+    const titulos = new Map(vendaveis.map(p => [p.id, normalizar(tituloDe(p))]))
     const usados = new Set<number>()
     const saida: StoreProduct[] = []
     for (const icone of ICONES_DA_LOJA) {

@@ -4,7 +4,7 @@ import Image from 'next/image'
 import { nameToGradient } from '@/lib/ui/gradienteDoNome'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPArtist } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { GanchoArtista } from '@/components/artists/lista/GanchoArtista'
 import { destaqueDe } from '@/lib/artists/cartao'
 import { estaEmAlta } from '@/lib/constants/em-alta'
@@ -29,7 +29,7 @@ export function ArtistCard({ artist, priority, sizes = '(max-width: 640px) 33vw,
     const locale = useLocale()
     const labels = labelsFor(locale)
     const image = getWPImage(artist._embedded, artist.featured_image_url)
-    const name = stripHtml(artist.title.rendered)
+    const name = tituloDe(artist)
     const roles = (artist.acf?.roles as string[] | undefined)?.map(r => labels.role(r, artist.acf?.gender)) ?? []
     const isTrending = showTrendingBadge && estaEmAlta(artist.acf?.noticias_14d)
 

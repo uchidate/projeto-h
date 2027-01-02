@@ -5,7 +5,7 @@ import { temRecurso } from '@/lib/i18n/recursos'
 import { metadataDaRota } from '@/lib/i18n/metadata-pagina'
 import { searchWordPress } from '@/lib/wordpress/search'
 import { getTrendingArtists } from '@/lib/wordpress/artists'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { SearchResultsPage } from '@/components/busca/SearchResultsPage'
 import type { SearchResult } from '@/lib/search/types'
 
@@ -36,7 +36,7 @@ export default async function SearchPage({ searchParams, locale = DEFAULT_LOCALE
         const trending = await getTrendingArtists(6)
         suggestions = trending.map(a => ({
             id: a.id,
-            title: stripHtml(a.title.rendered),
+            title: tituloDe(a),
             href: `/artists/${a.slug}`,
             type: 'artist' as const,
             thumbnail: a.featured_image_url ?? undefined,

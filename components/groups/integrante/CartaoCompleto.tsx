@@ -6,7 +6,7 @@ import { intlLocale } from '@/lib/i18n/format'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { MemberSummary } from '@/lib/artists/memberSummary'
-import { formatDate, getAge, getWPImage, parseAcfDate, stripHtml } from '@/lib/utils'
+import { formatDate, getAge, getWPImage, parseAcfDate, tituloDe } from '@/lib/utils'
 import { getZodiac } from '@/lib/artists/zodiac'
 import { rotuloDaPosicao } from '@/lib/constants/rotulo-posicao'
 import { toRgba } from '@/lib/theme/color'
@@ -31,7 +31,7 @@ export function CartaoCompleto({ member, accent, positions, isFormer }: { member
     const tc = useTranslations('client')
     const tp = useTranslations('client.positionsPage')
     const locale = useLocale()
-    const name = stripHtml(member.title.rendered)
+    const name = tituloDe(member)
     const image = getWPImage(member._embedded, member.featured_image_url, name)
     const rawBirthDate = member.acf?.birth_date
     const birthDate = parseValidDate(rawBirthDate)

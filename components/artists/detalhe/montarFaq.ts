@@ -3,7 +3,7 @@ import type { useTranslations } from 'next-intl'
 import type { WPGroup, WPProduction } from '@/lib/wordpress/types'
 import type { EntityFAQItem } from '@/components/seo/EntityFAQ'
 import type { buildArtistProfileModel } from '@/lib/profiles/artistProfile'
-import { formatDate, stripHtml } from '@/lib/utils'
+import { formatDate, tituloDe } from '@/lib/utils'
 import { intlLocale } from '@/lib/i18n/format'
 import { placeWithPreposition } from '@/lib/i18n/place'
 
@@ -73,7 +73,7 @@ export function montarFaqDoArtista({ t, locale, name, acf, age, roleLabels, late
         primaryGroupName
             ? {
                 question: t('artist.faq.groupQ', { name }),
-                answer: t('artist.faq.groupA', { name, groups: groups.map(group => stripHtml(group.title.rendered)).join(', ') }),
+                answer: t('artist.faq.groupA', { name, groups: groups.map(group => tituloDe(group)).join(', ') }),
             }
             : null,
         agencyName

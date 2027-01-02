@@ -5,7 +5,7 @@ import { href } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import type { WPGroup, WPArtist, WPPost, WPAgency } from '@/lib/wordpress/types'
 import type { ArchiveHub } from '@/lib/guias/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
 import { labelsFor } from '@/lib/i18n/labels'
 import { SITE_URL } from '@/lib/constants/site'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -74,7 +74,7 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
     const image = getWPImage(group._embedded, group.featured_image_url, name)
     const groupUrl = `${SITE_URL}${href('group', { slug: group.slug }, locale)}`
 
-    const agencyName = agency ? stripHtml(agency.title.rendered) : null
+    const agencyName = agency ? tituloDe(agency) : null
 
     const { formerEntries } = model
     const formerSlugs = new Set(formerEntries.map(e => e.slug))

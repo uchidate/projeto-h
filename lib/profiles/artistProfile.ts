@@ -6,7 +6,7 @@ import { SOURCE_LOCALE, type Locale } from '@/lib/i18n/config'
 import { buildSocialEntries } from '@/lib/artists/socials'
 import { getZodiac } from '@/lib/artists/zodiac'
 import { splitContentForAd } from '@/lib/utils/injectAd'
-import { extractYoutubeId, formatDate, getAge, hojeEmSaoPaulo, parseAcfDate, stripHtml } from '@/lib/utils'
+import { extractYoutubeId, formatDate, getAge, hojeEmSaoPaulo, parseAcfDate, stripHtml, tituloDe } from '@/lib/utils'
 import { parseArtistAwards, parseArtistMilestones } from './structuredFields'
 
 /** Linha de idade do hero: anos de vida para quem morreu, idade para quem está vivo. */
@@ -23,7 +23,7 @@ function buildHeroAgeMeta(
 export function buildArtistProfileModel(artist: WPArtist, today = hojeEmSaoPaulo(), locale: Locale = SOURCE_LOCALE) {
     const labels = labelsFor(locale)
     const dateLocale = intlLocale(locale)
-    const name = stripHtml(artist.title.rendered) || artist.slug
+    const name = tituloDe(artist) || artist.slug
     const acf = artist.acf ?? {}
     const content = artist.content.rendered
     const [contentBefore, contentAfter] = splitContentForAd(content, 3)

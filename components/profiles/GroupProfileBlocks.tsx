@@ -5,7 +5,7 @@ import type { GroupProfileModel } from '@/lib/profiles/groupProfile'
 import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
 import type { EntityFAQItem } from '@/components/seo/EntityFAQ'
 import { adensarAnuncios, type ProfileEntry } from './ProfileSection'
-import { formatDate, getWPImage, getYear, slugify, stripHtml } from '@/lib/utils'
+import { formatDate, getWPImage, getYear, slugify, tituloDe } from '@/lib/utils'
 import { highlightProse } from '@/lib/profiles/highlightProse'
 import { labelsFor } from '@/lib/i18n/labels'
 import { intlLocale } from '@/lib/i18n/format'
@@ -86,7 +86,7 @@ export function buildGroupProfileEntries({
 
     const storyChapters = acf.story_chapters ?? []
     const keyMetrics = (acf.key_metrics ?? []).filter(metric => metric.value && metric.label)
-    const groupPortrait = getWPImage(group._embedded, group.featured_image_url, stripHtml(group.title.rendered))
+    const groupPortrait = getWPImage(group._embedded, group.featured_image_url, tituloDe(group))
     const debutYear = getYear(acf.debut_date)
 
     // Citação de capa: a primeira disponível na ordem cronológica dos capítulos —

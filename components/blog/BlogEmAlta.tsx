@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPPost } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { dataComFuso, tempoRelativo, type TextosTempo } from '@/lib/blog/tempoRelativo'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
@@ -14,7 +14,7 @@ function Lista({ posts, marcador, locale, tempo }: { posts: WPPost[]; marcador: 
         <ol>
             {posts.slice(0, 4).map((p, i) => {
                 const img = getWPImage(p._embedded, p.featured_image_url)
-                const titulo = stripHtml(p.title.rendered)
+                const titulo = tituloDe(p)
                 return (
                     <li key={p.id} className="border-b border-border/70">
                         <Link href={`/blog/${slugPublicoDoPost(p.translations, p.slug)}`} data-posicao={i + 1} className="group flex items-center gap-3 py-3.5 lg:gap-4 lg:py-4">

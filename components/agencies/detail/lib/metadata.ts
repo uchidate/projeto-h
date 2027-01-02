@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { getAgencyBySlug } from '@/lib/wordpress/agencies'
 import { buildOgImageUrl, SITE_URL } from '@/lib/constants/site'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { metaDescription } from '@/lib/seo/metaDescription'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
@@ -19,7 +19,7 @@ export async function metadataDaAgencia(slug: string, locale: Locale = DEFAULT_L
         return { ...(await metadataDaAgencia(slug, DEFAULT_LOCALE)), robots: { index: false, follow: true } }
     }
     const agency = localizeEntity(found, locale, 'agency')
-    const name = stripHtml(agency.title.rendered)
+    const name = tituloDe(agency)
     const desc = metaDescription(stripHtml(agency.excerpt?.rendered ?? ''))
     const url = `${SITE_URL}${href('agency', { slug }, locale)}`
     const logo = getWPImage(agency._embedded, agency.featured_image_url)

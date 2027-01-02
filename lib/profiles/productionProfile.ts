@@ -1,5 +1,5 @@
 import type { WPProduction, WPTerm } from '@/lib/wordpress/types'
-import { extractYoutubeId, formatDatePt, getWPTerms, stripHtml } from '@/lib/utils'
+import { extractYoutubeId, formatDatePt, getWPTerms, stripHtml, tituloDe } from '@/lib/utils'
 import { splitContentForAd } from '@/lib/utils/injectAd'
 import { STATUS_LABELS } from '@/lib/productions/labels'
 import { labelsFor } from '@/lib/i18n/labels'
@@ -34,7 +34,7 @@ export function sinopseResumo(contentHtml: string): string {
 export function buildProductionProfileModel(production: WPProduction, locale: Locale = SOURCE_LOCALE) {
     const labels = labelsFor(locale)
     const acf = production.acf ?? {}
-    const title = stripHtml(production.title.rendered)
+    const title = tituloDe(production)
     const genres = generosNoIdioma(getWPTerms(production._embedded, 'production_genre') as WPTerm[], locale)
     const platforms = getWPTerms(production._embedded, 'production_platform') as WPTerm[]
     const [contentBefore, contentAfter] = splitContentForAd(production.content.rendered, 2)

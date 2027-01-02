@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { HubBusca, type ItemBusca } from '@/components/cultura/HubBusca'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
@@ -80,7 +80,7 @@ export default async function CulturaCoreanaPage({ locale = DEFAULT_LOCALE }: { 
     // Em outro idioma só entra guia com tradução publicada, com o título da versão traduzida; o link segue o slug do original.
     const guias: Guia[] = emPt ? guiasPt : guiasPt.flatMap(g => {
         const post = traduzidos.get(slugDoGuia(g))
-        return post ? [{ ...g, label: stripHtml(post.title.rendered) }] : []
+        return post ? [{ ...g, label: tituloDe(post) }] : []
     })
     const { inicio, trilhas } = agruparGuias(guias)
     const slugsGuias = new Set(guias.map(slugDoGuia))

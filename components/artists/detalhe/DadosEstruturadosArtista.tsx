@@ -8,7 +8,7 @@ import { SITE_URL } from '@/lib/constants/site'
 import { href } from '@/lib/i18n/routes'
 import { alturaSchema, generoSchema, juntarSameAs, urlWikipedia } from '@/lib/seo/entidade'
 import { alternateNames, performerIn } from '@/lib/seo/person'
-import { stripHtml, toIsoDateString } from '@/lib/utils'
+import { stripHtml, toIsoDateString, tituloDe } from '@/lib/utils'
 import type { WPProduction } from '@/lib/wordpress/types'
 
 type Modelo = ReturnType<typeof buildArtistProfileModel>
@@ -43,7 +43,7 @@ export function DadosEstruturadosArtista({ artist, name, acf, roleLabels, social
                 birthPlace: acf.birth_place,
                 jobTitle: roleLabels.join(', ') || undefined,
                 memberOf: groups.length > 0
-                    ? groups.map(g => ({ '@type': 'MusicGroup', name: stripHtml(g.title.rendered), url: `${SITE_URL}${href('group', { slug: g.slug }, locale)}` }))
+                    ? groups.map(g => ({ '@type': 'MusicGroup', name: tituloDe(g), url: `${SITE_URL}${href('group', { slug: g.slug }, locale)}` }))
                     : undefined,
                 // Wikipedia primeiro: é a referência que o Google usa para
                 // desambiguar a pessoa no Knowledge Graph (ver lib/seo/entidade.ts).

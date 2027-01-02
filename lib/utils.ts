@@ -75,6 +75,11 @@ export function stripHtml(html: string): string {
     return decodeHtmlEntities(removeTags(html))
 }
 
+/** Título de um post do WordPress (artista, grupo, produção, artigo…) em texto puro: sem tags nem entidades. */
+export function tituloDe(item: { title: { rendered: string } }): string {
+    return stripHtml(item.title.rendered)
+}
+
 function decodeHtmlEntities(value: string): string {
     const named: Record<string, string> = {
         amp: '&',

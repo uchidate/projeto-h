@@ -13,7 +13,7 @@ import { notFound } from 'next/navigation'
 import { getFoodBySlug, getFoods, getRelatedFoods, FOOD_CATEGORY_EMOJI } from '@/lib/wordpress/foods'
 import { getProductionsByIds } from '@/lib/wordpress/productions'
 import { SITE_URL } from '@/lib/constants/site'
-import { stripHtml, getWPImage } from '@/lib/utils'
+import { stripHtml, getWPImage, tituloDe } from '@/lib/utils'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { buildBreadcrumbSchema, buildRecipeSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -63,7 +63,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const food = localizeEntity(found, locale, 'food')
     const t = await getTranslations({ locale, namespace: 'entity.food' })
 
-    const name = stripHtml(food.title.rendered)
+    const name = tituloDe(food)
     const korean = food.acf?.name_korean
     // Rank Math primeiro (como artista, grupo e produção); sem ele, o modelo e o excerpt.
     const title = food.meta?.rank_math_title?.trim()
@@ -92,7 +92,7 @@ export default async function FoodPage({ params }: { params: Params }) {
     const loja = temRecurso('loja', locale)
 
     const acf = food.acf ?? {}
-    const name = stripHtml(food.title.rendered)
+    const name = tituloDe(food)
     const img = getWPImage(food._embedded, food.featured_image_url)
     const imageCredit = stripHtml(food._embedded?.['wp:featuredmedia']?.[0]?.caption?.rendered ?? '')
     const catLabel = await rotuloDaCategoriaEm(acf.category, locale)
@@ -101,7 +101,7 @@ export default async function FoodPage({ params }: { params: Params }) {
     const foodUrl = `${SITE_URL}${href('food', { slug }, locale)}`
 
     // O índice de menções guarda o título em português: na ficha traduzida, `name` é o título traduzido e cairia na busca por texto (LIKE) a cada página.
-    const nomeNoAcervo = stripHtml(sourceFood.title.rendered)
+    const nomeNoAcervo = tituloDe(sourceFood)
     const [vitrine, posts, mentions] = await Promise.all([
         getVitrineVinculada(acf.linked_products, [name, ...(acf.main_ingredients ?? [])], `comida:${slug}`, { temas: ['culinaria'] }),
         getPostsQueCitam(nomeNoAcervo),

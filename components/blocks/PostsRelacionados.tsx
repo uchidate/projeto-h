@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { useTranslations } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPPost, WPTerm } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml, formatDatePt } from '@/lib/utils'
+import { getWPImage, formatDatePt, tituloDe } from '@/lib/utils'
 import { SectionTitleBar } from '@/components/ui/SectionTitleBar'
 
 interface Props {
@@ -35,7 +35,7 @@ export function PostsRelacionados({ posts, name, accent }: Props) {
     const [featured, ...rest] = posts
 
     const featuredImg = getWPImage(featured._embedded, featured.featured_image_url)
-    const featuredTitle = stripHtml(featured.title.rendered)
+    const featuredTitle = tituloDe(featured)
 
     return (
         <>
@@ -77,7 +77,7 @@ export function PostsRelacionados({ posts, name, accent }: Props) {
                 <div className="grid sm:grid-cols-2 gap-2.5">
                     {rest.map(post => {
                         const pImg = getWPImage(post._embedded, post.featured_image_url)
-                        const pTitle = stripHtml(post.title.rendered)
+                        const pTitle = tituloDe(post)
                         return (
                             <Link key={post.id} href={`/blog/${post.slug}`}
                                 className="group flex gap-3 border border-border hover:border-accent/40 transition-colors p-3">

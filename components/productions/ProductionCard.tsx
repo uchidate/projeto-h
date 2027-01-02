@@ -4,7 +4,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Star, Film, Tv } from 'lucide-react'
 import type { WPProduction } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { formatarNota } from '@/lib/productions/nota'
 import { ganchoProducao } from '@/lib/productions/cartao'
 
@@ -23,7 +23,7 @@ export function ProductionCard({ production, priority, sizes = '(max-width: 640p
     const locale = useLocale()
     const labels = labelsFor(locale)
     const image = getWPImage(production._embedded, production.featured_image_url)
-    const title = stripHtml(production.title.rendered)
+    const title = tituloDe(production)
     const acf = production.acf ?? {}
 
     if (variant === 'catalog') {

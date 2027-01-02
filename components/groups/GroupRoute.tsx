@@ -11,7 +11,7 @@ import { applyAgencyDirectoryManifestPreview, applyGroupManifestPreview } from '
 import { resolveEntityOrganizationContext } from '@/lib/agencies/network'
 import { SITE_URL, buildOgImageUrl } from '@/lib/constants/site'
 import { WpEditSetter } from '@/components/ui/WpEditContext'
-import { stripHtml, getWPImage } from '@/lib/utils'
+import { stripHtml, getWPImage, tituloDe } from '@/lib/utils'
 import { getMusicReleases } from '@/lib/wordpress/music'
 import { getArtigosDeAlbum, ligarArtigosAosAlbuns } from '@/lib/blog/albumArticles'
 import { parseFormerMembers } from '@/lib/profiles/groupProfile'
@@ -54,7 +54,7 @@ export async function buildGroupMetadata(slug: string, locale: Locale): Promise<
     const t = await getTranslations({ locale, namespace: 'entity' })
 
     // Use Rank Math SEO metadata if available
-    const name = stripHtml(group.title.rendered)
+    const name = tituloDe(group)
     const hangul = group.acf?.name_hangul
     const title = (group.meta?.rank_math_title as string | undefined) || t('group.metaTitle', { name })
     const description = (group.meta?.rank_math_description as string | undefined)
@@ -92,7 +92,7 @@ export async function GroupRoute({ slug, locale }: { slug: string; locale: Local
     const agency = organizationContext.directOrganizations[0]
 
     const memberIds = group.acf?.members ?? []
-    const groupName = stripHtml(group.title.rendered)
+    const groupName = tituloDe(group)
 
     const [members, { items: relatedPosts }, relatedGroups, wpReleases, shopProducts] = await Promise.all([
         getArtistsByIds(memberIds),

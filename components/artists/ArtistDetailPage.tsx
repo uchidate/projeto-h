@@ -8,7 +8,7 @@ import { href } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE } from '@/lib/i18n/config'
 import type { WPArtist, WPProduction, WPGroup, WPPost, WPAgency } from '@/lib/wordpress/types'
 import type { ArchiveHub } from '@/lib/guias/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
 import { SITE_URL } from '@/lib/constants/site'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
 import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
@@ -109,13 +109,13 @@ export function ArtistDetailPage({
     const conexoes = grupoDeReferencia
         ? relatedArtists.filter(r => r.id !== artist.id).map(r => ({
             slug: r.slug,
-            nome: stripHtml(r.title.rendered),
+            nome: tituloDe(r),
             foto: getWPImage(r._embedded, r.featured_image_url)?.src ?? null,
-            texto: tEntity('suggestions.fromGroup', { grupo: stripHtml(grupoDeReferencia.title.rendered) }),
+            texto: tEntity('suggestions.fromGroup', { grupo: tituloDe(grupoDeReferencia) }),
         }))
         : []
-    const primaryGroupName = groups.length > 0 ? stripHtml(groups[0].title.rendered) : null
-    const agencyName = agency ? stripHtml(agency.title.rendered) : null
+    const primaryGroupName = groups.length > 0 ? tituloDe(groups[0]) : null
+    const agencyName = agency ? tituloDe(agency) : null
     const latestChapter = hasStoryChapters ? storyChapters[storyChapters.length - 1] : null
     const birthPlace = localizePlace(acf.birth_place, locale)
     const bioLead = firstSentence(stripHtml(artist.content.rendered))
@@ -169,7 +169,7 @@ export function ArtistDetailPage({
             // O título diz de onde vem o que está à vista: antes era "Para quem curte {artista}" mesmo mostrando merch do grupo.
             title={shopFallback ? (shopFallbackTipo === 'merch' ? 'Achados de K-pop' : 'Da nossa Loja')
                 : shopProducts.length > 0 ? `Para fãs de ${name}`
-                : connectionGroup ? `Merch do ${stripHtml(connectionGroup.title.rendered)}` : `Para fãs de ${name}`}
+                : connectionGroup ? `Merch do ${tituloDe(connectionGroup)}` : `Para fãs de ${name}`}
             href={shopFallback ? '/loja' : `/loja/artista/${artist.slug}`}
             contexto={shopFallback ? 'artista:fallback:meio' : `artista:${artist.slug}:meio`} />
     )
@@ -198,10 +198,10 @@ export function ArtistDetailPage({
             verTudoLabel={shopFallback ? 'Ver toda a loja' : `Ver tudo de ${name}`}
             contexto={shopFallback ? 'artista:fallback' : `artista:${artist.slug}`}
             secondary={connectionGroup ? {
-                title: `Também é do ${stripHtml(connectionGroup.title.rendered)}: leva a loja completa`,
+                title: `Também é do ${tituloDe(connectionGroup)}: leva a loja completa`,
                 products: prateleiraGrupo,
                 href: `/loja/grupo/${connectionGroup.slug}`,
-                verTudoLabel: `Ver tudo de ${stripHtml(connectionGroup.title.rendered)}`,
+                verTudoLabel: `Ver tudo de ${tituloDe(connectionGroup)}`,
                 contexto: `artista:${artist.slug}:grupo:${connectionGroup.slug}`,
             } : undefined}
         />

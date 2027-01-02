@@ -6,7 +6,7 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { useState, useEffect } from 'react'
 import type { MemberSummary } from '@/lib/artists/memberSummary'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { toRgba } from '@/lib/theme/color'
 
 interface Props {
@@ -53,7 +53,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
 
     const total = Object.values(counts).reduce((a, b) => a + b, 0)
     const votedMember = voted !== null ? members.find(m => m.id === voted) : null
-    const votedName = votedMember ? stripHtml(votedMember.title.rendered) : ''
+    const votedName = votedMember ? tituloDe(votedMember) : ''
 
     const ranked = [...members].sort((a, b) => (counts[b.id] ?? 0) - (counts[a.id] ?? 0))
     const topMember = ranked[0]
@@ -72,7 +72,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
             {voted === null ? (
                 <div className="flex gap-3 overflow-x-auto snap-x pb-3 -mx-4 px-4 sm:mx-0 sm:px-0">
                     {members.map(member => {
-                        const mName = stripHtml(member.title.rendered)
+                        const mName = tituloDe(member)
                         const img = getWPImage(member._embedded, member.featured_image_url, mName)
                         return (
                             <button
@@ -121,7 +121,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
                         <div className="mb-4 flex items-center gap-3 p-4 border"
                             style={{ background: toRgba(accent, 0.1), borderColor: toRgba(accent, 0.4) }}>
                             {(() => {
-                                const n = stripHtml(topMember.title.rendered)
+                                const n = tituloDe(topMember)
                                 const img = getWPImage(topMember._embedded, topMember.featured_image_url, n)
                                 return (
                                     <>
@@ -151,7 +151,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
                     {/* Ranking */}
                     <div className="flex flex-col divide-y divide-border border border-border">
                         {ranked.map((member, idx) => {
-                            const mName = stripHtml(member.title.rendered)
+                            const mName = tituloDe(member)
                             const img = getWPImage(member._embedded, member.featured_image_url, mName)
                             const count = counts[member.id] ?? 0
                             const pct = total > 0 ? Math.round((count / total) * 100) : 0

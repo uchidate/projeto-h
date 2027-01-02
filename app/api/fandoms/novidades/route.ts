@@ -4,7 +4,7 @@ import { isActiveLocale, DEFAULT_LOCALE } from '@/lib/i18n/config'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
 import { getFandomBySlug } from '@/lib/wordpress/fandoms'
 import { getArtistsByIds } from '@/lib/wordpress/artists'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { proximasDatas } from '@/lib/fandoms/datas'
 import { chaveDia } from '@/lib/quiz/dia'
 import { clientIpOrUnknown } from '@/lib/http/clientIp'
@@ -33,15 +33,15 @@ export async function GET(req: NextRequest) {
         const slugs = fandom ? fandom.groups.map(g => g.slug).slice(0, 3) : [grupo]
         const listas = await Promise.all(slugs.map(s => getPosts({ mentionsType: 'group', mentionsSlug: s, perPage: 3, includeContent: false, lang: idioma, revalidate: 300 }).then(r => r.items).catch(() => [])))
         const posts = Array.from(new Map(listas.flat().map(p => [p.id, p])).values()).sort((a, b) => b.date.localeCompare(a.date)).slice(0, 3)
-        const artigos = posts.map(p => ({ slug: slugPublicoDoPost(p.translations, p.slug), titulo: stripHtml(p.title.rendered), foto: p.featured_image_url ?? null, data: p.date }))
+        const artigos = posts.map(p => ({ slug: slugPublicoDoPost(p.translations, p.slug), titulo: tituloDe(p), foto: p.featured_image_url ?? null, data: p.date }))
 
         let datas: ReturnType<typeof proximasDatas> = []
         if (fandom) {
             const ids = Array.from(new Set(fandom.groups.flatMap(g => g.acf?.members ?? [])))
             const artistas = await getArtistsByIds(ids).catch(() => [])
             datas = proximasDatas(
-                fandom.groups.map(g => ({ nome: stripHtml(g.title.rendered), data: g.acf?.debut_date, encerrado: g.acf?.active === false })),
-                artistas.map(a => ({ nome: stripHtml(a.title.rendered), data: a.acf?.birth_date, encerrado: !!a.acf?.death_date })),
+                fandom.groups.map(g => ({ nome: tituloDe(g), data: g.acf?.debut_date, encerrado: g.acf?.active === false })),
+                artistas.map(a => ({ nome: tituloDe(a), data: a.acf?.birth_date, encerrado: !!a.acf?.death_date })),
                 chaveDia(),
             )
         }

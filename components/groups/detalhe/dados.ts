@@ -7,7 +7,7 @@ import { formatDate } from '@/lib/i18n/format'
 import { href } from '@/lib/i18n/routes'
 import type { Locale } from '@/lib/i18n/config'
 import { SITE_URL } from '@/lib/constants/site'
-import { parseAcfDate, stripHtml } from '@/lib/utils'
+import { parseAcfDate, stripHtml, tituloDe } from '@/lib/utils'
 
 /** Respostas diretas às buscas reais do GSC ("em que ano o grupo debutou", "empresa do grupo", "quantos integrantes"). */
 export function montarFaqDoGrupo({ t, locale, group, acf, name, year, hasBio, agencyName, activeCount, activeMembers, formerCount }: {
@@ -27,7 +27,7 @@ export function montarFaqDoGrupo({ t, locale, group, acf, name, year, hasBio, ag
     const debutDate = acf.debut_date && /^\d{8}$|^\d{4}-\d{2}-\d{2}$/.test(acf.debut_date)
         ? formatDate(parseAcfDate(acf.debut_date), undefined, locale)
         : null
-    const activeNames = activeMembers.map(member => stripHtml(member.title.rendered))
+    const activeNames = activeMembers.map(member => tituloDe(member))
     return [
         {
             question: t('group.faq.whoQ', { name }),
@@ -100,7 +100,7 @@ export function montarJsonLdDoGrupo({ group, acf, name, year, image, groupUrl, s
             const positions = memberPositions[member.slug] ?? []
             return {
                 '@type': 'Person',
-                name: stripHtml(member.title.rendered),
+                name: tituloDe(member),
                 url: `${SITE_URL}${href('artist', { slug: member.slug }, locale)}`,
                 ...(positions.length > 0 ? { jobTitle: positions.map(rotuloPosicao).join(', ') } : {}),
             }

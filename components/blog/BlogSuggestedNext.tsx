@@ -7,7 +7,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { X, ArrowRight } from 'lucide-react'
 import type { WPPost } from '@/lib/wordpress/types'
 import { slugsLidos } from '@/lib/leitura-local'
-import { getWPImage, stripHtml, readingTime } from '@/lib/utils'
+import { getWPImage, readingTime, tituloDe } from '@/lib/utils'
 
 interface Props {
     /**
@@ -145,7 +145,7 @@ export function BlogSuggestedNext({ candidatos, atual }: Props) {
     }
 
     const image = getWPImage(post._embedded, post.featured_image_url)
-    const title = stripHtml(post.title.rendered)
+    const title = tituloDe(post)
     // A lista de relacionados vem sem o texto: sem o campo, mostra a data em vez de um "1 min" inventado.
     const mins = post.acf?.reading_time ?? (post.content?.rendered ? readingTime(post.content.rendered) : null)
     const dataCurta = dataCompacta(post.date)

@@ -7,7 +7,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { getCompaniesByChaebolGroup, getAllCompaniesRaw, rotuloDoSetor, emojiDoSetor } from '@/lib/wordpress/companies'
 import { getVitrineVinculada } from '@/lib/wordpress/vitrine'
 import { baseOG, baseTwitter } from '@/lib/constants/site'
-import { stripHtml, slugify } from '@/lib/utils'
+import { slugify, tituloDe } from '@/lib/utils'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { buildBreadcrumbSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -30,7 +30,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
 
     const url = urlPublica(`/empresas/grupo/${slug}`)
     const title = `${result.groupName} — todas as empresas do grupo`
-    const description = `Conheça todas as empresas do ${result.groupName}: ${result.companies.map(c => stripHtml(c.title.rendered)).join(', ')}.`
+    const description = `Conheça todas as empresas do ${result.groupName}: ${result.companies.map(c => tituloDe(c)).join(', ')}.`
 
     return {
         title,
@@ -48,7 +48,7 @@ export default async function ChaebolGroupPage({ params }: { params: Params }) {
     const { groupName, companies } = result
 
     const linkedProductIds = companies.flatMap(c => c.acf?.linked_products ?? [])
-    const keywords = [groupName, ...companies.flatMap(c => [stripHtml(c.title.rendered), ...(c.acf?.global_brands ?? [])])]
+    const keywords = [groupName, ...companies.flatMap(c => [tituloDe(c), ...(c.acf?.global_brands ?? [])])]
     const vitrine = linkedProductIds.length > 0
         ? await getVitrineVinculada(linkedProductIds, keywords, `empresas-grupo:${slug}`, { limit: 12 })
         : []
@@ -76,7 +76,7 @@ export default async function ChaebolGroupPage({ params }: { params: Params }) {
             <div className="page-wrap py-8">
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
                     {companies.map(company => {
-                        const name = stripHtml(company.title.rendered)
+                        const name = tituloDe(company)
                         const acf = company.acf ?? {}
                         const img = company.featured_image_url
                         const indLabel = rotuloDoSetor(acf.industry)

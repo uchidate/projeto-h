@@ -1,4 +1,4 @@
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { ProdutoConhecidoTile } from '@/components/companies/ProdutoConhecidoTile'
 import { nucleoProduto, semAcento, type Ui } from './comum'
@@ -22,13 +22,13 @@ export function ProdutosConhecidos({ products, vitrine, indEmoji, slug, ui }: Pr
                         const nucleo = nucleoProduto(p.name)
                         const ofertas = vitrine
                             .filter(v => {
-                                const titulo = semAcento(stripHtml(v.title.rendered))
+                                const titulo = semAcento(tituloDe(v))
                                 return nucleo.length > 0 && nucleo.every(w => titulo.includes(w))
                             })
                             .filter(v => v.acf.affiliate_url)
                             .map(v => ({
                                 id: v.id,
-                                nome: stripHtml(v.title.rendered),
+                                nome: tituloDe(v),
                                 image: v.acf.image_url,
                                 price: v.acf.price,
                                 store: v.acf.store ?? 'outro',

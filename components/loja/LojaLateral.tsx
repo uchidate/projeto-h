@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { ShoppingBag } from 'lucide-react'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { calcularDesconto } from '@/lib/wordpress/store'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { LojaClique } from '@/components/loja/LojaClique'
 import { Preco } from '@/components/ui/Preco'
 import { SeloDesconto } from '@/components/loja/store-card/SeloDesconto'
@@ -38,7 +38,7 @@ export function LojaLateral({ itens, bloco, title }: Props) {
             <ul className="divide-y divide-accent/15">
                 {validos.map(({ product, contexto }, i) => {
                     const { acf } = product
-                    const nome = stripHtml(product.title.rendered)
+                    const nome = tituloDe(product)
                     const loja = acf.store ?? 'outro'
                     const desconto = calcularDesconto(acf.price, acf.original_price)
                     return (

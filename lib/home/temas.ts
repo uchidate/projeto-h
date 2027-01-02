@@ -4,7 +4,7 @@ import { getPosts } from '@/lib/wordpress/posts'
 import { getVitrinePorTermos } from '@/lib/wordpress/vitrine'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { WPPost } from '@/lib/wordpress/types'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { SOURCE_LOCALE, type Locale } from '@/lib/i18n/config'
 import { localizeEntity } from '@/lib/i18n/entity-translation'
 
@@ -32,7 +32,7 @@ type ComAcf = { id: number; slug: string; title: { rendered: string }; featured_
 export function escolherFichas(itens: ComAcf[], n: number, comLoja = true): FichaDoTema[] {
     const fichas = itens
         .filter(i => !!i.featured_image_url)
-        .map(i => ({ slug: i.slug, nome: stripHtml(i.title.rendered), imagem: i.featured_image_url as string, naLoja: comLoja ? (i.acf?.linked_products?.length ?? 0) : 0 }))
+        .map(i => ({ slug: i.slug, nome: tituloDe(i), imagem: i.featured_image_url as string, naLoja: comLoja ? (i.acf?.linked_products?.length ?? 0) : 0 }))
     return fichas.map((f, i) => ({ f, i })).sort((a, b) => b.f.naLoja - a.f.naLoja || a.i - b.i).map(x => x.f).slice(0, n)
 }
 

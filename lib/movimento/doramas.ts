@@ -1,4 +1,4 @@
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { getArtists } from '@/lib/wordpress/artists'
 import { getPosts } from '@/lib/wordpress/posts'
 import { getProductionBySlug, getProductionsByArtist } from '@/lib/wordpress/productions'
@@ -39,7 +39,7 @@ export async function buscarDoramas(slugs: string[]): Promise<Map<string, Dorama
     const artistas = pessoas.length ? (await getArtists({ slug: pessoas.slice(0, 100).join(','), perPage: Math.min(100, pessoas.length) }).catch(() => ({ items: [] }))).items : []
     const porSlug = new Map(artistas.map(a => [a.slug, a]))
     return new Map(fichas.map(p => {
-        const titulo = stripHtml(p.title.rendered)
+        const titulo = tituloDe(p)
         return [p.slug, {
             slug: p.slug,
             titulo,
@@ -56,7 +56,7 @@ export async function buscarDoramas(slugs: string[]): Promise<Map<string, Dorama
             elenco: elencoDe(p).flatMap(c => {
                 const a = porSlug.get(c.slug)
                 if (!a) return []
-                const nome = stripHtml(a.title.rendered)
+                const nome = tituloDe(a)
                 return [{ slug: c.slug, nome, foto: getWPImage(a._embedded, a.featured_image_url, nome)?.src ?? null, papel: c.role ?? '' }]
             }),
         }]
@@ -72,10 +72,10 @@ export async function buscarVinculos(artista: string, exceto: string): Promise<V
     if (!pessoa) return null
     return {
         artista,
-        nome: stripHtml(pessoa.title.rendered),
+        nome: tituloDe(pessoa),
         outros: producoes.filter(p => p.slug !== exceto && poster(p))
             .sort((a, b) => Number(b.acf?.year ?? 0) - Number(a.acf?.year ?? 0)).slice(0, 10)
-            .map(p => ({ slug: p.slug, titulo: stripHtml(p.title.rendered), poster: poster(p), ano: p.acf?.year ? String(p.acf.year) : undefined })),
-        materias: materias.map(m => ({ slug: m.slug, titulo: stripHtml(m.title.rendered), foto: getWPImage(m._embedded, m.featured_image_url, '')?.src ?? null })),
+            .map(p => ({ slug: p.slug, titulo: tituloDe(p), poster: poster(p), ano: p.acf?.year ? String(p.acf.year) : undefined })),
+        materias: materias.map(m => ({ slug: m.slug, titulo: tituloDe(m), foto: getWPImage(m._embedded, m.featured_image_url, '')?.src ?? null })),
     }
 }

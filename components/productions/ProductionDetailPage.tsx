@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { href } from '@/lib/i18n/routes'
 import type { WPProduction, WPArtist, WPPost } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { SITE_URL } from '@/lib/constants/site'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { SemAnuncios } from '@/components/providers/AdsProvider'
@@ -103,7 +103,7 @@ function ProductionDetailPageConteudo({ production, cast = [], related = [], rel
                 actor: cast.length > 0
                     ? cast.slice(0, 10).map(a => ({
                         '@type': 'Person',
-                        name: stripHtml(a.title.rendered),
+                        name: tituloDe(a),
                         url: `${SITE_URL}${href('artist', { slug: a.slug }, locale)}`,
                     }))
                     : undefined,

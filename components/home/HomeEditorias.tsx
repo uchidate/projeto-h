@@ -6,7 +6,7 @@ import { postLink } from '@/components/home/postLink'
 import { href as rota } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { intlLocale } from '@/lib/i18n/format'
-import { getWPImage, stripHtml, formatDatePt } from '@/lib/utils'
+import { getWPImage, formatDatePt, tituloDe } from '@/lib/utils'
 import { AbasCelular } from '@/components/home/AbasCelular'
 import { FaixaComSetas } from '@/components/ui/FaixaComSetas'
 import { HomeProdutoMini } from '@/components/home/HomeProdutoMini'
@@ -43,7 +43,7 @@ export async function HomeEditorias({ editorias: colunas, prateleiras = {}, loca
                 {colunas.map(({ coluna, posts: itens }) => {
                     const [abertura, ...resto] = itens
                     const imagem = getWPImage(abertura._embedded, abertura.featured_image_url)
-                    const titulo = stripHtml(abertura.title.rendered)
+                    const titulo = tituloDe(abertura)
                     return (
                         <div key={coluna.chave} className="flex min-w-0 flex-col border border-border bg-background">
                             <div className="flex items-center justify-between px-4 py-2.5 text-white" style={{ backgroundColor: coluna.cor }}>
@@ -60,7 +60,7 @@ export async function HomeEditorias({ editorias: colunas, prateleiras = {}, loca
                             <div className="px-4 pb-3">
                                 {resto.map(post => {
                                     const img = getWPImage(post._embedded, post.featured_image_url)
-                                    const nome = stripHtml(post.title.rendered)
+                                    const nome = tituloDe(post)
                                     return (
                                         <Link key={post.id} {...postLink(post.slug, locale)} className="group flex items-start gap-3 border-t border-border py-3.5 lg:py-3">
                                             <div className="relative hidden aspect-video w-32 shrink-0 overflow-hidden bg-surface lg:block xl:w-36">

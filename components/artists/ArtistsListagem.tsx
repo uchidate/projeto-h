@@ -1,7 +1,7 @@
 import type { Metadata } from 'next'
 import { defaultCatalogLanguages } from '@/components/catalogo/LocalizedCatalog'
 import { exigirListagemComConteudo } from '@/lib/wordpress/client'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { notFound } from 'next/navigation'
 import { getArtists, getArtistsByIds } from '@/lib/wordpress/artists'
 import { getGroups, getGroupsByIds, getGroupBySlug } from '@/lib/wordpress/groups'
@@ -120,13 +120,13 @@ export async function ArtistsListagem({ searchParams, locale = DEFAULT_LOCALE }:
 
     // Nome do grupo de cada artista para o cartão ("Do grupo BLACKPINK"). Falha do WP só tira essa linha.
     const idsDeGrupo = [...new Set([...items, ...emAlta].flatMap(a => (a.acf?.groups as number[] | undefined) ?? []))]
-    const grupos = Object.fromEntries((await getGroupsByIds(idsDeGrupo)).map(g => [g.id, stripHtml(g.title.rendered)]))
+    const grupos = Object.fromEntries((await getGroupsByIds(idsDeGrupo)).map(g => [g.id, tituloDe(g)]))
 
     // Atalhos "Por grupo": os grupos mais procurados levam à página do grupo, onde estão os integrantes.
     const gruposEmAlta = (unfiltered && page === 1) || grupoFiltro
         ? (await getGroups({ ...idioma, orderby: 'relevance', perPage: 8, leve: true }).then(r => r.items).catch(() => []))
             .filter(g => emPt || hasLocale(g, locale)).map(g => (emPt ? g : localizeEntity(g, locale, 'group')))
-            .map(g => ({ slug: g.slug, nome: stripHtml(g.title.rendered) }))
+            .map(g => ({ slug: g.slug, nome: tituloDe(g) }))
         : []
 
     const shopProducts = emPt && unfiltered && page === 1
@@ -153,7 +153,7 @@ export async function ArtistsListagem({ searchParams, locale = DEFAULT_LOCALE }:
             grupos={grupos}
             gruposEmAlta={gruposEmAlta}
             emAlta={emAlta}
-            grupoAtivo={grupoFiltro ? { slug: grupoFiltro.slug, nome: stripHtml(grupoFiltro.title.rendered) } : undefined}
+            grupoAtivo={grupoFiltro ? { slug: grupoFiltro.slug, nome: tituloDe(grupoFiltro) } : undefined}
         />
         </>
     )

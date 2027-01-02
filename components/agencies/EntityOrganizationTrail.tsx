@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
 import { ChevronRight, Network } from 'lucide-react'
 import type { EntityOrganizationContext } from '@/lib/agencies/network'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 
 const KIND_KEYS = ['conglomerate', 'label', 'agency', 'joint_venture', 'division'] as const
 const isKind = (value: string): value is (typeof KIND_KEYS)[number] => (KIND_KEYS as readonly string[]).includes(value)
@@ -16,7 +16,7 @@ export function EntityOrganizationTrail({ context }: { context: EntityOrganizati
             <div className="flex flex-wrap items-stretch gap-2">
                 {context.nodes.map((node, index) => {
                     const organization = node.organization
-                    const name = stripHtml(organization.title.rendered)
+                    const name = tituloDe(organization)
                     return (
                         <div key={organization.id} className="flex items-center gap-2">
                             {index > 0 && <ChevronRight size={14} className="text-muted" aria-hidden="true" />}

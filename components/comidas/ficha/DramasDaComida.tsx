@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { href } from '@/lib/i18n/routes'
 import type { Locale } from '@/lib/i18n/config'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import type { Ui } from './comum'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 
@@ -21,7 +21,7 @@ export function DramasDaComida({ dramasInFood, locale, ui }: Props) {
         <BlockHeader size="sm" title={ui('inDramas')} />
         <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
             {dramasInFood.map(prod => {
-                const title = stripHtml(prod.title.rendered)
+                const title = tituloDe(prod)
                 const prodImg = prod.featured_image_url
                 return (
                     <Link key={prod.id} href={href('production', { slug: prod.slug }, locale)}

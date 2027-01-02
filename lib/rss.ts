@@ -1,7 +1,7 @@
 import { htmlLang } from '@/lib/i18n/format'
 import { urlPublica } from '@/lib/i18n/url-publica'
 import { SITE_NAME, SITE_DESCRIPTION, SITE_URL } from '@/lib/constants/site'
-import { stripHtml, getWPImage } from '@/lib/utils'
+import { stripHtml, getWPImage, tituloDe } from '@/lib/utils'
 import { instanteDoPost } from '@/lib/blog/tempoRelativo'
 import type { WPPost } from '@/lib/wordpress/types'
 
@@ -13,7 +13,7 @@ type FeedOptions = {
 
 export function buildPostsRss(posts: WPPost[], options: FeedOptions) {
     const items = posts.map(post => {
-        const title = stripHtml(post.title.rendered)
+        const title = tituloDe(post)
         const excerpt = stripHtml(post.excerpt.rendered).slice(0, 300)
         const image = getWPImage(post._embedded, post.featured_image_url)
         const url = urlPublica(`/blog/${post.slug}`)

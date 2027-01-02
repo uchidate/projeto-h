@@ -10,7 +10,7 @@ import { getAgencies } from '@/lib/wordpress/agencies'
 import { getCompanies } from '@/lib/wordpress/companies'
 import { getFoods } from '@/lib/wordpress/foods'
 import type { WPAgency, WPArtist, WPCompany, WPFood, WPGroup, WPProduction } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { SITE_URL, baseOG, baseTwitter } from '@/lib/constants/site'
 import { ACTIVE_LOCALES, DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import { hreflangDe, idiomasComConteudo } from '@/lib/i18n/alternates'
@@ -169,7 +169,7 @@ export function EntityGrid({ items, kind, locale, limite, emPortugues = false, s
     return (
                 <ul className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6">
             {(limite ? items.slice(0, limite) : items).map((item) => {
-                const name = stripHtml(item.title.rendered)
+                const name = tituloDe(item)
                 const image = getWPImage(undefined, item.featured_image_url, name)
                 const detail = (href as (r: string, p: unknown, l: Locale) => string)(DETAIL_ROUTE[kind], { slug: item.slug }, emPortugues ? DEFAULT_LOCALE : locale)
                 const meta = subtitle(item)

@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPGroup } from '@/lib/wordpress/types'
-import { getWPImage, getYear, stripHtml } from '@/lib/utils'
+import { getWPImage, getYear, tituloDe } from '@/lib/utils'
 
 /** Tema e textos do cartão em linha (página da torcida): fundo e tinta da torcida, mais o convite para abrir a ficha. */
 export interface TemaEmLinha {
@@ -16,7 +16,7 @@ export interface TemaEmLinha {
 /** Variante em linha do `GroupTile`: foto pequena ao lado do nome, hangul, "desde {ano}" e um botão "ver ficha", na cor da torcida. */
 export function CartaoEmLinha({ group, tema }: { group: WPGroup; tema: TemaEmLinha }) {
     const img = getWPImage(group._embedded, group.featured_image_url)
-    const name = stripHtml(group.title.rendered)
+    const name = tituloDe(group)
     const acf = group.acf ?? {}
     const ano = getYear(acf.debut_date)
     const ativo = acf.active !== false

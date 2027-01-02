@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import type { WPArtist, WPGroup, WPAgency } from '@/lib/wordpress/types'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { ArtistCard } from '@/components/artists/ArtistCard'
 import { SectionTitleBar } from '@/components/ui/SectionTitleBar'
 
@@ -16,8 +16,8 @@ export function ArtistRelatedArtists({ artists, label, connectionGroup, agency, 
     const t = useTranslations('profile.ui')
     if (!artists.length) return null
     const heading = connectionGroup
-        ? t('next.alsoIn', { name: stripHtml(connectionGroup.title.rendered) })
-        : agency ? t('next.sameRoster', { name: stripHtml(agency.title.rendered) }) : t('next.nextNames')
+        ? t('next.alsoIn', { name: tituloDe(connectionGroup) })
+        : agency ? t('next.sameRoster', { name: tituloDe(agency) }) : t('next.nextNames')
 
     return (
         <>

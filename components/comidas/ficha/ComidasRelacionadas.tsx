@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { href } from '@/lib/i18n/routes'
 import type { Locale } from '@/lib/i18n/config'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { FOOD_CATEGORY_EMOJI } from '@/lib/wordpress/foods'
 import type { WPFood } from '@/lib/wordpress/types'
 import type { Ui } from './comum'
@@ -20,7 +20,7 @@ export function ComidasRelacionadas({ relatedFoods, loja, naLojaMatcher, locale,
     return (
         <SecaoRelacionadas titulo={ui('related')} grade="grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6" verTodosHref={href('foods', undefined, locale)} verTodosRotulo={ui('seeAll')}>
                 {relatedFoods.map(f => {
-                    const fname = stripHtml(f.title.rendered)
+                    const fname = tituloDe(f)
                     const fImg = f.featured_image_url
                     const fCatEmoji = f.acf?.category ? FOOD_CATEGORY_EMOJI[f.acf.category] : '🍽️'
                     return (

@@ -3,7 +3,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { ExternalLink, ShoppingBag } from 'lucide-react'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { calcularDesconto } from '@/lib/wordpress/store'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { LojaClique } from '@/components/loja/LojaClique'
 import { VitrineVista } from '@/components/ui/VitrineVista'
 import { garantirLoja } from '@/lib/wordpress/garantir-loja'
@@ -50,7 +50,7 @@ export function LojaEmLinha({ products, bloco, contexto, title = 'Da nossa Loja'
             <VitrineVista contexto={contexto} produtoIds={itens.map(p => p.id)} className="grid grid-cols-3 gap-2 sm:gap-3">
                 {itens.map((p, i) => {
                     const { acf } = p
-                    const nome = stripHtml(p.title.rendered)
+                    const nome = tituloDe(p)
                     const desconto = calcularDesconto(acf.price, acf.original_price)
                     const faixa = /^a partir de (.+)$/i.exec(acf.price ?? '')
                     const motivo = motivos?.[p.id]

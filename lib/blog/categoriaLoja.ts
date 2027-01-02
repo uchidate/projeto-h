@@ -1,6 +1,6 @@
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { CompanyIndustry, WPCompany } from '@/lib/wordpress/types'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { temasComLoja } from '@/lib/temas'
 import { intlLocale } from '@/lib/i18n/format'
 
@@ -44,11 +44,11 @@ export function produtosDaCategoria(produtos: StoreProduct[], categoriasLoja: st
  * por acidente. Marca listada que tem ficha própria não conta para a empresa que a lista. Ordem: mais produtos primeiro, depois ordem alfabética.
  */
 export function marcasComProdutos(empresas: WPCompany[], produtos: StoreProduct[]): MarcaDaCategoria[] {
-    const titulos = produtos.map(p => normalizar(stripHtml(p.title.rendered)))
+    const titulos = produtos.map(p => normalizar(tituloDe(p)))
     const marcas: MarcaDaCategoria[] = []
-    const nomes = new Set(empresas.map(e => normalizar(stripHtml(e.title.rendered))))
+    const nomes = new Set(empresas.map(e => normalizar(tituloDe(e))))
     for (const e of empresas) {
-        const nome = stripHtml(e.title.rendered)
+        const nome = tituloDe(e)
         // Marca listada que já tem ficha própria conta só na ficha dela (ex.: Medicube lista a APRILSKIN).
         const dosOutros = (e.acf?.global_brands ?? []).filter(b => !nomes.has(normalizar(b)))
         const termos = [nome, ...dosOutros]

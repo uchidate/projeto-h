@@ -3,7 +3,7 @@ import { formatarNota } from '@/lib/productions/nota'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPProduction } from '@/lib/wordpress/types'
-import { stripHtml, getWPImage } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 import { SectionTitleBar } from '@/components/ui/SectionTitleBar'
 import { FactGrid, type FactItem } from '@/components/blocks/FactGrid'
 
@@ -74,7 +74,7 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
     const dados = (prod: WPProduction) => ({
         rating: getRating(prod),
         year: getYear(prod),
-        title: stripHtml(prod.title.rendered),
+        title: tituloDe(prod),
         typeLabel: TYPE_LABEL[prod.acf?.type ?? ''] ?? TYPE_LABEL.drama,
     })
 

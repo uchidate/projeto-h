@@ -4,7 +4,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { getTranslations } from 'next-intl/server'
 import type { Metadata } from 'next'
 import type { WPPost } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
 import { SITE_NAME, SITE_URL, buildOgImageUrl } from '@/lib/constants/site'
 import { LOCALE_META, DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
@@ -30,7 +30,7 @@ import type { StoreProduct } from '@/lib/wordpress/store'
  */
 
 function tituloEDescricao(post: WPPost) {
-    const titulo = stripHtml(post.title.rendered)
+    const titulo = tituloDe(post)
     const seoTitle = (post.meta?.rank_math_title as string | undefined) || titulo
     const descricao = (post.meta?.rank_math_description as string | undefined)
         || metaDescription(post.acf?.subtitle?.trim() || stripHtml(post.excerpt.rendered))

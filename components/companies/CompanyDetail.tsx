@@ -10,7 +10,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getCompanyBySlug, getCompanies, getRelatedCompanies, countCompaniesInChaebolGroup, emojiDoSetor } from '@/lib/wordpress/companies'
 import { SITE_URL } from '@/lib/constants/site'
-import { stripHtml, getWPImage, slugify, normalizeWPImageHost } from '@/lib/utils'
+import { stripHtml, getWPImage, slugify, normalizeWPImageHost, tituloDe } from '@/lib/utils'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { buildBreadcrumbSchema, buildOrganizationSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -61,7 +61,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
     const company = localizeEntity(found, locale, 'company')
     const t = await getTranslations({ locale, namespace: 'entity.company' })
 
-    const name = stripHtml(company.title.rendered)
+    const name = tituloDe(company)
     const korean = company.acf?.name_korean
     const industry = (await rotuloDoSetorEm(company.acf?.industry, locale)) ?? t('defaultIndustry')
     // "CJ ENM (CJ ENM)": o nome coreano cadastrado às vezes repete o próprio nome.
@@ -96,14 +96,14 @@ export default async function CompanyPage({ params }: { params: Params }) {
     const soPt = locale === DEFAULT_LOCALE
 
     const acf = company.acf ?? {}
-    const name = stripHtml(company.title.rendered)
+    const name = tituloDe(company)
     const img = getWPImage(company._embedded, company.featured_image_url)
     const indLabel = await rotuloDoSetorEm(acf.industry, locale)
     const indEmoji = emojiDoSetor(acf.industry)
     const companyUrl = `${SITE_URL}${href('company', { slug }, locale)}`
 
     // O índice de menções guarda o título em português: na ficha traduzida, `name` é o título traduzido e cairia na busca por texto (LIKE) a cada página.
-    const nomeNoAcervo = stripHtml(sourceCompany.title.rendered)
+    const nomeNoAcervo = tituloDe(sourceCompany)
     const [vitrine, posts, mentions] = await Promise.all([
         getVitrineVinculada(acf.linked_products, [name, ...(acf.global_brands ?? []), ...(acf.famous_products ?? [])], `empresa:${slug}`),
         getPostsQueCitam(nomeNoAcervo),

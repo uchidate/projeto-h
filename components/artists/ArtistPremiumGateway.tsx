@@ -3,7 +3,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import type { WPGroup, WPPost, WPProduction } from '@/lib/wordpress/types'
 import type { ArtistProfileModel } from '@/lib/profiles/artistProfile'
 import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
-import { stripHtml } from '@/lib/utils'
+import { tituloDe } from '@/lib/utils'
 import { TituloDeSecao } from '@/components/blocks/TituloDeSecao'
 
 interface Props {
@@ -37,19 +37,19 @@ export function ArtistPremiumGateway({ name, essencia, groups, productions, disc
         },
         group && {
             label: t('gateway.groupLabel'),
-            title: stripHtml(group.title.rendered),
+            title: tituloDe(group),
             text: t('gateway.groupText', { name }),
             href: `/groups/${group.slug}`,
         },
         production && {
             label: t('gateway.actingLabel'),
-            title: stripHtml(production.title.rendered),
+            title: tituloDe(production),
             text: t('gateway.actingText'),
             href: `/productions/${production.slug}`,
         },
         post && {
             label: t('gateway.readingLabel'),
-            title: stripHtml(post.title.rendered),
+            title: tituloDe(post),
             text: t('gateway.readingText'),
             href: `/blog/${post.slug}`,
         },

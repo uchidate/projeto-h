@@ -9,7 +9,7 @@ import type { AgencyNetwork } from '@/lib/agencies/network'
 import type { WPAgency, WPArtist, WPGroup } from '@/lib/wordpress/types'
 import { agencyMark } from '@/lib/agencies/presentation'
 import { entityBelongsToOrganizations } from '@/lib/agencies/network'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { getWPImage, tituloDe } from '@/lib/utils'
 
 function belongsTo(entity: WPArtist | WPGroup, organizationId: number) {
     return entityBelongsToOrganizations(entity, [organizationId])
@@ -27,7 +27,7 @@ export function AgencyOrganizationMap({ agency, network, groups, artists, locale
     const t = useTranslations('entity.agency.ui')
     const kindLabel = (kind: string | undefined, fallback: string) =>
         kind && ['conglomerate', 'label', 'agency', 'joint_venture', 'division'].includes(kind) ? t(`kinds.${kind as 'label'}`) : fallback
-    const name = stripHtml(agency.title.rendered)
+    const name = tituloDe(agency)
     const related = network.organizations.filter(item => item.id !== agency.id)
     if (related.length === 0 && network.ancestors.length === 0) return null
 
@@ -50,7 +50,7 @@ export function AgencyOrganizationMap({ agency, network, groups, artists, locale
                     <p className="profile-kicker text-(--ac)">{t('map.parentKicker')}</p>
                     <div className="mt-3 flex flex-wrap gap-3">
                         {network.ancestors.map(parent => {
-                            const parentName = stripHtml(parent.title.rendered)
+                            const parentName = tituloDe(parent)
                             return (
                                 <Link key={parent.id} href={href('agency', { slug: parent.slug }, locale)} className="group inline-flex min-w-48 items-center justify-between gap-5 border border-border bg-background px-4 py-3 transition-colors hover:border-(--ac)">
                                     <span>
@@ -85,7 +85,7 @@ export function AgencyOrganizationMap({ agency, network, groups, artists, locale
                     </div>
                     <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                         {related.map(item => {
-                    const itemName = stripHtml(item.title.rendered)
+                    const itemName = tituloDe(item)
                     const image = getWPImage(item._embedded, item.featured_image_url)
                     const groupCount = groups.filter(group => belongsTo(group, item.id)).length
                     const artistCount = artists.filter(artist => belongsTo(artist, item.id)).length

@@ -1,7 +1,7 @@
 import { wpBuscarOpcional, wpFetchWithTotal, buildParams, wpFetchPorSlug } from './client'
 import { buscarEmLotes } from './em-lotes'
 import { getWPItemTag, WP_CACHE_TAGS } from './cache'
-import { stripHtml, slugify } from '@/lib/utils'
+import { slugify, tituloDe } from '@/lib/utils'
 import type { WPCompany, CompanyIndustry } from './types'
 
 export type CompaniesQuery = {
@@ -74,8 +74,8 @@ export async function getCompaniesByIds(ids: number[]): Promise<WPCompany[]> {
 export async function findCompanyByName(name: string): Promise<{ slug: string; name: string } | null> {
     try {
         const { items } = await getCompanies({ search: name, perPage: 5 })
-        const match = items.find(c => stripHtml(c.title.rendered).toLowerCase() === name.toLowerCase())
-        return match ? { slug: match.slug, name: stripHtml(match.title.rendered) } : null
+        const match = items.find(c => tituloDe(c).toLowerCase() === name.toLowerCase())
+        return match ? { slug: match.slug, name: tituloDe(match) } : null
     } catch { return null }
 }
 

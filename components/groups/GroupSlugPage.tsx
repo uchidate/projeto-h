@@ -7,7 +7,7 @@ import { Users } from 'lucide-react'
 import { getGroups } from '@/lib/wordpress/groups'
 import type { GroupsQuery } from '@/lib/wordpress/groups'
 import { buildOgImageUrl } from '@/lib/constants/site'
-import { stripHtml, getWPImage, getYear } from '@/lib/utils'
+import { getWPImage, getYear, tituloDe } from '@/lib/utils'
 import { JsonLd } from '@/components/seo/JsonLd'
 
 import { GroupRoute, buildGroupMetadata } from '@/components/groups/GroupRoute'
@@ -170,7 +170,7 @@ export default async function GroupPage({ params }: { params: Params }) {
                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
                             {groups.map(group => {
                                 const img = getWPImage(group._embedded, group.featured_image_url)
-                                const name = stripHtml(group.title.rendered)
+                                const name = tituloDe(group)
                                 const acf = group.acf ?? {}
                                 const debutYear = getYear(acf.debut_date)
                                 const isActive = acf.active !== false

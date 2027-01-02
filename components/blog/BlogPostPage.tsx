@@ -6,7 +6,7 @@ import { QuizEmbedLoader } from '@/components/blog/QuizEmbedLoader'
 import type { QuizCategory } from '@/lib/wordpress/quiz'
 import { quizCategoryFromBlog } from '@/lib/quiz/categoryMeta'
 import type { WPPost } from '@/lib/wordpress/types'
-import { getWPImage, getWPTerms, stripHtml, readingTime } from '@/lib/utils'
+import { getWPImage, getWPTerms, stripHtml, readingTime, tituloDe } from '@/lib/utils'
 import { assinaturaDoPost, ehColuna } from '@/lib/blog/assinaturas'
 import { catStyleTema as catStyle } from '@/lib/blog/catStyle'
 import { splitContentForAd, splitContentForAds } from '@/lib/utils/injectAd'
@@ -60,7 +60,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
      * audience: leitores de cultura coreana · use: leitura e descoberta · tone: editorial
      * pre-emit critique: P5 H4 E4 S5 R4 V4
      */
-    const title = stripHtml(post.title.rendered)
+    const title = tituloDe(post)
     const excerpt = stripHtml(post.excerpt.rendered)
     const summary = post.acf?.subtitle?.trim() || excerpt
     const image = getWPImage(post._embedded, post.featured_image_url)
