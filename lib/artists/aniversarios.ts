@@ -1,4 +1,4 @@
-import { getWPImage, parseAcfDate, stripHtml } from '@/lib/utils'
+import { parseAcfDate, stripHtml, imagemDe } from '@/lib/utils'
 import type { WPArtist } from '@/lib/wordpress/types'
 
 export interface AniversarianteSemana {
@@ -52,7 +52,7 @@ export function aniversariosDaSemana(artistas: WPArtist[], hoje: Hoje, dias = 7,
             item: {
                 slug: a.slug,
                 nome: stripHtml(a.title?.rendered ?? ''),
-                foto: getWPImage(a._embedded, a.featured_image_url)?.src ?? null,
+                foto: imagemDe(a)?.src ?? null,
                 quando: idade != null ? `${quandoData} · ${textos.idade.replace('{n}', String(idade))}` : quandoData,
                 idade,
             } satisfies AniversarianteSemana,

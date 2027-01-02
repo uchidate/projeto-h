@@ -2,7 +2,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { Clock } from 'lucide-react'
 import type { WPPost } from '@/lib/wordpress/types'
-import { getWPImage, readingTime, tituloDe } from '@/lib/utils'
+import { readingTime, tituloDe, imagemDe } from '@/lib/utils'
 import { motivoDaSugestao } from '@/lib/blog/motivoSugestao'
 
 /**
@@ -19,7 +19,7 @@ import { motivoDaSugestao } from '@/lib/blog/motivoSugestao'
 export function BlogSugestaoMeio({ atual, candidato }: { atual: WPPost; candidato: WPPost | undefined }) {
     if (!candidato) return null
     const titulo = tituloDe(candidato)
-    const imagem = getWPImage(candidato._embedded, candidato.featured_image_url)
+    const imagem = imagemDe(candidato)
     const minutos = candidato.acf?.reading_time ?? readingTime(candidato.content?.rendered ?? '')
     const motivo = motivoDaSugestao(atual, candidato, { categoria: true })
 

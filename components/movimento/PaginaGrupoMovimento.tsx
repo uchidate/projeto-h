@@ -5,7 +5,7 @@ import { notFound } from 'next/navigation'
 import Link from '@/components/i18n/LocalizedLink'
 import { buscarPagina } from '@/lib/movimento/receitas'
 import { firstSentence } from '@/lib/seo/firstSentence'
-import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
+import { getWPImage, stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 import { getArtistsByIds } from '@/lib/wordpress/artists'
 import { getMusicReleases } from '@/lib/wordpress/music'
 import { getPosts } from '@/lib/wordpress/posts'
@@ -216,7 +216,7 @@ export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
                     <Titulo olho="Agora">Últimas notícias</Titulo>
                     <ul className="mt-8 grid gap-5 md:grid-cols-3">
                         {noticias.map((p, i) => {
-                            const capa = getWPImage(p._embedded, p.featured_image_url)
+                            const capa = imagemDe(p)
                             return (
                                 <li key={p.id}>
                                     <Revelar atraso={i * 130}>

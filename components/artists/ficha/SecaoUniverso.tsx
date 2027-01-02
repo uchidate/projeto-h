@@ -1,7 +1,7 @@
 import type { Ficha } from './modelo'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { stripHtml, imagemDe } from '@/lib/utils'
 import { BOTAO, Sec, Anuncio } from './comum'
 
 export function SecaoUniverso({ f }: { f: Ficha }) {
@@ -13,7 +13,7 @@ export function SecaoUniverso({ f }: { f: Ficha }) {
                 <Sec id="universo" kicker={t('universeKicker')} title={grupo ? t('insideGroup', { group: nomeGrupo ?? '' }) : t('alsoTitle')}>
                     <ul className="grid gap-3 sm:grid-cols-2 sm:gap-4 lg:grid-cols-4">
                         {membros.slice(0, grupo ? 11 : 3).map(r => {
-                            const foto = getWPImage(r._embedded, r.featured_image_url)
+                            const foto = imagemDe(r)
                             const nome = stripHtml(r.title?.rendered ?? '')
                             return (
                                 <li key={r.id}>

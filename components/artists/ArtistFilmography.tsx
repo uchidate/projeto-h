@@ -3,7 +3,7 @@ import { formatarNota } from '@/lib/productions/nota'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPProduction } from '@/lib/wordpress/types'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import { SectionTitleBar } from '@/components/ui/SectionTitleBar'
 import { FactGrid, type FactItem } from '@/components/blocks/FactGrid'
 
@@ -110,7 +110,7 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
 
     const linhaMobile = (prod: WPProduction) => {
         const { rating, year, title, typeLabel } = dados(prod)
-        const img = getWPImage(prod._embedded, prod.featured_image_url)
+        const img = imagemDe(prod)
         return (
             <Link key={prod.id} href={`/productions/${prod.slug}`}
                 className="touch-target group flex items-center gap-3 border-b border-border/50 p-3 last:border-b-0">

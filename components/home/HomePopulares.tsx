@@ -4,7 +4,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { href as rota } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { labelsFor } from '@/lib/i18n/labels'
-import { getWPImage, parseAcfDate, tituloDe } from '@/lib/utils'
+import { parseAcfDate, tituloDe, imagemDe } from '@/lib/utils'
 import { AbasCelular } from '@/components/home/AbasCelular'
 import type { WPArtist, WPGroup, WPProduction } from '@/lib/wordpress/types'
 import { formatarNota } from '@/lib/productions/nota'
@@ -72,7 +72,7 @@ export async function HomePopulares({ artistas, grupos, producoes, hoje, locale 
         const papel = (acf.roles as string[] | undefined)?.[0]
         const anos = idade(acf.birth_date, hoje)
         return {
-            chave: `a${a.id}`, href: rota('artist', { slug: a.slug }, locale), imagem: getWPImage(a._embedded, a.featured_image_url)?.src ?? null,
+            chave: `a${a.id}`, href: rota('artist', { slug: a.slug }, locale), imagem: imagemDe(a)?.src ?? null,
             nome: tituloDe(a), sub: [papel ? labels.role(papel, acf.gender) : null, anos].filter(Boolean).join(' · '),
             texto: '',
         }
@@ -83,7 +83,7 @@ export async function HomePopulares({ artistas, grupos, producoes, hoje, locale 
         const membros = Array.isArray(acf.members) && acf.members.length ? t('membros', { n: acf.members.length }) : null
         const ano = acf.debut_date ? (parseAcfDate(acf.debut_date)?.getUTCFullYear() ?? null) : null
         return {
-            chave: `g${g.id}`, href: rota('group', { slug: g.slug }, locale), imagem: getWPImage(g._embedded, g.featured_image_url)?.src ?? null,
+            chave: `g${g.id}`, href: rota('group', { slug: g.slug }, locale), imagem: imagemDe(g)?.src ?? null,
             nome: tituloDe(g), sub: [tipo, membros, ano].filter(Boolean).join(' · '),
             texto: '',
         }
@@ -92,7 +92,7 @@ export async function HomePopulares({ artistas, grupos, producoes, hoje, locale 
         const acf = p.acf ?? {}
         const nota = typeof acf.rating === 'number' && acf.rating > 0 ? acf.rating : null
         return {
-            chave: `p${p.id}`, href: rota('production', { slug: p.slug }, locale), imagem: getWPImage(p._embedded, p.featured_image_url)?.src ?? null,
+            chave: `p${p.id}`, href: rota('production', { slug: p.slug }, locale), imagem: imagemDe(p)?.src ?? null,
             nome: tituloDe(p), sub: [acf.network, acf.year].filter(Boolean).join(' · '),
             texto: nota ? `★ ${formatarNota(nota, locale)}` : '',
         }

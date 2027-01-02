@@ -3,7 +3,7 @@ import { BlockHeader } from '@/components/blocks/BlockHeader'
 import Link from '@/components/i18n/LocalizedLink'
 import { useTranslations } from 'next-intl'
 import type { WPArtist } from '@/lib/wordpress/types'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 
 const NO_DESKTOP = 12
 
@@ -23,7 +23,7 @@ export function ProductionElencoB({ title, cast, castRoles }: Props) {
 
     const dados = (artist: WPArtist) => ({
         nome: tituloDe(artist),
-        foto: getWPImage(artist._embedded, artist.featured_image_url),
+        foto: imagemDe(artist),
         papel: castRoles.get(artist.slug),
     })
 

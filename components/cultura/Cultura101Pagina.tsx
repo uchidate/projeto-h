@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
-import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
+import { stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { HubBusca, type ItemBusca } from '@/components/cultura/HubBusca'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
@@ -87,7 +87,7 @@ export default async function CulturaCoreanaPage({ locale = DEFAULT_LOCALE }: { 
     // "Cultura" no WordPress é a categoria mais ampla: o que tem categoria própria (comida, K-beauty, merch) fica no tema dele.
     const idsDeOutroTema = new Set(ou<Awaited<ReturnType<typeof getCategories>>>([])(categorias).filter(c => c.slug === 'comida' || c.slug === 'k-beauty' || c.slug === 'merch').map(c => c.id))
     const reportagens = ou<Awaited<ReturnType<typeof getPosts>>>(lista)(culturaPosts).items
-        .filter(p => !slugsGuias.has(slugPublicoDoPost(p.translations, p.slug)) && !p.categories?.some(id => idsDeOutroTema.has(id)) && getWPImage(p._embedded, p.featured_image_url))
+        .filter(p => !slugsGuias.has(slugPublicoDoPost(p.translations, p.slug)) && !p.categories?.some(id => idsDeOutroTema.has(id)) && imagemDe(p))
         .slice(0, 4)
     const capas = new Map<string, string>()
     const resumos = new Map<string, string>()
@@ -95,7 +95,7 @@ export default async function CulturaCoreanaPage({ locale = DEFAULT_LOCALE }: { 
         const post = emPt
             ? ou<Awaited<ReturnType<typeof getPostBySlug>>>(null)(r as PromiseSettledResult<Awaited<ReturnType<typeof getPostBySlug>>>)
             : traduzidos.get(INICIO[i]) ?? null
-        const imagem = post && getWPImage(post._embedded, post.featured_image_url)
+        const imagem = post && imagemDe(post)
         if (imagem) capas.set(INICIO[i], imagem.src)
         const resumo = post && (post.acf?.subtitle?.trim() || stripHtml(post.excerpt.rendered))
         if (resumo) resumos.set(INICIO[i], metaDescription(resumo, 120))

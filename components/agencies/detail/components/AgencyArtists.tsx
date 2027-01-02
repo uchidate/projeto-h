@@ -3,7 +3,7 @@ import { href } from '@/lib/i18n/routes'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { ChevronRight } from 'lucide-react'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import { ExpandableArtistGrid } from '@/components/agencies/detail/components/ExpandableArtistGrid'
 import { SectionHeader } from '@/components/agencies/detail/components/SectionHeader'
 import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
@@ -17,7 +17,7 @@ export function AgencyArtists({ view }: { view: AgencyView }) {
 
             {/* Spotlight — perfil com maior sinal editorial de destaque */}
             {topArtist && (() => {
-                const img = getWPImage(topArtist._embedded, topArtist.featured_image_url)
+                const img = imagemDe(topArtist)
                 const aname = tituloDe(topArtist)
                 const roles = topArtist.acf?.roles ?? []
                 return (

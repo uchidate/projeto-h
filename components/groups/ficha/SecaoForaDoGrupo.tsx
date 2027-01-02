@@ -2,7 +2,7 @@ import type { Ficha } from './modelo'
 import { H2, COL } from './comum'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
-import { getWPImage, stripHtml } from '@/lib/utils'
+import { stripHtml, imagemDe } from '@/lib/utils'
 
 /** Seção da ficha do grupo: ForaDoGrupo. */
 export function SecaoForaDoGrupo({ f }: { f: Ficha }) {
@@ -16,7 +16,7 @@ export function SecaoForaDoGrupo({ f }: { f: Ficha }) {
                         <p className="mt-2 text-[15px] text-muted">{t('soloSub')}</p>
                         <ul className="mt-6 grid gap-4 md:grid-cols-2">
                             {foraDoGrupo.map(m => {
-                                const foto = getWPImage(m._embedded, m.featured_image_url)
+                                const foto = imagemDe(m)
                                 const nome = stripHtml(m.title?.rendered ?? '')
                                 const rs = soloReleases[m.slug]
                                 return (

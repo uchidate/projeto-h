@@ -10,7 +10,7 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import { getCompanyBySlug, getCompanies, getRelatedCompanies, countCompaniesInChaebolGroup, emojiDoSetor } from '@/lib/wordpress/companies'
 import { SITE_URL } from '@/lib/constants/site'
-import { stripHtml, getWPImage, slugify, normalizeWPImageHost, tituloDe } from '@/lib/utils'
+import { stripHtml, slugify, normalizeWPImageHost, tituloDe, imagemDe } from '@/lib/utils'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { buildBreadcrumbSchema, buildOrganizationSchema } from '@/lib/seo/jsonld'
 import { JsonLd } from '@/components/seo/JsonLd'
@@ -76,7 +76,7 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
         : year
             ? t('metaDescriptionFounded', { name, industry: industry.toLowerCase(), year })
             : t('metaDescription', { name, industry: industry.toLowerCase() }))
-    const image = getWPImage(company._embedded, company.featured_image_url)
+    const image = imagemDe(company)
     const url = `${SITE_URL}${href('company', { slug }, locale)}`
 
     return buildWordPressMetadata({
@@ -97,7 +97,7 @@ export default async function CompanyPage({ params }: { params: Params }) {
 
     const acf = company.acf ?? {}
     const name = tituloDe(company)
-    const img = getWPImage(company._embedded, company.featured_image_url)
+    const img = imagemDe(company)
     const indLabel = await rotuloDoSetorEm(acf.industry, locale)
     const indEmoji = emojiDoSetor(acf.industry)
     const companyUrl = `${SITE_URL}${href('company', { slug }, locale)}`

@@ -7,7 +7,7 @@ import { href as rota } from '@/lib/i18n/routes'
 import { formatNumber } from '@/lib/i18n/format'
 import { instanteDoPost } from '@/lib/blog/tempoRelativo'
 import type { CartaoExplore } from '@/lib/home/explore'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 
 const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.12em]'
 
@@ -31,7 +31,7 @@ export async function HomeExplore({ cartoes, locale = DEFAULT_LOCALE }: { cartoe
             </div>
             <div className="-mx-4 grid auto-cols-[230px] grid-flow-col gap-3 overflow-x-auto px-4 pb-2 no-scrollbar sm:-mx-6 sm:px-6 lg:mx-0 lg:auto-cols-auto lg:grid-flow-row lg:grid-cols-5 lg:overflow-visible lg:px-0">
                 {cartoes.map(c => {
-                    const imagem = c.ultimo ? getWPImage(c.ultimo._embedded, c.ultimo.featured_image_url) : null
+                    const imagem = c.ultimo ? imagemDe(c.ultimo) : null
                     return (
                         <div key={c.chave} className="group relative flex flex-col border border-border bg-background">
                             <Link href={c.href} className="relative block aspect-[16/9] overflow-hidden" style={{ backgroundColor: c.cor }}>

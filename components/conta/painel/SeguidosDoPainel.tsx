@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { SecaoDoPainel, LinkDeSecao } from '@/components/conta/SecaoDoPainel'
 import type { WPArtist, WPGroup } from '@/lib/wordpress/types'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import { FollowedMiniCard } from './comum'
 
 type T = ReturnType<typeof useTranslations<'client.conta.dashboard'>>
@@ -29,7 +29,7 @@ export function SeguidosDoPainel({ t, tc, followedArtists, followedGroups }: Pro
             >
                 <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                     {followedArtists.map(artist => {
-                        const image = getWPImage(artist._embedded, artist.featured_image_url)
+                        const image = imagemDe(artist)
                         const roles = (artist.acf?.roles ?? []).slice(0, 1).join(', ')
                         return (
                             <FollowedMiniCard
@@ -42,7 +42,7 @@ export function SeguidosDoPainel({ t, tc, followedArtists, followedGroups }: Pro
                         )
                     })}
                     {followedGroups.map(group => {
-                        const image = getWPImage(group._embedded, group.featured_image_url)
+                        const image = imagemDe(group)
                         return (
                             <FollowedMiniCard
                                 key={`group-${group.id}`}

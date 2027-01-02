@@ -1,7 +1,7 @@
 import Image from 'next/image'
 import type { getTranslations } from 'next-intl/server'
 import Link from '@/components/i18n/LocalizedLink'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import { dataRelativa } from '@/lib/home/data-relativa'
 import { slugPublicoDoPost } from '@/lib/blog/translations'
 import type { WPPost } from '@/lib/wordpress/types'
@@ -17,7 +17,7 @@ export function ReportagensDaCultura({ t, reportagens, locale }: { t: T; reporta
                 <p className={`mb-3 text-[10px] ${MONO}`} style={{ color: COR_CULTURA }}>{t('reports')}</p>
                 <ul className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
                     {reportagens.map(post => {
-                        const imagem = getWPImage(post._embedded, post.featured_image_url)
+                        const imagem = imagemDe(post)
                         return (
                             <li key={post.id}>
                                 <Link href={`/blog/${slugPublicoDoPost(post.translations, post.slug)}`} className="group block">

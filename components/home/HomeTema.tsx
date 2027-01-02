@@ -8,7 +8,7 @@ import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { href as rota } from '@/lib/i18n/routes'
 import { dataRelativa } from '@/lib/home/data-relativa'
 import type { FichaDoTema, TemaHome } from '@/lib/home/temas'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 
 const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.12em]'
 
@@ -65,7 +65,7 @@ export async function HomeTema({ tema, chave, cor, href, bloco, locale = DEFAULT
                         <p className={`mb-2 ${MONO} text-[10px]`} style={{ color: cor }}>{t('paraLer')}</p>
                         <ul>
                             {artigos.map(post => {
-                                const imagem = getWPImage(post._embedded, post.featured_image_url)
+                                const imagem = imagemDe(post)
                                 const titulo = tituloDe(post)
                                 return (
                                     <li key={post.id} className="border-t border-border first:border-t-0">

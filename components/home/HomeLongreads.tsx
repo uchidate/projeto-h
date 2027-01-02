@@ -4,7 +4,7 @@ import { href as rota } from '@/lib/i18n/routes'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPPost } from '@/lib/wordpress/types'
-import { getWPImage, stripHtml, readingTime, tituloDe } from '@/lib/utils'
+import { stripHtml, readingTime, tituloDe, imagemDe } from '@/lib/utils'
 import { homeCatName } from '@/lib/home/catStyle'
 import { SectionTitleBar } from '@/components/ui/SectionTitleBar'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
@@ -21,7 +21,7 @@ export async function HomeLongreads({ posts, locale = DEFAULT_LOCALE }: { posts:
     if (!destaque) return null
 
     const dados = (post: WPPost) => {
-        const image = getWPImage(post._embedded, post.featured_image_url)
+        const image = imagemDe(post)
         const title = tituloDe(post)
         const excerpt = stripHtml(post.excerpt?.rendered ?? '')
         const mins = post.acf?.reading_time ?? (post.content?.rendered ? readingTime(post.content.rendered) : null)

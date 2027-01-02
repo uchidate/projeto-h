@@ -2,7 +2,7 @@ import type { Metadata } from 'next'
 import { getTranslations } from 'next-intl/server'
 import { getAgencyBySlug } from '@/lib/wordpress/agencies'
 import { buildOgImageUrl, SITE_URL } from '@/lib/constants/site'
-import { getWPImage, stripHtml, tituloDe } from '@/lib/utils'
+import { stripHtml, tituloDe, imagemDe } from '@/lib/utils'
 import { buildWordPressMetadata } from '@/lib/seo/wordpress'
 import { metaDescription } from '@/lib/seo/metaDescription'
 import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
@@ -22,7 +22,7 @@ export async function metadataDaAgencia(slug: string, locale: Locale = DEFAULT_L
     const name = tituloDe(agency)
     const desc = metaDescription(stripHtml(agency.excerpt?.rendered ?? ''))
     const url = `${SITE_URL}${href('agency', { slug }, locale)}`
-    const logo = getWPImage(agency._embedded, agency.featured_image_url)
+    const logo = imagemDe(agency)
     const t = await getTranslations({ locale, namespace: 'entity.agency' })
     // Título e descrição do Rank Math (gravados pelo ficha-gravar), como no grupo; sem eles, o modelo.
     const rankTitle = agency.meta?.rank_math_title?.trim() || undefined

@@ -6,7 +6,7 @@ import { postLink } from '@/components/home/postLink'
 import { href as rota } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { intlLocale } from '@/lib/i18n/format'
-import { getWPImage, formatDatePt, tituloDe } from '@/lib/utils'
+import { formatDatePt, tituloDe, imagemDe } from '@/lib/utils'
 import { AbasCelular } from '@/components/home/AbasCelular'
 import { FaixaComSetas } from '@/components/ui/FaixaComSetas'
 import { HomeProdutoMini } from '@/components/home/HomeProdutoMini'
@@ -42,7 +42,7 @@ export async function HomeEditorias({ editorias: colunas, prateleiras = {}, loca
                 className={`grid gap-3.5 lg:gap-6 ${colunas.length === 3 ? 'lg:grid-cols-3' : colunas.length === 2 ? 'lg:grid-cols-2' : ''}`}>
                 {colunas.map(({ coluna, posts: itens }) => {
                     const [abertura, ...resto] = itens
-                    const imagem = getWPImage(abertura._embedded, abertura.featured_image_url)
+                    const imagem = imagemDe(abertura)
                     const titulo = tituloDe(abertura)
                     return (
                         <div key={coluna.chave} className="flex min-w-0 flex-col border border-border bg-background">
@@ -59,7 +59,7 @@ export async function HomeEditorias({ editorias: colunas, prateleiras = {}, loca
                             </Link>
                             <div className="px-4 pb-3">
                                 {resto.map(post => {
-                                    const img = getWPImage(post._embedded, post.featured_image_url)
+                                    const img = imagemDe(post)
                                     const nome = tituloDe(post)
                                     return (
                                         <Link key={post.id} {...postLink(post.slug, locale)} className="group flex items-start gap-3 border-t border-border py-3.5 lg:py-3">

@@ -1,7 +1,7 @@
 import { useLocale, useTranslations } from 'next-intl'
 import { href } from '@/lib/i18n/routes'
 import type { WPProduction, WPArtist, WPPost } from '@/lib/wordpress/types'
-import { getWPImage, tituloDe } from '@/lib/utils'
+import { tituloDe, imagemDe } from '@/lib/utils'
 import { SITE_URL } from '@/lib/constants/site'
 import { JsonLd } from '@/components/seo/JsonLd'
 import { SemAnuncios } from '@/components/providers/AdsProvider'
@@ -38,7 +38,7 @@ function ProductionDetailPageConteudo({ production, cast = [], related = [], rel
         schemaType, galleryUrls, backdropUrl, facts,
         hasTrailer, primaryPlatform, releaseLabel,
     } = model
-    const image = getWPImage(production._embedded, production.featured_image_url)
+    const image = imagemDe(production)
     const productionUrl = `${SITE_URL}${href('production', { slug: production.slug }, locale)}`
 
     const navLinks = [
