@@ -156,7 +156,7 @@ export async function GuiasIndice({ kind, locale = DEFAULT_LOCALE }: { kind?: st
                                 </Link>
                             )
                         })}
-                        <Link href="/pt/cultura-coreana-101" className="touch-target flex h-10 shrink-0 items-center border border-border-strong px-4 text-sz-14 font-semibold text-foreground transition-colors hover:border-accent/60">{t('culture')} →</Link>
+                        <Link href="/pt/cultura-coreana-101" className="botao-contorno shrink-0">{t('culture')} →</Link>
                     </nav>
                 </div>
                 <p className="mt-3 text-sz-13 text-muted">
