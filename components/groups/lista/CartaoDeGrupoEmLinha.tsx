@@ -14,7 +14,7 @@ export interface TemaEmLinha {
 }
 
 /** Variante em linha do `GroupTile`: foto pequena ao lado do nome, hangul, "desde {ano}" e um botão "ver ficha", na cor da torcida. */
-export function CartaoEmLinha({ group, tema }: { group: WPGroup; tema: TemaEmLinha }) {
+export function CartaoDeGrupoEmLinha({ group, tema }: { group: WPGroup; tema: TemaEmLinha }) {
     const img = imagemDe(group)
     const name = tituloDe(group)
     const acf = group.acf ?? {}
