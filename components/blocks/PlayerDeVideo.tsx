@@ -10,6 +10,7 @@ import { extractYoutubeId } from '@/lib/utils'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 import { toRgba } from '@/lib/theme/color'
 import { trackVideoPlay } from '@/lib/analytics'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface VideoItem { title: string; url: string; context?: string; badge?: string }
 
@@ -106,9 +107,9 @@ export function PlayerDeVideo({ videos, accent, title: titleProp, eyebrow: eyebr
     const featured = mvs[activeIndex]
 
     return (
-        <section id="mvs">
+        <section id="mvs" style={comDestaque(accent)}>
             <BlockHeader title={title} eyebrow={eyebrow} tone="muted"
-                icon={<Play className="h-4 w-4" style={{ color: accent }} />}
+                icon={<Play className="h-4 w-4 text-(--ac)" />}
                 meta={<p className="font-mono text-sz-10 uppercase tracking-widest text-muted">{tc('mv.count', { count: mvs.length })}</p>} />
             {description && <p className="mb-6 max-w-3xl text-sz-13 leading-6 text-muted">{description}</p>}
 

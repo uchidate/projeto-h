@@ -8,6 +8,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { CalendarDays, ExternalLink, LayoutGrid, List, Music, Play } from 'lucide-react'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 export interface AlbumDaDiscografia {
     id: string
@@ -60,9 +61,9 @@ export function Discografia({ albums, accent }: Props) {
     if (albums.length === 0) return null
 
     return (
-        <section id="discografia">
+        <section id="discografia" style={comDestaque(accent)}>
             <BlockHeader title={tc('discography.title')} eyebrow={tc('common.dossier')} tone="muted"
-                icon={<Music className="h-4 w-4" style={{ color: accent }} />}
+                icon={<Music className="h-4 w-4 text-(--ac)" />}
                 action={<div className="flex items-center gap-2">
                     {/* View toggle */}
                     <div className="flex items-center border border-border">
@@ -156,8 +157,7 @@ export function Discografia({ albums, accent }: Props) {
                                     </div>
                                     <div className="flex-1 min-w-0 p-4">
                                         <div className="mb-1.5 flex flex-wrap items-center gap-2">
-                                            <span className="px-2 py-0.5 font-mono text-sz-10 font-black uppercase leading-4 text-white"
-                                                style={{ background: accent }}>
+                                            <span className="px-2 py-0.5 font-mono text-sz-10 font-black uppercase leading-4 text-white bg-(--ac)">
                                                 {TYPE_LABEL[album.type]}
                                             </span>
                                             {album.releaseYear && (
