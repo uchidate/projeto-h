@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 export interface EntidadeDoCard { name: string; href: string; image: string | null; tipo: 'grupo' | 'artista' | 'producao' }
 
@@ -17,8 +18,8 @@ interface Props {
 export function BlogEntityCard({ titulo, itens, color }: Props) {
     const accent = color || 'var(--color-accent)'
     return (
-        <aside data-bloco="artigo-card-entidades" aria-label={titulo} className="not-prose my-8 border bg-surface p-4 sm:p-5" style={{ borderColor: accent }}>
-            <p className="rotulo" style={{ color: accent }}>Conheça</p>
+        <aside data-bloco="artigo-card-entidades" aria-label={titulo} className="not-prose my-8 border border-(--ac) bg-surface p-4 sm:p-5" style={comDestaque(accent)}>
+            <p className="rotulo text-(--ac)">Conheça</p>
             <p className="mt-1 text-[19px] font-extrabold leading-tight text-foreground sm:text-sz-20">{titulo}</p>
             <div className="-mx-1 mt-3.5 flex gap-2 overflow-x-auto px-1 pb-1 sm:grid sm:grid-cols-[repeat(auto-fill,minmax(96px,1fr))] sm:overflow-visible">
                 {itens.map(a => (
