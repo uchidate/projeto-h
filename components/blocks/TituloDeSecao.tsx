@@ -16,7 +16,7 @@ interface Props {
  * divisor é vocabulário de dashboard, não de impresso. O fio separa; a cor fica
  * reservada para onde carrega significado (eyebrow, links, dados).
  */
-export function GroupSectionHeading({ id, eyebrow, title, accent }: Props) {
+export function TituloDeSecao({ id, eyebrow, title, accent }: Props) {
     return (
         <div id={id} className="border-t pt-5" style={{ borderColor: `${accent}33` }}>
             <SectionTitleBar eyebrow={eyebrow} title={title} />

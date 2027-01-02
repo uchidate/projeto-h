@@ -4,7 +4,7 @@ import { cleanup, render, screen } from '@testing-library/react'
 import type { ComponentProps, ReactNode } from 'react'
 
 vi.mock('next-intl', () => ({ useTranslations: () => (k: string) => k }))
-vi.mock('@/components/groups/GroupSectionHeading', () => ({ GroupSectionHeading: () => null }))
+vi.mock('@/components/blocks/TituloDeSecao', () => ({ TituloDeSecao: () => null }))
 vi.mock('@/components/i18n/LocalizedLink', () => ({
     default: ({ href, children, ...rest }: { href: string; children: ReactNode }) => <a href={href} data-interno="1" {...rest}>{children}</a>,
 }))

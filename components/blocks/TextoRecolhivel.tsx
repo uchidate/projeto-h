@@ -15,7 +15,7 @@ import { useEffect, useRef, useState, type ReactNode } from 'react'
  * overflow:hidden viola política do AdSense. Anúncios ficam fora, entre
  * blocos colapsáveis.
  */
-export function CollapsibleProse({ children, label: labelProp }: { children: ReactNode; label?: string }) {
+export function TextoRecolhivel({ children, label: labelProp }: { children: ReactNode; label?: string }) {
     const tc = useTranslations('client')
     const label = labelProp ?? tc('prose.continueReading')
     const contentRef = useRef<HTMLDivElement>(null)

@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import { Trophy } from 'lucide-react'
-import { GroupSectionHeading } from '@/components/groups/GroupSectionHeading'
+import { TituloDeSecao } from '@/components/blocks/TituloDeSecao'
 import type { ArtistAward } from '@/lib/profiles/structuredFields'
 import { toRgba } from '@/lib/theme/color'
 
@@ -18,7 +18,7 @@ export function ArtistAwards({ awards, eyebrow, accent }: { awards: ArtistAward[
 
     return (
         <div>
-            <div className="mb-6"><GroupSectionHeading id="premios-titulo" eyebrow={eyebrow} title={t('awardsTitle')} accent={accent} /></div>
+            <div className="mb-6"><TituloDeSecao id="premios-titulo" eyebrow={eyebrow} title={t('awardsTitle')} accent={accent} /></div>
 
             {streakCategories.length > 0 && (
                 <div className="mb-4 flex flex-wrap gap-2 profile-measure">

@@ -5,19 +5,19 @@ import type { ReactNode } from 'react'
 
 // Análise editorial do grupo: a marcação [QUOTE], [DESTAQUE] e **título** vira HTML.
 vi.mock('next-intl', () => ({ useTranslations: () => (chave: string) => chave }))
-vi.mock('@/components/profiles/CollapsibleProse', () => ({ CollapsibleProse: ({ children }: { children: ReactNode }) => <div>{children}</div> }))
+vi.mock('@/components/blocks/TextoRecolhivel', () => ({ TextoRecolhivel: ({ children }: { children: ReactNode }) => <div>{children}</div> }))
 vi.mock('@/components/blocks/BlockHeader', () => ({ BlockHeader: () => null }))
 vi.mock('@/lib/profiles/highlightProse', () => ({ highlightProse: (html: string) => html }))
 
-import { GroupEditorialAnalysis } from './GroupEditorialAnalysis'
+import { AnaliseEditorial } from './AnaliseEditorial'
 
 const montar = (content: string) =>
-    render(<GroupEditorialAnalysis content={content} accent="#ff0000" groupName="aespa" />).container
+    render(<AnaliseEditorial content={content} accent="#ff0000" groupName="aespa" />).container
 const corpo = (c: HTMLElement) => c.querySelector('.editorial-body')!
 
 afterEach(cleanup)
 
-describe('GroupEditorialAnalysis', () => {
+describe('AnaliseEditorial', () => {
     it('sem texto não mostra a seção', () => {
         expect(montar('').innerHTML).toBe('')
     })
