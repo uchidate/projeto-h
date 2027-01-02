@@ -35,7 +35,7 @@ vi.mock('@/lib/artists/aniversarios', () => ({
     aniversariosDaSemana: (...a: unknown[]) => aniversariosDaSemana(...a),
     TEXTOS_ANIVERSARIO_PT: { hoje: 'hoje', idade: 'anos', meses: [] },
 }))
-vi.mock('@/components/features/LocalizedCatalog', () => ({ defaultCatalogLanguages: () => ({}) }))
+vi.mock('@/components/catalogo/LocalizedCatalog', () => ({ defaultCatalogLanguages: () => ({}) }))
 vi.mock('@/lib/i18n/entity-translation', () => ({
     hasLocale: (e: { traduzido?: boolean }) => e.traduzido === true,
     localizeEntity: (e: object) => ({ ...e, localizado: true }),

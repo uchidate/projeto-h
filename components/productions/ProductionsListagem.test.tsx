@@ -20,7 +20,7 @@ vi.mock('@/lib/wordpress/store', () => ({ getFeaturedStoreProducts: (...a: unkno
 vi.mock('@/lib/wordpress/store-ranking', () => ({ ordenarPrateleira: (p: unknown[]) => p }))
 vi.mock('@/lib/guias/hub-lookup', () => ({ getSingleGenreHubSlug: (...a: unknown[]) => getSingleGenreHubSlug(...a) }))
 vi.mock('@/lib/productions/generos', () => ({ generosNoIdioma: (g: unknown[]) => g }))
-vi.mock('@/components/features/LocalizedCatalog', () => ({ defaultCatalogLanguages: () => ({}) }))
+vi.mock('@/components/catalogo/LocalizedCatalog', () => ({ defaultCatalogLanguages: () => ({}) }))
 vi.mock('@/lib/i18n/entity-translation', () => ({
     hasLocale: (e: { traduzido?: boolean }) => e.traduzido === true,
     localizeEntity: (e: object) => ({ ...e, localizado: true }),

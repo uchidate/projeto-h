@@ -23,7 +23,7 @@ vi.mock('@/components/blog/BlogToc', () => ({ BlogToc: (p: { headings: { id: str
 vi.mock('@/components/blog/BlogEntityCard', () => ({ BlogEntityCard: (p: { titulo: string; itens: unknown[] }) => <aside data-entidades={p.itens.length}>{p.titulo}</aside> }))
 vi.mock('@/components/blog/BlogPerfilPrincipal', () => ({ BlogPerfilPrincipal: () => <div data-perfil-principal="" /> }))
 vi.mock('@/components/artists/lista/RegistrarVisita', () => ({ RegistrarVisita: () => null }))
-vi.mock('@/components/features/ContentStateButton', () => ({ ContentStateButton: () => null }))
+vi.mock('@/components/conta/ContentStateButton', () => ({ ContentStateButton: () => null }))
 vi.mock('@/components/blog/BlogBackToTop', () => ({ BlogBackToTop: () => null }))
 vi.mock('@/components/blog/BlogSuggestedNext', () => ({ BlogSuggestedNext: () => null }))
 vi.mock('@/components/ui/ShopRelatedSection', () => ({ ShopRelatedSection: () => null }))

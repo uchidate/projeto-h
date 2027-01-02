@@ -22,7 +22,7 @@ import { getStoreProductsByArtistId, getStoreProductsByGroupId } from '@/lib/wor
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { getMapaDeGuias } from '@/lib/guias/i18n'
-import { HubPageContent } from '@/components/features/HubPageContent'
+import { HubPageContent } from '@/components/guias/HubPageContent'
 
 export type SearchParamsGuia = Record<string, string | string[] | undefined>
 

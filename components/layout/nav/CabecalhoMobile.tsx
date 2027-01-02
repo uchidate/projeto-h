@@ -1,6 +1,6 @@
 import Link from '@/components/i18n/LocalizedLink'
 import { Search } from 'lucide-react'
-import { MobileMais } from '@/components/features/MobileMais'
+import { MobileMais } from '@/components/layout/nav/MobileMais'
 import { BrandMark } from '@/components/ui/BrandMark'
 import { BrandDot } from '@/components/ui/BrandDot'
 import { UserMenu } from '@/components/ui/UserMenu'

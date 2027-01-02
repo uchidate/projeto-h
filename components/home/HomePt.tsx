@@ -1,7 +1,7 @@
 import { ACTIVE_LOCALES, DEFAULT_LOCALE } from '@/lib/i18n/config'
 import { hreflangDe, idiomasComConteudo } from '@/lib/i18n/alternates'
 import { href } from '@/lib/i18n/routes'
-import { fetchCatalog } from '@/components/features/LocalizedCatalog'
+import { fetchCatalog } from '@/components/catalogo/LocalizedCatalog'
 import type { Metadata } from 'next'
 import { Suspense } from 'react'
 import { SITE_URL, SITE_NAME, baseOG, baseTwitter } from '@/lib/constants/site'

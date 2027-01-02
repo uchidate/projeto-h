@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import { SiteShell } from '@/components/layout/SiteShell'
-import { PaginaNaoEncontrada } from '@/components/features/PaginaNaoEncontrada'
+import { PaginaNaoEncontrada } from '@/components/layout/PaginaNaoEncontrada'
 
 export const metadata: Metadata = {
     title: 'Página não encontrada',

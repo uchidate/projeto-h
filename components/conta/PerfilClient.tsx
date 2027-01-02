@@ -9,11 +9,11 @@ import { getNotificationPreferences, updateNotificationPreferences, updateProfil
 import { buildUserAchievements } from '@/lib/userJourney'
 import type { Locale } from '@/lib/i18n/config'
 import { IndicadorDaConta, CartaoDeAtalho } from '@/components/conta/AtalhosDaConta'
-import { CabecalhoDoPerfil } from '@/components/features/perfil/CabecalhoDoPerfil'
-import { TorcidasDoPerfil } from '@/components/features/perfil/TorcidasDoPerfil'
-import { CompletarPerfil } from '@/components/features/perfil/CompletarPerfil'
-import { PainelDeConquistas } from '@/components/features/perfil/PainelDeConquistas'
-import { PreferenciasDeAviso } from '@/components/features/perfil/PreferenciasDeAviso'
+import { CabecalhoDoPerfil } from '@/components/conta/perfil/CabecalhoDoPerfil'
+import { TorcidasDoPerfil } from '@/components/conta/perfil/TorcidasDoPerfil'
+import { CompletarPerfil } from '@/components/conta/perfil/CompletarPerfil'
+import { PainelDeConquistas } from '@/components/conta/perfil/PainelDeConquistas'
+import { PreferenciasDeAviso } from '@/components/conta/perfil/PreferenciasDeAviso'
 
 export interface TorcidaDoPerfil { slug: string; nome: string; cor: string; grupo: string }
 

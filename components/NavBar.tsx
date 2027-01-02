@@ -8,7 +8,7 @@ import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { usePathname } from 'next/navigation'
 import { useEffect, useRef, useState, useSyncExternalStore } from 'react'
 import { useQuickSearch } from '@/lib/hooks/useQuickSearch'
-import { QuickSearchMount } from '@/components/features/QuickSearchMount'
+import { QuickSearchMount } from '@/components/busca/QuickSearchMount'
 import { SeletorIdioma } from '@/components/i18n/SeletorIdioma'
 import type { SiteLink } from '@/lib/wordpress/site-settings'
 

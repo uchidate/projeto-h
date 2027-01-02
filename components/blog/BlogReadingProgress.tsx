@@ -1,4 +1,4 @@
-import { ContentStateButton } from '@/components/features/ContentStateButton'
+import { ContentStateButton } from '@/components/conta/ContentStateButton'
 import { ReadingBar } from '@/components/ui/ReadingBar'
 import { GuiaNaBarra } from '@/components/blog/GuiaNaBarra'
 import type { Titulo } from '@/components/blog/guiaDeLeitura'

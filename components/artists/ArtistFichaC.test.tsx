@@ -19,7 +19,7 @@ vi.mock('@/lib/config/ads', () => ({ ADSENSE: { slots: { leaderboard: 'LB', inli
 vi.mock('@/components/ui/AdSlotInline', () => ({
     AdSlotInline: (p: { analyticsPlacement: string }) => <div data-ad={p.analyticsPlacement} />,
 }))
-vi.mock('@/components/features/ContentStateButton', () => ({ ContentStateButton: () => <button data-follow /> }))
+vi.mock('@/components/conta/ContentStateButton', () => ({ ContentStateButton: () => <button data-follow /> }))
 vi.mock('@/components/profiles/CollapsibleProse', () => ({
     CollapsibleProse: (p: { children?: ReactNode }) => <div data-collapsible>{p.children}</div>,
 }))

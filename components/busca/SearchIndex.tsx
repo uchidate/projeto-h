@@ -6,7 +6,7 @@ import { metadataDaRota } from '@/lib/i18n/metadata-pagina'
 import { searchWordPress } from '@/lib/wordpress/search'
 import { getTrendingArtists } from '@/lib/wordpress/artists'
 import { stripHtml } from '@/lib/utils'
-import { SearchResultsPage } from '@/components/features/SearchResultsPage'
+import { SearchResultsPage } from '@/components/busca/SearchResultsPage'
 import type { SearchResult } from '@/lib/search/types'
 
 

@@ -33,7 +33,7 @@ vi.mock('@/components/i18n/LocalizedLink', () => ({
         <a href={href} className={className} aria-label={ariaLabel}>{children}</a>
     ),
 }))
-vi.mock('@/components/features/LocalizedCatalog', () => ({ defaultCatalogLanguages: vi.fn(() => ({ en: '/en/foods' })) }))
+vi.mock('@/components/catalogo/LocalizedCatalog', () => ({ defaultCatalogLanguages: vi.fn(() => ({ en: '/en/foods' })) }))
 vi.mock('@/lib/i18n/entity-translation', () => ({
     hasLocale: vi.fn(() => true),
     localizeEntity: (e: object) => ({ ...e, localizado: true }),

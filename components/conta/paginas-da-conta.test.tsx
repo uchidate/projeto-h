@@ -25,7 +25,7 @@ vi.mock('@/lib/wordpress/userApi', () => ({
     getUserStats: m.getUserStats,
 }))
 vi.mock('@/lib/wordpress/productions', () => ({ getProductionsByIds: m.getProductionsByIds }))
-vi.mock('@/components/features/MinhasListasClient', () => ({ MinhasListasClient: () => null }))
+vi.mock('@/components/conta/MinhasListasClient', () => ({ MinhasListasClient: () => null }))
 vi.mock('next-intl/server', () => ({
     getTranslations: async () => {
         const t = (chave: string, valores?: Record<string, unknown>) => (valores ? `${chave} ${JSON.stringify(valores)}` : chave)

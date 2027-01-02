@@ -4,7 +4,7 @@ import { Children, type ReactElement } from 'react'
 const m = vi.hoisted(() => ({ catalogo: vi.fn(), carregar: vi.fn(), idiomas: vi.fn() }))
 
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (k: string) => k }))
-vi.mock('@/components/features/LocalizedCatalog', () => ({ fetchCatalog: m.catalogo }))
+vi.mock('@/components/catalogo/LocalizedCatalog', () => ({ fetchCatalog: m.catalogo }))
 vi.mock('@/lib/home/carregar-home', () => ({ carregarHome: m.carregar }))
 vi.mock('@/lib/i18n/alternates', () => ({
     idiomasComConteudo: m.idiomas,

@@ -1,6 +1,6 @@
 import { CompartilharBotao } from '@/components/ui/CompartilharBotao'
 import { EntityActionBar } from '@/components/ui/EntityActionBar'
-import { ContentStateButton } from '@/components/features/ContentStateButton'
+import { ContentStateButton } from '@/components/conta/ContentStateButton'
 
 /** Cartão de fim de artigo: compartilhar, salvar e marcar como lido. */
 export function CompartilharArtigo({ postId, postUrl, title }: { postId: number; postUrl: string; title: string }) {

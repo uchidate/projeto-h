@@ -1,4 +1,4 @@
-import SearchPage, { metadataDaPagina } from '@/components/search/SearchIndex'
+import SearchPage, { metadataDaPagina } from '@/components/busca/SearchIndex'
 import { paginaLocalizada } from '@/lib/i18n/pagina-localizada'
 
 export const revalidate = 0

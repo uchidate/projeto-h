@@ -11,7 +11,7 @@ vi.mock('@/lib/i18n/entity-translation', () => ({
     hasLocale: (p: { traduzida: boolean }) => p.traduzida,
     localizeEntity: (p: object) => p,
 }))
-vi.mock('@/components/features/LocalizedCatalog', () => ({ EntityGrid: ({ items }: { items: unknown[] }) => <div data-testid="grade">{items.length}</div> }))
+vi.mock('@/components/catalogo/LocalizedCatalog', () => ({ EntityGrid: ({ items }: { items: unknown[] }) => <div data-testid="grade">{items.length}</div> }))
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('404') } }))
 vi.mock('next-intl/server', () => ({ getTranslations: async () => (k: string, v?: object) => (v ? `${k} ${JSON.stringify(v)}` : k) }))
 vi.mock('@/components/i18n/LocalizedLink', () => ({
