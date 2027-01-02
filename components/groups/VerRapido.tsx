@@ -62,9 +62,9 @@ export function VerRapido({ membro, textos, className, children }: { membro: Mem
                                 </span>
                             )}
                             <div className="min-w-0 flex-1">
-                                <p className="pr-8 font-[family-name:var(--font-playfair)] text-[24px] font-bold leading-tight text-foreground">{membro.nome}</p>
-                                {membro.hangul && <p className="text-[13px] text-muted">{membro.hangul}</p>}
-                                <dl className="mt-3 space-y-2 text-[13px]">
+                                <p className="pr-8 font-[family-name:var(--font-playfair)] text-sz-24 font-bold leading-tight text-foreground">{membro.nome}</p>
+                                {membro.hangul && <p className="text-sz-13 text-muted">{membro.hangul}</p>}
+                                <dl className="mt-3 space-y-2 text-sz-13">
                                     {linhas.map(([rotulo, valor]) => (
                                         <div key={rotulo}>
                                             <dt className="text-muted">{rotulo}</dt>
@@ -74,7 +74,7 @@ export function VerRapido({ membro, textos, className, children }: { membro: Mem
                                 </dl>
                             </div>
                         </div>
-                        <Link href={`/artists/${membro.slug}`} className="mt-4 flex h-11 items-center justify-center gap-1.5 rounded-[10px] bg-accent-a11y text-[14px] font-bold text-white hover:brightness-110">
+                        <Link href={`/artists/${membro.slug}`} className="mt-4 flex h-11 items-center justify-center gap-1.5 rounded-[10px] bg-accent-a11y text-sz-14 font-bold text-white hover:brightness-110">
                             {textos.ficha} <ArrowRight size={16} aria-hidden />
                         </Link>
                     </div>

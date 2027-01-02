@@ -36,7 +36,7 @@ export function ArtigosEmCartoes({ termoDeBusca, titulo: tituloDaSecao, rotuloVe
                 headingId={`h-${id}`}
                 title={tituloDaSecao}
                 action={(
-                    <Link href={`/blog?search=${encodeURIComponent(termoDeBusca)}`} className="rotulo text-accent hover:text-accent-strong lg:text-[11px]">
+                    <Link href={`/blog?search=${encodeURIComponent(termoDeBusca)}`} className="rotulo text-accent hover:text-accent-strong lg:text-sz-11">
                         {rotuloVerMais}
                     </Link>
                 )}
@@ -53,8 +53,8 @@ export function ArtigosEmCartoes({ termoDeBusca, titulo: tituloDaSecao, rotuloVe
                                 {imagem && <Image src={imagem.src} alt="" fill sizes="(min-width: 1024px) 33vw, 104px" className="object-cover transition-transform duration-500 group-hover:scale-[1.03]" />}
                             </span>
                             <span className="block lg:mt-3.5">
-                                {categoria && <span className="block rotulo text-accent lg:text-[10px]">{categoria}</span>}
-                                <span className="mt-1 block text-[15px] font-bold leading-snug text-foreground transition-colors group-hover:text-accent lg:mt-2 lg:font-serif lg:text-[22px] lg:font-semibold lg:leading-tight">{titulo}</span>
+                                {categoria && <span className="block rotulo text-accent lg:text-sz-10">{categoria}</span>}
+                                <span className="mt-1 block text-sz-15 font-bold leading-snug text-foreground transition-colors group-hover:text-accent lg:mt-2 lg:font-serif lg:text-sz-22 lg:font-semibold lg:leading-tight">{titulo}</span>
                             </span>
                         </Link>
                     )

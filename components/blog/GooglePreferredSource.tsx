@@ -29,7 +29,7 @@ export function GooglePreferredSource({ postSlug }: Props) {
                         <p className="mb-1 rotulo text-muted">
                             Suas fontes no Google
                         </p>
-                        <p id="google-preferred-source-title" className="text-[14px] font-black leading-snug text-foreground sm:text-[15px]">
+                        <p id="google-preferred-source-title" className="text-sz-14 font-black leading-snug text-foreground sm:text-sz-15">
                             Adicione o {SITE_NAME} às suas fontes preferidas
                         </p>
                     </div>
@@ -39,7 +39,7 @@ export function GooglePreferredSource({ postSlug }: Props) {
                        
                        
                         onClick={() => trackPreferredSourceClick(postSlug)}
-                        className="mt-3 inline-flex shrink-0 items-center gap-1.5 rounded-xs bg-foreground px-3 py-2 font-mono text-[10px] font-black uppercase tracking-[0.08em] text-background transition-colors hover:bg-accent-a11y hover:text-white sm:mt-0"
+                        className="mt-3 inline-flex shrink-0 items-center gap-1.5 rounded-xs bg-foreground px-3 py-2 font-mono text-sz-10 font-black uppercase tracking-[0.08em] text-background transition-colors hover:bg-accent-a11y hover:text-white sm:mt-0"
                         aria-label={`Escolher o ${SITE_NAME} como fonte preferida no Google (abre em uma nova aba)`}
                     >
                         Escolher no Google

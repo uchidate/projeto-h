@@ -12,7 +12,7 @@ export function ReceitasEmDestaque({ receitas, t }: Props) {
     return (
             <section data-bloco="comidas-receitas" className="border-b border-border/40">
                 <div className="page-wrap py-8">
-                    <p className="mb-3 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-accent">{t('recipesKicker')}</p>
+                    <p className="mb-3 font-mono text-sz-10 font-bold uppercase tracking-[0.14em] text-accent">{t('recipesKicker')}</p>
                     <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
                         {receitas.map(r => (
                             <li key={r.slug}>
@@ -21,8 +21,8 @@ export function ReceitasEmDestaque({ receitas, t }: Props) {
                                         <Image src={r.imagem} alt="" fill sizes="56px" className="object-cover" />
                                     </span>
                                     <span className="min-w-0">
-                                        <span className="block text-[14px] font-bold leading-tight text-foreground [overflow-wrap:anywhere] group-hover:text-accent">{r.nome}</span>
-                                        {r.tempo && <span className="mt-1 block font-mono text-[10px] text-muted">{r.tempo}</span>}
+                                        <span className="block text-sz-14 font-bold leading-tight text-foreground [overflow-wrap:anywhere] group-hover:text-accent">{r.nome}</span>
+                                        {r.tempo && <span className="mt-1 block font-mono text-sz-10 text-muted">{r.tempo}</span>}
                                     </span>
                                 </Link>
                             </li>

@@ -211,7 +211,7 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                                                         <Image src={foodImg.src} alt={foodTitle} fill className="object-cover" sizes="48px" />
                                                     </div>
                                                 )}
-                                                <p className="line-clamp-2 text-[12px] font-semibold leading-tight transition-colors group-hover:text-accent">
+                                                <p className="line-clamp-2 text-sz-12 font-semibold leading-tight transition-colors group-hover:text-accent">
                                                     {foodTitle}
                                                 </p>
                                             </Link>
@@ -245,7 +245,7 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                     <div className="mt-16">
                         <div className="mb-4 border-b border-border pb-3">
                             <p className="rotulo text-muted">{t('explore')}</p>
-                            <h2 className="text-[18px] font-black tracking-[-0.03em]">{t('relatedGuides')}</h2>
+                            <h2 className="text-sz-18 font-black tracking-[-0.03em]">{t('relatedGuides')}</h2>
                         </div>
                         <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
                             {relatedHubs.map(hub => (

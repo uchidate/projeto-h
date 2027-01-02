@@ -31,7 +31,7 @@ export function DramasDaComida({ dramasInFood, locale, ui }: Props) {
                                 <Image src={prodImg} alt={title} fill className="object-cover" sizes="48px" />
                             </div>
                         )}
-                        <p className="text-[12px] font-semibold leading-tight group-hover:text-accent transition-colors line-clamp-2">
+                        <p className="text-sz-12 font-semibold leading-tight group-hover:text-accent transition-colors line-clamp-2">
                             {title}
                         </p>
                     </Link>

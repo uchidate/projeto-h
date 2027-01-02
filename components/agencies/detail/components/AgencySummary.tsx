@@ -16,10 +16,10 @@ export function AgencySummary({ view }: { view: AgencyView }) {
                 <h2 id="resumo-agencia" className="mt-2 max-w-4xl text-2xl font-black leading-tight tracking-[-0.035em] sm:text-4xl">
                     {t('summary.whatToKnow', { name })}
                 </h2>
-                <p className="mt-4 max-w-4xl border-l-[3px] pl-5 text-[17px] font-semibold leading-8 text-foreground/80 sm:text-xl sm:leading-9" style={{ borderColor: interfaceAccent }}>
+                <p className="mt-4 max-w-4xl border-l-[3px] pl-5 text-sz-17 font-semibold leading-8 text-foreground/80 sm:text-xl sm:leading-9" style={{ borderColor: interfaceAccent }}>
                     {acf.story_intro || excerptText || aboutFallback}
                 </p>
-                <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] uppercase tracking-[0.08em] text-muted">
+                <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-sz-10 uppercase tracking-[0.08em] text-muted">
                     <span className="font-black text-foreground/70">{t('summary.curated', { site: SITE_NAME })}</span>
                     {updatedAtLabel && (
                         <>

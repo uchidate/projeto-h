@@ -64,13 +64,13 @@ export function QuizEmbed({ questions, category }: Props) {
             <div className="my-8 border border-accent/30 bg-accent/5">
                 <div className="flex items-center gap-3 px-4 py-3 border-b border-accent/20">
                     <Trophy className="w-4 h-4 text-accent shrink-0" />
-                    <p className="text-[10px] font-black uppercase tracking-[0.15em] text-accent">Mini Quiz · {label}</p>
+                    <p className="text-sz-10 font-black uppercase tracking-[0.15em] text-accent">Mini Quiz · {label}</p>
                 </div>
                 <div className="px-4 py-5">
-                    <p className="text-[15px] font-black mb-1">Teste seus conhecimentos</p>
-                    <p className="text-[12px] text-muted mb-4">{questions.length} perguntas rápidas sobre {label} — direto aqui no artigo</p>
+                    <p className="text-sz-15 font-black mb-1">Teste seus conhecimentos</p>
+                    <p className="text-sz-12 text-muted mb-4">{questions.length} perguntas rápidas sobre {label} — direto aqui no artigo</p>
                     <button type="button" onClick={() => setPhase('playing')}
-                        className="flex items-center gap-2 bg-accent-a11y text-white px-5 py-2.5 text-[13px] font-black hover:opacity-90 active:scale-[0.99] transition-all">
+                        className="flex items-center gap-2 bg-accent-a11y text-white px-5 py-2.5 text-sz-13 font-black hover:opacity-90 active:scale-[0.99] transition-all">
                         <Trophy className="w-4 h-4" />
                         Começar o mini quiz
                     </button>
@@ -86,18 +86,18 @@ export function QuizEmbed({ questions, category }: Props) {
             <div className="my-8 border border-border bg-surface">
                 <div className="flex items-center gap-3 px-4 py-3 border-b border-border">
                     <Trophy className="w-4 h-4 text-accent shrink-0" />
-                    <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted">Resultado · {label}</p>
+                    <p className="text-sz-10 font-black uppercase tracking-[0.15em] text-muted">Resultado · {label}</p>
                 </div>
                 <div className="px-4 py-5 text-center">
-                    <p className="text-[32px] font-black tabular-nums text-accent">{score}<span className="text-[18px] text-muted font-medium">/{questions.length}</span></p>
-                    <p className="text-[14px] font-black mb-4">{msg}</p>
+                    <p className="text-[32px] font-black tabular-nums text-accent">{score}<span className="text-sz-18 text-muted font-medium">/{questions.length}</span></p>
+                    <p className="text-sz-14 font-black mb-4">{msg}</p>
                     <div className="flex flex-col sm:flex-row gap-3 justify-center">
                         <button type="button" onClick={reset}
-                            className="flex items-center justify-center gap-2 border border-border px-4 py-2.5 text-[12px] font-black hover:border-foreground transition-colors">
+                            className="flex items-center justify-center gap-2 border border-border px-4 py-2.5 text-sz-12 font-black hover:border-foreground transition-colors">
                             <RotateCcw className="w-3.5 h-3.5" />Repetir
                         </button>
                         <Link href={`/quiz/${category}`}
-                            className="flex items-center justify-center gap-2 border border-accent/40 bg-accent/5 text-accent px-4 py-2.5 text-[12px] font-black hover:border-accent transition-colors">
+                            className="flex items-center justify-center gap-2 border border-accent/40 bg-accent/5 text-accent px-4 py-2.5 text-sz-12 font-black hover:border-accent transition-colors">
                             Quiz completo <ArrowRight className="w-3.5 h-3.5" />
                         </Link>
                     </div>
@@ -113,9 +113,9 @@ export function QuizEmbed({ questions, category }: Props) {
             <div className="flex items-center justify-between px-4 py-3 border-b border-border bg-surface">
                 <div className="flex items-center gap-2">
                     <Trophy className="w-4 h-4 text-accent shrink-0" />
-                    <p className="text-[10px] font-black uppercase tracking-[0.15em] text-muted">Mini Quiz · {label}</p>
+                    <p className="text-sz-10 font-black uppercase tracking-[0.15em] text-muted">Mini Quiz · {label}</p>
                 </div>
-                <span className="font-mono text-[11px] text-muted">{current + 1}/{questions.length}</span>
+                <span className="font-mono text-sz-11 text-muted">{current + 1}/{questions.length}</span>
             </div>
 
             {/* Progress */}
@@ -125,14 +125,14 @@ export function QuizEmbed({ questions, category }: Props) {
 
             {/* Question */}
             <div className="px-4 py-5">
-                <p className="text-[15px] font-black leading-snug mb-4">{q.question}</p>
+                <p className="text-sz-15 font-black leading-snug mb-4">{q.question}</p>
 
                 {/* Options */}
                 <div className="grid gap-2 mb-4">
                     {q.options.map((opt, i) => {
                         const isCorrect = i === q.correct
                         const isSelected = i === selected
-                        let cls = 'flex items-center gap-3 px-3 py-3 border text-left text-[13px] w-full transition-colors '
+                        let cls = 'flex items-center gap-3 px-3 py-3 border text-left text-sz-13 w-full transition-colors '
                         if (!revealed) {
                             cls += 'border-border hover:border-accent/60 hover:bg-accent/5 cursor-pointer'
                         } else if (isCorrect) {
@@ -144,7 +144,7 @@ export function QuizEmbed({ questions, category }: Props) {
                         }
                         return (
                             <button type="button" key={i} onClick={() => handleAnswer(i)} className={cls} disabled={revealed}>
-                                <span className="w-5 h-5 border border-current flex items-center justify-center text-[10px] font-black shrink-0">
+                                <span className="w-5 h-5 border border-current flex items-center justify-center text-sz-10 font-black shrink-0">
                                     {revealed && isCorrect ? <CheckCircle2 className="w-3.5 h-3.5" />
                                      : revealed && isSelected ? <XCircle className="w-3.5 h-3.5" />
                                      : String.fromCharCode(65 + i)}
@@ -158,9 +158,9 @@ export function QuizEmbed({ questions, category }: Props) {
                 {/* Explanation */}
                 {revealed && (
                     <div className={`border-l-2 pl-3 py-1.5 mb-4 ${selected === q.correct ? 'border-green-500' : 'border-red-500'}`}>
-                        <p className="text-[12px] text-foreground-subtle leading-relaxed">{q.explanation}</p>
+                        <p className="text-sz-12 text-foreground-subtle leading-relaxed">{q.explanation}</p>
                         {q.relatedHref && (
-                            <Link href={q.relatedHref} className="mt-1.5 inline-flex items-center gap-1 text-[11px] text-accent hover:underline">
+                            <Link href={q.relatedHref} className="mt-1.5 inline-flex items-center gap-1 text-sz-11 text-accent hover:underline">
                                 Saiba mais <ArrowRight className="w-3 h-3" />
                             </Link>
                         )}
@@ -169,7 +169,7 @@ export function QuizEmbed({ questions, category }: Props) {
 
                 {revealed && (
                     <button type="button" onClick={handleNext}
-                        className="w-full flex items-center justify-center gap-2 py-3 bg-foreground text-background font-black text-[13px] hover:opacity-90 transition-opacity">
+                        className="w-full flex items-center justify-center gap-2 py-3 bg-foreground text-background font-black text-sz-13 hover:opacity-90 transition-opacity">
                         {current + 1 >= questions.length ? <><Trophy className="w-4 h-4" />Ver resultado</> : <>Próxima<ChevronRight className="w-4 h-4" /></>}
                     </button>
                 )}

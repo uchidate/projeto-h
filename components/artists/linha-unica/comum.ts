@@ -7,5 +7,5 @@ export const ANOS_INICIAIS = 4
 export const POR_ANO = 6
 /** Mesma pílula das abas Na tela / Em música (lib/ui/listagem), em flex para caber ícone e texto. */
 export const PILULA = `flex shrink-0 items-center gap-1.5 ${PILULA_FILTRO}`
-export const BOTAO = 'flex h-9 min-w-9 shrink-0 items-center justify-center gap-1 rounded-lg border px-2 text-[11.5px] font-black'
+export const BOTAO = 'flex h-9 min-w-9 shrink-0 items-center justify-center gap-1 rounded-lg border px-2 text-sz-12 font-black'
 export const NOME_DO_TIPO = { ALBUM: 'album', EP: 'ep', SINGLE: 'single', COMPILATION: 'coletanea' } as const

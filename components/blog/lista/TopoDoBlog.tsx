@@ -32,16 +32,16 @@ export function TopoDoBlog({ currentCategory, currentCategoryLabel, currentTag, 
     return (
         <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
             <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
-                <h1 className="whitespace-nowrap max-sm:sr-only font-[family-name:var(--font-playfair)] text-[26px] font-bold leading-none sm:text-[44px]">
+                <h1 className="whitespace-nowrap max-sm:sr-only font-[family-name:var(--font-playfair)] text-sz-26 font-bold leading-none sm:text-[44px]">
                     {currentCategoryLabel ?? t('articles')}
                     <span className="sr-only"> {tituloDoBlog({ categoria: currentCategoryLabel, tag: currentTag, busca: currentSearch }, t)}</span>
                     <span className="text-accent">.</span>
-                    <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{formatNumber(total, undefined, locale)}</span>
+                    <span className="ml-3.5 font-sans text-sz-13 font-semibold text-muted max-sm:hidden sm:text-sz-14">{formatNumber(total, undefined, locale)}</span>
                 </h1>
                 <BuscaRecolhivel rotulo={t('searchPlaceholder')} aberta={Boolean(currentSearch)} className="min-w-[150px] flex-1 lg:contents">
                     <SearchInput placeholder={t('searchPlaceholder')} param="search" current={currentSearch} className="!h-11 sm:!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[520px] lg:flex-1" />
                 </BuscaRecolhivel>
-                <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-[13px] lg:ml-auto lg:overflow-visible" role="group" aria-label={t('categoriesAria')}>
+                <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-sz-13 lg:ml-auto lg:overflow-visible" role="group" aria-label={t('categoriesAria')}>
                     <Link href={tipo === 'guias' ? '/blog?tipo=guias' : '/blog'} className={chipListagem(!currentCategory)}>{t('all')}</Link>
                     {categoriasChip.map(c => (
                         <Link key={c.id} href={`/blog?category=${c.slug}`} className={chipListagem(currentCategory === c.slug)}>{c.name}</Link>

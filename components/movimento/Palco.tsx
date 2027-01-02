@@ -24,7 +24,7 @@ export function Palco({ grupo, texto, foto, href, musicas }: { grupo: string; te
     return (
         <section data-bloco="movimento-palco" aria-label={`No palco: ${grupo}`} className="overflow-hidden bg-[#0b0908] py-12 text-white sm:py-20">
             <div className="page-wrap">
-                <p className="text-center font-mono text-[11px] font-black uppercase tracking-[0.2em] text-[#ff9dbd]">No palco</p>
+                <p className="text-center font-mono text-sz-11 font-black uppercase tracking-[0.2em] text-[#ff9dbd]">No palco</p>
                 <Revelar>
                     <p aria-hidden="true" style={{ fontSize: corpo }} className="mt-3 whitespace-nowrap bg-gradient-to-b from-white to-[#ff5a8c] bg-clip-text text-center font-black uppercase leading-[0.9] tracking-[-0.04em] text-transparent">{grupo}</p>
                 </Revelar>
@@ -32,7 +32,7 @@ export function Palco({ grupo, texto, foto, href, musicas }: { grupo: string; te
                     {/* eslint-disable-next-line @next/next/no-img-element -- quadro do próprio vídeo, já no tamanho certo */}
                     <img src={foto.src} alt="" loading="lazy" style={{ objectPosition: foto.posicao }} className="relative mx-auto mt-4 aspect-[4/5] w-[62%] max-w-[300px] rounded-2xl object-cover shadow-[0_24px_60px_rgba(255,90,140,0.35)]" />
                     <h2 className="sr-only">{grupo}</h2>
-                    <p className="mt-6 text-center text-[17px] leading-7 text-white/80 sm:text-[19px] sm:leading-8">{texto}</p>
+                    <p className="mt-6 text-center text-sz-17 leading-7 text-white/80 sm:text-[19px] sm:leading-8">{texto}</p>
                     <div className="relative mt-8 aspect-video overflow-hidden rounded-2xl bg-black">
                         {tocando ? (
                             <iframe key={atual.youtube} src={`https://www.youtube-nocookie.com/embed/${atual.youtube}?autoplay=1&rel=0`} title={atual.titulo}
@@ -53,8 +53,8 @@ export function Palco({ grupo, texto, foto, href, musicas }: { grupo: string; te
                                         <Image src={capaDoClipe(m.youtube)} alt="" fill sizes="96px" className="object-cover" />
                                     </span>
                                     <span className="min-w-0 flex-1">
-                                        <span className="block truncate text-[16px] font-extrabold">{m.titulo}</span>
-                                        <span className="block text-[12px] text-white/60">{m.de ? `${m.de} · ` : ''}{m.ano}</span>
+                                        <span className="block truncate text-sz-16 font-extrabold">{m.titulo}</span>
+                                        <span className="block text-sz-12 text-white/60">{m.de ? `${m.de} · ` : ''}{m.ano}</span>
                                     </span>
                                     <Play size={16} className={i === escolhida ? 'text-accent' : 'text-white/40'} fill="currentColor" />
                                 </button>

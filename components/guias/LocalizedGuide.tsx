@@ -57,20 +57,20 @@ export async function LocalizedGuide({ slugPublico, locale }: { slugPublico: str
     const relacionados = hub.relatedSearches ?? []
     return (
         <div className="page-wrap py-10 sm:py-14">
-            <nav className="mb-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">
+            <nav className="mb-4 font-mono text-sz-11 uppercase tracking-[0.08em] text-muted">
                 <Link href={href('guides', undefined, locale)} className="hover:text-accent">← {t('back')}</Link>
             </nav>
             <header className="mb-8 border-b border-border pb-6">
                 <h1 className="text-[32px] font-black leading-tight tracking-[-0.03em] sm:text-[44px]">{hub.title}</h1>
-                <div className="mt-3 max-w-2xl space-y-3 text-[15px] leading-relaxed text-foreground/75">
+                <div className="mt-3 max-w-2xl space-y-3 text-sz-15 leading-relaxed text-foreground/75">
                     {hub.intro.map((p) => <p key={p}>{p}</p>)}
                 </div>
-                {hub.whatYouWillFind && <p className="mt-3 max-w-2xl text-[14px] leading-relaxed text-muted">{hub.whatYouWillFind}</p>}
-                {total > 0 && <p className="mt-4 font-mono text-[11px] uppercase tracking-[0.08em] text-muted">{t(kind, { count: total })}</p>}
+                {hub.whatYouWillFind && <p className="mt-3 max-w-2xl text-sz-14 leading-relaxed text-muted">{hub.whatYouWillFind}</p>}
+                {total > 0 && <p className="mt-4 font-mono text-sz-11 uppercase tracking-[0.08em] text-muted">{t(kind, { count: total })}</p>}
             </header>
 
             {produtos.length === 0
-                ? <p className="text-[15px] text-muted">{t(`empty${sufixo}` as 'empty')}</p>
+                ? <p className="text-sz-15 text-muted">{t(`empty${sufixo}` as 'empty')}</p>
                 : <EntityGrid items={produtos} kind={kind} locale={locale} />}
             {total > produtos.length && (
                 <p className="mt-6"><LinkDeSecao href={href(ROTA_DA_LISTAGEM[kind], undefined, locale)}>{t(`seeAll${sufixo}` as 'seeAll')} →</LinkDeSecao></p>
@@ -78,12 +78,12 @@ export async function LocalizedGuide({ slugPublico, locale }: { slugPublico: str
 
             {hub.faq.length > 0 && (
                 <section className="mt-12 max-w-3xl" aria-labelledby="guia-faq">
-                    <h2 id="guia-faq" className="mb-4 text-[22px] font-black tracking-[-0.02em]">{t('faq')}</h2>
+                    <h2 id="guia-faq" className="mb-4 text-sz-22 font-black tracking-[-0.02em]">{t('faq')}</h2>
                     <dl className="space-y-5">
                         {hub.faq.map((item) => (
                             <div key={item.question}>
-                                <dt className="text-[16px] font-bold">{item.question}</dt>
-                                <dd className="mt-1 text-[15px] leading-relaxed text-foreground/75">{item.answer}</dd>
+                                <dt className="text-sz-16 font-bold">{item.question}</dt>
+                                <dd className="mt-1 text-sz-15 leading-relaxed text-foreground/75">{item.answer}</dd>
                             </div>
                         ))}
                     </dl>
@@ -92,11 +92,11 @@ export async function LocalizedGuide({ slugPublico, locale }: { slugPublico: str
 
             {relacionados.length > 0 && (
                 <section className="mt-12" aria-labelledby="guia-relacionados">
-                    <h2 id="guia-relacionados" className="mb-3 text-[22px] font-black tracking-[-0.02em]">{t('related')}</h2>
+                    <h2 id="guia-relacionados" className="mb-3 text-sz-22 font-black tracking-[-0.02em]">{t('related')}</h2>
                     <ul className="flex flex-wrap gap-2">
                         {relacionados.map((r) => (
                             <li key={r.href}>
-                                <Link href={r.href} className="inline-block border border-border px-3 py-1.5 text-[13px] font-semibold hover:border-accent hover:text-accent">{r.label}</Link>
+                                <Link href={r.href} className="inline-block border border-border px-3 py-1.5 text-sz-13 font-semibold hover:border-accent hover:text-accent">{r.label}</Link>
                             </li>
                         ))}
                     </ul>

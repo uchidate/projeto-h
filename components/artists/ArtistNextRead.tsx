@@ -52,17 +52,17 @@ export function ArtistNextRead({ artists, connectionGroup, agency, accent }: Pro
                         <p className="mt-1.5 text-[clamp(1.25rem,2.4vw,1.75rem)] font-black leading-[1.1] tracking-[-0.03em] text-foreground transition-colors group-hover:text-accent">
                             {name}
                         </p>
-                        <span className="mt-2 inline-flex items-center gap-2 font-mono text-[11px] text-muted">
+                        <span className="mt-2 inline-flex items-center gap-2 font-mono text-sz-11 text-muted">
                             {t('next.readProfile')} <span aria-hidden className="transition-transform group-hover:translate-x-1">→</span>
                         </span>
                     </div>
                 </Link>
 
                 <div className="mt-7 flex flex-wrap gap-x-6 gap-y-2 border-t border-border/50 pt-4">
-                    <Link href="/artists" className="touch-target inline-flex items-center font-mono text-[11px] text-muted transition-colors hover:text-accent">
+                    <Link href="/artists" className="touch-target inline-flex items-center font-mono text-sz-11 text-muted transition-colors hover:text-accent">
                         {t('next.allArtists')}
                     </Link>
-                    <Link href="/groups" className="touch-target inline-flex items-center font-mono text-[11px] text-muted transition-colors hover:text-accent">
+                    <Link href="/groups" className="touch-target inline-flex items-center font-mono text-sz-11 text-muted transition-colors hover:text-accent">
                         {t('next.kpopGroups')}
                     </Link>
                 </div>

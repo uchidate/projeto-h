@@ -14,9 +14,9 @@ export function ChamadasDeEspecial({ itens, quem }: { itens?: ItemDoIndice[]; qu
                         className="h-[80px] w-[96px] shrink-0 object-cover transition-transform duration-500 group-hover:scale-110 motion-reduce:transition-none" />
                     <span className="min-w-0 flex-1 py-2">
                         <span className="block rotulo text-accent">Especial</span>
-                        <span className="mt-0.5 block text-[14px] font-extrabold leading-snug text-foreground">{quem} está em “{item.nome}”</span>
+                        <span className="mt-0.5 block text-sz-14 font-extrabold leading-snug text-foreground">{quem} está em “{item.nome}”</span>
                     </span>
-                    <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-[13px] font-black text-[#0d0b0f]">▶</span>
+                    <span aria-hidden className="flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-accent text-sz-13 font-black text-[#0d0b0f]">▶</span>
                 </Link>
             ))}
         </>

@@ -109,6 +109,7 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 | Breadcrumb (JSON-LD) | `components/seo/BreadcrumbJsonLd.tsx` | `lib/seo/jsonld` |
 | Link que abre em outra aba | `components/ui/LinkExterno.tsx` (tipos: normal, nofollow, patrocinado, patrocinado-nofollow, perfil) | um teste barra `target="_blank"` escrito à mão |
 | Rótulo curto em caixa alta (eyebrow) | utilitários `rotulo` (10 px) e `rotulo-md` (11 px) em `styles/globals.css`; cor e margem por classe | um teste barra a receita longa `font-mono text-[10px] font-black uppercase tracking-[…]` |
+| Tamanho de texto de 10 a 28 px | tokens `text-sz-10` … `text-sz-28` em `tailwind.config.ts` (só `font-size`, sem altura de linha) | um teste barra `text-[Npx]` para esses tamanhos; acima de 28 px segue livre |
 | HTML que vem do WordPress (texto de ficha, artigo, legenda) | `components/ui/HtmlDoWordPress.tsx` | um teste barra `dangerouslySetInnerHTML` fora dele e dos arquivos de JSON-LD, CSS e scripts do site |
 | Discografia | `components/blocks/Discografia.tsx` (tipo `AlbumDaDiscografia`; serve artista e grupo) | — |
 | Degradê sem foto | `lib/ui/gradienteDoNome.ts` | — |

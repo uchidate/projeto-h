@@ -15,7 +15,7 @@ export function AgencyHistory({ view }: { view: AgencyView }) {
             <div className="grid lg:grid-cols-[minmax(280px,0.72fr)_minmax(0,1.28fr)]">
                 <header className="relative border-b border-background/15 p-6 sm:p-8 lg:border-b-0 lg:border-r">
                     <div className="lg:sticky lg:top-[220px]">
-                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.17em] text-(--ac-brand)">{t('history.chapters')}</p>
+                        <p className="font-mono text-sz-10 font-black uppercase tracking-[0.17em] text-(--ac-brand)">{t('history.chapters')}</p>
                         <h2 className="mt-4 max-w-md text-4xl font-black leading-[0.96] tracking-tighter sm:text-5xl">
                             {t('history.turns', { name })}
                         </h2>
@@ -24,7 +24,7 @@ export function AgencyHistory({ view }: { view: AgencyView }) {
                         </p>
                         <div className="mt-8 flex items-end gap-3 border-t border-background/15 pt-5">
                             <strong className="font-mono text-4xl leading-none">{originYear ? new Date().getFullYear() - originYear : narrativeChapters.length}</strong>
-                            <span className="max-w-[130px] font-mono text-[10px] uppercase leading-4 tracking-[0.12em] text-background/45">
+                            <span className="max-w-[130px] font-mono text-sz-10 uppercase leading-4 tracking-[0.12em] text-background/45">
                                 {originYear ? t('history.years') : t('history.chaptersDocumented')}
                             </span>
                         </div>
@@ -49,7 +49,7 @@ export function AgencyHistory({ view }: { view: AgencyView }) {
                                     />
                                     <div className="absolute inset-0 bg-linear-to-t from-black via-black/10 to-transparent" />
                                     {(chapter.visual_credit || chapter.relatedGroup) && (
-                                        <figcaption className="absolute bottom-3 left-4 font-mono text-[10px] uppercase tracking-[0.12em] text-white/55">
+                                        <figcaption className="absolute bottom-3 left-4 font-mono text-sz-10 uppercase tracking-[0.12em] text-white/55">
                                             {chapter.visual_credit || stripHtml(chapter.relatedGroup!.title.rendered)}
                                         </figcaption>
                                     )}
@@ -57,10 +57,10 @@ export function AgencyHistory({ view }: { view: AgencyView }) {
                             )}
                             <div className="relative order-1 p-6 sm:p-8 lg:order-2">
                                 <span aria-hidden="true" className="absolute right-5 top-4 font-mono text-6xl font-black leading-none text-background/5.5">0{index + 1}</span>
-                                <p className="font-mono text-[11px] font-black tracking-[0.08em] text-(--ac-brand)">{chapter.period}</p>
+                                <p className="font-mono text-sz-11 font-black tracking-[0.08em] text-(--ac-brand)">{chapter.period}</p>
                                 <h3 className="mt-4 max-w-2xl text-2xl font-black leading-tight tracking-[-0.035em] sm:text-3xl">{chapter.title}</h3>
-                                <p className="mt-4 max-w-2xl text-[14px] leading-7 text-background/68">{chapter.description}</p>
-                                <div className="mt-6 flex flex-wrap gap-4 font-mono text-[10px] font-black uppercase tracking-[0.11em]">
+                                <p className="mt-4 max-w-2xl text-sz-14 leading-7 text-background/68">{chapter.description}</p>
+                                <div className="mt-6 flex flex-wrap gap-4 font-mono text-sz-10 font-black uppercase tracking-[0.11em]">
                                     <LinkExterno href={chapter.source_url} className="inline-flex items-center gap-1 py-1.5 text-background/45 hover:text-background">
                                         {t('history.chapterSource')} <ExternalLink size={9} />
                                     </LinkExterno>

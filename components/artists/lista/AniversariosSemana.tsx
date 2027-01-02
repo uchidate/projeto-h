@@ -13,7 +13,7 @@ export function AniversariosSemana({ itens }: { itens: AniversarianteSemana[] })
     return (
         <section aria-labelledby="aniversarios-titulo" data-bloco="lista-aniversarios" className="page-wrap pb-8 pt-2 sm:pb-10">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 id="aniversarios-titulo" className={`${SERIF} ${marcaSecao} text-[22px] font-semibold leading-tight sm:text-[32px]`}>
+                <h2 id="aniversarios-titulo" className={`${SERIF} ${marcaSecao} text-sz-22 font-semibold leading-tight sm:text-[32px]`}>
                     <span className="sm:hidden">{t('birthdaysShort')}</span><span className="hidden sm:inline">{t('birthdaysWeek')}</span>
                 </h2>
                 <LinkDeSecao href="/artists/birthdays" tom="texto">{t('seeAll')}</LinkDeSecao>
@@ -27,12 +27,12 @@ export function AniversariosSemana({ itens }: { itens: AniversarianteSemana[] })
                             <span className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-surface sm:bg-background">
                                 {a.foto
                                     ? <Image src={a.foto} alt="" fill sizes="72px" className="object-cover object-top" />
-                                    : <span aria-hidden className="flex h-full w-full items-center justify-center bg-accent text-[26px] font-bold text-[#0d0b0f]">{a.nome.charAt(0)}</span>}
+                                    : <span aria-hidden className="flex h-full w-full items-center justify-center bg-accent text-sz-26 font-bold text-[#0d0b0f]">{a.nome.charAt(0)}</span>}
                             </span>
                             <span className="min-w-0 max-w-full">
                                 {/* No celular o nome reserva duas linhas, para a data ficar na mesma altura em todos. */}
-                                <span className="line-clamp-2 block h-[2.4em] text-[12.5px] font-bold leading-[1.2] sm:h-auto sm:truncate sm:text-[15px] sm:leading-tight">{a.nome}</span>
-                                <span className="mt-0.5 block text-[11px] font-semibold text-accent sm:text-[13px]">{a.quando}</span>
+                                <span className="line-clamp-2 block h-[2.4em] text-sz-13 font-bold leading-[1.2] sm:h-auto sm:truncate sm:text-sz-15 sm:leading-tight">{a.nome}</span>
+                                <span className="mt-0.5 block text-sz-11 font-semibold text-accent sm:text-sz-13">{a.quando}</span>
                             </span>
                         </Link>
                     </li>

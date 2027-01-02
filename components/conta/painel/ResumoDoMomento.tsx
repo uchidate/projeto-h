@@ -22,21 +22,21 @@ export function ResumoDoMomento({ t, profileLevel, isEmpty, collectionTotal, nex
             <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
                 <div>
                     <p className="rotulo text-accent">{t('moment')}</p>
-                    <h2 className="mt-1 text-[22px] font-black tracking-tight">{profileLevel}</h2>
-                    <p className="mt-1 max-w-xl text-[14px] leading-relaxed text-muted">
+                    <h2 className="mt-1 text-sz-22 font-black tracking-tight">{profileLevel}</h2>
+                    <p className="mt-1 max-w-xl text-sz-14 leading-relaxed text-muted">
                         {isEmpty ? t('emptyIntro') : t('savedIntro', { count: collectionTotal })}
                     </p>
                 </div>
-                <Link href="/productions" className="inline-flex shrink-0 items-center justify-center gap-2 bg-accent-a11y px-4 py-2.5 text-[12px] font-black uppercase tracking-wider text-white transition-opacity hover:opacity-90">
+                <Link href="/productions" className="inline-flex shrink-0 items-center justify-center gap-2 bg-accent-a11y px-4 py-2.5 text-sz-12 font-black uppercase tracking-wider text-white transition-opacity hover:opacity-90">
                     {t('discover')} <Sparkles size={14} />
                 </Link>
             </div>
             <div className="mt-5 border border-border bg-background p-4">
                 <div className="mb-2 flex items-center justify-between gap-3">
-                    <span className="text-[12px] font-black text-foreground">
+                    <span className="text-sz-12 font-black text-foreground">
                         {nextFavoriteGoal ? t('goal', { count: nextFavoriteGoal }) : t('goalDone')}
                     </span>
-                    <span className="text-[11px] font-bold text-muted">{favoritesCount}/{favoriteProgressGoal}</span>
+                    <span className="text-sz-11 font-bold text-muted">{favoritesCount}/{favoriteProgressGoal}</span>
                 </div>
                 <div className="h-2 overflow-hidden bg-surface">
                     <div className="h-full bg-accent transition-all" style={{ width: `${favoriteProgress}%` }} />

@@ -30,7 +30,7 @@ function Cartao({ href, nome, foto, enquadramento, reserva, centralizar = false,
             </span>
             <span className="min-w-0">
                 <span className="block truncate text-sm font-black text-foreground transition-colors group-hover:text-accent">{nome}</span>
-                <span className="font-mono text-[10px] uppercase tracking-widest text-muted">{legenda}</span>
+                <span className="font-mono text-sz-10 uppercase tracking-widest text-muted">{legenda}</span>
             </span>
         </Link>
     )
@@ -58,13 +58,13 @@ export function ExploreTambem({ entities }: { entities: Entidades | null | undef
                 {comidas.map(food => (
                     <Cartao key={food.id} href={`/comidas/${food.slug}`} nome={food.title} foto={food.image} centralizar
                         enquadramento="object-cover"
-                        reserva={<span className="text-[18px]">{food.category ? (FOOD_CATEGORY_EMOJI[food.category] ?? '🍽️') : '🍽️'}</span>}
+                        reserva={<span className="text-sz-18">{food.category ? (FOOD_CATEGORY_EMOJI[food.category] ?? '🍽️') : '🍽️'}</span>}
                         legenda={<>{food.category ? (FOOD_CATEGORY_LABELS[food.category] ?? 'Culinária') : 'Culinária'}{food.spicy_level ? ` · ${'🌶'.repeat(Math.min(food.spicy_level, 3))}` : ''}</>} />
                 ))}
                 {empresas.map(company => (
                     <Cartao key={company.id} href={`/empresas/${company.slug}`} nome={company.title} foto={company.image} centralizar
                         enquadramento="object-contain p-1"
-                        reserva={<span className="text-[18px]">{company.industry ? (COMPANY_INDUSTRY_EMOJI[company.industry] ?? '🏢') : '🏢'}</span>}
+                        reserva={<span className="text-sz-18">{company.industry ? (COMPANY_INDUSTRY_EMOJI[company.industry] ?? '🏢') : '🏢'}</span>}
                         legenda={<>{company.is_chaebol ? 'Chaebol · ' : ''}{company.industry ? (COMPANY_INDUSTRY_LABELS[company.industry] ?? 'Empresa') : 'Empresa'}</>} />
                 ))}
             </div>

@@ -14,7 +14,7 @@ type T = Awaited<ReturnType<typeof getTranslations<'entity.cultura101'>>>
 export function ReportagensDaCultura({ t, reportagens, locale }: { t: T; reportagens: WPPost[]; locale: Locale }) {
     return (
             <div className="border-t border-border pt-5">
-                <p className={`mb-3 text-[10px] ${MONO}`} style={{ color: COR_CULTURA }}>{t('reports')}</p>
+                <p className={`mb-3 text-sz-10 ${MONO}`} style={{ color: COR_CULTURA }}>{t('reports')}</p>
                 <ul className="grid grid-cols-1 gap-x-4 gap-y-5 sm:grid-cols-2 lg:grid-cols-4">
                     {reportagens.map(post => {
                         const imagem = imagemDe(post)
@@ -24,8 +24,8 @@ export function ReportagensDaCultura({ t, reportagens, locale }: { t: T; reporta
                                     <span className="relative block aspect-video overflow-hidden bg-surface">
                                         {imagem && <Image src={imagem.src} alt="" fill sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform group-hover:scale-[1.03]" />}
                                     </span>
-                                    <span className="mt-2 line-clamp-3 block font-serif text-[17px] font-medium leading-snug text-foreground group-hover:text-accent">{tituloDe(post)}</span>
-                                    <span className={`mt-1 block text-[10px] text-muted ${MONO}`}>{dataRelativa(post.date, locale)}</span>
+                                    <span className="mt-2 line-clamp-3 block font-serif text-sz-17 font-medium leading-snug text-foreground group-hover:text-accent">{tituloDe(post)}</span>
+                                    <span className={`mt-1 block text-sz-10 text-muted ${MONO}`}>{dataRelativa(post.date, locale)}</span>
                                 </Link>
                             </li>
                         )

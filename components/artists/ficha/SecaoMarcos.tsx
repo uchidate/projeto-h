@@ -16,7 +16,7 @@ export function SecaoMarcos({ f }: { f: Ficha }) {
                                 nObras > 0 && t('marcosStatObras', { count: nObras }),
                                 nPremios > 0 && t('marcosStatPremios', { count: nPremios }),
                             ].filter(Boolean).map(txt => (
-                                <li key={String(txt)} className="border border-border px-3 py-1.5 font-mono text-[12px] font-bold" style={{ color: accent }}>{txt}</li>
+                                <li key={String(txt)} className="border border-border px-3 py-1.5 font-mono text-sz-12 font-bold" style={{ color: accent }}>{txt}</li>
                             ))}
                         </ul>
                         <div className="mt-8">

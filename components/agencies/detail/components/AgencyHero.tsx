@@ -51,7 +51,7 @@ export function AgencyHero({ view }: { view: AgencyView }) {
                                 <span className="absolute text-[52px] sm:text-[72px] font-black -tracking-widest text-white/5">
                                     {mark}
                                 </span>
-                                <span className="relative border border-white/15 bg-white/10 px-2.5 py-1.5 font-mono text-[12px] sm:text-[14px] font-black tracking-[0.16em] text-white/65">
+                                <span className="relative border border-white/15 bg-white/10 px-2.5 py-1.5 font-mono text-sz-12 sm:text-sz-14 font-black tracking-[0.16em] text-white/65">
                                     {mark}
                                 </span>
                             </div>
@@ -62,7 +62,7 @@ export function AgencyHero({ view }: { view: AgencyView }) {
                             <div className="flex flex-wrap items-center gap-2 mb-3">
                                 <EtiquetaSobreFoto>{entityLabel}</EtiquetaSobreFoto>
                                 {tierLabel && (
-                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-[10px] font-black uppercase tracking-widest text-white backdrop-blur-xs [background:var(--ac-brand)]">
+                                    <span className="inline-flex items-center gap-1.5 px-2.5 py-1 font-mono text-sz-10 font-black uppercase tracking-widest text-white backdrop-blur-xs [background:var(--ac-brand)]">
                                         {isBig4 && <Star size={9} fill="currentColor" />}
                                         {tierLabel}
                                     </span>
@@ -76,13 +76,13 @@ export function AgencyHero({ view }: { view: AgencyView }) {
                                 {name}
                             </h1>
                             {acf.name_hangul && (
-                                <p className="font-mono text-[15px] sm:text-[18px] text-white/50 tracking-[0.08em] mt-1.5">
+                                <p className="font-mono text-sz-15 sm:text-sz-18 text-white/50 tracking-[0.08em] mt-1.5">
                                     {acf.name_hangul}
                                 </p>
                             )}
 
                             {/* Quick stats strip */}
-                            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-[10px] text-white/60 sm:mt-4 sm:gap-x-5 sm:text-[11px]">
+                            <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1.5 font-mono text-sz-10 text-white/60 sm:mt-4 sm:gap-x-5 sm:text-sz-11">
                                 {originYear && (
                                     <span className="flex items-center gap-1.5">
                                         <Calendar size={11} className="opacity-60" />

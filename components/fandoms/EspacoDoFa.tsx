@@ -36,16 +36,16 @@ export function EspacoDoFa({ cartoes, busca }: { cartoes: CartaoTorcida[]; busca
             {minhas.length > 0 && (
                 <section aria-labelledby="minhas-titulo" className="mb-12">
                     <div className="flex flex-wrap items-baseline justify-between gap-3">
-                        <h2 id="minhas-titulo" className="font-[family-name:var(--font-playfair)] text-[28px] font-extrabold sm:text-[34px]">{t('yours')}</h2>
+                        <h2 id="minhas-titulo" className="font-[family-name:var(--font-playfair)] text-sz-28 font-extrabold sm:text-[34px]">{t('yours')}</h2>
                         {session?.user && (
-                            <Link href="/perfil" className="text-[13px] font-black underline underline-offset-2">{t('seeProfile')}</Link>
+                            <Link href="/perfil" className="text-sz-13 font-black underline underline-offset-2">{t('seeProfile')}</Link>
                         )}
                     </div>
                     <div className="mt-5 grid gap-5 md:grid-cols-2">
                         {minhas.map(c => <CartaoDaMinhaTorcida key={c.slug} c={c} onRemover={alternar} t={t} />)}
                     </div>
                     {!session?.user && (
-                        <p className="mt-3 text-[12px] text-muted">
+                        <p className="mt-3 text-sz-12 text-muted">
                             <Link href={`/entrar?callbackUrl=${encodeURIComponent(href('fandoms', undefined, locale))}`} className="font-bold underline">{t('loginLink')}</Link>{t('loginPost')}
                         </p>
                     )}
@@ -54,7 +54,7 @@ export function EspacoDoFa({ cartoes, busca }: { cartoes: CartaoTorcida[]; busca
 
             {minhas.length === 0 && destaques.length > 0 && !busca && (
                 <section aria-labelledby="comece-titulo" className="mb-12">
-                    <h2 id="comece-titulo" className="font-[family-name:var(--font-playfair)] text-[28px] font-extrabold sm:text-[34px]">{t('startHere')}</h2>
+                    <h2 id="comece-titulo" className="font-[family-name:var(--font-playfair)] text-sz-28 font-extrabold sm:text-[34px]">{t('startHere')}</h2>
                     <div className="mt-5 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
                         {destaques.map(c => <CartaoDestaque key={c.slug} c={c} marcada={c.grupoId != null && idsEscolhidos.includes(c.grupoId)} onAlternar={alternar} t={t} />)}
                     </div>
@@ -62,7 +62,7 @@ export function EspacoDoFa({ cartoes, busca }: { cartoes: CartaoTorcida[]; busca
             )}
 
             <section aria-labelledby="todas-titulo">
-                <h2 id="todas-titulo" className="font-[family-name:var(--font-playfair)] text-[28px] font-extrabold sm:text-[34px]">{minhas.length > 0 ? t('discover') : t('all')}</h2>
+                <h2 id="todas-titulo" className="font-[family-name:var(--font-playfair)] text-sz-28 font-extrabold sm:text-[34px]">{minhas.length > 0 ? t('discover') : t('all')}</h2>
                 <div className="mt-5 grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4">
                     {resto.map(c => <CartaoDaGrade key={c.slug} c={c} marcada={c.grupoId != null && idsEscolhidos.includes(c.grupoId)} onAlternar={alternar} t={t} />)}
                 </div>

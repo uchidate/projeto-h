@@ -28,12 +28,12 @@ export function Cartas({ titulo, itens }: { titulo: string; itens: (Carta & { fo
                                 className={`relative block aspect-[2/3] w-full rounded-2xl shadow-xl transition-transform duration-700 [transform-style:preserve-3d] motion-reduce:transition-none ${virada ? '[transform:rotateY(180deg)]' : ''}`}>
                                 <span className="absolute inset-0 overflow-hidden rounded-2xl bg-[#0b0908] [backface-visibility:hidden]">
                                     <img src={c.foto.src} alt="" loading="lazy" style={{ objectPosition: c.foto.posicao }} className="h-full w-full object-cover" />
-                                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 pt-12 text-left text-[20px] font-black leading-tight text-white">{c.frente}</span>
-                                    <span aria-hidden className="absolute right-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-[12px] text-white">↻</span>
+                                    <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 to-transparent p-4 pt-12 text-left text-sz-20 font-black leading-tight text-white">{c.frente}</span>
+                                    <span aria-hidden className="absolute right-3 top-3 rounded-full bg-black/50 px-2.5 py-1 text-sz-12 text-white">↻</span>
                                 </span>
                                 <span className="absolute inset-0 flex flex-col justify-center rounded-2xl bg-gradient-to-br from-[#3a0f2c] to-[#0b0908] p-6 text-left text-white [backface-visibility:hidden] [transform:rotateY(180deg)]">
-                                    <span className="font-serif text-[28px] font-bold leading-tight text-[#ffd9a8]">{c.titulo}</span>
-                                    <span className="mt-3 text-[16px] leading-7">{c.texto}</span>
+                                    <span className="font-serif text-sz-28 font-bold leading-tight text-[#ffd9a8]">{c.titulo}</span>
+                                    <span className="mt-3 text-sz-16 leading-7">{c.texto}</span>
                                 </span>
                             </button>
                         </li>
@@ -107,11 +107,11 @@ export function Teste({ titulo, perguntas, resultados }: { titulo: string; pergu
                             {perguntas.map((_, i) => <span key={i} className={`h-1 flex-1 rounded-full transition-colors duration-500 ${i <= respostas.length ? 'bg-[#ff9dbd]' : 'bg-white/20'}`} />)}
                         </div>
                         <div key={respostas.length} className="animate-[surgir_.45s_ease-out]">
-                            <h2 className="mt-6 font-serif text-[28px] font-bold leading-tight">{pergunta.texto}</h2>
+                            <h2 className="mt-6 font-serif text-sz-28 font-bold leading-tight">{pergunta.texto}</h2>
                             <div className="mt-5 flex flex-col gap-2.5">
                                 {pergunta.opcoes.map(o => (
                                     <button key={o.rotulo} type="button" onClick={() => setRespostas([...respostas, o.vale])}
-                                        className="min-h-[52px] rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-left text-[16px] font-bold transition active:scale-[.97] hover:border-[#ff9dbd] hover:bg-white/10">{o.rotulo}</button>
+                                        className="min-h-[52px] rounded-2xl border border-white/15 bg-white/5 px-4 py-3 text-left text-sz-16 font-bold transition active:scale-[.97] hover:border-[#ff9dbd] hover:bg-white/10">{o.rotulo}</button>
                                 ))}
                             </div>
                         </div>
@@ -121,16 +121,16 @@ export function Teste({ titulo, perguntas, resultados }: { titulo: string; pergu
                         <div className="relative aspect-[4/5]">
                             <img src={resultado.foto.src} alt={resultado.nome} style={{ objectPosition: resultado.foto.posicao }} className="h-full w-full object-cover" />
                             <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0b0908] to-transparent p-6 pt-24">
-                                <p className="text-[12px] font-bold uppercase tracking-[0.2em] text-[#ff9dbd]">O seu é</p>
+                                <p className="text-sz-12 font-bold uppercase tracking-[0.2em] text-[#ff9dbd]">O seu é</p>
                                 <p className="mt-1 text-[42px] font-black leading-none">{resultado.nome}</p>
                             </div>
                         </div>
                         <div className="p-6">
                             <p className="font-serif text-[19px] italic leading-snug">{resultado.texto}</p>
-                            <Link href={`/productions/${resultado.slug}`} className="mt-5 block rounded-full bg-white px-5 py-3 text-center text-[15px] font-black text-[#0d0b0f]">Assistir {resultado.dorama ?? 'o dorama'} →</Link>
+                            <Link href={`/productions/${resultado.slug}`} className="mt-5 block rounded-full bg-white px-5 py-3 text-center text-sz-15 font-black text-[#0d0b0f]">Assistir {resultado.dorama ?? 'o dorama'} →</Link>
                             <div className="mt-2.5 flex gap-2.5">
-                                <button type="button" onClick={compartilhar} className="flex-1 rounded-full border border-white/25 px-4 py-3 text-[14px] font-bold">{copiado ? 'Link copiado ✓' : 'Compartilhar'}</button>
-                                <button type="button" onClick={() => setRespostas([])} className="flex-1 rounded-full border border-white/25 px-4 py-3 text-[14px] font-bold">Fazer de novo</button>
+                                <button type="button" onClick={compartilhar} className="flex-1 rounded-full border border-white/25 px-4 py-3 text-sz-14 font-bold">{copiado ? 'Link copiado ✓' : 'Compartilhar'}</button>
+                                <button type="button" onClick={() => setRespostas([])} className="flex-1 rounded-full border border-white/25 px-4 py-3 text-sz-14 font-bold">Fazer de novo</button>
                             </div>
                         </div>
                     </div>

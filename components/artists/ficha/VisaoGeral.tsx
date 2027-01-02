@@ -26,7 +26,7 @@ export function VisaoGeral({ f }: { f: Ficha }) {
                         </div>
                         <div className="flex min-w-0 flex-col gap-8 self-start">
                             {fatos.length > 0 && (
-                                <dl className="border-l-[3px] pl-5 text-[14px] leading-8 text-foreground-subtle" style={{ borderColor: accent }}>
+                                <dl className="border-l-[3px] pl-5 text-sz-14 leading-8 text-foreground-subtle" style={{ borderColor: accent }}>
                                     {fatos.map(([k, v]) => (
                                         <div key={k}><dt className="inline font-bold text-foreground">{k} </dt><dd className="inline">{v}</dd></div>
                                     ))}

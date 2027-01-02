@@ -19,7 +19,7 @@ export function FiltrosDeComida({ sp, category, activeCollection, rotuloCategori
                 <Link
                     href={buildComidasPath({ ...sp, category: undefined })}
                     scroll={false}
-                    className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors border ${
+                    className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-sz-11 font-semibold transition-colors border ${
                         !category
                             ? 'bg-accent-a11y text-white border-accent-a11y'
                             : 'border-border text-muted hover:text-foreground hover:border-border-strong'
@@ -32,7 +32,7 @@ export function FiltrosDeComida({ sp, category, activeCollection, rotuloCategori
                         key={cat}
                         href={buildComidasPath({ ...sp, category: cat, page: undefined })}
                         scroll={false}
-                        className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors border ${
+                        className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-sz-11 font-semibold transition-colors border ${
                             category === cat
                                 ? 'bg-accent-a11y text-white border-accent-a11y'
                                 : 'border-border text-muted hover:text-foreground hover:border-border-strong'
@@ -55,7 +55,7 @@ export function FiltrosDeComida({ sp, category, activeCollection, rotuloCategori
                             key={col.id}
                             href={buildComidasPath(col.params)}
                             scroll={false}
-                            className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors border ${
+                            className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-sz-11 font-semibold transition-colors border ${
                                 isActive
                                     ? 'bg-accent-a11y text-white border-accent-a11y'
                                     : 'border-border text-muted hover:text-foreground hover:border-border-strong'

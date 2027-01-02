@@ -74,7 +74,7 @@ export function GroupColorIdentity({ officialColor, groupName, fanClubName, ligh
                         {copied ? t('colorCopied') : officialColor.toUpperCase()}
                     </span>
                     {!copied && (
-                        <span className="font-mono text-[10px] font-black uppercase tracking-widest text-white/60">
+                        <span className="font-mono text-sz-10 font-black uppercase tracking-widest text-white/60">
                             {t('colorTapToCopy')}
                         </span>
                     )}
@@ -92,8 +92,8 @@ export function GroupColorIdentity({ officialColor, groupName, fanClubName, ligh
                     { label: 'HSL', value: hsl },
                 ].map(({ label, value }) => (
                     <div key={label} className="px-3 py-2.5">
-                        <p className="font-mono text-[10px] font-black uppercase tracking-widest text-muted mb-0.5">{label}</p>
-                        <p className="font-mono text-[11px] font-bold text-foreground truncate">{value}</p>
+                        <p className="font-mono text-sz-10 font-black uppercase tracking-widest text-muted mb-0.5">{label}</p>
+                        <p className="font-mono text-sz-11 font-bold text-foreground truncate">{value}</p>
                     </div>
                 ))}
             </div>
@@ -101,13 +101,13 @@ export function GroupColorIdentity({ officialColor, groupName, fanClubName, ligh
             {(fanClubName || lightstick) && (
                 <div className="flex flex-wrap gap-2 px-4 py-3 border-t border-border">
                     {fanClubName && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 border font-mono text-[10px] font-black uppercase tracking-wider"
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 border font-mono text-sz-10 font-black uppercase tracking-wider"
                             style={{ borderColor: toRgba(officialColor, 0.5), color: officialColor, background: toRgba(officialColor, 0.06) }}>
                             ♡ {fanClubName}
                         </span>
                     )}
                     {lightstick && (
-                        <span className="inline-flex items-center gap-1.5 px-3 py-1 border border-border font-mono text-[10px] font-black uppercase tracking-wider text-muted">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 border border-border font-mono text-sz-10 font-black uppercase tracking-wider text-muted">
                             ✦ {lightstick}
                         </span>
                     )}

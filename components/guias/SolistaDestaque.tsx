@@ -4,7 +4,7 @@ import type { WPArtist } from '@/lib/wordpress/types'
 import { tituloDe, imagemDe } from '@/lib/utils'
 import { labelsFor } from '@/lib/i18n/labels'
 
-const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.14em]'
+const MONO = 'font-mono text-sz-10 font-bold uppercase tracking-[0.14em]'
 
 const data = (d?: string) => {
     const m = d?.replace(/\D/g, '').match(/^(\d{4})(\d{2})(\d{2})$/)
@@ -41,30 +41,30 @@ export function SolistaDestaque({ artist, grupo, resumo }: { artist: WPArtist; g
                 <div>
                     <p className={`text-accent ${MONO}`}>Perfil{grupo ? ` · ${grupo}` : ''}</p>
                     <h2 className="mt-2 font-[family-name:var(--font-playfair)] text-[32px] font-bold leading-tight sm:text-[40px]">
-                        {nome}{a?.name_hangul && <span className="ml-3 text-[18px] font-normal text-muted">{a.name_hangul}</span>}
+                        {nome}{a?.name_hangul && <span className="ml-3 text-sz-18 font-normal text-muted">{a.name_hangul}</span>}
                     </h2>
                 </div>
 
                 {frase
                     ? <blockquote className="border-l-2 border-accent pl-4">
-                        <p className="font-[family-name:var(--font-playfair)] text-[19px] leading-snug text-foreground sm:text-[22px]">{frase}</p>
-                        {sub && <p className="mt-2 text-[14px] leading-6 text-muted">{sub}</p>}
+                        <p className="font-[family-name:var(--font-playfair)] text-[19px] leading-snug text-foreground sm:text-sz-22">{frase}</p>
+                        {sub && <p className="mt-2 text-sz-14 leading-6 text-muted">{sub}</p>}
                     </blockquote>
-                    : resumo && <p className="max-w-xl text-[15px] leading-7 text-muted">{resumo}</p>}
+                    : resumo && <p className="max-w-xl text-sz-15 leading-7 text-muted">{resumo}</p>}
 
                 {marcos.length > 0 && (
                     <dl className="grid gap-px border border-border bg-border sm:grid-cols-3">
                         {marcos.map(m => (
                             <div key={`${m.value}-${m.label}`} className="bg-background p-3.5">
-                                <dt className="font-[family-name:var(--font-playfair)] text-[22px] font-bold leading-none text-foreground">{m.value}</dt>
-                                <dd className="mt-1.5 text-[12px] leading-snug text-muted">{m.label}</dd>
+                                <dt className="font-[family-name:var(--font-playfair)] text-sz-22 font-bold leading-none text-foreground">{m.value}</dt>
+                                <dd className="mt-1.5 text-sz-12 leading-snug text-muted">{m.label}</dd>
                             </div>
                         ))}
                     </dl>
                 )}
 
                 {ficha.length > 0 && (
-                    <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-[13px] lg:grid-cols-4">
+                    <dl className="grid grid-cols-2 gap-x-6 gap-y-3 text-sz-13 lg:grid-cols-4">
                         {ficha.map(f => (
                             <div key={f.k}>
                                 <dt className={`text-muted ${MONO}`}>{f.k}</dt>
@@ -75,10 +75,10 @@ export function SolistaDestaque({ artist, grupo, resumo }: { artist: WPArtist; g
                 )}
 
                 <div className="mt-auto flex flex-wrap items-center gap-x-5 gap-y-3 pt-1">
-                    <Link href={`/artists/${artist.slug}`} className="touch-target inline-flex h-11 items-center border border-foreground px-5 text-[14px] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
+                    <Link href={`/artists/${artist.slug}`} className="touch-target inline-flex h-11 items-center border border-foreground px-5 text-sz-14 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
                         Ver perfil completo →
                     </Link>
-                    {porta && <p className="text-[13px] text-muted"><span className={`mr-2 ${MONO}`}>Comece por</span><span className="font-semibold text-foreground">{porta}</span></p>}
+                    {porta && <p className="text-sz-13 text-muted"><span className={`mr-2 ${MONO}`}>Comece por</span><span className="font-semibold text-foreground">{porta}</span></p>}
                 </div>
             </div>
         </section>

@@ -3,7 +3,7 @@ import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 
 export const KICKER = 'rotulo-md'
 export const SERIF = 'font-[family-name:var(--font-playfair)]'
-export const H2 = `${SERIF} text-[28px] font-semibold leading-[1.05] sm:text-[38px]`
+export const H2 = `${SERIF} text-sz-28 font-semibold leading-[1.05] sm:text-[38px]`
 export const COL = 'page-wrap'
 
 export function Anuncio({ placement, layout = 'content' }: { placement: string; layout?: 'content' | 'leaderboard' }) {

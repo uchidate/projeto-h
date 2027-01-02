@@ -22,8 +22,8 @@ export function EmAlta({ artistas, verTodos, grupos = {} }: { artistas: WPArtist
     return (
         <section aria-labelledby="em-alta-titulo" data-bloco="lista-em-alta" className="page-wrap pb-6 pt-3 sm:pb-10 sm:pt-6">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 id="em-alta-titulo" className={`${SERIF} ${marcaSecao} text-[22px] font-semibold leading-tight sm:text-[38px]`}>{t('trendingNow')}</h2>
-                <a href={verTodos} className="text-[13px] font-semibold text-accent sm:text-[14px]">{t('seeAll')}</a>
+                <h2 id="em-alta-titulo" className={`${SERIF} ${marcaSecao} text-sz-22 font-semibold leading-tight sm:text-[38px]`}>{t('trendingNow')}</h2>
+                <a href={verTodos} className="text-sz-13 font-semibold text-accent sm:text-sz-14">{t('seeAll')}</a>
             </div>
             <ul className="mt-3 grid grid-cols-3 gap-2 sm:mt-7 sm:grid-cols-5 sm:gap-4 lg:grid-cols-10">
                 {artistas.map((a, i) => cartao(a, i, `min-w-0 ${i === 0 ? 'max-sm:col-span-2 max-sm:row-span-2' : ''} ${i > 2 ? 'max-sm:hidden' : ''}`))}

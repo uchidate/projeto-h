@@ -60,16 +60,16 @@ export function HubBusca({ itens, placeholder, sugestoes = [] }: { itens: ItemBu
                 onKeyDown={e => { if (e.key === 'Escape') { setAberto(false); campo.current?.blur() } }}
                 placeholder={placeholder}
                 aria-label={placeholder}
-                className="min-w-0 flex-1 input-embutido border-0 bg-transparent p-0 text-[15px] text-foreground shadow-none placeholder:text-muted focus:outline-hidden"
+                className="min-w-0 flex-1 input-embutido border-0 bg-transparent p-0 text-sz-15 text-foreground shadow-none placeholder:text-muted focus:outline-hidden"
             />
             {aberto && termo.length >= 2 && (
                 <div className="absolute left-0 right-0 top-full z-30 mt-1 border border-border-strong bg-background shadow-lg">
                     {visiveis.length === 0 ? (
-                        <div className="px-4 py-3 text-[14px] text-muted">
+                        <div className="px-4 py-3 text-sz-14 text-muted">
                             <p>{t('empty', { termo: q.trim() })} <button type="submit" className="font-semibold text-accent underline">{t('searchSite')}</button></p>
                             {sugestoes.length > 0 && (
                                 <p className="mt-2 flex flex-wrap items-center gap-x-3 gap-y-1">
-                                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em]">{t('mostRead')}</span>
+                                    <span className="font-mono text-sz-10 font-bold uppercase tracking-[0.14em]">{t('mostRead')}</span>
                                     {sugestoes.map(g => <Link key={g.href} href={g.href} className="font-semibold text-foreground hover:text-accent">{g.rotulo}</Link>)}
                                 </p>
                             )}
@@ -79,14 +79,14 @@ export function HubBusca({ itens, placeholder, sugestoes = [] }: { itens: ItemBu
                             {visiveis.map(i => (
                                 <li key={i.href} className="border-t border-border first:border-t-0">
                                     <Link href={i.href} className="flex items-center justify-between gap-3 px-4 py-2.5 hover:bg-surface">
-                                        <span className="text-[14px] font-semibold text-foreground">{i.rotulo}</span>
-                                        <span className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-muted">{i.tipo}</span>
+                                        <span className="text-sz-14 font-semibold text-foreground">{i.rotulo}</span>
+                                        <span className="shrink-0 font-mono text-sz-10 font-bold uppercase tracking-[0.14em] text-muted">{i.tipo}</span>
                                     </Link>
                                 </li>
                             ))}
                             {achados.length > MAX && (
                                 <li className="border-t border-border">
-                                    <button type="submit" className="w-full px-4 py-2.5 text-left font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-accent">{t('seeAll', { count: achados.length })}</button>
+                                    <button type="submit" className="w-full px-4 py-2.5 text-left font-mono text-sz-10 font-bold uppercase tracking-[0.14em] text-accent">{t('seeAll', { count: achados.length })}</button>
                                 </li>
                             )}
                         </ul>

@@ -89,10 +89,10 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
         <Marcadores obra={o} marcas={marcas} marcar={marcar} claro={claro} accent={accent} vi={t('jaVi')} quero={t('queroVer')} />
     )
     const onde = (o: ObraNaTela) => o.plataformas.length > 0 && (
-        <p className="flex flex-wrap gap-1.5">{o.plataformas.slice(0, 2).map(p => <span key={p} className="border border-current px-2 py-0.5 text-[11px] font-extrabold opacity-75">{p}</span>)}</p>
+        <p className="flex flex-wrap gap-1.5">{o.plataformas.slice(0, 2).map(p => <span key={p} className="border border-current px-2 py-0.5 text-sz-11 font-extrabold opacity-75">{p}</span>)}</p>
     )
     const trailer = (o: ObraNaTela) => o.trailer && (
-        <TrailerModal url={o.trailer} titulo={o.titulo} rotulo={t('trailer')} fechar={t('fecharTrailer')} className="inline-flex min-h-10 items-center text-[12px] font-extrabold underline underline-offset-4" />
+        <TrailerModal url={o.trailer} titulo={o.titulo} rotulo={t('trailer')} fechar={t('fecharTrailer')} className="inline-flex min-h-10 items-center text-sz-12 font-extrabold underline underline-offset-4" />
     )
     const nota = (o: ObraNaTela) => (o.nota > 0 ? `★ ${formatarNota(o.nota, locale)}` : '')
 
@@ -102,9 +102,9 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
             <span aria-hidden className="absolute inset-0 bg-linear-to-r from-[#0e0a10] via-[#0e0a10]/80 to-transparent" />
             {o.capa && <Image src={o.capa} alt="" width={112} height={168} sizes="112px" className="relative h-[126px] w-[84px] shrink-0 object-cover shadow-xl sm:h-[168px] sm:w-[112px]" />}
             <div className="relative min-w-0 space-y-2">
-                <p className="text-[11px] font-extrabold uppercase tracking-[0.08em] text-[#ffc83d]">{nota(o)} · {t('destaque')}</p>
-                <h3 className="font-[family-name:var(--font-playfair)] text-[19px] font-black leading-tight sm:text-[28px]"><Link href={`/productions/${o.slug}`} className="hover:underline">{o.titulo}</Link></h3>
-                <p className="text-[12px] font-semibold text-white/85">{dados(o)}</p>
+                <p className="text-sz-11 font-extrabold uppercase tracking-[0.08em] text-[#ffc83d]">{nota(o)} · {t('destaque')}</p>
+                <h3 className="font-[family-name:var(--font-playfair)] text-[19px] font-black leading-tight sm:text-sz-28"><Link href={`/productions/${o.slug}`} className="hover:underline">{o.titulo}</Link></h3>
+                <p className="text-sz-12 font-semibold text-white/85">{dados(o)}</p>
                 {onde(o)}
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">{botoes(o, true)}{trailer(o)}</div>
             </div>
@@ -117,8 +117,8 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
                 {o.capa && <Image src={o.capa} alt="" fill sizes="84px" className="object-cover" />}
             </Link>
             <div className="flex min-w-0 flex-1 flex-col gap-1">
-                <h3 className="font-[family-name:var(--font-playfair)] text-[16px] font-bold leading-tight"><Link href={`/productions/${o.slug}`} className="hover:underline">{o.titulo}</Link></h3>
-                <p className="text-[12px] text-muted">{[nota(o), dados(o)].filter(Boolean).join(' · ')}</p>
+                <h3 className="font-[family-name:var(--font-playfair)] text-sz-16 font-bold leading-tight"><Link href={`/productions/${o.slug}`} className="hover:underline">{o.titulo}</Link></h3>
+                <p className="text-sz-12 text-muted">{[nota(o), dados(o)].filter(Boolean).join(' · ')}</p>
                 {onde(o)}
                 <div className="mt-auto flex flex-wrap items-center gap-x-3 gap-y-1.5 pt-1">{botoes(o)}{trailer(o)}</div>
             </div>
@@ -138,19 +138,19 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
             <div className="flex items-end justify-between gap-4 border-t-2 pt-4" style={{ borderColor: accent }}>
                 <div className="min-w-0">
                     <p className="rotulo text-muted">{kicker} · {primeiro}–{ultimo}</p>
-                    <h2 id="na-tela-titulo" className="mt-1.5 font-[family-name:var(--font-playfair)] text-[24px] font-black leading-tight sm:text-[34px]">{titulo}</h2>
+                    <h2 id="na-tela-titulo" className="mt-1.5 font-[family-name:var(--font-playfair)] text-sz-24 font-black leading-tight sm:text-[34px]">{titulo}</h2>
                 </div>
                 <div className="flex shrink-0 items-center gap-3" role="status">
                     <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full" style={{ background: `conic-gradient(${accent} 0 ${(vistas / obras.length) * 100}%, var(--color-border) 0)` }}>
-                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-bg)] text-[12px] font-black">{vistas}/{obras.length}</span>
+                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-bg)] text-sz-12 font-black">{vistas}/{obras.length}</span>
                     </span>
-                    <p className="sr-only text-[12px] text-muted sm:not-sr-only">
-                        <strong className="block text-[14px] text-foreground">{t('placar', { count: vistas })}</strong>
+                    <p className="sr-only text-sz-12 text-muted sm:not-sr-only">
+                        <strong className="block text-sz-14 text-foreground">{t('placar', { count: vistas })}</strong>
                         {t('naLista', { count: queridas })}
                     </p>
                 </div>
             </div>
-            {alternativas && <p className="mt-3 max-w-[62ch] text-[13px] leading-6 text-muted">{alternativas}</p>}
+            {alternativas && <p className="mt-3 max-w-[62ch] text-sz-13 leading-6 text-muted">{alternativas}</p>}
 
             {comecar.length === 3 && (
                 <div className="mt-5">
@@ -161,8 +161,8 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
                                 <Link href={`/productions/${o.slug}`} className="flex h-full flex-col gap-1.5 border border-border bg-surface p-2 hover:border-accent/60 sm:flex-row sm:items-center sm:gap-3">
                                     <Image src={o.capa} alt="" width={64} height={96} sizes="(min-width: 640px) 64px, 30vw" className="aspect-[2/3] w-full object-cover sm:h-24 sm:w-16" />
                                     <span className="min-w-0">
-                                        <span className="line-clamp-2 text-[13px] font-extrabold leading-snug">{o.titulo}</span>
-                                        <span className="block text-[12px] text-muted">{nota(o)} · {o.ano}</span>
+                                        <span className="line-clamp-2 text-sz-13 font-extrabold leading-snug">{o.titulo}</span>
+                                        <span className="block text-sz-12 text-muted">{nota(o)} · {o.ano}</span>
                                     </span>
                                 </Link>
                             </li>
@@ -190,21 +190,21 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
                                             </span>
                                         )
                                     })}
-                                    {doAno.length > 3 && <span className="text-[10px] font-bold text-white/70">+{doAno.length - 3}</span>}
+                                    {doAno.length > 3 && <span className="text-sz-10 font-bold text-white/70">+{doAno.length - 3}</span>}
                                 </button>
-                                <span aria-hidden className="hidden pt-1 text-center font-mono text-[11px] font-bold text-white/55 sm:block">{faixa.length <= 20 || ano % 2 === 0 ? ano : ''}</span>
+                                <span aria-hidden className="hidden pt-1 text-center font-mono text-sz-11 font-bold text-white/55 sm:block">{faixa.length <= 20 || ano % 2 === 0 ? ano : ''}</span>
                             </li>
                         )
                     })}
                 </ol>
-                <p aria-hidden className="flex justify-between py-1.5 font-mono text-[11px] font-bold text-white/55 sm:py-0.5 sm:[&>*]:hidden"><span>{primeiro}</span><span>{ultimo}</span></p>
+                <p aria-hidden className="flex justify-between py-1.5 font-mono text-sz-11 font-bold text-white/55 sm:py-0.5 sm:[&>*]:hidden"><span>{primeiro}</span><span>{ultimo}</span></p>
             </div>
 
             <div className="mt-4 flex flex-wrap items-center gap-2">
                 <div className="mr-1 flex rounded-full bg-surface p-1" role="group" aria-label={t('visao')}>
                     {(['linha', 'capas'] as const).map(v => (
                         <button key={v} type="button" aria-pressed={visao === v} onClick={() => setVisao(v)}
-                            className={`min-h-9 rounded-full px-3.5 text-[12.5px] font-extrabold ${visao === v ? 'bg-[var(--color-bg)] shadow-sm' : 'text-muted'}`}>{t(v)}</button>
+                            className={`min-h-9 rounded-full px-3.5 text-sz-13 font-extrabold ${visao === v ? 'bg-[var(--color-bg)] shadow-sm' : 'text-muted'}`}>{t(v)}</button>
                     ))}
                 </div>
                 {(['tudo', 'naoVi', 'quero', temSeries && temFilmes && 'series', temSeries && temFilmes && 'filmes'].filter(Boolean) as Filtro[]).map(f => (
@@ -222,7 +222,7 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
                 </button>
             </div>
 
-            {ordenadas.length === 0 && <p className="py-8 text-center text-[14px] text-muted">{t('nenhuma')}</p>}
+            {ordenadas.length === 0 && <p className="py-8 text-center text-sz-14 text-muted">{t('nenhuma')}</p>}
 
             {visao === 'linha' ? (
                 <ol className="mt-5">
@@ -247,7 +247,7 @@ export function NaTela({ titulo, kicker, alternativas, obras, accent }: Props) {
             )}
 
             {ordenadas.length > limite && (
-                <button type="button" onClick={() => setTudo(true)} className="mt-1 min-h-11 w-full border text-[13px] font-extrabold" style={{ borderColor: accent }}>
+                <button type="button" onClick={() => setTudo(true)} className="mt-1 min-h-11 w-full border text-sz-13 font-extrabold" style={{ borderColor: accent }}>
                     {t('verMais', { count: ordenadas.length - limite })}
                 </button>
             )}

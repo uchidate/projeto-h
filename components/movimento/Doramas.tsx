@@ -42,7 +42,7 @@ function Poster({ dorama, largura, className = '' }: { dorama: Dorama; largura: 
         <span className={`relative block aspect-[2/3] overflow-hidden rounded-xl bg-white/10 ${className}`}>
             {dorama.poster
                 ? <Image src={dorama.poster} alt={`Pôster de ${dorama.titulo}`} fill sizes={`${largura}px`} className="object-cover" />
-                : <span className="flex h-full items-center justify-center p-2 text-center text-[13px] font-bold">{dorama.titulo}</span>}
+                : <span className="flex h-full items-center justify-center p-2 text-center text-sz-13 font-bold">{dorama.titulo}</span>}
         </span>
     )
 }
@@ -53,7 +53,7 @@ const ficha = (d: Dorama) => [d.ano, d.canal, d.episodios ? `${d.episodios} epis
 function Trilho({ titulo, children }: { titulo: string; children: React.ReactNode }) {
     return (
         <div className="mt-10">
-            <h3 className="font-serif text-[22px] font-bold sm:text-[28px]">{titulo}</h3>
+            <h3 className="font-serif text-sz-22 font-bold sm:text-sz-28">{titulo}</h3>
             <ul className="-mx-4 mt-4 flex snap-x gap-3 overflow-x-auto px-4 pb-3 [scrollbar-width:none]">{children}</ul>
         </div>
     )
@@ -67,7 +67,7 @@ export function CartaoDorama({ dorama, olho, titulo, texto, vinculos }: { dorama
             <div className="mx-auto max-w-[860px]">
                 <p className="rotulo-md text-accent">{olho}</p>
                 <h2 className="mt-2 font-serif text-[38px] font-bold leading-[1.02] sm:text-[56px]">{titulo}</h2>
-                <p className="mt-4 text-[17px] leading-8 text-foreground-subtle sm:text-[19px]">{texto}</p>
+                <p className="mt-4 text-sz-17 leading-8 text-foreground-subtle sm:text-[19px]">{texto}</p>
 
                 <div className="mt-7 overflow-hidden rounded-3xl bg-[#14100f] text-white shadow-xl">
                     {dorama.cena && (
@@ -79,20 +79,20 @@ export function CartaoDorama({ dorama, olho, titulo, texto, vinculos }: { dorama
                     <div className={`relative flex gap-4 p-4 sm:gap-7 sm:p-7 ${dorama.cena ? '-mt-16 sm:-mt-28' : ''}`}>
                         <Poster dorama={dorama} largura={200} className="w-[104px] shrink-0 shadow-2xl sm:w-[170px]" />
                         <div className="min-w-0 flex-1 self-end">
-                            <p className="font-serif text-[24px] font-bold leading-tight sm:text-[36px]">{dorama.titulo}</p>
-                            <p className="mt-1.5 text-[13px] text-white/65">{ficha(dorama)}</p>
-                            {!!dorama.nota && <p className="mt-1.5 text-[16px] font-black text-[#ffcf6b]">★ {formatarNota(dorama.nota)}</p>}
+                            <p className="font-serif text-sz-24 font-bold leading-tight sm:text-[36px]">{dorama.titulo}</p>
+                            <p className="mt-1.5 text-sz-13 text-white/65">{ficha(dorama)}</p>
+                            {!!dorama.nota && <p className="mt-1.5 text-sz-16 font-black text-[#ffcf6b]">★ {formatarNota(dorama.nota)}</p>}
                         </div>
                     </div>
                     {dorama.onde.length > 0 && (
                         <div className="px-4 pb-4 sm:px-7">
-                            <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-white/45">Onde assistir</p>
+                            <p className="text-sz-10 font-bold uppercase tracking-[0.2em] text-white/45">Onde assistir</p>
                             <ul className="mt-1.5 flex flex-wrap gap-1.5">
-                                {dorama.onde.map(o => <li key={o} className="rounded-full bg-white/10 px-3 py-1.5 text-[12px] font-semibold">{o}</li>)}
+                                {dorama.onde.map(o => <li key={o} className="rounded-full bg-white/10 px-3 py-1.5 text-sz-12 font-semibold">{o}</li>)}
                             </ul>
                         </div>
                     )}
-                    <div className="grid grid-cols-2 border-t border-white/10 text-[14px] font-bold">
+                    <div className="grid grid-cols-2 border-t border-white/10 text-sz-14 font-bold">
                         <button type="button" onClick={() => alternar(dorama.slug)} aria-pressed={visto}
                             className={`min-h-[54px] transition-colors ${visto ? 'bg-accent text-white' : 'hover:bg-white/5'}`}>
                             {visto ? '♥ Já vi' : '♡ Já vi esse'}
@@ -105,7 +105,7 @@ export function CartaoDorama({ dorama, olho, titulo, texto, vinculos }: { dorama
 
                 {dorama.trailer && (
                     <div className="mt-10">
-                        <h3 className="mb-4 font-serif text-[22px] font-bold sm:text-[28px]">Assista ao trailer</h3>
+                        <h3 className="mb-4 font-serif text-sz-22 font-bold sm:text-sz-28">Assista ao trailer</h3>
                         <div className="overflow-hidden rounded-2xl">
                             <ProductionTrailer videoId={dorama.trailer} title={`Trailer de ${dorama.titulo}`} playLabel={`Tocar o trailer de ${dorama.titulo}`} />
                         </div>
@@ -120,8 +120,8 @@ export function CartaoDorama({ dorama, olho, titulo, texto, vinculos }: { dorama
                                     <span className="relative mx-auto block aspect-square overflow-hidden rounded-full bg-surface ring-2 ring-transparent transition group-hover:ring-accent">
                                         {p.foto && <Image src={p.foto} alt={p.nome} fill sizes="124px" className="object-cover object-top" />}
                                     </span>
-                                    <span className="mt-2 block text-[13px] font-bold leading-tight">{p.nome}</span>
-                                    {p.papel && <span className="mt-0.5 block text-[11px] leading-tight text-muted">{p.papel}</span>}
+                                    <span className="mt-2 block text-sz-13 font-bold leading-tight">{p.nome}</span>
+                                    {p.papel && <span className="mt-0.5 block text-sz-11 leading-tight text-muted">{p.papel}</span>}
                                 </Link>
                             </li>
                         ))}
@@ -136,8 +136,8 @@ export function CartaoDorama({ dorama, olho, titulo, texto, vinculos }: { dorama
                                     <span className="relative block aspect-[2/3] overflow-hidden rounded-xl bg-surface">
                                         {o.poster && <Image src={o.poster} alt={o.titulo} fill sizes="150px" className="object-cover" />}
                                     </span>
-                                    <span className="mt-1.5 block text-[13px] font-bold leading-tight">{o.titulo}</span>
-                                    <span className="text-[11px] text-muted">{o.ano}</span>
+                                    <span className="mt-1.5 block text-sz-13 font-bold leading-tight">{o.titulo}</span>
+                                    <span className="text-sz-11 text-muted">{o.ano}</span>
                                 </Link>
                             </li>
                         ))}
@@ -152,7 +152,7 @@ export function CartaoDorama({ dorama, olho, titulo, texto, vinculos }: { dorama
                                     <span className="relative block aspect-video overflow-hidden rounded-xl bg-surface">
                                         {m.foto && <Image src={m.foto} alt="" fill sizes="240px" className="object-cover" />}
                                     </span>
-                                    <span className="mt-2 line-clamp-3 block text-[14px] font-bold leading-snug">{m.titulo}</span>
+                                    <span className="mt-2 line-clamp-3 block text-sz-14 font-bold leading-snug">{m.titulo}</span>
                                 </Link>
                             </li>
                         ))}
@@ -176,8 +176,8 @@ export function Humor({ titulo, opcoes }: { titulo: string; opcoes: { emoji: str
                     {opcoes.map((op, i) => (
                         <button key={op.rotulo} type="button" onClick={() => setEscolhida(i)} aria-pressed={escolhida === i}
                             className={`flex min-h-[92px] flex-col items-start justify-between rounded-2xl border p-3.5 text-left transition ${escolhida === i ? 'border-[#ff9fc4] bg-[#ff9fc4] text-[#2a0716]' : 'border-white/15 bg-white/5 hover:bg-white/10'}`}>
-                            <span aria-hidden className="text-[28px] leading-none">{op.emoji}</span>
-                            <span className="mt-2 text-[14px] font-bold leading-tight">{op.rotulo}</span>
+                            <span aria-hidden className="text-sz-28 leading-none">{op.emoji}</span>
+                            <span className="mt-2 text-sz-14 font-bold leading-tight">{op.rotulo}</span>
                         </button>
                     ))}
                 </div>
@@ -187,10 +187,10 @@ export function Humor({ titulo, opcoes }: { titulo: string; opcoes: { emoji: str
                             <style>{'@keyframes surgir{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}'}</style>
                             <Poster dorama={o.dorama} largura={120} className="w-[96px] shrink-0 sm:w-[120px]" />
                             <div className="min-w-0">
-                                <p className="text-[11px] font-black uppercase tracking-[0.14em] text-accent">Assista</p>
-                                <p className="mt-1 font-serif text-[22px] font-bold leading-tight">{o.dorama.titulo}</p>
-                                <p className="mt-1.5 text-[14px] leading-6">{o.porque}</p>
-                                <Link href={`/productions/${o.dorama.slug}`} className="mt-3 inline-block rounded-full bg-[#14100f] px-4 py-2 text-[13px] font-bold text-white">Quero ver →</Link>
+                                <p className="text-sz-11 font-black uppercase tracking-[0.14em] text-accent">Assista</p>
+                                <p className="mt-1 font-serif text-sz-22 font-bold leading-tight">{o.dorama.titulo}</p>
+                                <p className="mt-1.5 text-sz-14 leading-6">{o.porque}</p>
+                                <Link href={`/productions/${o.dorama.slug}`} className="mt-3 inline-block rounded-full bg-[#14100f] px-4 py-2 text-sz-13 font-bold text-white">Quero ver →</Link>
                             </div>
                         </div>
                     )}
@@ -229,7 +229,7 @@ export function Maratona({ titulo, doramas }: { titulo: string; doramas: Dorama[
             <div className="mx-auto max-w-[860px]">
                 <p className="rotulo-md text-accent">Sua maratona</p>
                 <h2 className="mt-2 font-serif text-[34px] font-bold leading-[1.05] sm:text-[48px]">{titulo}</h2>
-                <p className="mt-3 text-[16px] text-foreground-subtle">Toque nos que você já viu.</p>
+                <p className="mt-3 text-sz-16 text-foreground-subtle">Toque nos que você já viu.</p>
                 <ul className="mt-6 grid grid-cols-3 gap-2.5 sm:gap-4">
                     {doramas.map(d => {
                         const visto = vistos.has(d.slug)
@@ -237,25 +237,25 @@ export function Maratona({ titulo, doramas }: { titulo: string; doramas: Dorama[
                             <li key={d.slug}>
                                 <button type="button" onClick={() => alternar(d.slug)} aria-pressed={visto} aria-label={d.titulo} className="relative block w-full active:scale-95">
                                     <Poster dorama={d} largura={280} className={`transition duration-300 ${visto ? 'ring-4 ring-accent' : 'saturate-[.35]'}`} />
-                                    {visto && <span aria-hidden className="absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-[16px] text-white shadow-lg">♥</span>}
+                                    {visto && <span aria-hidden className="absolute right-1.5 top-1.5 flex h-8 w-8 items-center justify-center rounded-full bg-accent text-sz-16 text-white shadow-lg">♥</span>}
                                 </button>
-                                <p className="mt-1.5 text-center text-[12px] font-bold leading-tight">{d.titulo}</p>
+                                <p className="mt-1.5 text-center text-sz-12 font-bold leading-tight">{d.titulo}</p>
                             </li>
                         )
                     })}
                 </ul>
                 <div className="mt-7 rounded-3xl bg-[#14100f] p-5 text-white sm:p-8" aria-live="polite">
                     <div className="flex items-end justify-between gap-4">
-                        <p className="font-serif text-[24px] font-bold leading-tight sm:text-[32px]">{nivelDaMaratona(quantos, doramas.length)}</p>
-                        <p className="shrink-0 text-[40px] font-black leading-none text-accent">{quantos}<span className="text-[20px] text-white/45">/{doramas.length}</span></p>
+                        <p className="font-serif text-sz-24 font-bold leading-tight sm:text-[32px]">{nivelDaMaratona(quantos, doramas.length)}</p>
+                        <p className="shrink-0 text-[40px] font-black leading-none text-accent">{quantos}<span className="text-sz-20 text-white/45">/{doramas.length}</span></p>
                     </div>
                     <div className="mt-4 h-2.5 overflow-hidden rounded-full bg-white/10">
                         <div className="h-full rounded-full bg-accent transition-[width] duration-500" style={{ width: `${(quantos / doramas.length) * 100}%` }} />
                     </div>
-                    <p className="mt-3 text-[14px] text-white/65">
+                    <p className="mt-3 text-sz-14 text-white/65">
                         {horas > 0 ? `Faltam cerca de ${horas} horas de maratona. Separe o lámen.` : 'Você viu tudo. Hora de rever o seu favorito.'}
                     </p>
-                    <button type="button" onClick={compartilhar} className="mt-5 min-h-[48px] w-full rounded-full bg-white text-[15px] font-black text-[#14100f] sm:w-auto sm:px-8">
+                    <button type="button" onClick={compartilhar} className="mt-5 min-h-[48px] w-full rounded-full bg-white text-sz-15 font-black text-[#14100f] sm:w-auto sm:px-8">
                         {copiado ? 'Copiado! Cole onde quiser' : 'Compartilhar meu resultado'}
                     </button>
                 </div>

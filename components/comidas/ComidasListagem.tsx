@@ -123,11 +123,11 @@ export async function ComidasListagem({ searchParams, locale = DEFAULT_LOCALE }:
             {/* Header */}
             <div className="border-b border-border/40">
                 <div className="page-wrap py-6 sm:py-10">
-                    <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1">{t('kicker')}</p>
-                    <h1 className="text-[28px] sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
+                    <p className="font-mono text-sz-11 text-muted uppercase tracking-[0.06em] mb-1">{t('kicker')}</p>
+                    <h1 className="text-sz-28 sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
                         {t('h1')}
                     </h1>
-                    <p className="text-[14px] leading-relaxed text-foreground/70 mt-3 max-w-2xl">
+                    <p className="text-sz-14 leading-relaxed text-foreground/70 mt-3 max-w-2xl">
                         {t('intro')}
                     </p>
                 </div>
@@ -180,15 +180,15 @@ export async function ComidasListagem({ searchParams, locale = DEFAULT_LOCALE }:
                 {foods.length === 0 ? (
                     <div className="flex flex-col items-center py-20 text-center">
                         <p className="text-[48px] mb-4">🍜</p>
-                        <p className="text-[16px] font-bold mb-1">{t('emptyTitle')}</p>
-                        <p className="text-[13px] text-muted mb-4">{t('emptyText')}</p>
-                        <Link href="/comidas" className="text-[13px] font-semibold text-accent hover:underline">
+                        <p className="text-sz-16 font-bold mb-1">{t('emptyTitle')}</p>
+                        <p className="text-sz-13 text-muted mb-4">{t('emptyText')}</p>
+                        <Link href="/comidas" className="text-sz-13 font-semibold text-accent hover:underline">
                             {t('emptyBack')}
                         </Link>
                     </div>
                 ) : (
                     <>
-                        <p className="font-mono text-[11px] text-muted mb-6">
+                        <p className="font-mono text-sz-11 text-muted mb-6">
                             {t('count', { count: total })}
                             {category ? t('countIn', { category: rotuloCategoria(category) }) : ''}
                         </p>

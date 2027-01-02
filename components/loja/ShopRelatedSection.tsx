@@ -25,8 +25,8 @@ function ShelfBlock({ title, products, href = '/loja', verTudoLabel = 'Ver tudo 
     return (
         <div>
             <div className="mb-5 flex items-end justify-between gap-4">
-                <h2 className="border-l-4 border-accent-a11y pl-3 text-[21px] font-black leading-tight tracking-[-0.03em] sm:text-[26px]">{title}</h2>
-                <Link href={href} className="shrink-0 whitespace-nowrap rounded-full border border-accent-a11y/40 bg-background px-3.5 py-1.5 text-[12px] font-bold text-accent-a11y transition-colors hover:bg-accent-a11y hover:text-white sm:text-[13px]">
+                <h2 className="border-l-4 border-accent-a11y pl-3 text-[21px] font-black leading-tight tracking-[-0.03em] sm:text-sz-26">{title}</h2>
+                <Link href={href} className="shrink-0 whitespace-nowrap rounded-full border border-accent-a11y/40 bg-background px-3.5 py-1.5 text-sz-12 font-bold text-accent-a11y transition-colors hover:bg-accent-a11y hover:text-white sm:text-sz-13">
                     {verTudoLabel} →
                 </Link>
             </div>
@@ -51,7 +51,7 @@ export function ShopRelatedSection({ title, products, href = '/loja', verTudoLab
     return (
         <div data-bloco={bloco} className="border-y-2 border-accent-a11y/30 bg-linear-to-b from-accent-a11y/10 via-surface-editorial to-background py-9 sm:py-11">
             <div className="page-wrap">
-                <p className="mb-4 flex items-center gap-2 text-[11px] text-foreground-subtle">
+                <p className="mb-4 flex items-center gap-2 text-sz-11 text-foreground-subtle">
                     <span className="inline-flex items-center gap-1 rounded-full bg-accent-a11y px-2.5 py-0.5 rotulo text-white"><ShoppingBag className="h-3 w-3" aria-hidden />Shop</span>
                     Links de afiliado: o HallyuHub pode receber uma comissão, sem custo extra para você.
                 </p>

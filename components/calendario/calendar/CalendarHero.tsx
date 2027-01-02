@@ -26,7 +26,7 @@ export function CalendarHero({ today, next }: { today: CalendarEvent[]; next: Ca
                 <h2 className="rotulo-md text-accent">
                     {isToday ? t('hoje') : t('aSeguir')}
                 </h2>
-                <p className="font-mono text-[11px] text-muted">
+                <p className="font-mono text-sz-11 text-muted">
                     {isToday
                         ? t('eventos', { n: today.length })
                         : `${countdown(next!.daysUntil, t).text} · ${diaMes(t, next!.day, MONTH_SHORT[next!.month - 1])}`}
@@ -59,8 +59,8 @@ export function CalendarHero({ today, next }: { today: CalendarEvent[]; next: Ca
                         <p className="mt-2 font-serif text-[clamp(1.75rem,3.2vw,2.75rem)] font-medium leading-[1.02] tracking-[-0.02em] text-foreground transition-colors group-hover:text-accent">
                             {lead.name}
                         </p>
-                        {lead.extra && <p className="mt-2 text-[15px] text-muted">{lead.extra}</p>}
-                        <p className="mt-3 font-mono text-[11px] uppercase tracking-widest text-muted">
+                        {lead.extra && <p className="mt-2 text-sz-15 text-muted">{lead.extra}</p>}
+                        <p className="mt-3 font-mono text-sz-11 uppercase tracking-widest text-muted">
                             {diaMes(t, lead.day, locale === 'pt' ? MONTH_NAMES[lead.month - 1].toLowerCase() : MONTH_NAMES[lead.month - 1])}
                         </p>
                     </Link>
@@ -72,7 +72,7 @@ export function CalendarHero({ today, next }: { today: CalendarEvent[]; next: Ca
                     )}
 
                     {overflow > 0 && (
-                        <p className="mt-4 font-mono text-[11px] text-muted">
+                        <p className="mt-4 font-mono text-sz-11 text-muted">
                             {t('maisHoje', { n: overflow })}
                         </p>
                     )}

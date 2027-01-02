@@ -26,12 +26,12 @@ export function GroupMembersTable({ groupName, linhas }: Props) {
 
     return (
         <div className="mt-8 overflow-x-auto">
-            <table className="w-full min-w-[32rem] border-collapse text-left text-[14px]">
-                <caption className="mb-3 text-left font-mono text-[11px] uppercase tracking-[0.12em] text-muted">
+            <table className="w-full min-w-[32rem] border-collapse text-left text-sz-14">
+                <caption className="mb-3 text-left font-mono text-sz-11 uppercase tracking-[0.12em] text-muted">
                     {t('blocks.membersTable.caption', { group: groupName })}
                 </caption>
                 <thead>
-                    <tr className="border-b border-border/70 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">
+                    <tr className="border-b border-border/70 font-mono text-sz-10 uppercase tracking-[0.12em] text-muted">
                         <th scope="col" className="py-2 pr-4 font-normal">{t('blocks.membersTable.member')}</th>
                         <th scope="col" className="py-2 pr-4 font-normal">{t('blocks.membersTable.birth')}</th>
                         <th scope="col" className="py-2 pr-4 font-normal">{t('blocks.membersTable.age')}</th>
@@ -45,7 +45,7 @@ export function GroupMembersTable({ groupName, linhas }: Props) {
                                 <Link href={href('artist', { slug: l.slug }, locale)} className="hover:text-accent transition-colors">
                                     {l.nome}
                                 </Link>
-                                {l.hangul && <span className="ml-2 text-[12px] font-normal text-muted">{l.hangul}</span>}
+                                {l.hangul && <span className="ml-2 text-sz-12 font-normal text-muted">{l.hangul}</span>}
                             </th>
                             <td className="py-3 pr-4 text-muted">
                                 {l.nascimento

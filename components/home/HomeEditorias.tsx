@@ -48,13 +48,13 @@ export async function HomeEditorias({ editorias: colunas, prateleiras = {}, loca
                         <div key={coluna.chave} className="flex min-w-0 flex-col border border-border bg-background">
                             <div className="flex items-center justify-between px-4 py-2.5 text-white" style={{ backgroundColor: coluna.cor }}>
                                 <h2 className="rotulo-md">{t(coluna.chave)}</h2>
-                                <Link href={`${blog}?category=${coluna.categoria}`} className="font-mono text-[10px] font-bold uppercase tracking-[0.12em] hover:underline">{t('verMais')}</Link>
+                                <Link href={`${blog}?category=${coluna.categoria}`} className="font-mono text-sz-10 font-bold uppercase tracking-[0.12em] hover:underline">{t('verMais')}</Link>
                             </div>
                             <Link {...postLink(abertura.slug, locale)} className="group block p-4 pb-3">
                                 <div className="relative aspect-video overflow-hidden bg-surface">
                                     {imagem && <Image src={imagem.src} alt={imagem.alt || titulo} fill sizes="(max-width: 1024px) 100vw, 33vw" className="object-cover" />}
                                 </div>
-                                <p className="mt-3 font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted">{data(abertura.date)}</p>
+                                <p className="mt-3 font-mono text-sz-10 font-bold uppercase tracking-[0.12em] text-muted">{data(abertura.date)}</p>
                                 <h3 className="mt-1.5 font-serif text-home-title-sm font-medium text-foreground transition-colors group-hover:text-accent">{titulo}</h3>
                             </Link>
                             <div className="px-4 pb-3">
@@ -67,8 +67,8 @@ export async function HomeEditorias({ editorias: colunas, prateleiras = {}, loca
                                                 {img && <Image src={img.src} alt={img.alt || nome} fill sizes="144px" className="object-cover" />}
                                             </div>
                                             <div className="min-w-0">
-                                                <h3 className="text-[15px] font-bold leading-snug text-foreground transition-colors group-hover:text-accent line-clamp-3 lg:text-[13px]">{nome}</h3>
-                                                <p className="mt-1 hidden font-mono text-[10px] font-bold uppercase tracking-[0.12em] text-muted lg:block">{data(post.date)}</p>
+                                                <h3 className="text-sz-15 font-bold leading-snug text-foreground transition-colors group-hover:text-accent line-clamp-3 lg:text-sz-13">{nome}</h3>
+                                                <p className="mt-1 hidden font-mono text-sz-10 font-bold uppercase tracking-[0.12em] text-muted lg:block">{data(post.date)}</p>
                                             </div>
                                         </Link>
                                     )
@@ -79,8 +79,8 @@ export async function HomeEditorias({ editorias: colunas, prateleiras = {}, loca
                                     {/* Faixa na cor da coluna: diz de longe se a caixa é de K-pop, de comida ou de beleza. */}
                                     <div className="flex items-center gap-2 px-3 py-2 text-white" style={{ backgroundColor: coluna.cor }}>
                                         <IconeDaPrateleira chave={coluna.chave} />
-                                        <p className="min-w-0 flex-1 truncate text-[15px] font-extrabold uppercase tracking-wide">{t(`loja.${coluna.chave}`)}</p>
-                                        <span className="shrink-0 font-mono text-[10px] font-bold uppercase tracking-[0.08em]">{t('loja.naLoja')}</span>
+                                        <p className="min-w-0 flex-1 truncate text-sz-15 font-extrabold uppercase tracking-wide">{t(`loja.${coluna.chave}`)}</p>
+                                        <span className="shrink-0 font-mono text-sz-10 font-bold uppercase tracking-[0.08em]">{t('loja.naLoja')}</span>
                                     </div>
                                     {/* Fileira com botões de anterior/próximo: mais produtos no mesmo espaço, sem depender de arrastar. */}
                                     <FaixaComSetas className="gap-2 p-2.5" setasNoCelular>

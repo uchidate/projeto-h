@@ -10,7 +10,7 @@ const TAMANHO = {
 /** Link em pílula das páginas do movimento ("Tudo sobre…", "Ver a página →"). `escuro` serve para fundo escuro. */
 export function PilulaLink({ href, children, tamanho = 'normal', escuro = false }: { href: string; children: ReactNode; tamanho?: keyof typeof TAMANHO; escuro?: boolean }) {
     return (
-        <Link href={href} className={`inline-block rounded-full border ${escuro ? 'border-white/30' : 'border-border'} ${TAMANHO[tamanho]} text-[14px] font-bold hover:border-accent hover:text-accent`}>
+        <Link href={href} className={`inline-block rounded-full border ${escuro ? 'border-white/30' : 'border-border'} ${TAMANHO[tamanho]} text-sz-14 font-bold hover:border-accent hover:text-accent`}>
             {children}
         </Link>
     )

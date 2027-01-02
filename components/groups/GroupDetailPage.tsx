@@ -209,8 +209,8 @@ export function GroupDetailPage({ group, members = [], relatedPosts = [], agency
                         {relatedHubs.map(hub => (
                             <Link key={hub.slug} href={`/guias/${hub.slug}`}
                                 className="touch-target border border-border bg-surface p-4 transition-colors hover:border-accent/60 hover:bg-accent/5">
-                                <h3 className="text-[15px] font-black leading-snug text-foreground">{hub.shortTitle}</h3>
-                                <p className="mt-1 line-clamp-2 text-[13px] leading-5 text-muted">{hub.description}</p>
+                                <h3 className="text-sz-15 font-black leading-snug text-foreground">{hub.shortTitle}</h3>
+                                <p className="mt-1 line-clamp-2 text-sz-13 leading-5 text-muted">{hub.description}</p>
                             </Link>
                         ))}
                     </div>

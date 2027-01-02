@@ -25,10 +25,10 @@ export function HomeProdutoMini({ product, contexto, posicao }: { product: Store
                 <Image src={acf.image_url} alt={nome} fill sizes="(max-width: 1024px) 45vw, 12vw" className="object-contain p-1.5" />
             </span>
             <span className="flex flex-1 flex-col border-t border-border/60 p-2">
-                <span className="line-clamp-2 block h-[2.75em] text-[12px] font-semibold leading-snug text-foreground group-hover:text-accent">{nome}</span>
-                <span className="mt-1.5 block h-4 text-[11px] font-medium leading-4 text-muted">{faixa ? 'a partir de' : ''}</span>
-                <span className="block h-5 truncate text-[16px] font-black leading-5 tabular-nums text-accent-a11y">{faixa ? faixa[1] : acf.price}</span>
-                <span className="mt-2 flex h-8 items-center justify-center whitespace-nowrap rounded-md border border-accent-a11y bg-accent-a11y px-1 text-[11px] font-bold text-white shadow-sm transition group-hover:brightness-110">
+                <span className="line-clamp-2 block h-[2.75em] text-sz-12 font-semibold leading-snug text-foreground group-hover:text-accent">{nome}</span>
+                <span className="mt-1.5 block h-4 text-sz-11 font-medium leading-4 text-muted">{faixa ? 'a partir de' : ''}</span>
+                <span className="block h-5 truncate text-sz-16 font-black leading-5 tabular-nums text-accent-a11y">{faixa ? faixa[1] : acf.price}</span>
+                <span className="mt-2 flex h-8 items-center justify-center whitespace-nowrap rounded-md border border-accent-a11y bg-accent-a11y px-1 text-sz-11 font-bold text-white shadow-sm transition group-hover:brightness-110">
                     {chamadaDaLoja(acf.store)}
                 </span>
             </span>

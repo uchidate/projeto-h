@@ -18,10 +18,10 @@ export function SecaoUniverso({ f }: { f: Ficha }) {
                             return (
                                 <li key={r.id}>
                                     <Link href={`/artists/${r.slug}`} className="flex items-center gap-4 border border-border bg-surface p-4 hover:border-accent/60 sm:p-[18px]">
-                                        <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full text-[26px] font-bold" style={{ background: `linear-gradient(135deg, ${accent}, #5a2a6a)` }}>
+                                        <span className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-full text-sz-26 font-bold" style={{ background: `linear-gradient(135deg, ${accent}, #5a2a6a)` }}>
                                             {foto ? <Image src={foto.src} alt="" fill sizes="64px" className="object-cover object-top" /> : nome.charAt(0)}
                                         </span>
-                                        <span><span className="block text-[16px] font-bold">{nome}</span><span className="mt-1 block text-[13px] text-muted">{t('seeProfile')}</span></span>
+                                        <span><span className="block text-sz-16 font-bold">{nome}</span><span className="mt-1 block text-sz-13 text-muted">{t('seeProfile')}</span></span>
                                     </Link>
                                 </li>
                             )
@@ -29,8 +29,8 @@ export function SecaoUniverso({ f }: { f: Ficha }) {
                         {grupo && (
                             <li>
                                 <Link href={`/groups/${grupo.slug}`} className="flex items-center gap-4 border p-4 hover:opacity-90 sm:p-[18px]" style={{ borderColor: accent }}>
-                                    <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-[26px] font-bold text-[#0d0b0f]" style={{ background: accent }}>{(nomeGrupo ?? '').charAt(0)}</span>
-                                    <span><span className="block text-[16px] font-bold">{nomeGrupo}</span><span className="mt-1 block text-[13px]" style={{ color: accent }}>{t('groupPage')}</span></span>
+                                    <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-sz-26 font-bold text-[#0d0b0f]" style={{ background: accent }}>{(nomeGrupo ?? '').charAt(0)}</span>
+                                    <span><span className="block text-sz-16 font-bold">{nomeGrupo}</span><span className="mt-1 block text-sz-13" style={{ color: accent }}>{t('groupPage')}</span></span>
                                 </Link>
                             </li>
                         )}

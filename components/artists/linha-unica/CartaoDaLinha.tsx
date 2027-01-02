@@ -62,9 +62,9 @@ export function CartaoDaLinha({ item, t, locale, accent, nome, tocando, setTocan
                         <LinkExterno href={m.spotifyUrl} aria-label={t('ouvir', { titulo: m.title })} className="relative h-[52px] w-[52px] rounded-lg sm:h-[68px] sm:w-[68px] shrink-0 overflow-hidden bg-border">{capa}</LinkExterno>
                     )}
                     <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 text-[13.5px] font-bold leading-snug">{m.title}</p>
-                        <p className="text-[12px] text-muted">{rotuloDaFaixa} · {t(`tipo.${NOME_DO_TIPO[m.type]}`)}</p>
-                        {m.articleHref && <Link href={m.articleHref} className="text-[12px] font-bold underline underline-offset-2">{t('artigo')}</Link>}
+                        <p className="line-clamp-2 text-sz-14 font-bold leading-snug">{m.title}</p>
+                        <p className="text-sz-12 text-muted">{rotuloDaFaixa} · {t(`tipo.${NOME_DO_TIPO[m.type]}`)}</p>
+                        {m.articleHref && <Link href={m.articleHref} className="text-sz-12 font-bold underline underline-offset-2">{t('artigo')}</Link>}
                     </div>
                     {marcar(t('jaOuvi'), m.title, musicasMarcadas.ouvi.includes(m.id), () => marcarMusica(m.id, 'ouvi'))}
                     {segundo('♥', t('favorita'), m.title, musicasMarcadas.favorita.includes(m.id), () => marcarMusica(m.id, 'favorita'))}
@@ -83,12 +83,12 @@ export function CartaoDaLinha({ item, t, locale, accent, nome, tocando, setTocan
                     {o.capa && <Image src={o.capa} alt="" fill sizes="68px" className="object-cover" />}
                 </Link>
                 <div className="min-w-0 flex-1">
-                    <Link href={`/productions/${o.slug}`} className="line-clamp-2 text-[13.5px] font-bold leading-snug hover:underline">{o.titulo}</Link>
-                    <p className="text-[12px] text-muted">
+                    <Link href={`/productions/${o.slug}`} className="line-clamp-2 text-sz-14 font-bold leading-snug hover:underline">{o.titulo}</Link>
+                    <p className="text-sz-12 text-muted">
                         {rotuloDaFaixa} · {t(`tipo.${o.tipo}`)}
                         {o.nota > 0 && ` · ★ ${formatarNota(o.nota, locale)}`}
                     </p>
-                    {o.trailer && <TrailerModal url={o.trailer} titulo={o.titulo} rotulo={t('trailer')} fechar={t('fecharTrailer')} className="inline-flex min-h-7 items-center text-[12px] font-bold underline underline-offset-2" />}
+                    {o.trailer && <TrailerModal url={o.trailer} titulo={o.titulo} rotulo={t('trailer')} fechar={t('fecharTrailer')} className="inline-flex min-h-7 items-center text-sz-12 font-bold underline underline-offset-2" />}
                 </div>
                 {marcar(t('jaVi'), o.titulo, obrasMarcadas[o.slug] === 'vi', () => marcarObra(o.slug, 'vi'))}
                 {segundo('＋', t('quero'), o.titulo, obrasMarcadas[o.slug] === 'quero', () => marcarObra(o.slug, 'quero'))}

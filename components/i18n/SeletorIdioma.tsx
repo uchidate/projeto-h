@@ -56,7 +56,7 @@ export function SeletorIdioma({ className = '', tom = 'claro' }: { className?: s
     return (
         <nav
             aria-label={t('nav.language')}
-            className={`flex h-9 items-stretch border text-[12px] font-black uppercase tracking-[0.06em] ${escuro ? 'border-white/25' : 'border-border'} ${className}`}
+            className={`flex h-9 items-stretch border text-sz-12 font-black uppercase tracking-[0.06em] ${escuro ? 'border-white/25' : 'border-border'} ${className}`}
         >
             <span aria-hidden="true" className={`flex items-center px-2 ${escuro ? 'text-white/60' : 'text-muted'}`}>
                 <Globe className="h-4 w-4" />

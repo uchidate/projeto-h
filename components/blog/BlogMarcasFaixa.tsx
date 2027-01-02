@@ -12,7 +12,7 @@ export function BlogMarcasFaixa({ marcas, rotulo, todasHref = '/empresas' }: { m
         <section data-bloco="blog-marcas" aria-label={`Marcas de ${rotulo} na loja`} className="mt-5">
             <div className="mb-2 flex items-baseline gap-3">
                 <h2 className="rotulo text-foreground/60">Marcas na loja</h2>
-                <Link href={todasHref} className="ml-auto font-mono text-[11px] text-muted transition-colors hover:text-accent">todas as marcas →</Link>
+                <Link href={todasHref} className="ml-auto font-mono text-sz-11 text-muted transition-colors hover:text-accent">todas as marcas →</Link>
             </div>
             <ul className="-mx-4 flex gap-2 overflow-x-auto px-4 pb-2 sm:mx-0 sm:px-0">
                 {marcas.map(m => (
@@ -25,9 +25,9 @@ export function BlogMarcasFaixa({ marcas, rotulo, todasHref = '/empresas' }: { m
                                     <Image src={m.logo} alt={m.nome} fill sizes="140px" className="object-cover" />
                                 </span>
                             ) : (
-                                <span className="line-clamp-2 text-center text-[13px] font-bold leading-tight text-foreground">{m.nome}</span>
+                                <span className="line-clamp-2 text-center text-sz-13 font-bold leading-tight text-foreground">{m.nome}</span>
                             )}
-                            <span className="font-mono text-[10px] text-muted">{m.produtos} produto{m.produtos !== 1 ? 's' : ''}</span>
+                            <span className="font-mono text-sz-10 text-muted">{m.produtos} produto{m.produtos !== 1 ? 's' : ''}</span>
                         </Link>
                     </li>
                 ))}

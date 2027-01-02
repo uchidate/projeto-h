@@ -44,7 +44,7 @@ export default async function TrendingPage({ locale = DEFAULT_LOCALE }: { locale
         <>
             <BreadcrumbJsonLd items={[{ name: t('crumb'), path: '/trending' }]} />
         <div className="mx-auto max-w-6xl px-4 py-10">
-            <nav className="mb-2 font-mono text-[10px] text-muted">
+            <nav className="mb-2 font-mono text-sz-10 text-muted">
                 <Link href="/" className="hover:text-foreground">{t('crumbHome')}</Link> / {t('crumb')}
             </nav>
             <h1 className="text-2xl font-black text-foreground sm:text-3xl">{t('title')}</h1>

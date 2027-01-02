@@ -18,7 +18,7 @@ export function SecaoRelacionadas({ titulo, grade, verTodosHref, verTodosRotulo,
             <BlockHeader size="sm" title={titulo} />
             <div className={`grid gap-4 ${grade}`}>{children}</div>
             <div className="mt-6">
-                <Link href={verTodosHref} className="font-mono text-[12px] font-semibold text-muted transition-colors hover:text-foreground">
+                <Link href={verTodosHref} className="font-mono text-sz-12 font-semibold text-muted transition-colors hover:text-foreground">
                     {verTodosRotulo}
                 </Link>
             </div>
@@ -28,5 +28,5 @@ export function SecaoRelacionadas({ titulo, grade, verTodosHref, verTodosRotulo,
 
 /** Selo "🛍️ Na loja" dos cartões de ficha. */
 export function SeloNaLoja({ children, className = '' }: { children: ReactNode; className?: string }) {
-    return <p className={`font-mono text-[10px] font-semibold text-accent ${className}`}>🛍️ {children}</p>
+    return <p className={`font-mono text-sz-10 font-semibold text-accent ${className}`}>🛍️ {children}</p>
 }

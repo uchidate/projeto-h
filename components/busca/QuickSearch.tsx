@@ -136,7 +136,7 @@ export function QuickSearch() {
                             <button
                                 type="button"
                                 onClick={() => handleSelect(`/search?q=${encodeURIComponent(query.trim())}`)}
-                                className="flex w-full items-center gap-2 text-[13px] font-semibold text-accent hover:underline"
+                                className="flex w-full items-center gap-2 text-sz-13 font-semibold text-accent hover:underline"
                             >
                                 <Search size={14} />
                                 Ver todos os resultados para &ldquo;{query}&rdquo;

@@ -34,7 +34,7 @@ export function GroupRelatedGroups({ groups, accent, agencyName }: Props) {
             </div>
 
             {hasMore && (
-                <Link href="/groups" className="inline-block font-mono text-[11px] font-semibold text-muted transition-colors hover:text-foreground">
+                <Link href="/groups" className="inline-block font-mono text-sz-11 font-semibold text-muted transition-colors hover:text-foreground">
                     {t('moreGroups')}
                 </Link>
             )}

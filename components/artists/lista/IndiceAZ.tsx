@@ -23,7 +23,7 @@ export function IndiceAZ({ visivelNoCelular, letter, letterCounts, hasLetterCoun
                 const disabled = hasLetterCounts && count === 0
                 return (
                     <Link key={L} href={disabled ? '#' : buildHref({ letter: active ? undefined : L, page: '1' })} aria-disabled={disabled}
-                        className={`touch-target flex h-11 w-10 shrink-0 items-center justify-center border text-[14px] font-bold transition-colors lg:h-9 lg:w-8 lg:border-transparent lg:text-[15px] ${
+                        className={`touch-target flex h-11 w-10 shrink-0 items-center justify-center border text-sz-14 font-bold transition-colors lg:h-9 lg:w-8 lg:border-transparent lg:text-sz-15 ${
                             active ? 'border-accent bg-accent text-[#0d0b0f]' : disabled ? 'border-border/60 text-muted/30 cursor-default' : 'border-border text-foreground hover:border-accent/60'
                         }`}>
                         {L}

@@ -15,8 +15,8 @@ export async function FaixaDeEspeciais() {
                         <Link href={`/especiais/${t.slug}`} prefetch={false} className="group relative block aspect-[16/10] overflow-hidden rounded-xl">
                             <img src={t.capa} alt="" loading="lazy" decoding="async" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-110 motion-reduce:transition-none" />
                             <span className="absolute inset-0 flex flex-col justify-end bg-gradient-to-t from-black/85 via-black/20 to-transparent p-4">
-                                <span className="font-serif text-[24px] font-bold leading-tight">{t.nome}</span>
-                                <span className="mt-1 text-[12px] font-bold text-[#ff9dbd]">Ver agora ▶</span>
+                                <span className="font-serif text-sz-24 font-bold leading-tight">{t.nome}</span>
+                                <span className="mt-1 text-sz-12 font-bold text-[#ff9dbd]">Ver agora ▶</span>
                             </span>
                         </Link>
                     </li>

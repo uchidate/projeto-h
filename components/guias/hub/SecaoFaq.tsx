@@ -12,9 +12,9 @@ export function SecaoFaq({ f }: { f: Hub }) {
                 <div className="grid gap-px bg-border sm:grid-cols-2">
                     {hub.faq.map((item, i) => (
                         <div key={item.question} className={`bg-background p-5${hub.faq.length % 2 === 1 && i === hub.faq.length - 1 ? ' sm:col-span-2' : ''}`} itemScope itemType="https://schema.org/Question" itemProp="mainEntity">
-                            <h3 className="text-[13px] font-black text-foreground leading-snug" itemProp="name">{item.question}</h3>
+                            <h3 className="text-sz-13 font-black text-foreground leading-snug" itemProp="name">{item.question}</h3>
                             <div itemScope itemType="https://schema.org/Answer" itemProp="acceptedAnswer">
-                                <p className="mt-2 text-[13px] leading-6 text-muted" itemProp="text">{item.answer}</p>
+                                <p className="mt-2 text-sz-13 leading-6 text-muted" itemProp="text">{item.answer}</p>
                             </div>
                         </div>
                     ))}

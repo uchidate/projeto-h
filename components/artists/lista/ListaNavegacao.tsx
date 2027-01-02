@@ -9,7 +9,7 @@ import type { LanguageLink } from '@/components/i18n/LanguageSwitcher'
 export type IdiomasDaPagina = { availableIn: string; dismissLabel: string; links: LanguageLink[] }
 
 const SERIF = 'font-[family-name:var(--font-playfair)]'
-const KICKER = 'rotulo sm:text-[11px]'
+const KICKER = 'rotulo sm:text-sz-11'
 const numero = (n: number) => formatNumber(n)
 
 /** Fim da ficha: os dois vizinhos em cartões grandes, para seguir sem voltar à lista. */
@@ -19,8 +19,8 @@ export function ListaProxima({ slug }: { slug: string }) {
     return (
         <section aria-labelledby="lista-proxima-titulo" data-bloco="ficha-lista-proxima" className="page-wrap pb-10 pt-10 sm:pt-12">
             <div className="flex items-baseline justify-between gap-4">
-                <h2 id="lista-proxima-titulo" className={`${SERIF} text-[26px] font-semibold leading-tight sm:text-[34px]`}>Continue pela lista</h2>
-                <Link href={v.href} className="hidden text-[14px] font-semibold text-muted hover:text-foreground sm:inline">Voltar à lista · {v.rotulo} ›</Link>
+                <h2 id="lista-proxima-titulo" className={`${SERIF} text-sz-26 font-semibold leading-tight sm:text-[34px]`}>Continue pela lista</h2>
+                <Link href={v.href} className="hidden text-sz-14 font-semibold text-muted hover:text-foreground sm:inline">Voltar à lista · {v.rotulo} ›</Link>
             </div>
             <div className="mt-5 grid gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4">
                 {v.anterior && (
@@ -31,8 +31,8 @@ export function ListaProxima({ slug }: { slug: string }) {
                         </span>
                         <span className="min-w-0">
                             <span className={`${KICKER} block text-muted`}>‹ Anterior · {numero(v.posicao - 1)}</span>
-                            <span className={`mt-1.5 block ${SERIF} text-[24px] font-semibold leading-tight sm:mt-2 sm:text-[30px]`}>{v.anterior.nome}</span>
-                            {v.anterior.papel && <span className="mt-1 block text-[12px] text-muted sm:mt-1.5 sm:text-[13px]">{v.anterior.papel}</span>}
+                            <span className={`mt-1.5 block ${SERIF} text-sz-24 font-semibold leading-tight sm:mt-2 sm:text-[30px]`}>{v.anterior.nome}</span>
+                            {v.anterior.papel && <span className="mt-1 block text-sz-12 text-muted sm:mt-1.5 sm:text-sz-13">{v.anterior.papel}</span>}
                         </span>
                     </Link>
                 )}
@@ -41,8 +41,8 @@ export function ListaProxima({ slug }: { slug: string }) {
                         className="order-1 flex items-center justify-between gap-4 border border-accent bg-surface p-3 hover:bg-accent/5 sm:order-2 sm:gap-6 sm:p-4">
                         <span className="min-w-0">
                             <span className={`${KICKER} block text-accent`}>Próximo · {numero(v.posicao + 1)} ›</span>
-                            <span className={`mt-1.5 block ${SERIF} text-[24px] font-semibold leading-tight sm:mt-2 sm:text-[30px]`}>{v.proximo.nome}</span>
-                            {v.proximo.papel && <span className="mt-1 block text-[12px] text-muted sm:mt-1.5 sm:text-[13px]">{v.proximo.papel}</span>}
+                            <span className={`mt-1.5 block ${SERIF} text-sz-24 font-semibold leading-tight sm:mt-2 sm:text-[30px]`}>{v.proximo.nome}</span>
+                            {v.proximo.papel && <span className="mt-1 block text-sz-12 text-muted sm:mt-1.5 sm:text-sz-13">{v.proximo.papel}</span>}
                         </span>
                         <span className="relative h-24 w-[72px] shrink-0 overflow-hidden bg-background sm:h-32 sm:w-24">
                             {v.proximo.foto && <Image src={v.proximo.foto} alt="" fill sizes="96px" className="object-cover object-top" />}
@@ -50,7 +50,7 @@ export function ListaProxima({ slug }: { slug: string }) {
                     </Link>
                 )}
             </div>
-            <Link href={v.href} className="touch-target mt-3.5 flex h-12 items-center justify-center border border-border-strong text-[14px] font-semibold sm:hidden">Voltar à lista · {v.rotulo}</Link>
+            <Link href={v.href} className="touch-target mt-3.5 flex h-12 items-center justify-center border border-border-strong text-sz-14 font-semibold sm:hidden">Voltar à lista · {v.rotulo}</Link>
         </section>
     )
 }

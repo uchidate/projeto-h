@@ -44,11 +44,11 @@ export function ProductionResumo({ title, synopsis, genres, platforms, rostos = 
             <div className={`grid gap-6 ${temCartao ? 'lg:grid-cols-[minmax(0,1fr)_430px] lg:gap-16' : ''}`}>
                 <div className="min-w-0 lg:order-first">
                     <p className="mb-3 rotulo text-muted">{t('summary.about')}</p>
-                    {synopsis && <p className="max-w-[760px] text-[17px] leading-relaxed text-foreground/90 lg:text-[22px] lg:leading-[1.6]">{synopsis}</p>}
+                    {synopsis && <p className="max-w-[760px] text-sz-17 leading-relaxed text-foreground/90 lg:text-sz-22 lg:leading-[1.6]">{synopsis}</p>}
                     <div className="mt-4 flex flex-wrap items-center gap-2.5 lg:mt-6">
                         {genres.map(g => (
                             <Link key={g.id} href={`${listagem}?genre=${g.slug}`}
-                                className="border border-border-strong px-3.5 py-2 text-[13px] font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
+                                className="border border-border-strong px-3.5 py-2 text-sz-13 font-semibold text-foreground transition-colors hover:border-accent hover:text-accent">
                                 {g.name}
                             </Link>
                         ))}
@@ -61,7 +61,7 @@ export function ProductionResumo({ title, synopsis, genres, platforms, rostos = 
                 {rostos.length > 0 && (
                     <div id="elenco-celular" className="order-[-1] min-w-0 scroll-mt-28 lg:hidden" data-bloco="ficha-producao-rostos">
                         <AncoraElencoCelular />
-                        <h2 className="font-serif text-[20px] font-bold text-foreground">{t('summary.mainCast')}</h2>
+                        <h2 className="font-serif text-sz-20 font-bold text-foreground">{t('summary.mainCast')}</h2>
                         <ul className="no-scrollbar -mx-4 mt-3 flex gap-3 overflow-x-auto px-4">
                             {rostos.map(r => (
                                 <li key={r.slug} className="w-[72px] shrink-0 text-center">
@@ -69,10 +69,10 @@ export function ProductionResumo({ title, synopsis, genres, platforms, rostos = 
                                         <span className="relative block h-[72px] w-[72px] overflow-hidden rounded-full border-2 border-accent">
                                             {r.foto
                                                 ? <Image src={r.foto} alt="" fill sizes="72px" className="object-cover object-top" />
-                                                : <span className="flex h-full items-center justify-center font-serif text-[28px] text-accent/40">{r.nome[0]}</span>}
+                                                : <span className="flex h-full items-center justify-center font-serif text-sz-28 text-accent/40">{r.nome[0]}</span>}
                                         </span>
-                                        <span className="mt-1.5 line-clamp-2 block text-[11px] font-bold leading-tight text-foreground">{r.nome}</span>
-                                        {r.papel && <span className="mt-0.5 line-clamp-2 block text-[10px] leading-tight text-muted">{r.papel}</span>}
+                                        <span className="mt-1.5 line-clamp-2 block text-sz-11 font-bold leading-tight text-foreground">{r.nome}</span>
+                                        {r.papel && <span className="mt-0.5 line-clamp-2 block text-sz-10 leading-tight text-muted">{r.papel}</span>}
                                     </Link>
                                 </li>
                             ))}
@@ -90,8 +90,8 @@ export function ProductionResumo({ title, synopsis, genres, platforms, rostos = 
                                     <LinkExterno tipo="nofollow" key={p.id} href={destino}
                                         aria-label={t(direto ? 'summary.openOnPlatform' : 'summary.searchOnJustWatch', { platform: p.name })}
                                         className="touch-target flex items-center justify-between gap-2 rounded-full border border-border-strong bg-background px-4 py-2 transition-colors hover:border-accent/60 lg:gap-4 lg:rounded-none lg:py-3.5">
-                                        <span className="text-[14px] font-bold text-foreground lg:text-[16px]">{p.name}</span>
-                                        <span aria-hidden="true" className="text-[18px] text-accent">↗</span>
+                                        <span className="text-sz-14 font-bold text-foreground lg:text-sz-16">{p.name}</span>
+                                        <span aria-hidden="true" className="text-sz-18 text-accent">↗</span>
                                     </LinkExterno>
                                 )
                             })}

@@ -3,7 +3,7 @@ import { Command } from 'lucide-react'
 /** Instruções de teclado. */
 export function RodapeDoTeclado() {
     return (
-    <div className="hidden sm:flex items-center gap-4 border-t border-border px-4 py-2.5 text-[11px] text-muted">
+    <div className="hidden sm:flex items-center gap-4 border-t border-border px-4 py-2.5 text-sz-11 text-muted">
         <span className="flex items-center gap-1">
             <kbd className="rounded-sm border border-border bg-surface px-1 font-mono">↵</kbd> selecionar
         </span>

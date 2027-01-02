@@ -8,7 +8,7 @@ import type { Locale } from '@/lib/i18n/config'
 export async function AvisoSemTraducao({ locale, hrefOriginal }: { locale: Locale; hrefOriginal: string }) {
     const t = await getTranslations({ locale, namespace: 'entity.fallback' })
     return (
-        <div role="note" className="border-b border-border bg-surface px-4 py-3 text-center text-[13px] leading-5 text-foreground/80">
+        <div role="note" className="border-b border-border bg-surface px-4 py-3 text-center text-sz-13 leading-5 text-foreground/80">
             <span>{t('notice')}</span>{' '}
             <a href={hrefOriginal} hrefLang="pt-BR" className="font-semibold underline underline-offset-2 hover:text-accent">{t('readOriginal')}</a>
         </div>

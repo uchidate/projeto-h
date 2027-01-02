@@ -4,11 +4,11 @@ const TAMANHOS = {
     /** Miniatura de lista lateral. */
     xs: 'px-1 py-0.5 text-[9px]',
     /** Foto de cartão compacto. */
-    sm: 'px-1.5 py-0.5 text-[10px]',
+    sm: 'px-1.5 py-0.5 text-sz-10',
     /** Ao lado do preço. */
-    md: 'rounded px-1.5 py-0.5 text-[11px]',
+    md: 'rounded px-1.5 py-0.5 text-sz-11',
     /** Foto larga de destaque. */
-    lg: 'px-2.5 py-1 text-[12px]',
+    lg: 'px-2.5 py-1 text-sz-12',
 } as const
 
 /** `destaque`: cor de destaque do site (faixas da loja). `contraste`: mono, preto no claro e branco no escuro (cartão padrão). `vitrine`: vermelho de oferta (cartão de vitrine). */

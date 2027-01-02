@@ -6,7 +6,7 @@ export function SectionHeader({ label, title, count }: { label: string; title: s
             eyebrow={label}
             title={title}
             brandDot
-            meta={count !== null ? <span className="font-mono text-[10px] tabular-nums text-muted">{count}</span> : undefined}
+            meta={count !== null ? <span className="font-mono text-sz-10 tabular-nums text-muted">{count}</span> : undefined}
         />
     )
 }

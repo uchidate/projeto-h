@@ -83,7 +83,7 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
         const capa = (
             <>
                 {l.coverUrl && <Image src={l.coverUrl} alt="" fill sizes="56px" className="object-cover" unoptimized />}
-                <span aria-hidden className="absolute inset-0 m-auto flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-[10px] text-black">{aberto ? '■' : '▶'}</span>
+                <span aria-hidden className="absolute inset-0 m-auto flex h-7 w-7 items-center justify-center rounded-full bg-white/90 text-sz-10 text-black">{aberto ? '■' : '▶'}</span>
             </>
         )
         return (
@@ -95,9 +95,9 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
                         <LinkExterno href={l.spotifyUrl} aria-label={t('ouvir', { titulo: l.title })} className="relative h-14 w-14 shrink-0 overflow-hidden bg-border">{capa}</LinkExterno>
                     )}
                     <div className="min-w-0 flex-1">
-                        <p className="line-clamp-2 text-[13.5px] font-bold leading-snug">{l.title}</p>
-                        <p className="text-[12px] text-muted">{t(`tipo.${NOME_DO_TIPO[l.type]}`)}{l.releaseYear ? ` · ${l.releaseYear}` : ''}</p>
-                        {l.articleHref && <Link href={l.articleHref} className="text-[12px] font-bold underline underline-offset-2">{t('artigo')}</Link>}
+                        <p className="line-clamp-2 text-sz-14 font-bold leading-snug">{l.title}</p>
+                        <p className="text-sz-12 text-muted">{t(`tipo.${NOME_DO_TIPO[l.type]}`)}{l.releaseYear ? ` · ${l.releaseYear}` : ''}</p>
+                        {l.articleHref && <Link href={l.articleHref} className="text-sz-12 font-bold underline underline-offset-2">{t('artigo')}</Link>}
                     </div>
                     <button type="button" aria-pressed={ouvi} aria-label={`${t('jaOuvi')}: ${l.title}`} title={t('jaOuvi')} onClick={() => marcar(l.id, 'ouvi')}
                         className={`${REDONDO} ${ouvi ? 'text-[#0d0b0f]' : 'border-border-strong text-muted'}`} style={ouvi ? { background: accent, borderColor: accent } : undefined}>✓</button>
@@ -116,14 +116,14 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
             <div className="flex items-end justify-between gap-4 border-t-2 pt-4" style={{ borderColor: accent }}>
                 <div className="min-w-0">
                     <p className="rotulo text-muted">{t('solo')} · {primeiro}–{ultimo}</p>
-                    <h2 className="mt-1.5 font-[family-name:var(--font-playfair)] text-[24px] font-black leading-tight sm:text-[34px]">{titulo}</h2>
+                    <h2 className="mt-1.5 font-[family-name:var(--font-playfair)] text-sz-24 font-black leading-tight sm:text-[34px]">{titulo}</h2>
                 </div>
                 <div className="flex shrink-0 items-center gap-3" role="status">
                     <span aria-hidden className="flex h-14 w-14 items-center justify-center rounded-full" style={{ background: `conic-gradient(${accent} 0 ${(ouvidos / lancamentos.length) * 100}%, var(--color-border) 0)` }}>
-                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-bg)] text-[12px] font-black">{ouvidos}/{lancamentos.length}</span>
+                        <span className="flex h-11 w-11 items-center justify-center rounded-full bg-[var(--color-bg)] text-sz-12 font-black">{ouvidos}/{lancamentos.length}</span>
                     </span>
-                    <p className="sr-only text-[12px] text-muted sm:not-sr-only">
-                        <strong className="block text-[14px] text-foreground">{t('placar', { count: ouvidos })}</strong>
+                    <p className="sr-only text-sz-12 text-muted sm:not-sr-only">
+                        <strong className="block text-sz-14 text-foreground">{t('placar', { count: ouvidos })}</strong>
                         {t('favoritas', { count: favoritas })}
                     </p>
                 </div>
@@ -149,7 +149,7 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
                                         )
                                     })}
                                 </button>
-                                <span aria-hidden className="block pt-1 text-center font-mono text-[10px] font-bold text-white/55 sm:text-[11px]">{premiado > 0 && '🏆 '}<span className={faixaDeAnos.length > 8 && ano !== primeiro && ano !== ultimo ? 'hidden sm:inline' : ''}>{ano}</span></span>
+                                <span aria-hidden className="block pt-1 text-center font-mono text-sz-10 font-bold text-white/55 sm:text-sz-11">{premiado > 0 && '🏆 '}<span className={faixaDeAnos.length > 8 && ano !== primeiro && ano !== ultimo ? 'hidden sm:inline' : ''}>{ano}</span></span>
                             </li>
                         )
                     })}
@@ -167,7 +167,7 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
                 <div className="mr-1 flex rounded-full bg-surface p-1" role="group" aria-label={t('visao')}>
                     {(['linha', 'lista'] as const).map(v => (
                         <button key={v} type="button" aria-pressed={visao === v} onClick={() => setVisao(v)}
-                            className={`min-h-9 rounded-full px-3.5 text-[12.5px] font-extrabold ${visao === v ? 'bg-[var(--color-bg)] shadow-sm' : 'text-muted'}`}>{t(v)}</button>
+                            className={`min-h-9 rounded-full px-3.5 text-sz-13 font-extrabold ${visao === v ? 'bg-[var(--color-bg)] shadow-sm' : 'text-muted'}`}>{t(v)}</button>
                     ))}
                 </div>
                 {(['tudo', 'naoOuvi', 'favoritas', temAlbum && 'albuns'].filter(Boolean) as Filtro[]).map(f => (
@@ -176,7 +176,7 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
                 ))}
             </div>
 
-            {filtrados.length === 0 && <p className="py-8 text-center text-[14px] text-muted">{t('nenhum')}</p>}
+            {filtrados.length === 0 && <p className="py-8 text-center text-sz-14 text-muted">{t('nenhum')}</p>}
 
             {visao === 'lista' ? (
                 <ul className="mt-5 grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-2">{filtrados.map(faixa)}</ul>
@@ -196,20 +196,20 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
                                 <div className="min-w-0 pb-7 sm:pl-6">
                                     {historia.map(m => (
                                         <div key={m.titulo} className="mb-3">
-                                            <h3 className="font-[family-name:var(--font-playfair)] text-[17px] font-bold leading-snug sm:text-[22px]">{m.titulo}</h3>
+                                            <h3 className="font-[family-name:var(--font-playfair)] text-sz-17 font-bold leading-snug sm:text-sz-22">{m.titulo}</h3>
                                             {m.fala && (
-                                                <blockquote className="mt-2 border-l-2 pl-3 text-[14px] leading-6" style={{ borderColor: accent }}>
-                                                    “{m.fala}”{m.quem && <footer className="text-[12px] text-muted">{m.quem}</footer>}
+                                                <blockquote className="mt-2 border-l-2 pl-3 text-sz-14 leading-6" style={{ borderColor: accent }}>
+                                                    “{m.fala}”{m.quem && <footer className="text-sz-12 text-muted">{m.quem}</footer>}
                                                 </blockquote>
                                             )}
-                                            <a href="#carreira" className="mt-1 inline-block text-[12px] font-bold underline underline-offset-2">{t('capitulo')}</a>
+                                            <a href="#carreira" className="mt-1 inline-block text-sz-12 font-bold underline underline-offset-2">{t('capitulo')}</a>
                                         </div>
                                     ))}
                                     {doAno.length > 0 && <ul className="grid grid-cols-[minmax(0,1fr)] gap-2 lg:grid-cols-2">{doAno.map(faixa)}</ul>}
                                     {trofeus.length > 0 && (
                                         <ul className="mt-2.5 flex flex-wrap gap-2">
                                             {trofeus.map((p, j) => (
-                                                <li key={j} className="border border-[#d9a21b]/60 px-2.5 py-1.5 text-[12px]">🏆 <strong>{p.categoria}</strong>{p.obra ? ` · ${p.obra}` : ''}{p.evento && <span className="text-muted"> · {p.evento}</span>}</li>
+                                                <li key={j} className="border border-[#d9a21b]/60 px-2.5 py-1.5 text-sz-12">🏆 <strong>{p.categoria}</strong>{p.obra ? ` · ${p.obra}` : ''}{p.evento && <span className="text-muted"> · {p.evento}</span>}</li>
                                             ))}
                                         </ul>
                                     )}
@@ -221,7 +221,7 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
             )}
 
             {visao === 'linha' && !tudo && !filtrando && anos.length > ANOS_INICIAIS && (
-                <button type="button" onClick={() => setTudo(true)} className="min-h-11 w-full border text-[13px] font-extrabold" style={{ borderColor: accent }}>
+                <button type="button" onClick={() => setTudo(true)} className="min-h-11 w-full border text-sz-13 font-extrabold" style={{ borderColor: accent }}>
                     {t('verMais', { de: anos[anos.length - 1], ate: anos[ANOS_INICIAIS] })}
                 </button>
             )}

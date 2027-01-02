@@ -1,7 +1,7 @@
 import type { WPGroup } from '@/lib/wordpress/types'
 
 // Só o dado usado por NomeDaTorcida.
-const TITULO = 'font-[family-name:var(--font-playfair)] text-[28px] font-extrabold leading-tight sm:text-[34px]'
+const TITULO = 'font-[family-name:var(--font-playfair)] text-sz-28 font-extrabold leading-tight sm:text-[34px]'
 
 interface Props { grupos: WPGroup[]; nome: string; cor: string; ink: string }
 
@@ -18,7 +18,7 @@ export function NomeDaTorcida({ grupos, nome, cor, ink }: Props) {
     return (
         <section aria-labelledby="nome-titulo">
             <h2 id="nome-titulo" className={TITULO}>De onde vem o nome {nome}?</h2>
-            <p className="mt-5 p-5 text-[17px] font-medium leading-relaxed shadow-[6px_6px_0_#15102b] dark:shadow-[6px_6px_0_#000] sm:p-7 sm:text-[19px]" style={{ background: cor, color: ink }}>{doNome}</p>
+            <p className="mt-5 p-5 text-sz-17 font-medium leading-relaxed shadow-[6px_6px_0_#15102b] dark:shadow-[6px_6px_0_#000] sm:p-7 sm:text-[19px]" style={{ background: cor, color: ink }}>{doNome}</p>
         </section>
     )
 }

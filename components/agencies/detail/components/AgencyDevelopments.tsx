@@ -31,11 +31,11 @@ export function AgencyDevelopments({ view }: { view: AgencyView }) {
                     <div className="absolute inset-x-0 bottom-0 p-6 text-white sm:p-8">
                         <p className="rotulo text-white/60">{t('dev.scale')}</p>
                         <div className="mt-4 grid grid-cols-3 gap-px border border-white/20 bg-white/20">
-                            <div className="bg-black/65 p-3 backdrop-blur-xs"><strong className="block text-2xl font-black">{allGroups.length}</strong><span className="font-mono text-[10px] uppercase tracking-wider text-white/60">{t('dev.groupsUnit')}</span></div>
-                            <div className="bg-black/65 p-3 backdrop-blur-xs"><strong className="block text-2xl font-black">{allArtists.length}</strong><span className="font-mono text-[10px] uppercase tracking-wider text-white/60">{t('dev.profilesUnit')}</span></div>
-                            <div className="bg-black/65 p-3 backdrop-blur-xs"><strong className="block text-2xl font-black">{businessPillars.length}</strong><span className="font-mono text-[10px] uppercase tracking-wider text-white/60">{t('dev.frontsUnit')}</span></div>
+                            <div className="bg-black/65 p-3 backdrop-blur-xs"><strong className="block text-2xl font-black">{allGroups.length}</strong><span className="font-mono text-sz-10 uppercase tracking-wider text-white/60">{t('dev.groupsUnit')}</span></div>
+                            <div className="bg-black/65 p-3 backdrop-blur-xs"><strong className="block text-2xl font-black">{allArtists.length}</strong><span className="font-mono text-sz-10 uppercase tracking-wider text-white/60">{t('dev.profilesUnit')}</span></div>
+                            <div className="bg-black/65 p-3 backdrop-blur-xs"><strong className="block text-2xl font-black">{businessPillars.length}</strong><span className="font-mono text-sz-10 uppercase tracking-wider text-white/60">{t('dev.frontsUnit')}</span></div>
                         </div>
-                        <figcaption className="mt-4 max-w-md text-[11px] leading-5 text-white/55">
+                        <figcaption className="mt-4 max-w-md text-sz-11 leading-5 text-white/55">
                             {currentVisualGroup ? t('dev.captionWithGroup', { group: tituloDe(currentVisualGroup), site: SITE_NAME }) : t('dev.caption', { site: SITE_NAME })}
                         </figcaption>
                     </div>
@@ -52,9 +52,9 @@ export function AgencyDevelopments({ view }: { view: AgencyView }) {
                             <div className="relative flex h-full flex-col">
                                 <time dateTime={item.date} className="rotulo text-(--ac)">{dateLabel}</time>
                                 <h3 className="mt-5 max-w-xl text-xl font-black leading-tight tracking-tight">{item.title}</h3>
-                                <p className="mt-3 text-[13px] leading-6 text-foreground/70">{item.description}</p>
+                                <p className="mt-3 text-sz-13 leading-6 text-foreground/70">{item.description}</p>
                                 {item.source_url && (
-                                    <LinkExterno href={item.source_url} className="mt-auto inline-flex items-center gap-1.5 pt-4 font-mono text-[10px] uppercase tracking-widest text-muted transition-colors hover:text-foreground">
+                                    <LinkExterno href={item.source_url} className="mt-auto inline-flex items-center gap-1.5 pt-4 font-mono text-sz-10 uppercase tracking-widest text-muted transition-colors hover:text-foreground">
                                         {t('dev.checkSource')} <ExternalLink size={10} />
                                     </LinkExterno>
                                 )}

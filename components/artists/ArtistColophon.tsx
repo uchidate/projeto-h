@@ -43,13 +43,13 @@ export function ArtistColophon({ artist, name, accent }: { artist: WPArtist; nam
                     {revisedAt && (
                         <div>
                             <dt className="rotulo text-muted">{t('colophon.revision')}</dt>
-                            <dd className="mt-1 text-[14px] text-foreground/85">{revisedAt}</dd>
+                            <dd className="mt-1 text-sz-14 text-foreground/85">{revisedAt}</dd>
                         </div>
                     )}
                     {sourceUrls.length > 0 && (
                         <div>
                             <dt className="rotulo text-muted">{t('colophon.sources')}</dt>
-                            <dd className="mt-1 text-[14px] text-foreground/85">
+                            <dd className="mt-1 text-sz-14 text-foreground/85">
                                 {t('colophon.references', { count: sourceUrls.length })}
                                 {outlets.size > 0 && ` · ${t('colophon.outlets', { count: outlets.size })}`}
                             </dd>
@@ -59,7 +59,7 @@ export function ArtistColophon({ artist, name, accent }: { artist: WPArtist; nam
                 {references.length > 0 && (
                     <div className="mt-5">
                         <h2 className="rotulo text-muted">{t('colophon.listTitle')}</h2>
-                        <ol className="mt-2 max-w-[62ch] list-decimal pl-5 text-[13px] leading-[1.7] text-muted">
+                        <ol className="mt-2 max-w-[62ch] list-decimal pl-5 text-sz-13 leading-[1.7] text-muted">
                             {references.map(ref => (
                                 <li key={ref.url}>
                                     <LinkExterno tipo="nofollow" href={ref.url} className="break-words underline underline-offset-2 hover:text-foreground">
@@ -71,7 +71,7 @@ export function ArtistColophon({ artist, name, accent }: { artist: WPArtist; nam
                     </div>
                 )}
                 {outlets.size > 0 && (
-                    <p className="mt-4 max-w-[62ch] text-[12px] leading-[1.7] text-muted">
+                    <p className="mt-4 max-w-[62ch] text-sz-12 leading-[1.7] text-muted">
                         {t('colophonNote', { name, outlets: [...outlets].sort().join(', ') })}
                     </p>
                 )}

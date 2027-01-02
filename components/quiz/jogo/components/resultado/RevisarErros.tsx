@@ -21,8 +21,8 @@ export function RevisarErros({ questions, answers, wrongCount, t }: Props) {
                     className="w-full flex items-center justify-between px-4 py-3.5 bg-surface hover:bg-surface/80 transition-colors text-left">
                     <div className="flex items-center gap-2">
                         <Target className="w-4 h-4 text-red-400" />
-                        <span className="text-[13px] font-black">{t('res.revisar')}</span>
-                        <span className="font-mono text-[11px] text-red-400">{t('res.erradas', { n: wrongCount })}</span>
+                        <span className="text-sz-13 font-black">{t('res.revisar')}</span>
+                        <span className="font-mono text-sz-11 text-red-400">{t('res.erradas', { n: wrongCount })}</span>
                     </div>
                     {showReview ? <ChevronUp className="w-4 h-4 text-muted" /> : <ChevronDown className="w-4 h-4 text-muted" />}
                 </button>
@@ -35,19 +35,19 @@ export function RevisarErros({ questions, answers, wrongCount, t }: Props) {
                                 <div key={q.id} className="px-4 py-4">
                                     <div className="flex items-center gap-2 mb-2">
                                         {meta && <meta.Icon className={`w-3 h-3 ${meta.color}`} />}
-                                        <span className="text-[10px] font-mono text-muted">Q{i+1}</span>
+                                        <span className="text-sz-10 font-mono text-muted">Q{i+1}</span>
                                     </div>
-                                    <p className="text-[14px] font-semibold mb-3"><QuestionText text={q.question} /></p>
+                                    <p className="text-sz-14 font-semibold mb-3"><QuestionText text={q.question} /></p>
                                     <div className="grid gap-1.5 mb-3">
                                         {q.options.map((opt, j) => (
-                                            <div key={j} className={`px-3 py-2 text-[13px] border ${j === q.correct ? 'border-green-500/50 bg-green-500/10 text-green-400' : j === answers[i] ? 'border-red-500/50 bg-red-500/10 text-red-400' : 'border-border text-muted opacity-50'}`}>
+                                            <div key={j} className={`px-3 py-2 text-sz-13 border ${j === q.correct ? 'border-green-500/50 bg-green-500/10 text-green-400' : j === answers[i] ? 'border-red-500/50 bg-red-500/10 text-red-400' : 'border-border text-muted opacity-50'}`}>
                                                 <span className="font-black mr-2">{String.fromCharCode(65 + j)}.</span>{opt}
                                             </div>
                                         ))}
                                     </div>
-                                    <p className="text-[12px] text-foreground-subtle border-l-2 border-green-500 pl-3"><QuestionText text={q.explanation} /></p>
+                                    <p className="text-sz-12 text-foreground-subtle border-l-2 border-green-500 pl-3"><QuestionText text={q.explanation} /></p>
                                     {q.relatedHref && (
-                                        <Link href={q.relatedHref} className="mt-2 inline-flex items-center gap-1 text-[12px] text-accent hover:underline">
+                                        <Link href={q.relatedHref} className="mt-2 inline-flex items-center gap-1 text-sz-12 text-accent hover:underline">
                                             <BookOpen className="w-3 h-3" />{q.relatedLabel ?? t('partida.saibaMais')}
                                         </Link>
                                     )}

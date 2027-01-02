@@ -1,7 +1,7 @@
 import type { WPArtist } from '@/lib/wordpress/types'
 import { ArtistCard } from '@/components/artists/ArtistCard'
 
-const MONO = 'font-mono text-[11px] font-black uppercase tracking-[0.18em]'
+const MONO = 'font-mono text-sz-11 font-black uppercase tracking-[0.18em]'
 
 /** Faixa "Em destaque" dos guias por categoria (cantoras, atores, idols): quem tem mais peso no catálogo vem antes da lista alfabética. */
 export function DestaquesDaCategoria({ artists, rotulo }: { artists: WPArtist[]; rotulo: string }) {

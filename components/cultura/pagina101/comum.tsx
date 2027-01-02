@@ -1,6 +1,6 @@
 import Link from '@/components/i18n/LocalizedLink'
 
-export const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.14em]'
+export const MONO = 'font-mono text-sz-10 font-bold uppercase tracking-[0.14em]'
 export const COR_CULTURA = '#6d3fc0'
 export const COR_COMIDA = '#b4531a'
 export const COR_MERCH = '#7c3aed'

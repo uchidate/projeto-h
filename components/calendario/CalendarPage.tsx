@@ -117,7 +117,7 @@ export function CalendarPage({ events, todayStr }: Props) {
 
             {/* Cabeçalho */}
             <header className="mb-6">
-                <p className="mb-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
+                <p className="mb-2 font-mono text-sz-11 uppercase tracking-[0.16em] text-muted">
                     {t('cabecalho')}
                 </p>
                 <h1 className="font-serif text-[clamp(2rem,1.35rem+3vw,3.25rem)] font-medium leading-[1.02] tracking-[-0.03em]">
@@ -140,7 +140,7 @@ export function CalendarPage({ events, todayStr }: Props) {
                     ] as { value: FilterType; label: string }[]).map(f => (
                         <button key={f.value} type="button" aria-pressed={filter === f.value}
                             onClick={() => setFilter(f.value)}
-                            className={`relative whitespace-nowrap pb-1 text-[13px] font-black transition-colors ${
+                            className={`relative whitespace-nowrap pb-1 text-sz-13 font-black transition-colors ${
                                 filter === f.value
                                     ? 'text-foreground'
                                     : 'text-muted hover:text-foreground'
@@ -154,7 +154,7 @@ export function CalendarPage({ events, todayStr }: Props) {
                     <Search size={14} className="pointer-events-none absolute left-0 top-1/2 -translate-y-1/2 text-muted" />
                     <input type="search" placeholder={t('buscar')} aria-label={t('buscarAria')}
                         value={search} onChange={e => setSearch(e.target.value)}
-                        className="h-9 w-full border-b border-border bg-transparent pl-6 pr-7 text-[13px] placeholder:text-muted focus:border-accent focus:outline-hidden" />
+                        className="h-9 w-full border-b border-border bg-transparent pl-6 pr-7 text-sz-13 placeholder:text-muted focus:border-accent focus:outline-hidden" />
                     {search && (
                         <button type="button" title={t('limpar')} aria-label={t('limpar')} onClick={() => setSearch('')}
                             className="absolute right-0 top-1/2 -translate-y-1/2 text-muted hover:text-foreground">
@@ -168,10 +168,10 @@ export function CalendarPage({ events, todayStr }: Props) {
             <div className="mb-8 grid grid-cols-2 gap-x-6 sm:grid-cols-4">
                 {stats.map(s => (
                     <div key={s.label} className={`border-t pt-3 ${s.accent ? 'border-accent' : 'border-border'}`}>
-                        <p className={`font-mono text-[28px] font-black leading-none ${s.accent ? 'text-accent' : 'text-foreground'}`}>
+                        <p className={`font-mono text-sz-28 font-black leading-none ${s.accent ? 'text-accent' : 'text-foreground'}`}>
                             {s.value}
                         </p>
-                        <p className="mt-1.5 font-mono text-[10px] uppercase tracking-[0.12em] text-muted">{s.label}</p>
+                        <p className="mt-1.5 font-mono text-sz-10 uppercase tracking-[0.12em] text-muted">{s.label}</p>
                     </div>
                 ))}
             </div>
@@ -183,7 +183,7 @@ export function CalendarPage({ events, todayStr }: Props) {
                     {filtered.length === 0 ? (
                         <div className="border-t border-border py-16 text-center">
                             <Calendar size={28} className="mx-auto mb-3 text-muted opacity-40" />
-                            <p className="text-[14px] text-muted">{t('nenhum')}</p>
+                            <p className="text-sz-14 text-muted">{t('nenhum')}</p>
                         </div>
                     ) : (
                         <>
@@ -200,7 +200,7 @@ export function CalendarPage({ events, todayStr }: Props) {
                                 <section className="mb-10">
                                     <div className="mb-1 flex items-baseline gap-3 border-b-2 border-foreground pb-2">
                                         <h2 className="font-serif text-[1.5rem] font-medium leading-none">{t('proximos7')}</h2>
-                                        <span className="ml-auto font-mono text-[11px] text-muted">
+                                        <span className="ml-auto font-mono text-sz-11 text-muted">
                                             {t('eventos', { n: weekEvents.length })}
                                         </span>
                                     </div>
@@ -242,8 +242,8 @@ export function CalendarPage({ events, todayStr }: Props) {
                                                 className={`flex w-full items-baseline justify-between border-b border-border py-2 text-left transition-colors ${
                                                     active ? 'text-accent' : 'text-foreground/80 hover:text-foreground'
                                                 }`}>
-                                                <span className="text-[13px] font-bold">{MONTH_NAMES[m - 1]}</span>
-                                                <span className="font-mono text-[11px] text-muted">{evs.length}</span>
+                                                <span className="text-sz-13 font-bold">{MONTH_NAMES[m - 1]}</span>
+                                                <span className="font-mono text-sz-11 text-muted">{evs.length}</span>
                                                 <span className="sr-only">{y}</span>
                                             </button>
                                         </li>
@@ -252,7 +252,7 @@ export function CalendarPage({ events, todayStr }: Props) {
                             </ul>
                             {activeMonth && (
                                 <button type="button" onClick={() => setActiveMonth(null)}
-                                    className="mt-3 font-mono text-[11px] uppercase tracking-widest text-muted hover:text-foreground">
+                                    className="mt-3 font-mono text-sz-11 uppercase tracking-widest text-muted hover:text-foreground">
                                     {t('verTodosMeses')}
                                 </button>
                             )}
@@ -270,10 +270,10 @@ export function CalendarPage({ events, todayStr }: Props) {
                             <MiniCalendar year={nextMonthYear} month={nextMonthNum} events={events} todayStr={todayStr} />
                         </div>
                         <div className="mt-4 flex items-center gap-4 border-t border-border pt-3">
-                            <span className="flex items-center gap-1.5 font-mono text-[10px] text-muted">
+                            <span className="flex items-center gap-1.5 font-mono text-sz-10 text-muted">
                                 <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-accent" /> {t('aniversario')}
                             </span>
-                            <span className="flex items-center gap-1.5 font-mono text-[10px] text-muted">
+                            <span className="flex items-center gap-1.5 font-mono text-sz-10 text-muted">
                                 <span className="h-1.5 w-1.5 shrink-0 rounded-full border border-foreground/70" /> {t('debut')}
                             </span>
                         </div>

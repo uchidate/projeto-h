@@ -36,11 +36,11 @@ export function BlogHeroCompacto({ post, categoryMap, priority = false, locale =
             <div aria-hidden className="absolute inset-0 bg-linear-to-t from-black/90 via-black/45 to-transparent" />
             <div className="absolute inset-x-4 bottom-4 sm:inset-x-6 sm:bottom-5">
                 <div className="mb-2.5 flex items-center gap-2.5">
-                    <span className="px-2 py-0.5 font-mono text-[10px] font-extrabold uppercase tracking-[0.1em]" style={{ backgroundColor: cs.bg, color: cs.color }}>{cat?.name ?? textos.cover}</span>
-                    <span className="font-mono text-[10px] font-bold uppercase tracking-[0.14em] text-accent">{textos.featured}</span>
+                    <span className="px-2 py-0.5 font-mono text-sz-10 font-extrabold uppercase tracking-[0.1em]" style={{ backgroundColor: cs.bg, color: cs.color }}>{cat?.name ?? textos.cover}</span>
+                    <span className="font-mono text-sz-10 font-bold uppercase tracking-[0.14em] text-accent">{textos.featured}</span>
                 </div>
-                <h2 className="font-serif text-[24px] font-semibold leading-[1.1] tracking-[-0.02em] text-white transition-colors group-hover:text-accent sm:text-[30px] lg:text-[34px]">{title}</h2>
-                <p className="mt-2 flex items-center gap-3 text-[12px] text-white/75 sm:text-[13px]">
+                <h2 className="font-serif text-sz-24 font-semibold leading-[1.1] tracking-[-0.02em] text-white transition-colors group-hover:text-accent sm:text-[30px] lg:text-[34px]">{title}</h2>
+                <p className="mt-2 flex items-center gap-3 text-sz-12 text-white/75 sm:text-sz-13">
                     {formatDatePt(post.date, LOCALE_META[locale].intl)}
                     <span className="flex items-center gap-1"><Clock size={11} /> {mins} min</span>
                 </p>

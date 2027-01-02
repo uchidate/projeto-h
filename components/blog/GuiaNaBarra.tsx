@@ -22,14 +22,14 @@ export function GuiaNaBarra({ headings, minutos, titulo }: { headings: Titulo[];
         return () => window.removeEventListener('keydown', esc)
     }, [aberto])
 
-    if (passos.length < 2 || atual < 0) return <span className="min-w-0 flex-1 truncate text-[13px] font-bold text-foreground">{titulo}</span>
+    if (passos.length < 2 || atual < 0) return <span className="min-w-0 flex-1 truncate text-sz-13 font-bold text-foreground">{titulo}</span>
 
     return (
         <>
             <button type="button" onClick={() => setAberto(v => !v)} aria-expanded={aberto} className="touch-target flex min-w-0 flex-1 items-center gap-2 text-left">
-                <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-a11y text-[11px] font-black text-white">{atual + 1}</span>
-                <span className="min-w-0 flex-1 truncate text-[12.5px] font-extrabold text-foreground">{passos[atual].text}</span>
-                <span className="flex shrink-0 items-center gap-0.5 text-[11px] font-bold text-muted">{atual + 1}/{passos.length}<ChevronDown size={13} className={aberto ? 'rotate-180' : ''} aria-hidden /></span>
+                <span aria-hidden className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full bg-accent-a11y text-sz-11 font-black text-white">{atual + 1}</span>
+                <span className="min-w-0 flex-1 truncate text-sz-13 font-extrabold text-foreground">{passos[atual].text}</span>
+                <span className="flex shrink-0 items-center gap-0.5 text-sz-11 font-bold text-muted">{atual + 1}/{passos.length}<ChevronDown size={13} className={aberto ? 'rotate-180' : ''} aria-hidden /></span>
             </button>
             {aberto && (
                 <>

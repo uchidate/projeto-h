@@ -32,13 +32,13 @@ export function QuizWidget({ category = 'all', title, description }: Props) {
                     </div>
 
                     <div className="min-w-0 flex-1">
-                        <p className={`font-mono text-[10px] font-black uppercase tracking-[0.18em] mb-0.5 ${meta.text}`}>
+                        <p className={`font-mono text-sz-10 font-black uppercase tracking-[0.18em] mb-0.5 ${meta.text}`}>
                             Quiz {meta.label}
                         </p>
-                        <p className={`text-[15px] font-black leading-tight tracking-[-0.02em] text-foreground transition-colors ${meta.groupHoverText}`}>
+                        <p className={`text-sz-15 font-black leading-tight tracking-[-0.02em] text-foreground transition-colors ${meta.groupHoverText}`}>
                             {defaultTitle}
                         </p>
-                        <p className="text-[12px] text-muted mt-0.5 line-clamp-1">{defaultDesc}</p>
+                        <p className="text-sz-12 text-muted mt-0.5 line-clamp-1">{defaultDesc}</p>
                     </div>
 
                     <ArrowRight className={`h-5 w-5 shrink-0 text-muted transition-all group-hover:translate-x-0.5 ${meta.groupHoverText}`} />

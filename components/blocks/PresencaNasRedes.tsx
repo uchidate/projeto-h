@@ -47,7 +47,7 @@ export function PresencaNasRedes({ entries, accent: _accent, groupName }: Props)
                 eyebrow={t('socialEyebrow')}
                 title={t('socialTitle')}
                 action={
-                    <span className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                    <span className="font-mono text-sz-10 uppercase tracking-widest text-muted">
                         {entries.length} plataforma{entries.length !== 1 ? 's' : ''}
                     </span>
                 }
@@ -68,11 +68,11 @@ export function PresencaNasRedes({ entries, accent: _accent, groupName }: Props)
                                 <Icon size={20} />
                             </div>
                             <div className="flex-1 min-w-0">
-                                <p className="mb-0.5 font-mono text-[10px] font-black uppercase leading-4 tracking-widest"
+                                <p className="mb-0.5 font-mono text-sz-10 font-black uppercase leading-4 tracking-widest"
                                     style={{ color: meta.textOnBg }}>
                                     {entry.label}
                                 </p>
-                                <p className="font-bold text-[14px] text-foreground leading-tight truncate">
+                                <p className="font-bold text-sz-14 text-foreground leading-tight truncate">
                                     {handle ?? groupName}
                                 </p>
                             </div>

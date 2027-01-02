@@ -41,35 +41,35 @@ export function CabecalhoDoPerfil({ user, editing, name, bio, saving, error, mem
                         {editing ? (
                             <div className="space-y-3">
                                 <div>
-                                    <label htmlFor="perfil-nome" className="block text-[10px] font-black uppercase tracking-wider text-muted mb-1">{t('name')}</label>
+                                    <label htmlFor="perfil-nome" className="block text-sz-10 font-black uppercase tracking-wider text-muted mb-1">{t('name')}</label>
                                     <input
                                         id="perfil-nome"
                                         value={name}
                                         onChange={e => onNameChange(e.target.value)}
-                                        className="w-full border border-border bg-background px-3 py-2 text-[14px] text-foreground focus:border-accent focus:outline-hidden"
+                                        className="w-full border border-border bg-background px-3 py-2 text-sz-14 text-foreground focus:border-accent focus:outline-hidden"
                                     />
                                 </div>
                                 <div>
-                                    <label htmlFor="perfil-bio" className="block text-[10px] font-black uppercase tracking-wider text-muted mb-1">{t('bio')}</label>
+                                    <label htmlFor="perfil-bio" className="block text-sz-10 font-black uppercase tracking-wider text-muted mb-1">{t('bio')}</label>
                                     <textarea
                                         id="perfil-bio"
                                         value={bio}
                                         onChange={e => onBioChange(e.target.value)}
                                         rows={3}
                                         maxLength={200}
-                                        className="w-full border border-border bg-background px-3 py-2 text-[14px] text-foreground focus:border-accent focus:outline-hidden resize-none"
+                                        className="w-full border border-border bg-background px-3 py-2 text-sz-14 text-foreground focus:border-accent focus:outline-hidden resize-none"
                                         placeholder={t('bioPlaceholder')}
                                     />
-                                    <p className="text-[10px] text-muted text-right">{bio.length}/200</p>
+                                    <p className="text-sz-10 text-muted text-right">{bio.length}/200</p>
                                 </div>
-                                {error && <p className="text-[13px] text-red-500">{error}</p>}
+                                {error && <p className="text-sz-13 text-red-500">{error}</p>}
                                 <div className="flex gap-2">
                                     <button type="button" onClick={onSave} disabled={saving}
-                                        className="flex items-center gap-1.5 bg-accent-a11y px-4 py-2 text-[12px] font-black text-white hover:opacity-90 transition-opacity disabled:opacity-60">
+                                        className="flex items-center gap-1.5 bg-accent-a11y px-4 py-2 text-sz-12 font-black text-white hover:opacity-90 transition-opacity disabled:opacity-60">
                                         <Save size={13} /> {saving ? t('saving') : t('save')}
                                     </button>
                                     <button type="button" onClick={onCancel}
-                                        className="flex items-center gap-1.5 border border-border px-4 py-2 text-[12px] font-black text-muted hover:border-foreground hover:text-foreground transition-colors">
+                                        className="flex items-center gap-1.5 border border-border px-4 py-2 text-sz-12 font-black text-muted hover:border-foreground hover:text-foreground transition-colors">
                                         <X size={13} /> {t('cancel')}
                                     </button>
                                 </div>
@@ -77,22 +77,22 @@ export function CabecalhoDoPerfil({ user, editing, name, bio, saving, error, mem
                         ) : (
                             <>
                                 <p className="rotulo text-accent mb-1">{tc('common.profile')}</p>
-                                <h1 className="text-[28px] font-black leading-tight tracking-tight mb-1">
+                                <h1 className="text-sz-28 font-black leading-tight tracking-tight mb-1">
                                     {name}<BrandDot />
                                 </h1>
-                                <p className="text-[13px] text-muted mb-3">{user.email}</p>
+                                <p className="text-sz-13 text-muted mb-3">{user.email}</p>
                                 {bio ? (
-                                    <p className="text-[14px] text-foreground/70 leading-relaxed max-w-lg mb-4">{bio}</p>
+                                    <p className="text-sz-14 text-foreground/70 leading-relaxed max-w-lg mb-4">{bio}</p>
                                 ) : (
-                                    <p className="text-[13px] text-muted italic mb-4">{t('noBio')}</p>
+                                    <p className="text-sz-13 text-muted italic mb-4">{t('noBio')}</p>
                                 )}
                                 <div className="flex flex-wrap items-center gap-3">
                                     <button type="button" onClick={onEdit}
-                                        className="flex items-center gap-1.5 border border-border px-3 py-1.5 text-[12px] font-black text-muted hover:border-accent hover:text-accent transition-colors">
+                                        className="flex items-center gap-1.5 border border-border px-3 py-1.5 text-sz-12 font-black text-muted hover:border-accent hover:text-accent transition-colors">
                                         <Pencil size={12} /> {t('edit')}
                                     </button>
                                     {memberSince && (
-                                        <span className="flex items-center gap-1.5 text-[12px] text-muted">
+                                        <span className="flex items-center gap-1.5 text-sz-12 text-muted">
                                             <Calendar size={12} /> {t('memberSince', { date: memberSince })}
                                         </span>
                                     )}

@@ -126,10 +126,10 @@ export default async function BirthdaysPage({ searchParams, locale = DEFAULT_LOC
                 <div className="page-wrap py-6 sm:py-8">
                     <div className="flex items-end gap-4 mt-4">
                         <div>
-                            <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1">
+                            <p className="font-mono text-sz-11 text-muted uppercase tracking-[0.06em] mb-1">
                                 {t('kicker')}
                             </p>
-                            <h1 className="text-[28px] sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
+                            <h1 className="text-sz-28 sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
                                 {monthName}
                             </h1>
                         </div>
@@ -137,7 +137,7 @@ export default async function BirthdaysPage({ searchParams, locale = DEFAULT_LOC
                             {currentYear}
                         </span>
                     </div>
-                    <p className="font-mono text-[11px] text-muted mt-2">
+                    <p className="font-mono text-sz-11 text-muted mt-2">
                         {t('count', { count: withBirthday.length, month: monthName })}
                     </p>
                 </div>
@@ -153,7 +153,7 @@ export default async function BirthdaysPage({ searchParams, locale = DEFAULT_LOC
                             const isCurrentRealMonth = mn === (now.getMonth() + 1)
                             return (
                                 <Link key={mn} href={isCurrentRealMonth ? '/artists/birthdays' : `/artists/birthdays?month=${mn}`}
-                                    className={`shrink-0 px-3 py-1.5 font-mono text-[11px] font-bold rounded-xs transition-colors ${
+                                    className={`shrink-0 px-3 py-1.5 font-mono text-sz-11 font-bold rounded-xs transition-colors ${
                                         isActive ? 'bg-accent-a11y text-white' : 'text-muted hover:text-foreground hover:bg-surface'
                                     }`}>
                                     {m.slice(0, 3)}
@@ -171,8 +171,8 @@ export default async function BirthdaysPage({ searchParams, locale = DEFAULT_LOC
                 {withBirthday.length === 0 ? (
                     <div className="flex flex-col items-center py-20 text-center">
                         <Cake size={48} className="text-muted/20 mb-4" />
-                        <p className="text-[16px] font-bold mb-1">{t('emptyTitle')}</p>
-                        <p className="text-[13px] text-muted">{t('emptyDesc', { month: monthName })}</p>
+                        <p className="text-sz-16 font-bold mb-1">{t('emptyTitle')}</p>
+                        <p className="text-sz-13 text-muted">{t('emptyDesc', { month: monthName })}</p>
                     </div>
                 ) : (
                     <div className="space-y-8">
@@ -193,7 +193,7 @@ export default async function BirthdaysPage({ searchParams, locale = DEFAULT_LOC
                                         </span>
                                         <div className="flex-1 h-px bg-border" />
                                         {isToday && (
-                                            <span className="flex items-center gap-1 font-mono text-[10px] font-bold text-accent uppercase tracking-[0.06em]">
+                                            <span className="flex items-center gap-1 font-mono text-sz-10 font-bold text-accent uppercase tracking-[0.06em]">
                                                 <Cake size={11} /> {t('today')}
                                             </span>
                                         )}
@@ -209,18 +209,18 @@ export default async function BirthdaysPage({ searchParams, locale = DEFAULT_LOC
                                                             sizes="(max-width: 640px) 25vw, 12vw" />
                                                     ) : (
                                                         <div className="w-full h-full flex items-center justify-center bg-accent/10">
-                                                            <span className="text-[24px] font-black text-accent/40">{artist.name[0]}</span>
+                                                            <span className="text-sz-24 font-black text-accent/40">{artist.name[0]}</span>
                                                         </div>
                                                     )}
                                                 </div>
-                                                <span className="text-[12px] font-semibold leading-tight group-hover:text-accent transition-colors line-clamp-2">
+                                                <span className="text-sz-12 font-semibold leading-tight group-hover:text-accent transition-colors line-clamp-2">
                                                     {artist.name}
                                                 </span>
                                                 {artist.age && (
-                                                    <span className="font-mono text-[10px] text-muted mt-0.5">{t('age', { age: artist.age })}</span>
+                                                    <span className="font-mono text-sz-10 text-muted mt-0.5">{t('age', { age: artist.age })}</span>
                                                 )}
                                                 {artist.hangul && (
-                                                    <span className="font-mono text-[10px] text-muted/60">{artist.hangul}</span>
+                                                    <span className="font-mono text-sz-10 text-muted/60">{artist.hangul}</span>
                                                 )}
                                             </Link>
                                         ))}

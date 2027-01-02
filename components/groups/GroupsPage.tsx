@@ -101,14 +101,14 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
             {/* ── Topo: título, busca e tipo numa faixa só; geração logo abaixo ── */}
             <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
-                    <h1 className={`${SERIF} whitespace-nowrap max-sm:sr-only text-[26px] font-bold leading-none sm:text-[44px]`}>
+                    <h1 className={`${SERIF} whitespace-nowrap max-sm:sr-only text-sz-26 font-bold leading-none sm:text-[44px]`}>
                         {t('groups')}<span className="sr-only">{t('groupsSr')}</span><span className="text-accent">.</span>
-                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{numero(total)}</span>
+                        <span className="ml-3.5 font-sans text-sz-13 font-semibold text-muted max-sm:hidden sm:text-sz-14">{numero(total)}</span>
                     </h1>
                     <BuscaRecolhivel rotulo={t('searchPlaceholder')} aberta={Boolean(search)} className="min-w-[150px] flex-1 lg:contents">
                         <SearchInput placeholder={t('searchPlaceholder')} current={search} className="!h-11 sm:!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[560px] lg:flex-1" />
                     </BuscaRecolhivel>
-                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-[13px] lg:ml-auto lg:overflow-visible" role="group" aria-label={t('typeAria')}>
+                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-sz-13 lg:ml-auto lg:overflow-visible" role="group" aria-label={t('typeAria')}>
                         <Link href={buildHref({ type: undefined, letter: undefined, page: '1' })} className={chipListagem(!type)}>{t('all')}</Link>
                         {TYPE_FILTERS.map(f => (
                             <Link key={f} href={buildHref({ type: f, letter: undefined, page: '1' })} className={chipListagem(type === f)}>{tipos[f]}</Link>
@@ -152,9 +152,9 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                                             <span aria-hidden className={`absolute left-2 top-1 ${SERIF} text-[34px] font-bold leading-none text-transparent sm:left-2.5 sm:text-[40px]`} style={{ WebkitTextStroke: '1.2px rgba(255,255,255,.95)', filter: 'drop-shadow(0 1px 4px rgba(0,0,0,.7))' }}>{String(i + 1).padStart(2, '0')}</span>
                                         </span>
                                         <span className="mt-2.5 flex items-baseline justify-between gap-2">
-                                            <span className="truncate text-[13px] font-extrabold sm:text-[14px]">{nome}</span>
+                                            <span className="truncate text-sz-13 font-extrabold sm:text-sz-14">{nome}</span>
                                         </span>
-                                        {meta && <span className="mt-0.5 block font-mono text-[10px] uppercase tracking-[0.08em] text-accent">{meta}</span>}
+                                        {meta && <span className="mt-0.5 block font-mono text-sz-10 uppercase tracking-[0.08em] text-accent">{meta}</span>}
                                     </Link>
                                 </li>
                             )
@@ -173,7 +173,7 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                         {geracoes.map(ger => (
                             <li key={ger.slug} className="w-[44%] shrink-0 sm:w-auto">
                                 <Link href={buildHref({ generation: ger.slug, page: '1' })} className="block border border-border-strong bg-surface p-3 transition-colors hover:border-accent/60 sm:p-[18px]">
-                                    <span className={`${SERIF} block text-[19px] font-semibold sm:text-[24px]`}>{nomeGeracao(ger)}</span>
+                                    <span className={`${SERIF} block text-[19px] font-semibold sm:text-sz-24`}>{nomeGeracao(ger)}</span>
                                     <span className="mt-3 grid grid-cols-2 gap-1 sm:grid-cols-4 sm:gap-1.5">
                                         {ger.fotos.slice(0, 4).map((g, i) => {
                                             const foto = imagemDe(g)
@@ -184,7 +184,7 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                                             )
                                         })}
                                     </span>
-                                    <span className="mt-3 block text-[12px] font-semibold text-accent sm:text-[13px]">{t('seeGeneration')}</span>
+                                    <span className="mt-3 block text-sz-12 font-semibold text-accent sm:text-sz-13">{t('seeGeneration')}</span>
                                 </Link>
                             </li>
                         ))}
@@ -201,8 +201,8 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                             <li key={d.slug} className="w-[170px] shrink-0 sm:w-auto">
                                 <Link href={`/groups/${d.slug}`} data-posicao={i + 1} className="block border border-border-strong bg-surface p-4 transition-colors hover:border-accent/60">
                                     <span className={`${KICKER} block text-accent`}>{t('debutDay', { day: String(d.dia).padStart(2, '0'), month: emPt ? mesNome.slice(0, 3) : mesNome.slice(0, 3) })}</span>
-                                    <span className="mt-1.5 block truncate text-[18px] font-extrabold">{d.nome}</span>
-                                    <span className="mt-1 block text-[13px] text-muted">{t('debutedYear', { year: d.ano })}</span>
+                                    <span className="mt-1.5 block truncate text-sz-18 font-extrabold">{d.nome}</span>
+                                    <span className="mt-1 block text-sz-13 text-muted">{t('debutedYear', { year: d.ano })}</span>
                                 </Link>
                             </li>
                         ))}
@@ -232,7 +232,7 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
                                     const disabled = hasLetterCounts && count === 0
                                     return (
                                         <Link key={L} href={disabled ? '#' : buildHref({ letter: isActive ? undefined : L, page: '1' })} aria-disabled={disabled}
-                                            className={`flex h-9 w-[30px] shrink-0 items-center justify-center font-mono text-[13px] font-bold transition-colors sm:w-[34px] ${isActive ? 'bg-accent-a11y text-white' : disabled ? 'cursor-default text-muted/30' : 'text-foreground hover:bg-surface'}`}>{L}</Link>
+                                            className={`flex h-9 w-[30px] shrink-0 items-center justify-center font-mono text-sz-13 font-bold transition-colors sm:w-[34px] ${isActive ? 'bg-accent-a11y text-white' : disabled ? 'cursor-default text-muted/30' : 'text-foreground hover:bg-surface'}`}>{L}</Link>
                                     )
                                 })}
                             </div>
@@ -273,7 +273,7 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
 
                     {proximaPagina && (
                         <div className="mt-8 flex justify-center">
-                            <Link href={proximaPagina} className="touch-target inline-flex h-12 items-center border border-accent px-7 text-[15px] font-bold text-accent hover:bg-accent/10">
+                            <Link href={proximaPagina} className="touch-target inline-flex h-12 items-center border border-accent px-7 text-sz-15 font-bold text-accent hover:bg-accent/10">
                                 {t('seeMore', { count: restantes })}
                             </Link>
                         </div>

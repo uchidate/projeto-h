@@ -34,7 +34,7 @@ export async function buildGuiasMetadata(): Promise<Metadata> {
     }
 }
 
-const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.14em]'
+const MONO = 'font-mono text-sz-10 font-bold uppercase tracking-[0.14em]'
 
 const KIND_ORDER = ['productions', 'artists', 'groups'] as const
 type IdGrupo = 'genre' | 'platform' | 'network' | 'year' | 'profile' | 'artistAgency' | 'solo' | 'members' | 'type' | 'groupAgency'
@@ -52,8 +52,8 @@ function ItemDoGuia({ hub, locale, mapa }: { hub: ArchiveHub; locale: Locale; ma
     return (
         <li className="border-t border-border first:border-t-0">
             <Link href={href('guide', { slug: mapa.slugPublico(hub.slug, locale) ?? hub.slug }, locale)} className="group block py-2.5">
-                <span className="block text-[14px] font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">{exibido.shortTitle}</span>
-                {resumo && <span className="mt-0.5 line-clamp-1 block text-[12px] text-muted">{resumo}</span>}
+                <span className="block text-sz-14 font-semibold leading-snug text-foreground transition-colors group-hover:text-accent">{exibido.shortTitle}</span>
+                {resumo && <span className="mt-0.5 line-clamp-1 block text-sz-12 text-muted">{resumo}</span>}
             </Link>
         </li>
     )
@@ -65,14 +65,14 @@ function GrupoDeGuias({ titulo, hubs, cor, locale, rotulos, mapa }: { titulo: st
     const demais = ordenados.slice(MOSTRAR)
     return (
         <div className="border-t-4 pt-3" style={{ borderColor: cor }}>
-            <h3 className="mb-1 flex items-baseline justify-between gap-2 font-serif text-[20px] font-medium leading-tight text-foreground">
+            <h3 className="mb-1 flex items-baseline justify-between gap-2 font-serif text-sz-20 font-medium leading-tight text-foreground">
                 {titulo}
-                <span className={`text-[10px] text-muted ${MONO}`}>{hubs.length}</span>
+                <span className={`text-sz-10 text-muted ${MONO}`}>{hubs.length}</span>
             </h3>
             <ul>{visiveis.map(h => <ItemDoGuia key={h.slug} hub={h} locale={locale} mapa={mapa} />)}</ul>
             {demais.length > 0 && (
                 <details className="group/mais">
-                    <summary className={`cursor-pointer border-t border-border py-2.5 text-[10px] text-muted hover:text-foreground ${MONO}`}>
+                    <summary className={`cursor-pointer border-t border-border py-2.5 text-sz-10 text-muted hover:text-foreground ${MONO}`}>
                         <span className="group-open/mais:hidden">{rotulos.mais(demais.length)}</span>
                         <span className="hidden group-open/mais:inline">{rotulos.menos}</span>
                     </summary>
@@ -153,16 +153,16 @@ export async function GuiasIndice({ kind, locale = DEFAULT_LOCALE }: { kind?: st
                                     key={f.value}
                                     href={f.value ? `${listaUrl}?kind=${f.value}` : listaUrl}
                                     aria-current={ativo ? 'page' : undefined}
-                                    className={`touch-target flex h-10 shrink-0 items-center border px-4 text-[14px] font-semibold transition-colors ${ativo ? 'border-accent text-accent' : 'border-border-strong text-foreground hover:border-accent/60'}`}
+                                    className={`touch-target flex h-10 shrink-0 items-center border px-4 text-sz-14 font-semibold transition-colors ${ativo ? 'border-accent text-accent' : 'border-border-strong text-foreground hover:border-accent/60'}`}
                                 >
                                     {f.label}
                                 </Link>
                             )
                         })}
-                        <Link href="/pt/cultura-coreana-101" className="touch-target flex h-10 shrink-0 items-center border border-border-strong px-4 text-[14px] font-semibold text-foreground transition-colors hover:border-accent/60">{t('culture')} →</Link>
+                        <Link href="/pt/cultura-coreana-101" className="touch-target flex h-10 shrink-0 items-center border border-border-strong px-4 text-sz-14 font-semibold text-foreground transition-colors hover:border-accent/60">{t('culture')} →</Link>
                     </nav>
                 </div>
-                <p className="mt-3 text-[13px] text-muted">
+                <p className="mt-3 text-sz-13 text-muted">
                     {!activeKind && totalCultura > 0 ? t('countWithCulture', { count: visibleCount, culture: totalCultura }) : t('count', { count: visibleCount })}
                 </p>
             </section>
@@ -217,9 +217,9 @@ export async function GuiasIndice({ kind, locale = DEFAULT_LOCALE }: { kind?: st
                         className="group flex flex-col gap-1 border-2 border-[#6d3fc0] bg-background px-5 py-5 transition-colors hover:bg-surface sm:flex-row sm:items-center sm:justify-between"
                     >
                         <span>
-                            <span className={`block text-[10px] text-[#6d3fc0] ${MONO}`}>{t('alsoIn')}</span>
-                            <span className="block font-serif text-[24px] font-medium leading-tight text-foreground group-hover:text-accent">{t('cultureTitle')}</span>
-                            <span className="mt-1 block text-[14px] text-foreground/70">{t('cultureText', { count: totalCultura || t('cultureMany') })}</span>
+                            <span className={`block text-sz-10 text-[#6d3fc0] ${MONO}`}>{t('alsoIn')}</span>
+                            <span className="block font-serif text-sz-24 font-medium leading-tight text-foreground group-hover:text-accent">{t('cultureTitle')}</span>
+                            <span className="mt-1 block text-sz-14 text-foreground/70">{t('cultureText', { count: totalCultura || t('cultureMany') })}</span>
                         </span>
                         <span className={`shrink-0 text-foreground ${MONO}`}>{t('open')} →</span>
                     </Link>

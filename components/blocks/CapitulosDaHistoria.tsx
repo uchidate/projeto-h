@@ -27,7 +27,7 @@ export function CapitulosDaHistoria({ chapters, accent, groupName, portrait, deb
             <header className="relative grid gap-0 border-b border-featured-border lg:grid-cols-[minmax(0,1.35fr)_minmax(200px,0.65fr)]">
                 <div className="flex flex-col justify-between p-6 sm:p-8">
                     <div>
-                        <p className="font-mono text-[10px] font-black uppercase tracking-[0.17em]" style={{ color: accent }}>{t('storyEyebrow')}</p>
+                        <p className="font-mono text-sz-10 font-black uppercase tracking-[0.17em]" style={{ color: accent }}>{t('storyEyebrow')}</p>
                         <h3 className="mt-4 max-w-md font-serif text-3xl font-medium leading-[1.04] tracking-[-0.02em] sm:text-4xl">
                             {t('storyHeading', { name: groupName })}
                         </h3>
@@ -43,7 +43,7 @@ export function CapitulosDaHistoria({ chapters, accent, groupName, portrait, deb
                         pela borda superior e lia como defeito. A cifra real carrega. */}
                     <div className="mt-8 flex items-end gap-3 border-t border-featured-border pt-5">
                         <strong className="font-mono text-4xl leading-none">{yearsDocumented ?? chapters.length}</strong>
-                        <span className="max-w-[140px] font-mono text-[10px] uppercase leading-4 tracking-[0.12em] text-featured-muted">
+                        <span className="max-w-[140px] font-mono text-sz-10 uppercase leading-4 tracking-[0.12em] text-featured-muted">
                             {yearsDocumented ? t('yearsDocumented') : t('chaptersDocumented')}
                         </span>
                     </div>
@@ -52,7 +52,7 @@ export function CapitulosDaHistoria({ chapters, accent, groupName, portrait, deb
                     <figure className="relative min-h-[260px] overflow-hidden border-t border-featured-border lg:border-l lg:border-t-0">
                         <Image src={portrait.src} alt={portrait.alt} fill className="object-cover object-top" sizes="(max-width: 1024px) 100vw, 24vw" />
                         <div className="absolute inset-0 bg-linear-to-t from-black/55 via-transparent to-transparent" />
-                        <figcaption className="absolute bottom-2.5 left-3.5 font-mono text-[10px] uppercase tracking-[0.12em] text-white/60">
+                        <figcaption className="absolute bottom-2.5 left-3.5 font-mono text-sz-10 uppercase tracking-[0.12em] text-white/60">
                             {groupName} · imagem oficial
                         </figcaption>
                     </figure>
@@ -102,15 +102,15 @@ export function CapitulosDaHistoria({ chapters, accent, groupName, portrait, deb
                                             </p>
                                             <footer className="mt-2.5">
                                                 <cite className="not-italic">
-                                                    <span className="block text-[11px] font-black text-white">{chapter.quote_author}</span>
-                                                    {chapter.quote_context && <span className="mt-0.5 block font-mono text-[10px] uppercase leading-4 tracking-widest text-white/60">{chapter.quote_context}</span>}
+                                                    <span className="block text-sz-11 font-black text-white">{chapter.quote_author}</span>
+                                                    {chapter.quote_context && <span className="mt-0.5 block font-mono text-sz-10 uppercase leading-4 tracking-widest text-white/60">{chapter.quote_context}</span>}
                                                 </cite>
                                             </footer>
                                         </blockquote>
                                     </>
                                 )}
                                 {chapter.visual_credit && (
-                                    <figcaption className={`absolute inset-x-0 bg-black/55 px-3.5 py-2 font-mono text-[10px] uppercase tracking-[0.12em] text-white/60 backdrop-blur-xs ${quoteOnPhoto ? 'top-0' : 'bottom-0'}`}>
+                                    <figcaption className={`absolute inset-x-0 bg-black/55 px-3.5 py-2 font-mono text-sz-10 uppercase tracking-[0.12em] text-white/60 backdrop-blur-xs ${quoteOnPhoto ? 'top-0' : 'bottom-0'}`}>
                                         {chapter.visual_credit}
                                     </figcaption>
                                 )}
@@ -118,9 +118,9 @@ export function CapitulosDaHistoria({ chapters, accent, groupName, portrait, deb
                         )}
                         <div className={`relative p-6 sm:p-8 ${quoteOnPhoto || !chapter.visual_url ? '' : 'lg:min-w-0 lg:flex-1'}`}>
                             <span aria-hidden="true" className="absolute right-5 top-4 font-mono text-6xl font-black leading-none text-featured-fg/5.5">0{index + 1}</span>
-                            <p className="font-mono text-[11px] font-black tracking-[0.08em]" style={{ color: accent }}>{chapter.period}</p>
+                            <p className="font-mono text-sz-11 font-black tracking-[0.08em]" style={{ color: accent }}>{chapter.period}</p>
                             <h4 className="mt-3 max-w-2xl font-serif text-xl font-medium leading-[1.14] tracking-[-0.02em] sm:text-2xl">{chapter.title}</h4>
-                            <p className="mt-3 max-w-2xl text-[14px] leading-7 text-featured-fg/70">{chapter.description}</p>
+                            <p className="mt-3 max-w-2xl text-sz-14 leading-7 text-featured-fg/70">{chapter.description}</p>
                             {hasQuote && !quoteOnPhoto && (
                                 <blockquote className="mt-5 max-w-xl border-l-2 pl-4" style={{ borderColor: accent }}>
                                     <p className="font-serif text-lg font-bold leading-snug tracking-[-0.02em] text-featured-fg/90">
@@ -128,13 +128,13 @@ export function CapitulosDaHistoria({ chapters, accent, groupName, portrait, deb
                                     </p>
                                     <footer className="mt-2.5">
                                         <cite className="not-italic">
-                                            <span className="block text-[11px] font-black text-featured-fg">{chapter.quote_author}</span>
-                                            {chapter.quote_context && <span className="mt-0.5 block font-mono text-[10px] uppercase leading-4 tracking-widest text-featured-muted">{chapter.quote_context}</span>}
+                                            <span className="block text-sz-11 font-black text-featured-fg">{chapter.quote_author}</span>
+                                            {chapter.quote_context && <span className="mt-0.5 block font-mono text-sz-10 uppercase leading-4 tracking-widest text-featured-muted">{chapter.quote_context}</span>}
                                         </cite>
                                     </footer>
                                 </blockquote>
                             )}
-                            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[10px] font-black uppercase tracking-[0.11em]">
+                            <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 font-mono text-sz-10 font-black uppercase tracking-[0.11em]">
                                 <LinkExterno href={chapter.source_url} className="inline-flex items-center gap-1 py-1.5 text-featured-muted hover:text-featured-fg">
                                     {t('chapterSource')} <ExternalLink size={9} />
                                 </LinkExterno>

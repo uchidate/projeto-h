@@ -4,7 +4,7 @@ export function Preco({ valor }: { valor: string | null }) {
     if (!faixa) return <>{valor}</>
     return (
         <>
-            <span className="block text-[11px] font-bold leading-tight opacity-70">a partir de</span>
+            <span className="block text-sz-11 font-bold leading-tight opacity-70">a partir de</span>
             {faixa[1]}
         </>
     )

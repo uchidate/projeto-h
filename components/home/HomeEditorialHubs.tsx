@@ -20,8 +20,8 @@ export async function HomeEditorialHubs({ hubs, locale = DEFAULT_LOCALE }: { hub
                                 {h.hangul}
                             </span>
                         )}
-                        <span className="relative text-[13px] font-black leading-tight tracking-[-0.03em] text-foreground whitespace-nowrap">{h.label}</span>
-                        <span className="relative text-[10px] font-bold uppercase tracking-[0.08em] text-muted/70 whitespace-nowrap">{h.detail}</span>
+                        <span className="relative text-sz-13 font-black leading-tight tracking-[-0.03em] text-foreground whitespace-nowrap">{h.label}</span>
+                        <span className="relative text-sz-10 font-bold uppercase tracking-[0.08em] text-muted/70 whitespace-nowrap">{h.detail}</span>
                     </Link>
                 ))}
             </div>
@@ -36,11 +36,11 @@ export async function HomeEditorialHubs({ hubs, locale = DEFAULT_LOCALE }: { hub
                         </span>
                         <div className="relative flex h-full flex-col justify-between">
                             <div>
-                                <h3 className="text-[17px] font-black leading-none tracking-[-0.04em] text-foreground">{h.label}</h3>
-                                <p className="mt-1 text-[10px] font-black uppercase leading-none tracking-[0.12em] text-foreground/85">{h.detail}</p>
+                                <h3 className="text-sz-17 font-black leading-none tracking-[-0.04em] text-foreground">{h.label}</h3>
+                                <p className="mt-1 text-sz-10 font-black uppercase leading-none tracking-[0.12em] text-foreground/85">{h.detail}</p>
                             </div>
                             <div className="flex items-center justify-end">
-                                <span className="text-[18px] font-black leading-none transition-transform group-hover:translate-x-1" style={{ color: h.color }}>→</span>
+                                <span className="text-sz-18 font-black leading-none transition-transform group-hover:translate-x-1" style={{ color: h.color }}>→</span>
                             </div>
                         </div>
                     </Link>

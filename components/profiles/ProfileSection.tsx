@@ -41,7 +41,7 @@ export function ProfileSection({ id, weight = 'pillar', label, indented = true, 
         <BlockSection id={id} layout="page" spacing={WEIGHT_SPACING[weight]} className="scroll-mt-20">
             <div className={indented ? 'lg:pl-48' : ''}>
                 {label && (
-                    <p className="mb-4 font-mono text-[10px] font-black uppercase leading-4 tracking-[0.16em] text-muted">
+                    <p className="mb-4 font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.16em] text-muted">
                         {label}
                     </p>
                 )}
@@ -147,7 +147,7 @@ export function renderProfileEntries(
         if (entry.layout === 'self') return (
             <div key={entry.id} className="relative" data-profile-entry="section" data-profile-weight={entry.weight ?? 'pillar'} data-bloco={blocoDe(entry.id)}>
                 {entry.indexed && (
-                    <p className="mb-4 font-mono text-[10px] font-black uppercase leading-4 tracking-[0.16em] text-muted">
+                    <p className="mb-4 font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.16em] text-muted">
                         {label}
                     </p>
                 )}

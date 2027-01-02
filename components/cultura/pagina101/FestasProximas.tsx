@@ -17,13 +17,13 @@ export function FestasProximas({ t, festas, locale }: { t: T; festas: ReturnType
                 const corpo = (
                     <>
                         <span className="flex items-baseline justify-between gap-2">
-                            <span className="font-serif text-[22px] font-medium leading-none text-foreground">{f.nome}</span>
-                            <span className="text-[15px] leading-none text-muted" lang="ko">{f.hangul}</span>
+                            <span className="font-serif text-sz-22 font-medium leading-none text-foreground">{f.nome}</span>
+                            <span className="text-sz-15 leading-none text-muted" lang="ko">{f.hangul}</span>
                         </span>
                         <span className="mt-3 block rotulo-md" style={{ color: COR_FESTA }}>
                             {f.dias === 0 ? t('today') : f.dias === 1 ? t('tomorrow') : t('inDays', { days: f.dias })}
                         </span>
-                        <span className="mt-1 block text-[13px] text-foreground/70">{formatoData(Date.parse(f.data), locale)} · {t(`festivals.${f.nota}`)}</span>
+                        <span className="mt-1 block text-sz-13 text-foreground/70">{formatoData(Date.parse(f.data), locale)} · {t(`festivals.${f.nota}`)}</span>
                     </>
                 )
                 const cls = 'block h-full border border-border border-t-4 bg-background p-4'

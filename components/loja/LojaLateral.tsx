@@ -50,10 +50,10 @@ export function LojaLateral({ itens, bloco, title }: Props) {
                                     {desconto !== null && <SeloDesconto percentual={desconto} tamanho="xs" className="absolute left-0 top-0" />}
                                 </span>
                                 <span className="min-w-0 flex-1">
-                                    <span className="line-clamp-2 block text-[13px] font-semibold leading-snug">{nome}</span>
+                                    <span className="line-clamp-2 block text-sz-13 font-semibold leading-snug">{nome}</span>
                                     <span className="mt-1 flex items-baseline gap-2">
-                                        {acf.price && <span className="text-[15px] font-black"><Preco valor={acf.price} /></span>}
-                                        <span className="truncate text-[11px] text-foreground-subtle">{LOJAS[loja] ?? 'loja'} ↗</span>
+                                        {acf.price && <span className="text-sz-15 font-black"><Preco valor={acf.price} /></span>}
+                                        <span className="truncate text-sz-11 text-foreground-subtle">{LOJAS[loja] ?? 'loja'} ↗</span>
                                     </span>
                                 </span>
                             </LojaClique>

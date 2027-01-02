@@ -79,7 +79,7 @@ function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { blo
                             <h2 className="mt-2 font-serif text-[34px] font-bold leading-[1.05] sm:text-[52px]">{bloco.titulo}</h2>
                         </Revelar>
                         {bloco.paragrafos.map((t, i) => (
-                            <Revelar key={t} atraso={i * 100}><p className="mt-4 text-[17px] leading-8 text-foreground-subtle sm:text-[19px]">{t}</p></Revelar>
+                            <Revelar key={t} atraso={i * 100}><p className="mt-4 text-sz-17 leading-8 text-foreground-subtle sm:text-[19px]">{t}</p></Revelar>
                         ))}
                         {bloco.links && (
                             <ul className="mt-6 flex flex-wrap gap-2">
@@ -98,9 +98,9 @@ function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { blo
                                 {bloco.itens.map(i => (
                                     <li key={i.titulo}>
                                         <Revelar de="direita">
-                                            <p className="font-mono text-[13px] font-black text-accent">{i.periodo}</p>
-                                            <h3 className="mt-1 font-serif text-[26px] font-bold leading-tight sm:text-[36px]">{i.titulo}</h3>
-                                            <p className="mt-2 text-[16px] leading-7 text-foreground-subtle sm:text-[18px]">{i.texto}</p>
+                                            <p className="font-mono text-sz-13 font-black text-accent">{i.periodo}</p>
+                                            <h3 className="mt-1 font-serif text-sz-26 font-bold leading-tight sm:text-[36px]">{i.titulo}</h3>
+                                            <p className="mt-2 text-sz-16 leading-7 text-foreground-subtle sm:text-sz-18">{i.texto}</p>
                                         </Revelar>
                                     </li>
                                 ))}
@@ -117,7 +117,7 @@ function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { blo
                         {bloco.itens.map((n, i) => (
                             <Revelar key={n.label} atraso={i * 120}>
                                 <div className="flex flex-col-reverse">
-                                    <dt className="mt-2 max-w-[360px] text-[16px] font-bold leading-snug">{n.label}</dt>
+                                    <dt className="mt-2 max-w-[360px] text-sz-16 font-bold leading-snug">{n.label}</dt>
                                     <dd className="text-[68px] font-black leading-none tracking-[-0.05em] text-accent sm:text-[104px]"><Contador valor={n.valor} /></dd>
                                 </div>
                             </Revelar>
@@ -129,8 +129,8 @@ function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { blo
             return (
                 <section className="page-wrap py-10 sm:py-14">
                     <blockquote className="mx-auto max-w-[900px] rounded-2xl bg-[#0b0908] p-7 text-white sm:p-12">
-                        <TextoQueAcende texto={`“${bloco.texto}”`} className="font-serif text-[26px] italic leading-snug sm:text-[38px]" />
-                        <footer className="mt-5 text-[13px] text-white/60">
+                        <TextoQueAcende texto={`“${bloco.texto}”`} className="font-serif text-sz-26 italic leading-snug sm:text-[38px]" />
+                        <footer className="mt-5 text-sz-13 text-white/60">
                             <LinkExterno href={bloco.fonte} className="underline"><b className="text-accent">{bloco.autor}</b></LinkExterno>
                         </footer>
                     </blockquote>
@@ -141,7 +141,7 @@ function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { blo
                 <figure className="page-wrap py-8">
                     <Revelar>
                         <img src={bloco.url} alt={bloco.legenda} loading="lazy" className="mx-auto max-h-[80svh] w-auto rounded-2xl" />
-                        <figcaption className="mt-3 text-center text-[13px] text-muted">
+                        <figcaption className="mt-3 text-center text-sz-13 text-muted">
                             {bloco.legenda} · {bloco.fonte ? <LinkExterno href={bloco.fonte} className="underline">{bloco.credito}</LinkExterno> : bloco.credito}
                         </figcaption>
                     </Revelar>
@@ -171,7 +171,7 @@ export async function PaginaTema({ slug }: { slug: string }) {
             <header className="page-wrap py-7 sm:py-14">
                 <p className={KICKER}>Especial{capitulos.size > 0 && ` · ${capitulos.size} capítulos`}</p>
                 <h1 className="mt-2 max-w-[18ch] font-serif text-[40px] font-bold leading-[1.02] sm:text-[80px]">{pagina.nome}<span className="text-accent">.</span></h1>
-                {pagina.resumo && <p className="mt-3 max-w-[720px] text-[17px] leading-7 text-foreground-subtle sm:text-[19px] sm:leading-8">{pagina.resumo}</p>}
+                {pagina.resumo && <p className="mt-3 max-w-[720px] text-sz-17 leading-7 text-foreground-subtle sm:text-[19px] sm:leading-8">{pagina.resumo}</p>}
                 {capitulos.size > 0 && <CapaDosCapitulos capitulos={[...capitulos.values()]} pagina={pagina} />}
             </header>
             {pagina.blocos.map((bloco, i) => (
@@ -184,7 +184,7 @@ export async function PaginaTema({ slug }: { slug: string }) {
             <footer className="page-wrap flex flex-col gap-5 border-t border-border py-10">
                 <div>
                     <p className={KICKER}>Fontes</p>
-                    <ul className="mt-2 space-y-1 text-[13px] text-muted">
+                    <ul className="mt-2 space-y-1 text-sz-13 text-muted">
                         {pagina.fontes?.map(f => <li key={f.url}><LinkExterno href={f.url} className="underline">{f.texto}</LinkExterno></li>)}
                     </ul>
                 </div>

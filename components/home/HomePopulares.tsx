@@ -27,15 +27,15 @@ function Coluna({ titulo, verTodos, href, linhas }: { titulo: string; verTodos: 
                 {linhas.map((l, i) => (
                     <li key={l.chave} className={`border-b border-border last:border-b-0 ${i === 0 ? '-mx-5 bg-accent/5 px-5' : ''}`}>
                         <Link href={l.href} className={`group flex items-center gap-3.5 ${i === 0 ? 'py-4' : 'py-3'}`}>
-                            <span className="w-5 shrink-0 font-serif text-[22px] font-bold leading-none text-accent">{i + 1}</span>
+                            <span className="w-5 shrink-0 font-serif text-sz-22 font-bold leading-none text-accent">{i + 1}</span>
                             <span className={`relative shrink-0 overflow-hidden bg-surface ${i === 0 ? 'h-16 w-16' : 'h-12 w-12'}`}>
                                 {l.imagem && <Image src={l.imagem} alt="" fill sizes="64px" className="object-cover object-top" />}
                             </span>
                             <span className="min-w-0 flex-1">
-                                <span className={`block font-extrabold leading-snug text-foreground group-hover:text-accent ${i === 0 ? 'line-clamp-2 font-serif text-[17px] font-medium lg:text-[19px]' : 'truncate text-[15px]'}`}>{l.nome}</span>
-                                {l.sub && <span className={`mt-0.5 block text-[12px] leading-snug text-muted ${i === 0 ? 'line-clamp-2' : 'truncate'}`}>{l.sub}</span>}
+                                <span className={`block font-extrabold leading-snug text-foreground group-hover:text-accent ${i === 0 ? 'line-clamp-2 font-serif text-sz-17 font-medium lg:text-[19px]' : 'truncate text-sz-15'}`}>{l.nome}</span>
+                                {l.sub && <span className={`mt-0.5 block text-sz-12 leading-snug text-muted ${i === 0 ? 'line-clamp-2' : 'truncate'}`}>{l.sub}</span>}
                             </span>
-                            {l.texto && <span className="shrink-0 font-mono text-[13px] font-black text-accent">{l.texto}</span>}
+                            {l.texto && <span className="shrink-0 font-mono text-sz-13 font-black text-accent">{l.texto}</span>}
                         </Link>
                     </li>
                 ))}

@@ -59,11 +59,11 @@ export function AnaliseEditorial({ content, accent, groupName }: Props) {
     return (
         <section id="analise" className="scroll-mt-(--scroll-anchor-offset,106px)">
             <BlockHeader title={t('analysis.title')} eyebrow={t('analysis.eyebrow')} tone="muted"
-                meta={<span className="font-mono text-[10px] uppercase leading-4 tracking-widest text-muted">{SITE_NAME}</span>} />
+                meta={<span className="font-mono text-sz-10 uppercase leading-4 tracking-widest text-muted">{SITE_NAME}</span>} />
 
             {quote && (
                 <blockquote
-                    className="profile-content-measure relative mb-6 py-1 pl-5 text-[17px] font-semibold italic leading-normal text-foreground/90 sm:text-xl"
+                    className="profile-content-measure relative mb-6 py-1 pl-5 text-sz-17 font-semibold italic leading-normal text-foreground/90 sm:text-xl"
                     style={{ borderLeft: `3px solid ${accent}` }}
                 >
                     <span className="absolute -left-0.5 -top-2 text-5xl font-black leading-none select-none"
@@ -109,7 +109,7 @@ export function AnaliseEditorial({ content, accent, groupName }: Props) {
                 />
             </TextoRecolhivel>
 
-            <p className="profile-content-measure mt-4 text-right font-mono text-[10px] uppercase leading-4 tracking-widest text-muted">
+            <p className="profile-content-measure mt-4 text-right font-mono text-sz-10 uppercase leading-4 tracking-widest text-muted">
                 {t('analysis.credit')}
             </p>
         </section>

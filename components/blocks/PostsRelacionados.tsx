@@ -17,12 +17,12 @@ function PostMeta({ post, accent }: { post: WPPost; accent: string }) {
     return (
         <div className="flex items-center gap-2 flex-wrap">
             {cat && (
-                <span className="font-mono text-[10px] font-bold uppercase leading-4 tracking-widest"
+                <span className="font-mono text-sz-10 font-bold uppercase leading-4 tracking-widest"
                     style={{ color: accent }}>{cat.name}</span>
             )}
-            <span className="font-mono text-[10px] text-muted">{formatDatePt(post.date)}</span>
+            <span className="font-mono text-sz-10 text-muted">{formatDatePt(post.date)}</span>
             {post.acf?.reading_time && (
-                <span className="font-mono text-[10px] text-muted/60">{post.acf.reading_time} min</span>
+                <span className="font-mono text-sz-10 text-muted/60">{post.acf.reading_time} min</span>
             )}
         </div>
     )
@@ -56,7 +56,7 @@ export function PostsRelacionados({ posts, name, accent }: Props) {
                         <div className="absolute inset-0 bg-linear-to-t from-black/70 via-transparent to-transparent" />
                         <div className="absolute bottom-0 inset-x-0 p-4">
                             <PostMeta post={featured} accent={accent} />
-                            <p className="text-[16px] sm:text-[18px] font-bold leading-snug text-white mt-1.5 group-hover:text-accent transition-colors line-clamp-2">
+                            <p className="text-sz-16 sm:text-sz-18 font-bold leading-snug text-white mt-1.5 group-hover:text-accent transition-colors line-clamp-2">
                                 {featuredTitle}
                             </p>
                         </div>
@@ -65,7 +65,7 @@ export function PostsRelacionados({ posts, name, accent }: Props) {
                 {!featuredImg && (
                     <div className="p-4">
                         <PostMeta post={featured} accent={accent} />
-                        <p className="text-[16px] font-bold leading-snug text-foreground mt-1.5 group-hover:text-accent transition-colors line-clamp-2">
+                        <p className="text-sz-16 font-bold leading-snug text-foreground mt-1.5 group-hover:text-accent transition-colors line-clamp-2">
                             {featuredTitle}
                         </p>
                     </div>
@@ -89,7 +89,7 @@ export function PostsRelacionados({ posts, name, accent }: Props) {
                                 )}
                                 <div className="min-w-0 flex flex-col justify-center">
                                     <PostMeta post={post} accent={accent} />
-                                    <p className="text-[13px] font-semibold leading-snug line-clamp-2 group-hover:text-accent transition-colors mt-0.5">
+                                    <p className="text-sz-13 font-semibold leading-snug line-clamp-2 group-hover:text-accent transition-colors mt-0.5">
                                         {pTitle}
                                     </p>
                                 </div>

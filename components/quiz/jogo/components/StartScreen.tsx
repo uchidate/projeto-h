@@ -69,22 +69,22 @@ export function StartScreen({ onStart, stats, allQuestions, initialCategory = 'a
 
                 <div className="relative mb-8 flex flex-col gap-5 lg:mb-10 lg:flex-row lg:items-end lg:justify-between">
                     <div>
-                        <span className="inline-block -rotate-2 bg-[#ffe14d] px-3 py-1 text-[12px] font-black tracking-[0.08em] text-[#15102b]">{t('capa.perguntas', { n: totalAvailable })}</span>
+                        <span className="inline-block -rotate-2 bg-[#ffe14d] px-3 py-1 text-sz-12 font-black tracking-[0.08em] text-[#15102b]">{t('capa.perguntas', { n: totalAvailable })}</span>
                         <h1 className="mt-3 font-[family-name:var(--font-playfair)] text-[38px] font-extrabold leading-[1] sm:text-[52px] lg:text-[64px]">
                             <span className="sr-only">{t('capa.tituloSr')}</span>{t.rich('capa.titulo', { br: () => <br />, fa: c => <span className="text-[#ff5fa2]">{c}</span>, marca: c => <span className="text-[#38e1c0]">{c}</span> })}
                         </h1>
                     </div>
                     {stats.totalGames > 0 && (
                         <div className="flex flex-wrap gap-3">
-                            {bestStreak >= 2 && <div className="bg-[#ffe14d] px-4 py-2.5 font-black text-[#15102b] shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]"><div className="text-[24px] leading-tight">🔥 {bestStreak}</div><div className="text-[11px] font-bold">{t('capa.melhorSequencia')}</div></div>}
-                            <div className="bg-[#38e1c0] px-4 py-2.5 font-black text-[#15102b] shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]"><div className="text-[24px] leading-tight">{avgPct}%</div><div className="text-[11px] font-bold">{t('capa.deAcerto')}</div></div>
-                            {bestScore !== null && <div className="bg-[#ff5fa2] px-4 py-2.5 font-black text-[#15102b] shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]"><div className="text-[24px] leading-tight">{bestScore.toLocaleString(locale)}</div><div className="text-[11px] font-bold">{t('capa.melhorPlacar')}</div></div>}
+                            {bestStreak >= 2 && <div className="bg-[#ffe14d] px-4 py-2.5 font-black text-[#15102b] shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]"><div className="text-sz-24 leading-tight">🔥 {bestStreak}</div><div className="text-sz-11 font-bold">{t('capa.melhorSequencia')}</div></div>}
+                            <div className="bg-[#38e1c0] px-4 py-2.5 font-black text-[#15102b] shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]"><div className="text-sz-24 leading-tight">{avgPct}%</div><div className="text-sz-11 font-bold">{t('capa.deAcerto')}</div></div>
+                            {bestScore !== null && <div className="bg-[#ff5fa2] px-4 py-2.5 font-black text-[#15102b] shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]"><div className="text-sz-24 leading-tight">{bestScore.toLocaleString(locale)}</div><div className="text-sz-11 font-bold">{t('capa.melhorPlacar')}</div></div>}
                         </div>
                     )}
                 </div>
 
                 {totalAvailable === 0 && (
-                    <div className="mb-8 border border-amber-400/30 bg-amber-400/5 px-4 py-4 text-[13px] text-amber-400">
+                    <div className="mb-8 border border-amber-400/30 bg-amber-400/5 px-4 py-4 text-sz-13 text-amber-400">
                         {t('capa.semPerguntas')}
                     </div>
                 )}
@@ -94,18 +94,18 @@ export function StartScreen({ onStart, stats, allQuestions, initialCategory = 'a
                     {aposTitulo}
                     <div className="flex flex-col justify-center gap-3 bg-[#1f1840] p-6 text-white shadow-[10px_10px_0_#15102b] dark:shadow-[10px_10px_0_#000] lg:-ml-px">
                         <span aria-hidden className="text-[30px]">🎉</span>
-                        <p className="font-[family-name:var(--font-playfair)] text-[24px] font-extrabold leading-tight">{t('capa.convite', { n: QUIZ_SIZE })}</p>
-                        <p className="text-[13px] text-[#c9c2ee]">{alvo} · {t(`niveis.${difficulty}`)}</p>
+                        <p className="font-[family-name:var(--font-playfair)] text-sz-24 font-extrabold leading-tight">{t('capa.convite', { n: QUIZ_SIZE })}</p>
+                        <p className="text-sz-13 text-[#c9c2ee]">{alvo} · {t(`niveis.${difficulty}`)}</p>
                         <button type="button" onClick={() => onStart(category, difficulty)} disabled={totalAvailable === 0}
-                            className="flex h-[54px] items-center justify-center gap-2 bg-[#ff5fa2] text-[16px] font-black text-[#15102b] shadow-[4px_4px_0_#15102b] dark:shadow-[4px_4px_0_#000] transition-transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-40">
+                            className="flex h-[54px] items-center justify-center gap-2 bg-[#ff5fa2] text-sz-16 font-black text-[#15102b] shadow-[4px_4px_0_#15102b] dark:shadow-[4px_4px_0_#000] transition-transform hover:-translate-y-0.5 active:translate-y-0 disabled:opacity-40">
                             <Play className="h-5 w-5 fill-current" />{t('capa.jogar')}<ArrowRight className="h-5 w-5" />
                         </button>
-                        {availableCount < QUIZ_SIZE && <p className="text-[12px] text-[#ffe14d]">{t('capa.soN', { n: availableCount })}</p>}
+                        {availableCount < QUIZ_SIZE && <p className="text-sz-12 text-[#ffe14d]">{t('capa.soN', { n: availableCount })}</p>}
                     </div>
                 </div>
 
                 {/* Temas */}
-                <h2 className="mt-12 font-[family-name:var(--font-playfair)] text-[28px] font-extrabold sm:text-[34px]">{t('capa.escolhaTime')}</h2>
+                <h2 className="mt-12 font-[family-name:var(--font-playfair)] text-sz-28 font-extrabold sm:text-[34px]">{t('capa.escolhaTime')}</h2>
                 <div className="mt-5 grid grid-cols-2 gap-4 sm:gap-5 lg:grid-cols-4">
                     {temas.map(c => {
                         const active = category === c.value
@@ -118,26 +118,26 @@ export function StartScreen({ onStart, stats, allQuestions, initialCategory = 'a
                                 style={{ background: cor }}
                                 className={`relative flex h-[150px] flex-col justify-between overflow-hidden p-4 text-left text-[#15102b] shadow-[6px_6px_0_#15102b] dark:shadow-[6px_6px_0_#000] transition-transform hover:-translate-y-1 sm:h-[210px] sm:p-5 ${active ? 'outline outline-4 outline-offset-2 outline-[#15102b] dark:outline-white' : ''}`}>
                                 <span aria-hidden className="absolute -right-1 top-3 text-[56px] leading-none sm:top-4 sm:text-[84px]">{emoji}</span>
-                                <span className="relative flex items-center justify-between text-[12px] font-black uppercase tracking-[0.1em]">
+                                <span className="relative flex items-center justify-between text-sz-12 font-black uppercase tracking-[0.1em]">
                                     {t(`categorias.${c.value}`)}
                                     {active && <span className="bg-[#15102b] px-1.5 text-white">✓</span>}
                                 </span>
                                 <span className="relative">
                                     <span className="block font-[family-name:var(--font-playfair)] text-[44px] font-extrabold leading-none sm:text-[58px]">{countInCat}</span>
-                                    <span className="block text-[13px] font-bold sm:text-[15px]">{t(`categoriasSub.${c.value}`)}{catPct !== null ? t('capa.seu', { pct: catPct }) : ''}</span>
+                                    <span className="block text-sz-13 font-bold sm:text-sz-15">{t(`categoriasSub.${c.value}`)}{catPct !== null ? t('capa.seu', { pct: catPct }) : ''}</span>
                                 </span>
                             </button>
                         )
                     })}
                 </div>
                 <button type="button" aria-pressed={category === 'all'} onClick={() => setCategory('all')}
-                    className={`mt-5 flex h-[60px] w-full items-center justify-between bg-white px-6 text-[17px] font-black text-[#15102b] shadow-[6px_6px_0_#15102b] dark:shadow-[6px_6px_0_#000] transition-transform hover:-translate-y-0.5 ${category === 'all' ? 'outline outline-4 outline-offset-2 outline-[#ffe14d]' : ''}`}>
+                    className={`mt-5 flex h-[60px] w-full items-center justify-between bg-white px-6 text-sz-17 font-black text-[#15102b] shadow-[6px_6px_0_#15102b] dark:shadow-[6px_6px_0_#000] transition-transform hover:-translate-y-0.5 ${category === 'all' ? 'outline outline-4 outline-offset-2 outline-[#ffe14d]' : ''}`}>
                     <span>🎲 {t('tudoMisturado')}</span>
-                    <span className="text-[14px]">{t('capa.nPerguntas', { n: allQuestions.length })}</span>
+                    <span className="text-sz-14">{t('capa.nPerguntas', { n: allQuestions.length })}</span>
                 </button>
 
                 {/* Ritmo */}
-                <h2 className="mt-12 font-[family-name:var(--font-playfair)] text-[28px] font-extrabold sm:text-[34px]">{t('capa.ritmo')}</h2>
+                <h2 className="mt-12 font-[family-name:var(--font-playfair)] text-sz-28 font-extrabold sm:text-[34px]">{t('capa.ritmo')}</h2>
                 <div className="mt-5 grid gap-4 sm:grid-cols-3 sm:gap-5">
                     {niveis.map(d => {
                         const active = difficulty === d
@@ -145,15 +145,15 @@ export function StartScreen({ onStart, stats, allQuestions, initialCategory = 'a
                         return (
                             <button type="button" key={d} aria-pressed={active} onClick={() => setDifficulty(d)}
                                 className={`p-5 text-left transition-transform hover:-translate-y-0.5 ${active ? 'bg-[#ffe14d] text-[#15102b] shadow-[6px_6px_0_#15102b] dark:shadow-[6px_6px_0_#000]' : 'border-[3px] border-[#b9aee6] bg-white text-[#15102b] dark:border-[#5a4d99] dark:bg-[#1f1840] dark:text-white'}`}>
-                                <span aria-hidden className="text-[26px]">{NIVEL_EMOJI[d]}</span>
-                                <span className="mt-1 block text-[20px] font-black">{t(`niveis.${d}`)}</span>
-                                <span className={`mt-1 block text-[14px] font-bold ${active ? '' : 'text-[#5a4d99] dark:text-[#c9c2ee]'}`}>{t('capa.tempoPts', { time: cfg.time, pts: cfg.pts * QUIZ_SIZE })}</span>
+                                <span aria-hidden className="text-sz-26">{NIVEL_EMOJI[d]}</span>
+                                <span className="mt-1 block text-sz-20 font-black">{t(`niveis.${d}`)}</span>
+                                <span className={`mt-1 block text-sz-14 font-bold ${active ? '' : 'text-[#5a4d99] dark:text-[#c9c2ee]'}`}>{t('capa.tempoPts', { time: cfg.time, pts: cfg.pts * QUIZ_SIZE })}</span>
                             </button>
                         )
                     })}
                 </div>
 
-                <div className="mt-6 hidden items-center gap-2 text-[12px] text-[#5a4d99] dark:text-[#c9c2ee] sm:flex">
+                <div className="mt-6 hidden items-center gap-2 text-sz-12 text-[#5a4d99] dark:text-[#c9c2ee] sm:flex">
                     <Keyboard className="h-3.5 w-3.5 shrink-0" />
                     <span>{t.rich('capa.atalhos', { kbd: c => <kbd className="font-mono font-black">{c}</kbd> })}</span>
                 </div>
@@ -167,7 +167,7 @@ export function StartScreen({ onStart, stats, allQuestions, initialCategory = 'a
             {/* CTA mobile sticky */}
             <div className="sm:hidden fixed bottom-0 left-0 right-0 z-40 border-t-[3px] border-black bg-[#ffe14d] p-3">
                 <button type="button" onClick={() => onStart(category, difficulty)} disabled={totalAvailable === 0}
-                    className="flex h-[52px] w-full items-center justify-center gap-3 bg-[#ff5fa2] text-[16px] font-black text-[#15102b] shadow-[4px_4px_0_#15102b] dark:shadow-[4px_4px_0_#000] active:translate-y-0.5 disabled:opacity-40">
+                    className="flex h-[52px] w-full items-center justify-center gap-3 bg-[#ff5fa2] text-sz-16 font-black text-[#15102b] shadow-[4px_4px_0_#15102b] dark:shadow-[4px_4px_0_#000] active:translate-y-0.5 disabled:opacity-40">
                     <Play className="h-5 w-5 fill-current" />{t('capa.jogarNivel', { nivel: t(`niveis.${difficulty}`) })}
                 </button>
             </div>

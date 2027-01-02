@@ -25,17 +25,17 @@ export function SecaoObras({ f }: { f: Ficha }) {
                                     <Image src={img!.src} alt={img!.alt || tituloDe(p)} fill sizes="(min-width: 1024px) 25vw, 50vw" className="-z-20 object-cover transition-transform duration-500 group-hover:scale-105 motion-reduce:transition-none" />
                                     <span aria-hidden className="absolute inset-0 -z-10 bg-linear-to-t from-black/90 via-black/40 to-transparent" />
                                     <span aria-hidden className="absolute right-2.5 -top-1.5 text-[88px] font-extrabold leading-none text-white/15 sm:text-[120px]">{String(i + 1).padStart(2, '0')}</span>
-                                    <span className={`${KICKER} block text-[10px] sm:text-[11px]`} style={{ color: accent }}>{[anoDe(p) || null].filter(Boolean).join(' · ')}</span>
-                                    <span className={`mt-1.5 block ${SERIF} text-[19px] font-bold leading-[1.1] text-white sm:text-[22px]`}>{tituloDe(p)}</span>
-                                    <span className="mt-2 block text-[12px] text-white/80">{t('watch')}</span>
+                                    <span className={`${KICKER} block text-sz-10 sm:text-sz-11`} style={{ color: accent }}>{[anoDe(p) || null].filter(Boolean).join(' · ')}</span>
+                                    <span className={`mt-1.5 block ${SERIF} text-[19px] font-bold leading-[1.1] text-white sm:text-sz-22`}>{tituloDe(p)}</span>
+                                    <span className="mt-2 block text-sz-12 text-white/80">{t('watch')}</span>
                                 </Link>
                             </li>
                         ))}
                         <li>
                             <a href="#obras-completas" className="relative flex h-[260px] flex-col justify-end overflow-hidden border border-border bg-linear-to-br from-[#241a33] to-[#15101a] p-4 sm:h-[300px] sm:p-[18px]">
                                 <span aria-hidden className="absolute right-2.5 -top-1.5 text-[88px] font-extrabold leading-none text-white/10 sm:text-[120px]">→</span>
-                                <span className={`${KICKER} block text-[10px] sm:text-[11px]`} style={{ color: accent }}>{t('workListKicker')}</span>
-                                <span className={`mt-1.5 block ${SERIF} text-[19px] font-bold leading-[1.1] sm:text-[22px]`}>{t('seeFilmography', { count: productions.length })}</span>
+                                <span className={`${KICKER} block text-sz-10 sm:text-sz-11`} style={{ color: accent }}>{t('workListKicker')}</span>
+                                <span className={`mt-1.5 block ${SERIF} text-[19px] font-bold leading-[1.1] sm:text-sz-22`}>{t('seeFilmography', { count: productions.length })}</span>
                             </a>
                         </li>
                     </ul>

@@ -249,12 +249,12 @@ export function FilmeNaRolagem({ pagina, trecho, cheio, capitulo }: { pagina: Fi
                 {pagina.legendas.map((l, n) => (l.de >= de - 0.001 && l.de < ate &&
                     <div key={l.titulo} ref={el => { legendas.current[n] = el }}
                         className="pointer-events-none absolute bottom-[9vh] left-[7vw] right-[7vw] max-w-[520px] opacity-0 [text-shadow:0_2px_24px_rgba(0,0,0,.75)]">
-                        <p className="mb-2.5 text-[11px] font-bold uppercase tracking-[0.3em] text-[#ffd9a8]">{l.olho}</p>
+                        <p className="mb-2.5 text-sz-11 font-bold uppercase tracking-[0.3em] text-[#ffd9a8]">{l.olho}</p>
                         <h2 className="text-[clamp(30px,7vw,54px)] font-extrabold leading-[1.05] tracking-[-0.025em] text-white">{l.titulo}</h2>
                         {l.texto && <p className="mt-2.5 font-serif text-[clamp(17px,4vw,23px)] italic leading-[1.4]">{l.texto}</p>}
                     </div>
                 ))}
-                <p ref={dica} aria-hidden className="absolute bottom-[2.5vh] left-0 right-0 text-center text-[10px] tracking-[0.35em] opacity-80">ROLE ↓</p>
+                <p ref={dica} aria-hidden className="absolute bottom-[2.5vh] left-0 right-0 text-center text-sz-10 tracking-[0.35em] opacity-80">ROLE ↓</p>
                 {!pronto && <Carregando progresso={carregado} />}
             </div>
         </section>

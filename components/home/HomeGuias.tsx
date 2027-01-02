@@ -6,19 +6,19 @@ import { href } from '@/lib/i18n/routes'
 import { APOIO_DOS_PASSOS, type GuiaDaHome } from '@/lib/home/guias'
 import type { BestOfList } from '@/lib/wordpress/site-settings'
 
-const MONO = 'font-mono text-[10px] font-bold uppercase tracking-[0.12em]'
+const MONO = 'font-mono text-sz-10 font-bold uppercase tracking-[0.12em]'
 
 function Passo({ numero, guia, ultimo }: { numero: number; guia: BestOfList; ultimo: boolean }) {
     const apoio = guia.apoio ?? APOIO_DOS_PASSOS[guia.label]
     return (
         <li className="relative flex w-[200px] shrink-0 flex-col gap-3 border border-[#2c2c38] bg-[#18181f] p-3.5 lg:w-auto lg:flex-row lg:gap-3.5 lg:border-0 lg:bg-transparent lg:p-0">
             <div className="flex flex-col items-start lg:items-center">
-                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7be0d4] text-[13px] font-extrabold text-[#0b0b0e]">{numero}</span>
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#7be0d4] text-sz-13 font-extrabold text-[#0b0b0e]">{numero}</span>
                 {!ultimo && <span aria-hidden className="mt-1 hidden min-h-5 w-0.5 flex-1 bg-[#2c4a47] lg:block" />}
             </div>
             <Link href={guia.href} className={`group min-w-0 ${ultimo ? '' : 'lg:pb-4'}`}>
-                <span className="block text-[15px] font-semibold leading-tight text-white group-hover:text-[#7be0d4]">{guia.label}</span>
-                {apoio && <span className="mt-1 block text-[12px] text-[#a8a8bc]">{apoio}</span>}
+                <span className="block text-sz-15 font-semibold leading-tight text-white group-hover:text-[#7be0d4]">{guia.label}</span>
+                {apoio && <span className="mt-1 block text-sz-12 text-[#a8a8bc]">{apoio}</span>}
             </Link>
         </li>
     )
@@ -38,8 +38,8 @@ function CartaoGuia({ guia, titulos, locale }: { guia: GuiaDaHome; titulos: stri
                 ))}
             </div>
             <div>
-                <h3 className="text-[17px] font-semibold leading-tight text-white">{guia.titulo}</h3>
-                <p className={`mt-2 text-[#a8a8bc] ${MONO} text-[10px] group-hover:text-white`}>{titulos} →</p>
+                <h3 className="text-sz-17 font-semibold leading-tight text-white">{guia.titulo}</h3>
+                <p className={`mt-2 text-[#a8a8bc] ${MONO} text-sz-10 group-hover:text-white`}>{titulos} →</p>
             </div>
         </Link>
     )

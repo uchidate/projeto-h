@@ -28,10 +28,10 @@ export function CartaoEmLinha({ group, tema }: { group: WPGroup; tema: TemaEmLin
                 {img && <Image src={img.src} alt={tema.fotoAlt(name)} fill sizes="84px" className={`object-cover object-top ${ativo ? '' : 'grayscale'}`} />}
             </span>
             <span className="min-w-0">
-                <span className="block truncate text-[22px] font-black leading-tight">{name}</span>
-                {acf.name_hangul && <span className="block truncate text-[13px] font-bold opacity-80">{acf.name_hangul}</span>}
-                <span className="mt-1 block text-[12px] font-bold">{ano ? tema.desde(ano) : ''}{!ativo ? tema.encerrado : ''}</span>
-                <span className="mt-2 inline-block bg-[#15102b] px-2.5 py-1 text-[11px] font-black text-white">{tema.ver}</span>
+                <span className="block truncate text-sz-22 font-black leading-tight">{name}</span>
+                {acf.name_hangul && <span className="block truncate text-sz-13 font-bold opacity-80">{acf.name_hangul}</span>}
+                <span className="mt-1 block text-sz-12 font-bold">{ano ? tema.desde(ano) : ''}{!ativo ? tema.encerrado : ''}</span>
+                <span className="mt-2 inline-block bg-[#15102b] px-2.5 py-1 text-sz-11 font-black text-white">{tema.ver}</span>
             </span>
         </Link>
     )

@@ -10,8 +10,8 @@
 const FAIXAS = [
     { ate: 16, classe: 'text-[40px] sm:text-[56px] lg:text-[76px]' },
     { ate: 28, classe: 'text-[34px] sm:text-[46px] lg:text-[60px]' },
-    { ate: 42, classe: 'text-[28px] sm:text-[38px] lg:text-[50px]' },
-    { ate: Infinity, classe: 'text-[24px] sm:text-[32px] lg:text-[42px]' },
+    { ate: 42, classe: 'text-sz-28 sm:text-[38px] lg:text-[50px]' },
+    { ate: Infinity, classe: 'text-sz-24 sm:text-[32px] lg:text-[42px]' },
 ] as const
 
 export function classeDoTituloHero(titulo: string): string {

@@ -28,19 +28,19 @@ export function CabecalhoDaLinha({ t, titulo, alternativas, accent, primeiro, ul
         <div className="flex flex-wrap items-end justify-between gap-4 border-t-2 pt-4" style={{ borderColor: accent }}>
             <div className="min-w-0">
                 <p className="rotulo text-muted">{t('kicker', { de: String(primeiro), ate: String(ultimo) })}</p>
-                <h2 className="mt-1.5 font-[family-name:var(--font-playfair)] text-[24px] font-black leading-tight sm:text-[34px]">{titulo}</h2>
-                {alternativas && <p className="mt-1 text-[12px] text-muted">{alternativas}</p>}
+                <h2 className="mt-1.5 font-[family-name:var(--font-playfair)] text-sz-24 font-black leading-tight sm:text-[34px]">{titulo}</h2>
+                {alternativas && <p className="mt-1 text-sz-12 text-muted">{alternativas}</p>}
             </div>
-            <dl className="flex gap-5 text-center text-[11px] text-muted" role="status">
-                {musicas.length > 0 && <div><dd className="text-[20px] font-black text-foreground">{ouvidas}/{musicas.length}</dd><dt>{t('ouvidas')}</dt></div>}
-                {obras.length > 0 && <div><dd className="text-[20px] font-black text-foreground">{vistas}/{obras.length}</dd><dt>{t('vistas')}</dt></div>}
-                {premios.length > 0 && <div><dd className="text-[20px] font-black text-foreground">{premios.length}</dd><dt>{t('premios')}</dt></div>}
+            <dl className="flex gap-5 text-center text-sz-11 text-muted" role="status">
+                {musicas.length > 0 && <div><dd className="text-sz-20 font-black text-foreground">{ouvidas}/{musicas.length}</dd><dt>{t('ouvidas')}</dt></div>}
+                {obras.length > 0 && <div><dd className="text-sz-20 font-black text-foreground">{vistas}/{obras.length}</dd><dt>{t('vistas')}</dt></div>}
+                {premios.length > 0 && <div><dd className="text-sz-20 font-black text-foreground">{premios.length}</dd><dt>{t('premios')}</dt></div>}
             </dl>
         </div>
 
         {total > 0 && (
             <div className="mt-4 sm:ml-auto sm:max-w-sm">
-                <p className="mb-1.5 flex justify-between gap-3 text-[12px] font-bold"><span>{t('voceE', { name: nomeDoArtista })}</span><span>{t('deTotal', { feitas, total })}</span></p>
+                <p className="mb-1.5 flex justify-between gap-3 text-sz-12 font-bold"><span>{t('voceE', { name: nomeDoArtista })}</span><span>{t('deTotal', { feitas, total })}</span></p>
                 <div aria-hidden className="h-2 overflow-hidden rounded-full bg-border">
                     <div className="h-full bg-linear-to-r from-[#8b6dff] via-[#e0257f] to-[#12a594]" style={{ width: `${(feitas / total) * 100}%` }} />
                 </div>

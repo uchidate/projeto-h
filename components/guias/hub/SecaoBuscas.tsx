@@ -14,7 +14,7 @@ export function SecaoBuscas({ f }: { f: Hub }) {
                         <Link
                             key={`${item.href}-${item.label}`}
                             href={item.href}
-                            className="rounded-full border border-border bg-background px-3 py-1.5 text-[12px] font-semibold text-muted transition-colors hover:border-foreground hover:text-foreground"
+                            className="rounded-full border border-border bg-background px-3 py-1.5 text-sz-12 font-semibold text-muted transition-colors hover:border-foreground hover:text-foreground"
                         >
                             {item.label}
                         </Link>

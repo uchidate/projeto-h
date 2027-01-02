@@ -6,7 +6,7 @@ import type { AniversariosHome } from '@/lib/home/aniversarios'
 import { HomeCalendarioDias, type DiaCalendario } from '@/components/home/HomeCalendarioDias'
 
 const MARROM = 'text-[#8a5a00]'
-const ROTULO = 'font-mono text-[11px] font-bold uppercase tracking-[0.12em]'
+const ROTULO = 'font-mono text-sz-11 font-bold uppercase tracking-[0.12em]'
 
 function partes(data: string, locale: Locale) {
     const d = new Date(`${data}T12:00:00Z`)

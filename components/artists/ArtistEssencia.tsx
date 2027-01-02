@@ -56,19 +56,19 @@ export function ArtistEssencia({ eyebrow, virada, porQueImporta, gravadora, obra
                             {gravadora && (
                                 <div className="border-b border-border/70 p-4 sm:border-b-0 sm:border-r">
                                     <p className="profile-kicker mb-1">{t('essencia.label')}</p>
-                                    <p className="text-[13px] font-semibold text-foreground leading-snug">{gravadora}</p>
+                                    <p className="text-sz-13 font-semibold text-foreground leading-snug">{gravadora}</p>
                                 </div>
                             )}
                             {obraChave && (
                                 <div className="border-b border-border/70 p-4 sm:border-b-0 sm:border-r">
                                     <p className="profile-kicker mb-1">{t('essencia.keyWork')}</p>
-                                    <p className="text-[13px] font-semibold text-foreground leading-snug">{obraChave}</p>
+                                    <p className="text-sz-13 font-semibold text-foreground leading-snug">{obraChave}</p>
                                 </div>
                             )}
                             {marca && (
                                 <div className="p-4">
                                     <p className="profile-kicker mb-1">{t('essencia.signature')}</p>
-                                    <p className="text-[13px] font-semibold text-foreground leading-snug">{marca}</p>
+                                    <p className="text-sz-13 font-semibold text-foreground leading-snug">{marca}</p>
                                 </div>
                             )}
                         </div>
@@ -76,7 +76,7 @@ export function ArtistEssencia({ eyebrow, virada, porQueImporta, gravadora, obra
                     {hasTags && (
                         <div className="flex flex-wrap gap-2 p-4">
                             {tags!.map(tag => (
-                                <span key={tag} className="profile-chip border-accent/30 bg-accent/5 font-mono text-[10px] font-black uppercase tracking-[0.08em] text-accent">
+                                <span key={tag} className="profile-chip border-accent/30 bg-accent/5 font-mono text-sz-10 font-black uppercase tracking-[0.08em] text-accent">
                                     {tag}
                                 </span>
                             ))}

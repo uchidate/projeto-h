@@ -91,11 +91,11 @@ export function MiniQuiz({ items, entityName, quizHref, tone = quizCategoryTone(
                     <div className={`flex h-14 w-14 items-center justify-center border ${tone.border} ${tone.bg}`}>
                         <resultado.Icone className={`h-7 w-7 ${resultado.cor}`} />
                     </div>
-                    <p className={`mt-3 text-[17px] font-black leading-tight ${resultado.cor}`}>{resultado.titulo}</p>
-                    <p className="mt-1 font-mono text-[12px] font-bold uppercase tracking-widest text-muted">
+                    <p className={`mt-3 text-sz-17 font-black leading-tight ${resultado.cor}`}>{resultado.titulo}</p>
+                    <p className="mt-1 font-mono text-sz-12 font-bold uppercase tracking-widest text-muted">
                         {acertos} de {items.length} corretas
                     </p>
-                    <Link href={quizHref} className={`touch-target mt-4 inline-flex items-center gap-2 border px-4 py-2 text-[13px] font-black transition-colors ${tone.border} ${tone.text} ${tone.hoverBorder}`}>
+                    <Link href={quizHref} className={`touch-target mt-4 inline-flex items-center gap-2 border px-4 py-2 text-sz-13 font-black transition-colors ${tone.border} ${tone.text} ${tone.hoverBorder}`}>
                         Mais perguntas no quiz <ArrowRight className="h-4 w-4" />
                     </Link>
                 </div>
@@ -124,7 +124,7 @@ export function MiniQuiz({ items, entityName, quizHref, tone = quizCategoryTone(
                             style={{ width: `${(i / items.length) * 100}%` }}
                         />
                     </div>
-                    <p className="mt-3 text-[16px] font-black leading-snug text-foreground">{q.question}</p>
+                    <p className="mt-3 text-sz-16 font-black leading-snug text-foreground">{q.question}</p>
                     <div className="mt-3 grid gap-2 sm:grid-cols-2">
                         {q.options.map((op, idx) => {
                             const certa = picked !== null && idx === q.correct
@@ -132,13 +132,13 @@ export function MiniQuiz({ items, entityName, quizHref, tone = quizCategoryTone(
                             return (
                                 <button
                                     key={idx} type="button" onClick={() => responder(idx)} disabled={picked !== null}
-                                    className={`touch-target flex items-center gap-2.5 border px-3 py-2 text-left text-[14px] font-bold transition-colors ${
+                                    className={`touch-target flex items-center gap-2.5 border px-3 py-2 text-left text-sz-14 font-bold transition-colors ${
                                         certa ? `border-green-500 bg-green-500/10 text-foreground ${picked === idx ? 'animate-in zoom-in-95 duration-200' : ''}`
                                         : errada ? 'animate-in zoom-in-95 duration-200 border-red-500 bg-red-500/10 text-foreground'
                                         : `border-border bg-background text-foreground ${tone.hoverBorder} disabled:opacity-70`
                                     }`}
                                 >
-                                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center border font-mono text-[10px] font-black ${
+                                    <span className={`flex h-5 w-5 shrink-0 items-center justify-center border font-mono text-sz-10 font-black ${
                                         certa ? 'border-green-500 text-green-500' : errada ? 'border-red-500 text-red-500' : 'border-border text-muted'
                                     }`}>
                                         {LETRAS[idx]}
@@ -152,14 +152,14 @@ export function MiniQuiz({ items, entityName, quizHref, tone = quizCategoryTone(
                     </div>
                     {picked !== null && (
                         <div className="mt-3 animate-in fade-in duration-200" aria-live="polite">
-                            <p className="text-[13px] leading-relaxed text-muted">{q.explanation}</p>
+                            <p className="text-sz-13 leading-relaxed text-muted">{q.explanation}</p>
                             {q.relatedHref && (
-                                <Link href={q.relatedHref} className={`mt-1.5 inline-flex items-center gap-1.5 text-[12px] font-bold hover:underline ${tone.text}`}>
+                                <Link href={q.relatedHref} className={`mt-1.5 inline-flex items-center gap-1.5 text-sz-12 font-bold hover:underline ${tone.text}`}>
                                     <BookOpen className="h-3.5 w-3.5" />{q.relatedLabel || 'Saiba mais'}
                                 </Link>
                             )}
                             <button type="button" onClick={() => { setI(i + 1); setPicked(null) }}
-                                className={`touch-target mt-2 inline-flex items-center gap-2 text-[13px] font-black hover:underline ${tone.text}`}>
+                                className={`touch-target mt-2 inline-flex items-center gap-2 text-sz-13 font-black hover:underline ${tone.text}`}>
                                 {i + 1 < items.length ? 'Próxima' : 'Ver resultado'} <ArrowRight className="h-4 w-4" />
                             </button>
                         </div>

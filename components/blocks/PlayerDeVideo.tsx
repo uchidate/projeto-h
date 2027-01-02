@@ -109,8 +109,8 @@ export function PlayerDeVideo({ videos, accent, title: titleProp, eyebrow: eyebr
         <section id="mvs">
             <BlockHeader title={title} eyebrow={eyebrow} tone="muted"
                 icon={<Play className="h-4 w-4" style={{ color: accent }} />}
-                meta={<p className="font-mono text-[10px] uppercase tracking-widest text-muted">{tc('mv.count', { count: mvs.length })}</p>} />
-            {description && <p className="mb-6 max-w-3xl text-[13px] leading-6 text-muted">{description}</p>}
+                meta={<p className="font-mono text-sz-10 uppercase tracking-widest text-muted">{tc('mv.count', { count: mvs.length })}</p>} />
+            {description && <p className="mb-6 max-w-3xl text-sz-13 leading-6 text-muted">{description}</p>}
 
             {/* Destaque e miniaturas lado a lado a partir de lg. Empilhados, o
                 destaque em largura cheia rendia 765px de altura só nele — material
@@ -133,7 +133,7 @@ export function PlayerDeVideo({ videos, accent, title: titleProp, eyebrow: eyebr
                                     <div className="absolute left-0 right-0 top-0 z-20 flex h-8 items-center justify-between bg-black/80 px-2.5 text-white">
                                         <div className="flex min-w-0 items-center gap-2">
                                             <Minimize2 className="h-3.5 w-3.5 shrink-0" />
-                                            <span className="truncate text-[11px] font-bold">{featured.title}</span>
+                                            <span className="truncate text-sz-11 font-bold">{featured.title}</span>
                                         </div>
                                         <button type="button" onClick={close} aria-label={tc('common.close')}
                                             className="flex h-6 w-6 shrink-0 items-center justify-center text-white/80 hover:text-white">
@@ -166,9 +166,9 @@ export function PlayerDeVideo({ videos, accent, title: titleProp, eyebrow: eyebr
                             <PlayBtn size="lg" accent={accent} />
                         </div>
                         <div className="absolute bottom-4 left-4 right-4">
-                            <p className="mb-1 font-mono text-[10px] font-black uppercase leading-4 tracking-widest text-white/70">{featured.badge ?? tc('mv.featured')}</p>
+                            <p className="mb-1 font-mono text-sz-10 font-black uppercase leading-4 tracking-widest text-white/70">{featured.badge ?? tc('mv.featured')}</p>
                             <p className="text-base font-black text-white leading-tight">{featured.title}</p>
-                            {featured.context && <p className="mt-2 max-w-2xl text-[12px] leading-5 text-white/70">{featured.context}</p>}
+                            {featured.context && <p className="mt-2 max-w-2xl text-sz-12 leading-5 text-white/70">{featured.context}</p>}
                         </div>
                     </button>
                 )}
@@ -200,7 +200,7 @@ export function PlayerDeVideo({ videos, accent, title: titleProp, eyebrow: eyebr
                                     </div>
                                 )}
                                 <div className="absolute bottom-0 left-0 right-0 bg-linear-to-t from-black/90 to-transparent px-2 py-2 translate-y-full group-hover:translate-y-0 transition-transform duration-200">
-                                    <p className="text-[10px] font-bold text-white line-clamp-1">{mv.badge ?? mv.title}</p>
+                                    <p className="text-sz-10 font-bold text-white line-clamp-1">{mv.badge ?? mv.title}</p>
                                 </div>
                             </button>
                         )

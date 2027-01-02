@@ -11,8 +11,8 @@ interface Props {
 export function PreferenciasDeAviso({ notificationPrefs, savingPrefs, onChange, t }: Props) {
     return (
         <div className="border border-border bg-surface p-4">
-            <p className="text-[10px] font-black uppercase tracking-widest text-muted mb-2">{t('notifications')}</p>
-            <p className="mb-3 text-[12px] leading-relaxed text-muted">
+            <p className="text-sz-10 font-black uppercase tracking-widest text-muted mb-2">{t('notifications')}</p>
+            <p className="mb-3 text-sz-12 leading-relaxed text-muted">
                 {t('notificationsDesc')}
             </p>
             <div className="space-y-2">
@@ -22,8 +22,8 @@ export function PreferenciasDeAviso({ notificationPrefs, savingPrefs, onChange, 
                 ] as const).map(item => (
                     <label key={item.key} className="flex cursor-pointer items-start justify-between gap-3 border border-border bg-background p-3">
                         <span>
-                            <span className="block text-[12px] font-black text-foreground">{item.label}</span>
-                            <span className="text-[11px] leading-snug text-muted">{item.desc}</span>
+                            <span className="block text-sz-12 font-black text-foreground">{item.label}</span>
+                            <span className="text-sz-11 leading-snug text-muted">{item.desc}</span>
                         </span>
                         <input
                             type="checkbox"

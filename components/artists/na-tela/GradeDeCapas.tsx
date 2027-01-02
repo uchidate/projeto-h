@@ -17,10 +17,10 @@ export function GradeDeCapas({ obras, limite, nota, botoes }: {
                     <Link href={`/productions/${o.slug}`} className="block">
                         <span className="relative block aspect-[2/3] overflow-hidden bg-surface">
                             {o.capa && <Image src={o.capa} alt="" fill sizes="(min-width: 1024px) 200px, 33vw" className="object-cover" />}
-                            {o.nota > 0 && <span className="absolute left-1.5 top-1.5 bg-black/80 px-1.5 py-0.5 text-[12px] font-extrabold text-white">{nota(o)}</span>}
+                            {o.nota > 0 && <span className="absolute left-1.5 top-1.5 bg-black/80 px-1.5 py-0.5 text-sz-12 font-extrabold text-white">{nota(o)}</span>}
                         </span>
-                        <span className="mt-1.5 line-clamp-2 min-h-[2.6em] text-[12px] font-extrabold leading-snug">{o.titulo}</span>
-                        <span className="block text-[12px] text-muted">{o.ano || ''}</span>
+                        <span className="mt-1.5 line-clamp-2 min-h-[2.6em] text-sz-12 font-extrabold leading-snug">{o.titulo}</span>
+                        <span className="block text-sz-12 text-muted">{o.ano || ''}</span>
                     </Link>
                     <div className="mt-1.5 grid gap-1.5">{botoes(o)}</div>
                 </li>

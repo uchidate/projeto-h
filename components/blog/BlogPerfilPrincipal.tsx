@@ -28,9 +28,9 @@ export function BlogPerfilPrincipal({ entidade, color }: { entidade: EntidadeDoC
                 </span>
                 <span className="min-w-0 flex-1">
                     <span className="block rotulo" style={{ color: accent }}>{ROTULO[entidade.tipo]}</span>
-                    <span className="mt-1 block text-[20px] font-extrabold leading-tight text-foreground sm:text-[24px]">{entidade.name}</span>
-                    <span className="mt-1 block text-[13px] leading-snug text-muted sm:text-[14px]">{CONVITE[entidade.tipo]}</span>
-                    <span className="mt-2.5 inline-flex items-center gap-1.5 text-[13px] font-black" style={{ color: accent }}>
+                    <span className="mt-1 block text-sz-20 font-extrabold leading-tight text-foreground sm:text-sz-24">{entidade.name}</span>
+                    <span className="mt-1 block text-sz-13 leading-snug text-muted sm:text-sz-14">{CONVITE[entidade.tipo]}</span>
+                    <span className="mt-2.5 inline-flex items-center gap-1.5 text-sz-13 font-black" style={{ color: accent }}>
                         Ver perfil <ArrowRight size={14} className="transition-transform group-hover:translate-x-0.5" />
                     </span>
                 </span>

@@ -51,11 +51,11 @@ export default async function EmpresasPage({ searchParams }: { searchParams: Sea
             {/* Header */}
             <div className="border-b border-border/40">
                 <div className="page-wrap py-6 sm:py-10">
-                    <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1">Economia & Negócios</p>
-                    <h1 className="text-[28px] sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
+                    <p className="font-mono text-sz-11 text-muted uppercase tracking-[0.06em] mb-1">Economia & Negócios</p>
+                    <h1 className="text-sz-28 sm:text-[40px] font-black tracking-[-0.03em] leading-tight">
                         Empresas Sul-Coreanas
                     </h1>
-                    <p className="text-[14px] leading-relaxed text-foreground/70 mt-3 max-w-2xl">
+                    <p className="text-sz-14 leading-relaxed text-foreground/70 mt-3 max-w-2xl">
                         Das montadoras globais aos grupos de K-Pop, dos semicondutores ao K-Beauty — o mapa das empresas que fazem da Coreia do Sul uma potência econômica e cultural.
                     </p>
                 </div>
@@ -65,16 +65,16 @@ export default async function EmpresasPage({ searchParams }: { searchParams: Sea
             <div className="border-b border-border/40 bg-surface/30">
                 <div className="page-wrap py-3 flex flex-wrap gap-2">
                     <Link href="/empresas"
-                        className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors border ${!industry && !chaebol ? 'bg-accent-a11y text-white border-accent-a11y' : 'border-border text-muted hover:text-foreground hover:border-border-strong'}`}>
+                        className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-sz-11 font-semibold transition-colors border ${!industry && !chaebol ? 'bg-accent-a11y text-white border-accent-a11y' : 'border-border text-muted hover:text-foreground hover:border-border-strong'}`}>
                         Todas
                     </Link>
                     <Link href="/empresas?chaebol=true"
-                        className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors border ${chaebol ? 'bg-accent-a11y text-white border-accent-a11y' : 'border-border text-muted hover:text-foreground hover:border-border-strong'}`}>
+                        className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-sz-11 font-semibold transition-colors border ${chaebol ? 'bg-accent-a11y text-white border-accent-a11y' : 'border-border text-muted hover:text-foreground hover:border-border-strong'}`}>
                         🏛️ Chaebols
                     </Link>
                     {VALID_INDUSTRIES.map(ind => (
                         <Link key={ind} href={`/empresas?industry=${ind}`}
-                            className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-[11px] font-semibold transition-colors border ${industry === ind ? 'bg-accent-a11y text-white border-accent-a11y' : 'border-border text-muted hover:text-foreground hover:border-border-strong'}`}>
+                            className={`inline-flex min-h-10 items-center gap-1.5 px-3 py-1.5 rounded-full font-mono text-sz-11 font-semibold transition-colors border ${industry === ind ? 'bg-accent-a11y text-white border-accent-a11y' : 'border-border text-muted hover:text-foreground hover:border-border-strong'}`}>
                             <span>{COMPANY_INDUSTRY_EMOJI[ind]}</span>
                             {COMPANY_INDUSTRY_LABELS[ind]}
                         </Link>
@@ -88,7 +88,7 @@ export default async function EmpresasPage({ searchParams }: { searchParams: Sea
                     <EmptyState icon={<span className="text-[48px] text-foreground">🏢</span>} title="Nenhuma empresa encontrada" description="Em breve mais empresas no catálogo." actionHref="/empresas" actionLabel="← Ver todas as empresas" />
                 ) : (
                     <>
-                        <p className="font-mono text-[11px] text-muted mb-6">
+                        <p className="font-mono text-sz-11 text-muted mb-6">
                             {total} empresa{total !== 1 ? 's' : ''}
                             {industry ? ` em ${COMPANY_INDUSTRY_LABELS[industry]}` : ''}
                             {chaebol ? ' (Chaebols)' : ''}
@@ -110,39 +110,39 @@ export default async function EmpresasPage({ searchParams }: { searchParams: Sea
                                             {img ? (
                                                 <Image src={img} alt={name} fill className="object-contain p-1" sizes="56px" />
                                             ) : (
-                                                <span className="text-[24px]">{indEmoji}</span>
+                                                <span className="text-sz-24">{indEmoji}</span>
                                             )}
                                         </div>
                                         {/* Info */}
                                         <div className="flex-1 min-w-0">
-                                            <p className="text-[14px] font-bold leading-tight group-hover:text-accent transition-colors line-clamp-1">{name}</p>
+                                            <p className="text-sz-14 font-bold leading-tight group-hover:text-accent transition-colors line-clamp-1">{name}</p>
                                             {acf.name_korean && (
-                                                <p className="text-[11px] text-muted mt-0.5">{acf.name_korean}</p>
+                                                <p className="text-sz-11 text-muted mt-0.5">{acf.name_korean}</p>
                                             )}
                                             <div className="flex items-center gap-2 mt-1.5 flex-wrap">
                                                 {indLabel && (
-                                                    <span className="font-mono text-[10px] text-muted/70">{indLabel}</span>
+                                                    <span className="font-mono text-sz-10 text-muted/70">{indLabel}</span>
                                                 )}
                                                 {acf.founded_year && (
                                                     <>
                                                         <span className="text-muted/30">·</span>
-                                                        <span className="font-mono text-[10px] text-muted/60">Est. {acf.founded_year}</span>
+                                                        <span className="font-mono text-sz-10 text-muted/60">Est. {acf.founded_year}</span>
                                                     </>
                                                 )}
                                                 {acf.is_chaebol && (
                                                     <>
                                                         <span className="text-muted/30">·</span>
-                                                        <span className="font-mono text-[10px] text-accent/70">Chaebol</span>
+                                                        <span className="font-mono text-sz-10 text-accent/70">Chaebol</span>
                                                     </>
                                                 )}
                                             </div>
                                             {acf.famous_products && acf.famous_products.length > 0 && (
-                                                <p className="text-[11px] text-muted/60 mt-1 line-clamp-1">
+                                                <p className="text-sz-11 text-muted/60 mt-1 line-clamp-1">
                                                     {acf.famous_products.slice(0, 3).join(' · ')}
                                                 </p>
                                             )}
                                             {naLoja && (
-                                                <p className="font-mono text-[10px] font-semibold text-accent mt-1">🛍️ Na loja</p>
+                                                <p className="font-mono text-sz-10 font-semibold text-accent mt-1">🛍️ Na loja</p>
                                             )}
                                         </div>
                                     </Link>
@@ -161,12 +161,12 @@ export default async function EmpresasPage({ searchParams }: { searchParams: Sea
                             <div className="flex items-center gap-3 mt-10 pt-6 border-t border-border">
                                 {page > 1 && (
                                     <Link href={`/empresas?page=${page - 1}${industry ? `&industry=${industry}` : ''}`}
-                                        className="font-mono text-[12px] font-semibold text-muted hover:text-foreground transition-colors">← Anterior</Link>
+                                        className="font-mono text-sz-12 font-semibold text-muted hover:text-foreground transition-colors">← Anterior</Link>
                                 )}
-                                <span className="font-mono text-[11px] text-muted ml-auto">Página {page} de {totalPages}</span>
+                                <span className="font-mono text-sz-11 text-muted ml-auto">Página {page} de {totalPages}</span>
                                 {page < totalPages && (
                                     <Link href={`/empresas?page=${page + 1}${industry ? `&industry=${industry}` : ''}`}
-                                        className="font-mono text-[12px] font-semibold text-accent hover:underline">Próxima →</Link>
+                                        className="font-mono text-sz-12 font-semibold text-accent hover:underline">Próxima →</Link>
                                 )}
                             </div>
                         )}

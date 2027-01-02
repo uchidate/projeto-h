@@ -26,11 +26,11 @@ export function OndeAssistirForaDoBrasil({ disponibilidade, className = '' }: { 
     return (
         <div data-bloco="ficha-producao-onde-assistir-fora" className={`min-w-0 max-w-[760px] border border-border bg-surface p-4 sm:p-6 ${className}`}>
             <h2 className="mb-2 rotulo text-muted">{t('whereToWatch')}</h2>
-            <p className="text-[16px] font-bold leading-snug text-foreground">{t('notInBrazil')}</p>
+            <p className="text-sz-16 font-bold leading-snug text-foreground">{t('notInBrazil')}</p>
             <p className="mt-3 rotulo text-muted">{t('availableAbroad')}</p>
             <ul className="mt-2 flex flex-col gap-1.5">
                 {disponibilidade.fora.map(r => (
-                    <li key={r.regiao} className="text-[15px] leading-snug text-foreground/90">
+                    <li key={r.regiao} className="text-sz-15 leading-snug text-foreground/90">
                         <span className="font-semibold">{regioes.of(r.regiao) ?? r.regiao}:</span> {r.provedores.join(', ')}
                     </li>
                 ))}

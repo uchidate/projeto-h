@@ -49,7 +49,7 @@ interface Props {
 }
 
 const SERIF = 'font-[family-name:var(--font-playfair)]'
-const H2 = `${SERIF} ${marcaSecao} text-[22px] font-semibold leading-tight sm:text-[32px]`
+const H2 = `${SERIF} ${marcaSecao} text-sz-22 font-semibold leading-tight sm:text-[32px]`
 const TIPOS = ['drama', 'movie', 'special', 'variety'] as const
 
 export async function ProductionsPage({ locale = DEFAULT_LOCALE,
@@ -84,21 +84,21 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
             {/* ── Topo: título, busca e tipo numa faixa só; gênero e plataforma logo abaixo ── */}
             <section className="page-wrap pb-2 pt-3 sm:pt-7" data-bloco="lista-topo">
                 <div className="flex flex-wrap items-center gap-x-3 gap-y-2 lg:flex-nowrap lg:gap-7">
-                    <h1 className={`${SERIF} whitespace-nowrap max-sm:sr-only text-[26px] font-bold leading-none sm:text-[44px]`}>
+                    <h1 className={`${SERIF} whitespace-nowrap max-sm:sr-only text-sz-26 font-bold leading-none sm:text-[44px]`}>
                         {t('heading')}<span className="sr-only">{t('headingSr')}</span><span className="text-accent">.</span>
-                        <span className="ml-3.5 font-sans text-[13px] font-semibold text-muted max-sm:hidden sm:text-[14px]">{numero(total)}</span>
+                        <span className="ml-3.5 font-sans text-sz-13 font-semibold text-muted max-sm:hidden sm:text-sz-14">{numero(total)}</span>
                     </h1>
                     <BuscaRecolhivel rotulo={t('searchPlaceholder')} aberta={Boolean(search)} className="min-w-[150px] flex-1 lg:contents">
                         <SearchInput placeholder={t('searchPlaceholder')} current={search} className="!h-11 sm:!h-12 border-border-strong bg-surface lg:!w-full lg:max-w-[560px] lg:flex-1" />
                     </BuscaRecolhivel>
-                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-[13px] lg:ml-auto lg:overflow-visible" role="group" aria-label={t('typeAria')}>
+                    <div className="flex gap-2 overflow-x-auto max-sm:order-2 max-sm:-mr-4 max-sm:min-w-0 max-sm:flex-1 max-sm:pr-4 sm:max-lg:-mx-4 sm:max-lg:basis-[calc(100%+2rem)] sm:max-lg:px-4 max-sm:[&>*]:text-sz-13 lg:ml-auto lg:overflow-visible" role="group" aria-label={t('typeAria')}>
                         <Link href={buildHref({ type: undefined, genre: undefined, platform: undefined, page: '1' })} className={chipListagem(!currentType)}>{t('all')}</Link>
                         {TIPOS.map(tipo => (
                             <Link key={tipo} href={buildHref({ type: tipo, page: '1' })} className={chipListagem(currentType === tipo)}>{t(`types.${tipo}`)}</Link>
                         ))}
                     </div>
                 </div>
-                <div className="mt-2 flex flex-wrap items-center gap-2 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:[&_select]:h-8 max-sm:[&_select]:max-w-[120px] max-sm:[&_select]:text-[13px] sm:mt-3.5">
+                <div className="mt-2 flex flex-wrap items-center gap-2 max-sm:flex-nowrap max-sm:overflow-x-auto max-sm:[&_select]:h-8 max-sm:[&_select]:max-w-[120px] max-sm:[&_select]:text-sz-13 sm:mt-3.5">
                     <ProductionsFilterSelects genres={genres} platforms={platforms} currentGenre={currentGenre} currentPlatform={currentPlatform} />
                 </div>
             </section>
@@ -138,9 +138,9 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
                     <ul className="-mx-4 mt-4 flex gap-2.5 overflow-x-auto px-4 pb-1 sm:mx-0 sm:grid sm:grid-cols-3 sm:overflow-visible sm:px-0 lg:grid-cols-6 lg:gap-3">
                         {plataformasTop.slice(0, 6).map(pl => (
                             <li key={pl.id} className="shrink-0 sm:shrink">
-                                <Link href={buildHref({ platform: pl.slug, page: '1' })} className="touch-target flex h-12 items-center border border-border-strong bg-surface px-4 text-[15px] font-extrabold transition-colors hover:border-accent/60 sm:h-auto sm:flex-col sm:items-start sm:gap-1.5 sm:px-3.5 sm:py-4 sm:text-[17px]">
+                                <Link href={buildHref({ platform: pl.slug, page: '1' })} className="touch-target flex h-12 items-center border border-border-strong bg-surface px-4 text-sz-15 font-extrabold transition-colors hover:border-accent/60 sm:h-auto sm:flex-col sm:items-start sm:gap-1.5 sm:px-3.5 sm:py-4 sm:text-sz-17">
                                     {pl.name}
-                                    <span className="hidden text-[12px] font-semibold text-accent sm:inline">{t('seeTitles')}</span>
+                                    <span className="hidden text-sz-12 font-semibold text-accent sm:inline">{t('seeTitles')}</span>
                                 </Link>
                             </li>
                         ))}
@@ -168,8 +168,8 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
                                         })}
                                     </span>
                                     <span>
-                                        <span className={`${SERIF} block text-[18px] font-semibold lg:text-[22px]`}>{gn.nome}</span>
-                                        <span className="mt-1 hidden text-[12px] font-semibold text-accent lg:block">{t('seeGenre')}</span>
+                                        <span className={`${SERIF} block text-sz-18 font-semibold lg:text-sz-22`}>{gn.nome}</span>
+                                        <span className="mt-1 hidden text-sz-12 font-semibold text-accent lg:block">{t('seeGenre')}</span>
                                     </span>
                                 </Link>
                             </li>
@@ -223,7 +223,7 @@ export async function ProductionsPage({ locale = DEFAULT_LOCALE,
                     )}
                     {proximaPagina && (
                         <div className="mt-8 flex justify-center">
-                            <Link href={proximaPagina} className="touch-target inline-flex h-12 items-center border border-accent px-7 text-[15px] font-bold text-accent hover:bg-accent/10">
+                            <Link href={proximaPagina} className="touch-target inline-flex h-12 items-center border border-accent px-7 text-sz-15 font-bold text-accent hover:bg-accent/10">
                                 {t('seeMore', { count: restantes })}
                             </Link>
                         </div>

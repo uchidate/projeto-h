@@ -18,7 +18,7 @@ export function ProductionRelated({ related, genres, naColuna = false }: Props) 
         <div data-bloco="ficha-producao-relacionadas" className={naColuna ? 'border-t border-border pt-8' : 'mt-14 border-t border-border pt-10'}>
             <BlockHeader size="sm" title={t('youMayLike')} action={genres.length > 0 ? (
                 <Link href={`/productions?genre=${genres[0].slug}`}
-                    className="font-mono text-[11px] text-accent hover:underline uppercase tracking-[0.06em]">
+                    className="font-mono text-sz-11 text-accent hover:underline uppercase tracking-[0.06em]">
                     {t('seeMore')}
                 </Link>
             ) : undefined} />

@@ -40,29 +40,29 @@ export function CartaoDeComida({ food, rotuloCategoria, naLoja, t }: Props) {
                                 )}
                                 {spicy > 0 && (
                                     <div className="absolute top-2 right-2 bg-black/60 backdrop-blur-xs rounded-full px-1.5 py-0.5">
-                                        <span className="text-[10px]">{'🌶️'.repeat(Math.min(spicy, 3))}</span>
+                                        <span className="text-sz-10">{'🌶️'.repeat(Math.min(spicy, 3))}</span>
                                     </div>
                                 )}
                                 {(acf.is_vegetarian || acf.is_vegan) && (
                                     <div className="absolute top-2 left-2 bg-green-600/80 backdrop-blur-xs rounded-full px-1.5 py-0.5">
-                                        <span className="font-mono text-[10px] text-white font-bold">
+                                        <span className="font-mono text-sz-10 text-white font-bold">
                                             {acf.is_vegan ? 'VEGAN' : 'VEG'}
                                         </span>
                                     </div>
                                 )}
                             </div>
                             <div className="p-3">
-                                <p className="text-[13px] font-bold leading-tight group-hover:text-accent transition-colors line-clamp-2">
+                                <p className="text-sz-13 font-bold leading-tight group-hover:text-accent transition-colors line-clamp-2">
                                     {name}
                                 </p>
                                 {acf.name_korean && (
-                                    <p className="text-[11px] text-muted mt-0.5">{acf.name_korean}</p>
+                                    <p className="text-sz-11 text-muted mt-0.5">{acf.name_korean}</p>
                                 )}
                                 {catLabel && (
-                                    <p className="font-mono text-[10px] text-muted/60 mt-1">{catLabel}</p>
+                                    <p className="font-mono text-sz-10 text-muted/60 mt-1">{catLabel}</p>
                                 )}
                                 {naLoja && (
-                                    <p className="font-mono text-[10px] font-semibold text-accent mt-1">{t('inStore')}</p>
+                                    <p className="font-mono text-sz-10 font-semibold text-accent mt-1">{t('inStore')}</p>
                                 )}
                             </div>
                         </Link>

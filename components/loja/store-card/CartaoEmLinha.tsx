@@ -39,24 +39,24 @@ export function CartaoEmLinha({ product, dados, url, registrarClique }: Props) {
                 </div>
                 <div className="flex min-w-0 flex-1 flex-col">
                     <div className="flex items-center gap-1.5">
-                        <span className={`font-mono text-[10px] font-bold uppercase tracking-wide ${cfg.color}`}>{cfg.label}</span>
+                        <span className={`font-mono text-sz-10 font-bold uppercase tracking-wide ${cfg.color}`}>{cfg.label}</span>
                         {acf.rating && acf.rating > 0 && (
-                            <span className="ml-auto flex items-center gap-1 text-[11px] font-bold text-muted">
+                            <span className="ml-auto flex items-center gap-1 text-sz-11 font-bold text-muted">
                                 <Star className="h-3 w-3 fill-amber-400 text-amber-400" />
                                 {acf.rating.toFixed(1)}
                             </span>
                         )}
                     </div>
-                    <span className="mt-1 line-clamp-3 text-[14px] font-bold leading-tight text-foreground group-hover:text-accent sm:text-[15px]">{name}</span>
+                    <span className="mt-1 line-clamp-3 text-sz-14 font-bold leading-tight text-foreground group-hover:text-accent sm:text-sz-15">{name}</span>
                     {(acf.price || acf.original_price) && (
                         <div className="mt-1.5 flex flex-wrap items-baseline gap-x-1.5">
-                            {acf.price && <span className="whitespace-nowrap text-[18px] font-black tracking-tight text-foreground"><Preco valor={acf.price} /></span>}
-                            {acf.original_price && <span className="whitespace-nowrap text-[11px] text-muted line-through">{acf.original_price}</span>}
-                            {product.precoVistoEm && <span className="whitespace-nowrap text-[11px] text-muted">visto em {product.precoVistoEm}</span>}
+                            {acf.price && <span className="whitespace-nowrap text-sz-18 font-black tracking-tight text-foreground"><Preco valor={acf.price} /></span>}
+                            {acf.original_price && <span className="whitespace-nowrap text-sz-11 text-muted line-through">{acf.original_price}</span>}
+                            {product.precoVistoEm && <span className="whitespace-nowrap text-sz-11 text-muted">visto em {product.precoVistoEm}</span>}
                         </div>
                     )}
-                    {vendidos ? <span className="mt-0.5 truncate text-[11px] font-medium text-muted">{vendidos} vendidos</span> : null}
-                    <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-lg bg-accent-a11y px-3.5 py-2 text-[12px] font-bold text-white shadow-sm group-hover:brightness-110">
+                    {vendidos ? <span className="mt-0.5 truncate text-sz-11 font-medium text-muted">{vendidos} vendidos</span> : null}
+                    <span className="mt-auto inline-flex w-fit items-center gap-1 rounded-lg bg-accent-a11y px-3.5 py-2 text-sz-12 font-bold text-white shadow-sm group-hover:brightness-110">
                         {chamadaDaLoja(acf.store)} <ExternalLink className="h-3 w-3" />
                     </span>
                 </div>

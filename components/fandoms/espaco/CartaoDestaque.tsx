@@ -23,7 +23,7 @@ export function CartaoDestaque({ c, marcada, onAlternar, t }: Props) {
             </span>
             <span className="relative">
                 <Link href={`/fandoms/${c.slug}`} className="block font-[family-name:var(--font-playfair)] text-[38px] font-extrabold leading-none after:absolute after:inset-[-200px_-40px_-40px_-40px] after:content-[''] sm:text-[46px]">{c.nome}</Link>
-                <span className="mt-1 block text-[13px] font-bold">{c.grupos[0]}{c.ano ? ` · ${c.ano}` : ''}</span>
+                <span className="mt-1 block text-sz-13 font-bold">{c.grupos[0]}{c.ano ? ` · ${c.ano}` : ''}</span>
                 <SeloData dias={c.diasProximaData} />
             </span>
         </div>

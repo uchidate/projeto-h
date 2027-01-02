@@ -58,12 +58,12 @@ export function MarcosFaixa({ marcos, tipos, ariaLabel, accent }: Props) {
                                         {m.img ? (
                                             <Image src={m.img} alt="" width={56} height={80} sizes="56px" className="h-20 w-14 shrink-0 object-cover shadow-md" />
                                         ) : (
-                                            <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center text-[15px]" style={m.tipo === 'estreia' ? { background: '#0d0b0f', color: accent } : { background: 'color-mix(in srgb, currentColor 10%, transparent)' }}>{ICONES[m.tipo]}</span>
+                                            <span aria-hidden className="flex h-9 w-9 shrink-0 items-center justify-center text-sz-15" style={m.tipo === 'estreia' ? { background: '#0d0b0f', color: accent } : { background: 'color-mix(in srgb, currentColor 10%, transparent)' }}>{ICONES[m.tipo]}</span>
                                         )}
                                         <span className="min-w-0">
                                             <span className="block rotulo opacity-70">{tipos[m.tipo]}</span>
-                                            <span className="mt-0.5 line-clamp-3 block text-[14px] font-bold leading-snug">{m.titulo}</span>
-                                            {m.nota != null && m.nota > 0 && <span className="mt-1 block font-mono text-[12px] font-bold" style={{ color: accent }}>★ {formatarNota(m.nota, locale)}</span>}
+                                            <span className="mt-0.5 line-clamp-3 block text-sz-14 font-bold leading-snug">{m.titulo}</span>
+                                            {m.nota != null && m.nota > 0 && <span className="mt-1 block font-mono text-sz-12 font-bold" style={{ color: accent }}>★ {formatarNota(m.nota, locale)}</span>}
                                         </span>
                                     </>
                                 )
@@ -83,7 +83,7 @@ export function MarcosFaixa({ marcos, tipos, ariaLabel, accent }: Props) {
                                     </li>
                                 )
                             })}
-                            {itens.length > 4 && <li className="pl-1 text-[12px] text-muted">+{itens.length - 4}</li>}
+                            {itens.length > 4 && <li className="pl-1 text-sz-12 text-muted">+{itens.length - 4}</li>}
                         </ul>
                     </li>
                 ))}

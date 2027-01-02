@@ -31,13 +31,13 @@ export function EmpresasRelacionadas({ relatedCompanies, setoresRelacionados, na
                                 {cImg ? (
                                     <Image src={cImg} alt={cname} fill className="object-contain p-1" sizes="40px" />
                                 ) : (
-                                    <span className="text-[18px]">{cEmoji}</span>
+                                    <span className="text-sz-18">{cEmoji}</span>
                                 )}
                             </div>
                             <div>
-                                <p className="text-[13px] font-bold group-hover:text-accent transition-colors line-clamp-1">{cname}</p>
+                                <p className="text-sz-13 font-bold group-hover:text-accent transition-colors line-clamp-1">{cname}</p>
                                 {setoresRelacionados[c.id] && (
-                                    <p className="font-mono text-[10px] text-muted">{setoresRelacionados[c.id]}</p>
+                                    <p className="font-mono text-sz-10 text-muted">{setoresRelacionados[c.id]}</p>
                                 )}
                                 {soPt && naLojaMatcher([cname, ...(c.acf?.global_brands ?? [])]) && (
                                     <SeloNaLoja>{ui('inStore')}</SeloNaLoja>

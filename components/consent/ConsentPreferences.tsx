@@ -31,7 +31,7 @@ export function ConsentPreferences() {
                 {estado?.decision !== 'granted' && (
                     <button
                         onClick={() => { trackConsentDecidido({ decision: 'granted', origem: 'preferencias' }); saveConsent('granted') }}
-                        className="text-[13px] px-4 py-1.5 rounded-full border border-border text-foreground hover:bg-surface transition-colors"
+                        className="text-sz-13 px-4 py-1.5 rounded-full border border-border text-foreground hover:bg-surface transition-colors"
                     >
                         Aceitar cookies
                     </button>
@@ -39,7 +39,7 @@ export function ConsentPreferences() {
                 {estado?.decision !== 'denied' && (
                     <button
                         onClick={() => { trackConsentDecidido({ decision: 'denied', origem: 'preferencias' }); saveConsent('denied') }}
-                        className="text-[13px] px-4 py-1.5 rounded-full border border-border text-foreground hover:bg-surface transition-colors"
+                        className="text-sz-13 px-4 py-1.5 rounded-full border border-border text-foreground hover:bg-surface transition-colors"
                     >
                         Recusar cookies
                     </button>
@@ -47,7 +47,7 @@ export function ConsentPreferences() {
                 {estado && (
                     <button
                         onClick={resetConsent}
-                        className="text-[13px] px-4 py-1.5 rounded-full border border-border text-muted hover:bg-surface transition-colors"
+                        className="text-sz-13 px-4 py-1.5 rounded-full border border-border text-muted hover:bg-surface transition-colors"
                     >
                         Apagar minha escolha
                     </button>

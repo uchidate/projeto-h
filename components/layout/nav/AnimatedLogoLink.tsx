@@ -42,7 +42,7 @@ export function AnimatedLogoLink({ subtitles, homeHref }: { subtitles: string[];
                 <span className="block text-[40px] font-black leading-[0.86] tracking-[-0.055em] text-foreground">
                     {SITE_NAME}<BrandDot />
                 </span>
-                <span className="mt-1.5 block text-[13px] font-semibold tracking-[-0.02em] text-muted min-w-[300px]">
+                <span className="mt-1.5 block text-sz-13 font-semibold tracking-[-0.02em] text-muted min-w-[300px]">
                     {text}<span className="opacity-60 animate-pulse">|</span>
                 </span>
             </div>

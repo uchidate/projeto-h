@@ -23,7 +23,7 @@ export function BlocosDoFim({ shopProducts, categories, slug }: Props) {
                     <div className="flex flex-col gap-2 p-2.5">
                         {shopProducts.slice(0, 3).map((p, i) => <StoreCard key={p.id} product={p} posicao={i + 1} compact contexto={`blog:${slug}`} />)}
                     </div>
-                    <p className="border border-x-0 border-t-0 border-accent/20 bg-accent/4 px-3 py-2 text-[10px] leading-relaxed text-muted">
+                    <p className="border border-x-0 border-t-0 border-accent/20 bg-accent/4 px-3 py-2 text-sz-10 leading-relaxed text-muted">
                         <strong className="text-foreground">Publicidade afiliada:</strong> podemos receber comissão por compras feitas por links desta vitrine, sem custo extra para você.
                     </p>
                 </div>
@@ -37,7 +37,7 @@ export function BlocosDoFim({ shopProducts, categories, slug }: Props) {
                             const cs2 = catStyle(c.slug)
                             return (
                                 <Link key={c.id} href={`/blog?category=${c.slug}`}
-                                    className="px-2 py-0.5 text-[11px] font-semibold transition-colors hover:brightness-95"
+                                    className="px-2 py-0.5 text-sz-11 font-semibold transition-colors hover:brightness-95"
                                     style={{ color: cs2.color, backgroundColor: cs2.bg }}>
                                     {c.name}
                                 </Link>

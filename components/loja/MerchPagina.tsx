@@ -45,9 +45,9 @@ export default async function Page() {
             <BreadcrumbJsonLd items={[{ name: 'Merch', path: '/merch' }]} />
             <div className="border-b border-border/40">
                 <div className="page-wrap py-6 sm:py-10">
-                    <p className="font-mono text-[11px] text-muted uppercase tracking-[0.06em] mb-1">Colecionismo</p>
-                    <h1 className="text-[28px] sm:text-[40px] font-black tracking-[-0.03em] leading-tight">Merch de K-pop</h1>
-                    <p className="text-[14px] leading-relaxed text-foreground/70 mt-3 max-w-2xl">
+                    <p className="font-mono text-sz-11 text-muted uppercase tracking-[0.06em] mb-1">Colecionismo</p>
+                    <h1 className="text-sz-28 sm:text-[40px] font-black tracking-[-0.03em] leading-tight">Merch de K-pop</h1>
+                    <p className="text-sz-14 leading-relaxed text-foreground/70 mt-3 max-w-2xl">
                         Lightstick, photocard, álbum físico e roupa de turnê: o que cada item é, como escolher a versão certa e onde comprar no Brasil.
                     </p>
                 </div>
@@ -57,8 +57,8 @@ export default async function Page() {
                 <section data-bloco="merch-artigos" className="border-b border-border/40">
                     <div className="page-wrap py-8">
                         <div className="mb-4 flex items-baseline gap-3">
-                            <h2 className="font-serif text-[24px] font-semibold leading-tight sm:text-[28px]">Guias de merch</h2>
-                            <Link href="/blog?category=merch" className="ml-auto shrink-0 font-mono text-[11px] text-muted transition-colors hover:text-accent">todos os artigos →</Link>
+                            <h2 className="font-serif text-sz-24 font-semibold leading-tight sm:text-sz-28">Guias de merch</h2>
+                            <Link href="/blog?category=merch" className="ml-auto shrink-0 font-mono text-sz-11 text-muted transition-colors hover:text-accent">todos os artigos →</Link>
                         </div>
                         <div className="grid items-start gap-4 sm:grid-cols-2 lg:grid-cols-4">
                             {artigos.posts.map(p => <BlogGuiaCard key={p.id} post={p} categoryMap={artigos.categoryMap} />)}

@@ -12,10 +12,10 @@ export function IndicadorDaConta({ href, icone: Icone, classeIcone = 'text-accen
 }) {
     return (
         <Link href={href} className="flex items-center gap-3 border border-border bg-surface p-4 hover:border-accent/50 transition-colors">
-            {Icone ? <Icone size={18} className={`${classeIcone} shrink-0`} /> : <span className="text-[22px] font-black leading-none text-foreground">↗</span>}
+            {Icone ? <Icone size={18} className={`${classeIcone} shrink-0`} /> : <span className="text-sz-22 font-black leading-none text-foreground">↗</span>}
             <span>
-                <span className={`block font-black ${Icone ? 'text-[24px] leading-none' : 'text-[14px]'}`}>{valor}</span>
-                <span className="text-[10px] font-black uppercase tracking-wider text-muted">{rotulo}</span>
+                <span className={`block font-black ${Icone ? 'text-sz-24 leading-none' : 'text-sz-14'}`}>{valor}</span>
+                <span className="text-sz-10 font-black uppercase tracking-wider text-muted">{rotulo}</span>
             </span>
         </Link>
     )
@@ -29,8 +29,8 @@ export function CartaoDeAtalho({ href, icone: Icone, titulo, descricao }: { href
                 <Icone size={18} />
             </span>
             <span>
-                <span className="block text-[14px] font-black group-hover:text-accent">{titulo}</span>
-                <span className="text-[12px] text-muted">{descricao}</span>
+                <span className="block text-sz-14 font-black group-hover:text-accent">{titulo}</span>
+                <span className="text-sz-12 text-muted">{descricao}</span>
             </span>
         </Link>
     )

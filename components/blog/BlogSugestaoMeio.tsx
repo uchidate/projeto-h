@@ -38,10 +38,10 @@ export function BlogSugestaoMeio({ atual, candidato }: { atual: WPPost; candidat
                     <span className="mb-1 block rotulo text-accent">
                         {motivo?.texto ?? 'Leia também'}
                     </span>
-                    <span className="line-clamp-2 block text-[16px] font-black leading-snug tracking-[-0.02em] text-foreground transition-colors group-hover:text-accent">
+                    <span className="line-clamp-2 block text-sz-16 font-black leading-snug tracking-[-0.02em] text-foreground transition-colors group-hover:text-accent">
                         {titulo}
                     </span>
-                    <span className="mt-1 flex items-center gap-1.5 text-[12px] text-muted">
+                    <span className="mt-1 flex items-center gap-1.5 text-sz-12 text-muted">
                         <Clock size={11} className="shrink-0" />
                         {minutos} min de leitura
                     </span>

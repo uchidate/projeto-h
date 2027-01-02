@@ -33,7 +33,7 @@ export function PaginaDeTexto({ titulo, children, largura = 'max-w-2xl' }: { tit
     return (
         <div className={`page-wrap py-12 ${largura}`}>
             <h1 className="text-[36px] font-black mb-6 text-foreground">{titulo}</h1>
-            <div className="prose prose-neutral dark:prose-invert max-w-none space-y-4 text-[15px] text-foreground leading-relaxed">
+            <div className="prose prose-neutral dark:prose-invert max-w-none space-y-4 text-sz-15 text-foreground leading-relaxed">
                 {children}
             </div>
         </div>
@@ -41,7 +41,7 @@ export function PaginaDeTexto({ titulo, children, largura = 'max-w-2xl' }: { tit
 }
 
 export const Titulo2 = ({ children }: { children: ReactNode }) => (
-    <h2 className="text-[20px] font-black mt-8 mb-3">{children}</h2>
+    <h2 className="text-sz-20 font-black mt-8 mb-3">{children}</h2>
 )
 
 export const Lista = ({ itens }: { itens: string[] }) => (

@@ -80,9 +80,9 @@ export function CartaoCompleto({ member, accent, positions, isFormer }: { member
                         title={zodiac ? `${zodiac.sign}${member.blood_type ? ` · Tipo ${member.blood_type}` : ''}` : `Tipo ${member.blood_type}`}
                     >
                         {zodiac?.emoji}
-                        {zodiac && member.blood_type && <span className="text-white/30 text-[10px]">·</span>}
+                        {zodiac && member.blood_type && <span className="text-white/30 text-sz-10">·</span>}
                         {member.blood_type && (
-                            <span className="font-mono text-[10px] font-black">{member.blood_type}</span>
+                            <span className="font-mono text-sz-10 font-black">{member.blood_type}</span>
                         )}
                     </span>
                 )}
@@ -93,12 +93,12 @@ export function CartaoCompleto({ member, accent, positions, isFormer }: { member
                     style={{ background: `linear-gradient(to top, ${toRgba(accent, 0.92)}, transparent)` }}
                 >
                     {ageLabel && (
-                        <p className="font-mono text-[10px] font-bold text-white">
+                        <p className="font-mono text-sz-10 font-bold text-white">
                             {ageLabel}{member.acf?.height ? ` · ${member.acf.height} cm` : ''}
                         </p>
                     )}
                     {birthDate && (
-                        <p className="mt-0.5 font-mono text-[10px] leading-4 text-white/80">
+                        <p className="mt-0.5 font-mono text-sz-10 leading-4 text-white/80">
                             {formatDate(birthDate, intlLocale(locale))}
                             {deathDate && ` — ${formatDate(deathDate, intlLocale(locale))}`}
                         </p>
@@ -108,11 +108,11 @@ export function CartaoCompleto({ member, accent, positions, isFormer }: { member
 
             {/* Always visible info */}
             <div className="flex items-start justify-between gap-1 mt-0.5">
-                <h3 className="text-[15px] font-bold leading-snug text-foreground transition-colors group-hover:text-accent">
+                <h3 className="text-sz-15 font-bold leading-snug text-foreground transition-colors group-hover:text-accent">
                     {name}
                 </h3>
                 {isFormer && (
-                    <span className="mt-0.5 shrink-0 border border-border px-1.5 py-0.5 font-mono text-[10px] font-black uppercase leading-3 tracking-wider text-muted">
+                    <span className="mt-0.5 shrink-0 border border-border px-1.5 py-0.5 font-mono text-sz-10 font-black uppercase leading-3 tracking-wider text-muted">
                         ex
                     </span>
                 )}
@@ -121,7 +121,7 @@ export function CartaoCompleto({ member, accent, positions, isFormer }: { member
                 <p className="text-xs leading-5 text-muted">{member.acf.name_hangul}</p>
             )}
             {(ageLabel || displayRole) && (
-                <p className="mt-0.5 font-mono text-[11px] leading-[1.45] text-muted">
+                <p className="mt-0.5 font-mono text-sz-11 leading-[1.45] text-muted">
                     {ageLabel ?? ''}
                     {ageLabel && displayRole ? ' · ' : ''}
                     {displayRole ?? ''}

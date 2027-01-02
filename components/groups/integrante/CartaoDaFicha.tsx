@@ -16,10 +16,10 @@ export function CartaoDaFicha({ membro, accent, meta, acao }: { membro: WPArtist
                     {foto && <Image src={foto.src} alt={foto.alt || nome} fill sizes="(max-width: 640px) 50vw, 25vw" className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.03] motion-reduce:transition-none" />}
                 </span>
                 <span className="mt-3 flex items-baseline justify-between gap-2">
-                    <span className="truncate text-[16px] font-bold sm:text-[17px]">{nome}</span>
-                    {membro.acf?.name_hangul && <span className="hidden shrink-0 text-[13px] text-muted sm:inline">{membro.acf.name_hangul}</span>}
+                    <span className="truncate text-sz-16 font-bold sm:text-sz-17">{nome}</span>
+                    {membro.acf?.name_hangul && <span className="hidden shrink-0 text-sz-13 text-muted sm:inline">{membro.acf.name_hangul}</span>}
                 </span>
-                {meta && <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.06em] sm:text-[11px]" style={{ color: accent }}>{meta}</span>}
+                {meta && <span className="mt-1 block font-mono text-sz-10 uppercase tracking-[0.06em] sm:text-sz-11" style={{ color: accent }}>{meta}</span>}
             </Link>
         </li>
     )

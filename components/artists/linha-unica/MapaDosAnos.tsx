@@ -26,7 +26,7 @@ export function MapaDosAnos({ t, faixas, faixaDeAnos, itens, premios, anosComAlg
     <div className="mt-5 flex gap-1.5 rounded-2xl bg-[#17131b] px-2 pb-1 pt-2 sm:gap-2 sm:px-4">
         <div aria-hidden className="w-[62px] shrink-0 sm:w-24">
             {faixas.map(f => (
-                <p key={f} className="flex h-5 items-center truncate text-[9px] font-black uppercase tracking-wider sm:h-11 sm:text-[11px]" style={{ color: COR[f] }}>{nome(f)}</p>
+                <p key={f} className="flex h-5 items-center truncate text-[9px] font-black uppercase tracking-wider sm:h-11 sm:text-sz-11" style={{ color: COR[f] }}>{nome(f)}</p>
             ))}
         </div>
         <ol className="flex min-w-0 flex-1 gap-0.5 sm:gap-1">
@@ -57,7 +57,7 @@ export function MapaDosAnos({ t, faixas, faixaDeAnos, itens, premios, anosComAlg
                                 )
                             })}
                         </button>
-                        <span aria-hidden className="block pt-1 text-center font-mono text-[9px] font-bold text-white/55 sm:text-[11px]">
+                        <span aria-hidden className="block pt-1 text-center font-mono text-[9px] font-bold text-white/55 sm:text-sz-11">
                             {premiado && <span className="hidden sm:inline">🏆</span>}
                             <span className={ano === primeiro || ano === ultimo ? '' : faixaDeAnos.length > 12 ? 'hidden' : 'hidden sm:inline'}>{ano}</span>
                         </span>

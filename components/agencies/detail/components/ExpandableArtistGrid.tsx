@@ -43,13 +43,13 @@ export function ExpandableArtistGrid({ artists, accent, initialCount = 16, local
                                     />
                                 ) : (
                                     <div className="w-full h-full flex items-center justify-center">
-                                        <span className="text-[18px] font-black opacity-20 text-(--ac)">{name[0]}</span>
+                                        <span className="text-sz-18 font-black opacity-20 text-(--ac)">{name[0]}</span>
                                     </div>
                                 )}
                             </div>
-                            <p className="text-[11px] font-semibold leading-tight group-hover:text-accent transition-colors line-clamp-2">{name}</p>
+                            <p className="text-sz-11 font-semibold leading-tight group-hover:text-accent transition-colors line-clamp-2">{name}</p>
                             {artist.acf?.name_hangul && (
-                                <p className="font-mono text-[10px] text-muted/60 mt-0.5">{artist.acf.name_hangul}</p>
+                                <p className="font-mono text-sz-10 text-muted/60 mt-0.5">{artist.acf.name_hangul}</p>
                             )}
                         </Link>
                     )
@@ -60,7 +60,7 @@ export function ExpandableArtistGrid({ artists, accent, initialCount = 16, local
                 <button
                     type="button"
                     onClick={() => setExpanded(true)}
-                    className="mt-6 w-full flex items-center justify-center gap-2 border border-border py-3 font-mono text-[11px] font-bold uppercase tracking-wider text-muted hover:border-(--ac) hover:text-(--ac) transition-colors"
+                    className="mt-6 w-full flex items-center justify-center gap-2 border border-border py-3 font-mono text-sz-11 font-bold uppercase tracking-wider text-muted hover:border-(--ac) hover:text-(--ac) transition-colors"
                     style={{ '--ac': accent } as React.CSSProperties}
                 >
                     <ChevronDown size={13} />

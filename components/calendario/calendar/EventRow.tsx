@@ -18,21 +18,21 @@ export function EventRow({ ev, showDate = false, showCountdown = true }: { ev: C
                 {ev.image ? (
                     <Image src={ev.image.src} alt={ev.name} fill sizes="48px" className="object-cover object-top" />
                 ) : (
-                    <div className="flex h-full w-full items-center justify-center font-serif text-[18px] text-muted">
+                    <div className="flex h-full w-full items-center justify-center font-serif text-sz-18 text-muted">
                         {ev.name.slice(0, 1)}
                     </div>
                 )}
             </div>
             <div className="min-w-0 flex-1">
                 {showDate && (
-                    <p className="font-mono text-[10px] uppercase tracking-widest text-muted">
+                    <p className="font-mono text-sz-10 uppercase tracking-widest text-muted">
                         {diaMes(t, ev.day, MONTH_SHORT[ev.month - 1])}
                     </p>
                 )}
-                <p className="truncate text-[15px] font-bold leading-tight text-foreground transition-colors group-hover:text-accent">
+                <p className="truncate text-sz-15 font-bold leading-tight text-foreground transition-colors group-hover:text-accent">
                     {ev.name}
                 </p>
-                <p className="mt-0.5 flex items-center gap-1.5 text-[12px] text-muted">
+                <p className="mt-0.5 flex items-center gap-1.5 text-sz-12 text-muted">
                     <TypeMark type={ev.type} size={9} />
                     {ev.extra ?? typeLabel(ev, t)}
                 </p>
@@ -40,7 +40,7 @@ export function EventRow({ ev, showDate = false, showCountdown = true }: { ev: C
             {/* Dentro do bloco "Hoje" a contagem regressiva de cada linha diria
                 "Hoje" de novo — o contexto já deu essa informação. */}
             {showCountdown && (
-                <span className={`shrink-0 whitespace-nowrap font-mono text-[11px] font-black uppercase tracking-[0.08em] ${
+                <span className={`shrink-0 whitespace-nowrap font-mono text-sz-11 font-black uppercase tracking-[0.08em] ${
                     c.urgent ? 'text-accent' : 'text-muted'
                 }`}>
                     {c.text}

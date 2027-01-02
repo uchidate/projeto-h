@@ -75,7 +75,7 @@ export function ProdutoConhecidoTile({ name, image, emoji, ofertas, contexto }: 
             )}
         </div>
     )
-    const label = <p className="text-[11px] text-center leading-tight text-foreground/80 line-clamp-2">{name}</p>
+    const label = <p className="text-sz-11 text-center leading-tight text-foreground/80 line-clamp-2">{name}</p>
 
     if (ofertas.length === 0) {
         return (
@@ -93,7 +93,7 @@ export function ProdutoConhecidoTile({ name, image, emoji, ofertas, contexto }: 
                 className="group flex flex-col items-center gap-2 shrink-0 w-[120px] hover:opacity-90 transition-opacity">
                 {thumb}
                 {label}
-                <p className="text-[10px] font-bold text-accent">🛍️ Ver na {STORE_CONFIG[o.store]?.label ?? 'loja'}</p>
+                <p className="text-sz-10 font-bold text-accent">🛍️ Ver na {STORE_CONFIG[o.store]?.label ?? 'loja'}</p>
             </LojaClique>
         )
     }
@@ -104,7 +104,7 @@ export function ProdutoConhecidoTile({ name, image, emoji, ofertas, contexto }: 
                 className="group flex flex-col items-center gap-2 w-[120px] hover:opacity-90 transition-opacity" aria-expanded={aberto}>
                 {thumb}
                 {label}
-                <p className="flex items-center gap-0.5 text-[10px] font-bold text-accent">
+                <p className="flex items-center gap-0.5 text-sz-10 font-bold text-accent">
                     🛍️ {new Set(ofertas.map(o => o.store)).size > 1 ? `Ver em ${new Set(ofertas.map(o => o.store)).size} lojas` : `${ofertas.length} ofertas`}
                     <ChevronDown size={11} className={`transition-transform ${aberto ? 'rotate-180' : ''}`} />
                 </p>
@@ -119,8 +119,8 @@ export function ProdutoConhecidoTile({ name, image, emoji, ofertas, contexto }: 
                                 {o.image && <Image src={o.image} alt={o.nome} fill sizes="44px" className="object-cover" />}
                             </span>
                             <span className="min-w-0 flex-1">
-                                <span className="block truncate font-mono text-[10px] uppercase tracking-wide text-muted">{STORE_CONFIG[o.store]?.label ?? o.store}</span>
-                                <span className="block text-[12px] font-bold leading-tight group-hover:text-accent transition-colors">{o.price ?? 'Ver preço'}</span>
+                                <span className="block truncate font-mono text-sz-10 uppercase tracking-wide text-muted">{STORE_CONFIG[o.store]?.label ?? o.store}</span>
+                                <span className="block text-sz-12 font-bold leading-tight group-hover:text-accent transition-colors">{o.price ?? 'Ver preço'}</span>
                             </span>
                         </LojaClique>
                     ))}

@@ -61,18 +61,18 @@ export function LanguageSwitcher({ availableIn, dismissLabel, links }: {
         <>
             {preferred && (
                 <div lang={preferred.htmlLang} role="note"
-                    className="fixed inset-x-2 bottom-[calc(var(--ancora-h,0px)+8px)] z-200 mx-auto flex max-w-md items-center gap-3 border border-accent/40 bg-surface px-3 py-2 text-[13px] shadow-[0_12px_40px_rgb(0_0_0/0.28)]">
+                    className="fixed inset-x-2 bottom-[calc(var(--ancora-h,0px)+8px)] z-200 mx-auto flex max-w-md items-center gap-3 border border-accent/40 bg-surface px-3 py-2 text-sz-13 shadow-[0_12px_40px_rgb(0_0_0/0.28)]">
                     <span className="min-w-0 flex-1 text-foreground">{preferred.prompt}</span>
                     <a href={preferred.href} hrefLang={preferred.htmlLang} className="inline-flex shrink-0 items-center gap-1.5 bg-accent px-2.5 py-1 font-bold text-[#0d0b0f] hover:opacity-90">
                         <Globo />{preferred.open} →
                     </a>
-                    <button type="button" onClick={dismiss} className="shrink-0 font-mono text-[11px] text-muted hover:text-foreground">
+                    <button type="button" onClick={dismiss} className="shrink-0 font-mono text-sz-11 text-muted hover:text-foreground">
                         {dismissLabel}
                     </button>
                 </div>
             )}
             <div className="page-wrap">
-                <nav aria-label={availableIn} className="flex flex-wrap items-center justify-center gap-x-1 border-t border-border/40 py-5 text-[12px]">
+                <nav aria-label={availableIn} className="flex flex-wrap items-center justify-center gap-x-1 border-t border-border/40 py-5 text-sz-12">
                     <span className="mr-1 inline-flex items-center gap-1.5 text-muted"><Globo />{availableIn}</span>
                     {links.map((link, i) => (
                         <span key={link.locale} className="inline-flex items-center">

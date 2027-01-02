@@ -7,7 +7,7 @@ const ROTULO = { pt: 'em alta', en: 'trending', es: 'en tendencia', ja: '話題'
 export function SeloEmAlta({ className = '' }: { className?: string }) {
     const locale = useLocale()
     return (
-        <span className={`bg-accent-a11y font-mono text-[10px] font-bold uppercase tracking-wider text-white ${className}`}>
+        <span className={`bg-accent-a11y font-mono text-sz-10 font-bold uppercase tracking-wider text-white ${className}`}>
             {ROTULO[locale as keyof typeof ROTULO] ?? ROTULO.pt}
         </span>
     )

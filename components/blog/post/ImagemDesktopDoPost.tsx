@@ -25,7 +25,7 @@ export function ImagemDesktopDoPost({ image, title, primaryGroupColor, creditoCa
                                 </figure>
                             )}
                             {image && creditoCapaHtml && (
-                                <HtmlDoWordPress tag="p" className="hidden lg:block -mt-8 mb-8 text-[11px] leading-snug text-muted [&_a]:underline" html={creditoCapaHtml} />
+                                <HtmlDoWordPress tag="p" className="hidden lg:block -mt-8 mb-8 text-sz-11 leading-snug text-muted [&_a]:underline" html={creditoCapaHtml} />
                             )}
         </>
     )

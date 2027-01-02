@@ -16,7 +16,7 @@ export function SecaoConexoes({ f }: { f: Ficha }) {
                         <div className="mt-6 sm:mt-8">
                             <MapaConexoes centro={{ label: nomeDoGrupo, img: imagemDe(group)?.src ?? null, href: `/groups/${group.slug}`, tipo: 'group' }}
                                 nos={nosMapa} accent={accent} ariaLabel={t('mapAria', { name: nomeDoGrupo })} textos={{ voltar: t('mapBack'), abrir: t('mapOpen', { name: '{name}' }) }} />
-                            <p className="mx-auto mt-4 max-w-[560px] text-center text-[13px] text-muted">{t('mapHint')}</p>
+                            <p className="mx-auto mt-4 max-w-[560px] text-center text-sz-13 text-muted">{t('mapHint')}</p>
                         </div>
                     </div>
                 </section>

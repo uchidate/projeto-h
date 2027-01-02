@@ -20,10 +20,10 @@ export function AbasDaFicha({ abas, accent, rotulo, tomAtivo = 'texto', compacta
                 {abas.map((a, i) => (
                     <li key={a.href} className="shrink-0">
                         <a href={a.href} data-posicao={i + 1}
-                            className={`flex items-center border-b-2 text-[14px] font-semibold ${compacta ? 'h-12 sm:h-[52px]' : 'h-14'}`}
+                            className={`flex items-center border-b-2 text-sz-14 font-semibold ${compacta ? 'h-12 sm:h-[52px]' : 'h-14'}`}
                             style={i === 0 ? { borderColor: accent, color: tomAtivo === 'destaque' ? accent : 'var(--foreground)' } : { borderColor: 'transparent', color: 'var(--muted)' }}>
                             {a.label}
-                            {mostrarQuantos && a.quantos ? <span className="ml-2 rounded-full bg-surface px-1.5 py-0.5 text-[11px] font-black tabular-nums text-muted">{a.quantos}</span> : null}
+                            {mostrarQuantos && a.quantos ? <span className="ml-2 rounded-full bg-surface px-1.5 py-0.5 text-sz-11 font-black tabular-nums text-muted">{a.quantos}</span> : null}
                         </a>
                     </li>
                 ))}

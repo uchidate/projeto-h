@@ -32,11 +32,11 @@ export function CitadoNoBlog({ posts, title = 'Citado no blog' }: Props) {
                             </div>
                         )}
                         <div className="p-3">
-                            <p className="text-[14px] font-bold leading-snug group-hover:text-accent transition-colors line-clamp-2">
+                            <p className="text-sz-14 font-bold leading-snug group-hover:text-accent transition-colors line-clamp-2">
                                 {tituloDe(p)}
                             </p>
                             {p.excerpt?.rendered && (
-                                <p className="mt-1 text-[12px] text-muted leading-snug line-clamp-2">
+                                <p className="mt-1 text-sz-12 text-muted leading-snug line-clamp-2">
                                     {stripHtml(p.excerpt.rendered)}
                                 </p>
                             )}

@@ -173,13 +173,13 @@ export function QuizScreen({ questions, difficulty, onFinish }: {
             {/* Cabeçalho: tema, ritmo, sequência, pontos e tempo como etiquetas */}
             <div className="mb-4 flex flex-wrap items-center justify-between gap-2">
                 <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 text-[12px] font-black uppercase tracking-[0.1em] text-[#15102b]" style={{ background: tema.cor }}>{tema.emoji} {ehTema(q.category) ? t(`categorias.${q.category}`) : q.category}</span>
-                    <span className="text-[12px] font-bold opacity-70">{t(`niveis.${difficulty}`)}</span>
+                    <span className="px-2.5 py-1 text-sz-12 font-black uppercase tracking-[0.1em] text-[#15102b]" style={{ background: tema.cor }}>{tema.emoji} {ehTema(q.category) ? t(`categorias.${q.category}`) : q.category}</span>
+                    <span className="text-sz-12 font-bold opacity-70">{t(`niveis.${difficulty}`)}</span>
                 </div>
                 <div className="flex items-center gap-2">
-                    {streak >= 2 && <span className="animate-pulse bg-[#ffe14d] px-2 py-1 text-[13px] font-black text-[#15102b]">🔥 {streak}x</span>}
-                    <span className="bg-[#15102b] px-2 py-1 text-[13px] font-black tabular-nums text-[#ffe14d] dark:bg-[#ffe14d] dark:text-[#15102b]">{points.toLocaleString(locale)} pts</span>
-                    <span className={`px-2 py-1 text-[15px] font-black tabular-nums text-[#15102b] ${timeLeft <= 3 ? 'bg-[#ff5fa2]' : timeLeft <= 6 ? 'bg-[#ffe14d]' : 'bg-[#38e1c0]'}`}>{timeLeft}s</span>
+                    {streak >= 2 && <span className="animate-pulse bg-[#ffe14d] px-2 py-1 text-sz-13 font-black text-[#15102b]">🔥 {streak}x</span>}
+                    <span className="bg-[#15102b] px-2 py-1 text-sz-13 font-black tabular-nums text-[#ffe14d] dark:bg-[#ffe14d] dark:text-[#15102b]">{points.toLocaleString(locale)} pts</span>
+                    <span className={`px-2 py-1 text-sz-15 font-black tabular-nums text-[#15102b] ${timeLeft <= 3 ? 'bg-[#ff5fa2]' : timeLeft <= 6 ? 'bg-[#ffe14d]' : 'bg-[#38e1c0]'}`}>{timeLeft}s</span>
                 </div>
             </div>
 
@@ -191,9 +191,9 @@ export function QuizScreen({ questions, difficulty, onFinish }: {
                 <div className="linear h-full transition-all duration-1000" style={{ width: `${timePct}%`, background: timeLeft <= 3 ? '#ff5fa2' : timeLeft <= 6 ? '#ffe14d' : '#38e1c0' }} />
             </div>
 
-            <p className="mb-3 text-[12px] font-black uppercase tracking-[0.12em] opacity-70">{t('partida.perguntaDe', { n: current + 1, total: questions.length })}</p>
+            <p className="mb-3 text-sz-12 font-black uppercase tracking-[0.12em] opacity-70">{t('partida.perguntaDe', { n: current + 1, total: questions.length })}</p>
 
-            <h2 className="mb-6 font-[family-name:var(--font-playfair)] text-[26px] font-extrabold leading-[1.12] sm:text-[34px]">
+            <h2 className="mb-6 font-[family-name:var(--font-playfair)] text-sz-26 font-extrabold leading-[1.12] sm:text-[34px]">
                 <QuestionText text={q.question} />
             </h2>
 
@@ -202,7 +202,7 @@ export function QuizScreen({ questions, difficulty, onFinish }: {
                 {q.options.map((opt, i) => {
                     const isCorrect = i === q.correct
                     const isSelected = i === selected
-                    let cls = `relative flex min-h-[58px] w-full items-center gap-3 border-[3px] border-[#15102b] px-4 py-3 text-left text-[16px] font-extrabold text-[#15102b] transition-transform sm:text-[18px] ${SOMBRA} `
+                    let cls = `relative flex min-h-[58px] w-full items-center gap-3 border-[3px] border-[#15102b] px-4 py-3 text-left text-sz-16 font-extrabold text-[#15102b] transition-transform sm:text-sz-18 ${SOMBRA} `
                     if (!revealed) cls += 'cursor-pointer bg-white hover:-translate-y-0.5'
                     else if (isCorrect) cls += 'cursor-default bg-[#38e1c0]'
                     else if (isSelected) cls += 'cursor-default bg-[#ff5fa2]'
@@ -211,7 +211,7 @@ export function QuizScreen({ questions, difficulty, onFinish }: {
                     const shortcut = String.fromCharCode(65 + i)
                     return (
                         <button type="button" key={i} onClick={() => handleAnswer(i)} className={cls} disabled={revealed}>
-                            <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center text-[14px] font-black" style={{ background: CHIPS[i] }}>
+                            <span className="flex h-[30px] w-[30px] shrink-0 items-center justify-center text-sz-14 font-black" style={{ background: CHIPS[i] }}>
                                 {revealed && isCorrect ? <CheckCircle2 className="h-4 w-4" /> : revealed && isSelected ? <XCircle className="h-4 w-4" /> : shortcut}
                             </span>
                             <span className="flex-1">{opt}</span>
@@ -221,17 +221,17 @@ export function QuizScreen({ questions, difficulty, onFinish }: {
             </div>
 
             {revealed && streakBonus > 0 && streak >= 3 && (
-                <div className="mb-4 bg-[#ffe14d] px-3 py-2 text-[13px] font-black text-[#15102b]">{t('partida.bonus', { n: streak, pts: streakBonus })}</div>
+                <div className="mb-4 bg-[#ffe14d] px-3 py-2 text-sz-13 font-black text-[#15102b]">{t('partida.bonus', { n: streak, pts: streakBonus })}</div>
             )}
 
             {revealed && (
                 <div className={`mb-6 bg-[#ffe14d] p-4 text-[#15102b] ${SOMBRA}`}>
-                    <p className="mb-1 text-[13px] font-black uppercase tracking-[0.1em]">
+                    <p className="mb-1 text-sz-13 font-black uppercase tracking-[0.1em]">
                         {selected === q.correct ? t('partida.acertou') : selected === null ? t('partida.tempo') : t('partida.quase')}
                     </p>
-                    <p className="text-[15px] font-medium leading-relaxed"><QuestionText text={q.explanation} /></p>
+                    <p className="text-sz-15 font-medium leading-relaxed"><QuestionText text={q.explanation} /></p>
                     {q.relatedHref && (
-                        <Link href={q.relatedHref} className="mt-2 inline-flex items-center gap-1 text-[13px] font-black underline">
+                        <Link href={q.relatedHref} className="mt-2 inline-flex items-center gap-1 text-sz-13 font-black underline">
                             <BookOpen className="h-3.5 w-3.5" />{q.relatedLabel ?? t('partida.saibaMais')}
                         </Link>
                     )}
@@ -240,7 +240,7 @@ export function QuizScreen({ questions, difficulty, onFinish }: {
 
             {revealed && (
                 <button type="button" onClick={handleNext}
-                    className={`flex h-14 w-full items-center justify-center gap-2 bg-[#ff5fa2] text-[16px] font-black text-[#15102b] transition-transform hover:-translate-y-0.5 ${SOMBRA}`}>
+                    className={`flex h-14 w-full items-center justify-center gap-2 bg-[#ff5fa2] text-sz-16 font-black text-[#15102b] transition-transform hover:-translate-y-0.5 ${SOMBRA}`}>
                     {current + 1 >= questions.length ? (
                         <><Trophy className="h-5 w-5" />{t('partida.verResultado')}</>
                     ) : (

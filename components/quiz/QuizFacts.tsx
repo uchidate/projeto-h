@@ -100,7 +100,7 @@ export async function QuizFacts({ entitySlug, entityType, entityName, entityId, 
             />
 
             <Link href={quizHref}
-                className={`mt-4 inline-flex items-center gap-2 text-[11px] font-black hover:underline ${tone.text}`}>
+                className={`mt-4 inline-flex items-center gap-2 text-sz-11 font-black hover:underline ${tone.text}`}>
                 <Trophy className="w-3.5 h-3.5" />
                 {t('quiz.testKnowledge')}
                 <ArrowRight className="w-3.5 h-3.5" />

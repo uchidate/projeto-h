@@ -17,13 +17,13 @@ export function LojaPorPreco({ quadros }: { quadros: QuadroDePreco[] }) {
     return (
         <section data-bloco="loja-por-preco" aria-label="Compre pelo seu bolso">
             <div className="mb-4 border-t-2 border-foreground pt-3">
-                <h2 className="font-[family-name:var(--font-playfair)] text-[24px] font-semibold leading-tight">Compre pelo seu bolso</h2>
-                <p className="mt-0.5 text-[12.5px] text-muted">Escolha quanto quer gastar e veja só o que cabe</p>
+                <h2 className="font-[family-name:var(--font-playfair)] text-sz-24 font-semibold leading-tight">Compre pelo seu bolso</h2>
+                <p className="mt-0.5 text-sz-13 text-muted">Escolha quanto quer gastar e veja só o que cabe</p>
             </div>
             <div className="grid grid-cols-2 gap-3 lg:grid-cols-4 lg:gap-4">
                 {validos.map(q => (
                     <Link key={q.chave} href={q.href} className="group block overflow-hidden rounded-md border border-border bg-background transition-colors hover:border-foreground">
-                        <span className="block px-3 py-2 text-[17px] font-black leading-tight text-white" style={{ backgroundColor: q.cor }}>{q.rotulo}</span>
+                        <span className="block px-3 py-2 text-sz-17 font-black leading-tight text-white" style={{ backgroundColor: q.cor }}>{q.rotulo}</span>
                         <span className="block p-3 pt-0">
                         <span className="mt-3 grid grid-cols-2 gap-1.5">
                             {q.imagens.slice(0, 4).map((src, i) => (
@@ -32,7 +32,7 @@ export function LojaPorPreco({ quadros }: { quadros: QuadroDePreco[] }) {
                                 </span>
                             ))}
                         </span>
-                        <span className="mt-2 flex items-center justify-between font-mono text-[10px] font-bold uppercase tracking-[0.1em]">
+                        <span className="mt-2 flex items-center justify-between font-mono text-sz-10 font-bold uppercase tracking-[0.1em]">
                             <span className="text-muted">{q.total} produtos</span>
                             <span className="text-accent-a11y group-hover:underline">Ver →</span>
                         </span>

@@ -27,7 +27,7 @@ export function BotaoGoogle({ callbackUrl, rotulo, origem }: { callbackUrl: stri
                 type="button"
                 disabled={indo}
                 onClick={() => { setIndo(true); trackAutenticacaoGoogleIniciada(origem); void signIn('google', { callbackUrl }) }}
-                className="w-full flex items-center justify-center gap-2.5 border border-border bg-surface px-4 py-3 text-[13px] font-black transition-colors hover:border-accent disabled:opacity-60"
+                className="w-full flex items-center justify-center gap-2.5 border border-border bg-surface px-4 py-3 text-sz-13 font-black transition-colors hover:border-accent disabled:opacity-60"
             >
                 {/* SVG inline: o logo oficial vem de um domínio que a CSP não
                     libera, e um <img> quebrado num botão de login parece site
@@ -43,7 +43,7 @@ export function BotaoGoogle({ callbackUrl, rotulo, origem }: { callbackUrl: stri
 
             <div className="flex items-center gap-3" aria-hidden="true">
                 <span className="h-px flex-1 bg-border" />
-                <span className="text-[10px] font-black uppercase tracking-wider text-muted">{t('or')}</span>
+                <span className="text-sz-10 font-black uppercase tracking-wider text-muted">{t('or')}</span>
                 <span className="h-px flex-1 bg-border" />
             </div>
         </div>

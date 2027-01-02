@@ -20,7 +20,7 @@ export function AgencyAchievements({ view }: { view: AgencyView }) {
                         {achievements.slice(1, 5).map((a, i) => (
                             <div key={i} className="group flex items-start gap-3 p-4 transition-colors hover:bg-foreground/2.5">
                                 <Trophy size={14} className="mt-0.5 shrink-0 text-(--ac) opacity-70" />
-                                <p className="text-[13px] leading-snug">{a}</p>
+                                <p className="text-sz-13 leading-snug">{a}</p>
                             </div>
                         ))}
                         {achievements.length > 5 && (
@@ -35,7 +35,7 @@ export function AgencyAchievements({ view }: { view: AgencyView }) {
                                     {achievements.slice(5).map((a, i) => (
                                         <div key={i} className="flex items-start gap-3 p-4">
                                             <Trophy size={14} className="mt-0.5 shrink-0 text-(--ac) opacity-70" />
-                                            <p className="text-[13px] leading-snug">{a}</p>
+                                            <p className="text-sz-13 leading-snug">{a}</p>
                                         </div>
                                     ))}
                                 </div>

@@ -13,7 +13,7 @@ export async function HomeKicker({ post, categoryMap, locale = DEFAULT_LOCALE }:
     const t = await getTranslations({ locale, namespace: 'home.comum' })
     const style = homeCatStyle(post, categoryMap)
     const chip = (
-        <span className="inline-flex px-2.5 py-1 text-[10px] font-black uppercase tracking-[0.16em]"
+        <span className="inline-flex px-2.5 py-1 text-sz-10 font-black uppercase tracking-[0.16em]"
             style={{ color: style.color, backgroundColor: style.bg }}>
             {homeCatName(post, categoryMap, t('artigo'))}
         </span>

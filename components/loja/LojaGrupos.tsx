@@ -16,8 +16,8 @@ export function LojaGrupos({ grupos }: { grupos: GrupoDaLoja[] }) {
     return (
         <section data-bloco="loja-por-grupo" aria-label="Compre pelo seu grupo">
             <div className="mb-4 border-t-2 border-foreground pt-3">
-                <h2 className="font-[family-name:var(--font-playfair)] text-[24px] font-semibold leading-tight">Compre pelo seu grupo</h2>
-                <p className="mt-0.5 text-[12.5px] text-muted">Álbuns, lightsticks, photocards e roupas de cada grupo</p>
+                <h2 className="font-[family-name:var(--font-playfair)] text-sz-24 font-semibold leading-tight">Compre pelo seu grupo</h2>
+                <p className="mt-0.5 text-sz-13 text-muted">Álbuns, lightsticks, photocards e roupas de cada grupo</p>
             </div>
             <FaixaComSetas className="gap-4 pb-2" rotuloAnterior="Grupos anteriores" rotuloProximo="Mais grupos">
                 {grupos.map(g => (
@@ -25,10 +25,10 @@ export function LojaGrupos({ grupos }: { grupos: GrupoDaLoja[] }) {
                         <span className="relative block h-[68px] w-[68px] overflow-hidden rounded-full border border-border bg-surface ring-2 ring-transparent transition group-hover:ring-accent-a11y sm:h-[80px] sm:w-[80px]">
                             {g.imagem
                                 ? <Image src={g.imagem} alt="" fill sizes="80px" className="object-cover object-top" />
-                                : <span className="flex h-full w-full items-center justify-center font-[family-name:var(--font-playfair)] text-[24px] font-semibold text-muted">{g.nome.slice(0, 1)}</span>}
+                                : <span className="flex h-full w-full items-center justify-center font-[family-name:var(--font-playfair)] text-sz-24 font-semibold text-muted">{g.nome.slice(0, 1)}</span>}
                         </span>
-                        <span className="w-full truncate text-[12px] font-bold leading-tight text-foreground group-hover:text-accent-a11y">{g.nome}</span>
-                        <span className="-mt-1 font-mono text-[10px] text-muted">{g.produtos} produtos</span>
+                        <span className="w-full truncate text-sz-12 font-bold leading-tight text-foreground group-hover:text-accent-a11y">{g.nome}</span>
+                        <span className="-mt-1 font-mono text-sz-10 text-muted">{g.produtos} produtos</span>
                     </Link>
                 ))}
             </FaixaComSetas>

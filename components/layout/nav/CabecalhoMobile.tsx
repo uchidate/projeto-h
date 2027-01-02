@@ -43,7 +43,7 @@ export function CabecalhoMobile({ homeHref, abas, linksDoMais, foraDasAbas, isAc
                         key={href}
                         href={href}
                         aria-current={isActive(href) ? 'page' : undefined}
-                        className={`flex min-w-0 items-center justify-center border-b-2 px-0.5 text-[12px] tracking-[-0.01em] transition-colors min-[360px]:text-[13px] ${isActive(href) ? 'border-accent-a11y font-extrabold text-accent-a11y' : 'border-transparent font-semibold text-foreground hover:text-accent'}`}
+                        className={`flex min-w-0 items-center justify-center border-b-2 px-0.5 text-sz-12 tracking-[-0.01em] transition-colors min-[360px]:text-sz-13 ${isActive(href) ? 'border-accent-a11y font-extrabold text-accent-a11y' : 'border-transparent font-semibold text-foreground hover:text-accent'}`}
                     >
                         <span className="truncate">{label}</span>
                     </Link>

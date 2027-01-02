@@ -23,7 +23,7 @@ export function ArtistAwards({ awards, eyebrow, accent }: { awards: ArtistAward[
             {streakCategories.length > 0 && (
                 <div className="mb-4 flex flex-wrap gap-2 profile-measure">
                     {streakCategories.map(category => (
-                        <span key={category} className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-[10px] font-black uppercase tracking-[0.08em]"
+                        <span key={category} className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1 font-mono text-sz-10 font-black uppercase tracking-[0.08em]"
                             style={{ borderColor: toRgba(accent, 0.4), background: toRgba(accent, 0.1), color: accent }}>
                             <Trophy size={11} /> {categoryCounts[category]}× {category} — recorde
                         </span>
@@ -47,10 +47,10 @@ export function ArtistAwards({ awards, eyebrow, accent }: { awards: ArtistAward[
                             <Trophy size={15} />
                         </div>
                         <div className="min-w-0">
-                            <p className="font-mono text-[11px] font-black tracking-[0.04em]" style={{ color: accent }}>{a.year}</p>
-                            <p className="mt-0.5 text-[15px] font-black leading-snug text-foreground">{a.category}</p>
+                            <p className="font-mono text-sz-11 font-black tracking-[0.04em]" style={{ color: accent }}>{a.year}</p>
+                            <p className="mt-0.5 text-sz-15 font-black leading-snug text-foreground">{a.category}</p>
                             {a.title && (
-                                <p className="mt-0.5 text-[13px] italic leading-snug text-foreground-subtle">{a.title}</p>
+                                <p className="mt-0.5 text-sz-13 italic leading-snug text-foreground-subtle">{a.title}</p>
                             )}
                             {a.event && (
                                 <p className="profile-kicker mt-2">{a.event}</p>

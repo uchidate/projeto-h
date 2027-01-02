@@ -67,7 +67,7 @@ export function MuralDeTrofeus({ curiosidades, accent, groupName, shownMetricVal
         <section id="conquistas" className="profile-measure">
             <BlockHeader title={tc('trophy.title')} eyebrow={tc('common.dossier')} tone="muted"
                 icon={<Trophy className="h-4 w-4" style={{ color: accent }} />}
-                meta={<p className="font-mono text-[10px] uppercase tracking-widest text-muted">{tc('trophy.count', { count: facts.length })}</p>} />
+                meta={<p className="font-mono text-sz-10 uppercase tracking-widest text-muted">{tc('trophy.count', { count: facts.length })}</p>} />
 
             {/* Fio de cabeça por entrada em vez de caixa fechada: a voz editorial
                 separa por régua e respiro, não por moldura. Contagem ímpar faz o
@@ -80,11 +80,11 @@ export function MuralDeTrofeus({ curiosidades, accent, groupName, shownMetricVal
                         <div key={i} className="flex flex-col border-t border-border/70 py-5">
                             <div className="flex items-center gap-2" style={{ color: accent }}>
                                 {meta.icon}
-                                <span className="font-mono text-[10px] font-black uppercase leading-4 tracking-[0.12em]">
+                                <span className="font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.12em]">
                                     {meta.label}
                                 </span>
                             </div>
-                            <p className="mt-2.5 max-w-[52ch] text-[14px] leading-[1.65] text-foreground/85">
+                            <p className="mt-2.5 max-w-[52ch] text-sz-14 leading-[1.65] text-foreground/85">
                                 {text}
                             </p>
                         </div>
@@ -92,7 +92,7 @@ export function MuralDeTrofeus({ curiosidades, accent, groupName, shownMetricVal
                 })}
             </div>
 
-            <p className="mt-3 text-right font-mono text-[10px] uppercase leading-4 tracking-widest text-muted">
+            <p className="mt-3 text-right font-mono text-sz-10 uppercase leading-4 tracking-widest text-muted">
                 {groupName} · conquistas verificadas
             </p>
         </section>

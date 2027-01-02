@@ -136,12 +136,12 @@ export default async function CulturaCoreanaPage({ locale = DEFAULT_LOCALE }: { 
                     {atalhos.length > 0 && (
                         <nav aria-label={t('sectionsAria')} className="-mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0">
                             {atalhos.map(a => (
-                                <a key={a.id} href={`#${a.id}`} className="touch-target flex h-10 shrink-0 items-center border border-border-strong px-4 text-[14px] font-semibold text-foreground transition-colors hover:border-accent/60">{a.rotulo}</a>
+                                <a key={a.id} href={`#${a.id}`} className="touch-target flex h-10 shrink-0 items-center border border-border-strong px-4 text-sz-14 font-semibold text-foreground transition-colors hover:border-accent/60">{a.rotulo}</a>
                             ))}
                         </nav>
                     )}
                 </div>
-                <p className="mt-3 text-[13px] text-muted">{t('count', { count: guias.length })}</p>
+                <p className="mt-3 text-sz-13 text-muted">{t('count', { count: guias.length })}</p>
             </section>
 
             <div className="page-wrap space-y-10 py-8">

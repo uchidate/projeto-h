@@ -50,17 +50,17 @@ export function BlogPostCard({ post, priority, categoryMap, locale = DEFAULT_LOC
             </div>
             <div className={`flex min-w-0 flex-1 flex-col gap-2 ${compactoNoCelular ? 'sm:pt-3' : 'pt-3'}`}>
                 {cat && (
-                    <span className="self-start px-2 py-0.5 font-mono font-bold uppercase tracking-[0.12em] text-[10px] whitespace-nowrap"
+                    <span className="self-start px-2 py-0.5 font-mono font-bold uppercase tracking-[0.12em] text-sz-10 whitespace-nowrap"
                         style={{ backgroundColor: cs.bg, color: cs.color }}>
                         {cat.name}
                     </span>
                 )}
-                <h2 className={`font-serif text-[15px] sm:text-[17px] font-medium leading-[1.08] tracking-tight text-foreground line-clamp-3 group-hover:text-accent transition-colors flex-1`}>
+                <h2 className={`font-serif text-sz-15 sm:text-sz-17 font-medium leading-[1.08] tracking-tight text-foreground line-clamp-3 group-hover:text-accent transition-colors flex-1`}>
                     {title}
                 </h2>
-                {excerpt && <p className={`text-[12px] text-muted line-clamp-2 leading-relaxed ${compactoNoCelular ? 'hidden sm:block' : ''}`}>{excerpt}</p>}
+                {excerpt && <p className={`text-sz-12 text-muted line-clamp-2 leading-relaxed ${compactoNoCelular ? 'hidden sm:block' : ''}`}>{excerpt}</p>}
                 <div className="mt-auto flex items-center justify-between gap-2 pt-2.5">
-                    <div className="flex items-center gap-2 text-[10px] text-muted">
+                    <div className="flex items-center gap-2 text-sz-10 text-muted">
                         <span>{formatDatePt(post.date, LOCALE_META[locale].intl)}</span>
                         {mins !== null && <span className="flex items-center gap-1"><Clock size={9} /> {mins} min</span>}
                     </div>

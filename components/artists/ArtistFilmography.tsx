@@ -50,7 +50,7 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
     const primeiras = sorted.slice(0, INITIAL_COUNT)
     const restantes = sorted.slice(INITIAL_COUNT)
     const verMais = restantes.length > 0 && (
-        <summary className="touch-target cursor-pointer list-none border-t border-border/50 px-4 py-3 font-mono text-[11px] text-muted transition-colors hover:text-foreground">
+        <summary className="touch-target cursor-pointer list-none border-t border-border/50 px-4 py-3 font-mono text-sz-11 text-muted transition-colors hover:text-foreground">
             <span className="group-open/mais:hidden">{tc('filmography.showAll', { count: productions.length })}</span>
             <span className="hidden group-open/mais:inline">{tc('filmography.showLess')}</span>
         </summary>
@@ -82,16 +82,16 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
         const { rating, year, title, typeLabel } = dados(prod)
         return (
             <Link key={prod.id} href={`/productions/${prod.slug}`}
-                className="group grid items-center border-b border-border/50 px-4 py-3.5 text-[14px] transition-colors last:border-b-0 hover:bg-white dark:hover:bg-surface"
+                className="group grid items-center border-b border-border/50 px-4 py-3.5 text-sz-14 transition-colors last:border-b-0 hover:bg-white dark:hover:bg-surface"
                 style={{ gridTemplateColumns: '64px 2fr 1fr 120px 48px' }}>
-                <span className="font-mono text-[13px] text-muted">{year ?? '-'}</span>
+                <span className="font-mono text-sz-13 text-muted">{year ?? '-'}</span>
                 <span className="font-semibold text-foreground group-hover:text-accent transition-colors pr-4 min-w-0">
                     <span className="block truncate">{title}</span>
                     {prod.acf?.original_title && (
-                        <span className="block truncate text-[11px] font-normal text-muted">{prod.acf.original_title}</span>
+                        <span className="block truncate text-sz-11 font-normal text-muted">{prod.acf.original_title}</span>
                     )}
                 </span>
-                <span className="text-muted text-[12px] pr-4">{typeLabel}</span>
+                <span className="text-muted text-sz-12 pr-4">{typeLabel}</span>
                 <span className="flex items-center gap-2 pr-4">
                     <span className="flex-1 h-1 bg-border overflow-hidden">
                         <span className="block h-full"
@@ -101,7 +101,7 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
                             }} />
                     </span>
                 </span>
-                <span className="text-right font-mono font-semibold text-[13px]">
+                <span className="text-right font-mono font-semibold text-sz-13">
                     {rating > 0 ? formatarNota(rating, locale) : '-'}
                 </span>
             </Link>
@@ -120,8 +120,8 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
                     )}
                 </div>
                 <div className="min-w-0 flex-1">
-                    <p className="font-semibold text-[14px] text-foreground group-hover:text-accent transition-colors truncate">{title}</p>
-                    <p className="font-mono text-[11px] text-muted">
+                    <p className="font-semibold text-sz-14 text-foreground group-hover:text-accent transition-colors truncate">{title}</p>
+                    <p className="font-mono text-sz-11 text-muted">
                         {year} · {typeLabel}
                         {rating > 0 ? ` · ★ ${formatarNota(rating, locale)}` : ''}
                     </p>
@@ -153,7 +153,7 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
             {/* Desktop — tabela */}
             <div className="hidden sm:block profile-measure">
                 <div className="profile-panel overflow-hidden">
-                    <div className="grid border-b border-border/70 px-4 py-3 font-mono text-[10px] uppercase tracking-[0.12em] text-muted"
+                    <div className="grid border-b border-border/70 px-4 py-3 font-mono text-sz-10 uppercase tracking-[0.12em] text-muted"
                         style={{ gridTemplateColumns: '64px 2fr 1fr 120px 48px' }}>
                         <span>{tc('filmography.year')}</span>
                         <span>{tc('filmography.titleCol')}</span>

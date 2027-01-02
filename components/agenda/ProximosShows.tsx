@@ -27,17 +27,17 @@ export function ListaDeShows({ eventos, locale, t, semMateria, escolhidos = fals
     if (eventos.length === 0) return null
     return (
         <section id={escolhidos ? undefined : 'shows'} className={escolhidos ? 'mt-10' : 'page-wrap scroll-mt-28 py-8 max-md:py-5'} data-bloco={escolhidos ? 'artigo-shows' : 'grupo-shows'}>
-            <h2 className={`font-[family-name:var(--font-playfair)] font-semibold leading-[1.05] ${escolhidos ? "text-[24px] sm:text-[28px]" : "text-[28px] sm:text-[38px]"}`}>{t("upcomingShows")}</h2>
+            <h2 className={`font-[family-name:var(--font-playfair)] font-semibold leading-[1.05] ${escolhidos ? "text-sz-24 sm:text-sz-28" : "text-sz-28 sm:text-[38px]"}`}>{t("upcomingShows")}</h2>
             <ul className="mt-4 divide-y divide-border border-y border-border">
                 {(escolhidos ? eventos : escolherShows(eventos)).map(e => (
                     <li key={e.id} className="flex flex-wrap items-baseline gap-x-4 gap-y-1 py-3">
                         <span className="w-32 shrink-0 font-mono text-xs font-black uppercase">{dia(e.inicio, intl)}</span>
                         <span className="font-semibold">{lugarNoIdioma(e.cidade, locale)}</span>
-                        {e.venda && <span className="rounded-full border border-border-strong px-2 py-0.5 text-[11px] font-bold">{t(`sales.${e.venda}`)}</span>}
-                        {e.ingressos && e.venda !== 'esgotada' && <LinkDaAgenda href={e.ingressos} externo acao="ingressos" onde={onde} tipo={e.tipo} className="text-[12px] font-bold underline">{t('tickets')}</LinkDaAgenda>}
-                        {e.brasil && <span className="rounded-full bg-foreground px-2 py-0.5 text-[11px] font-bold text-background">{t('inBrazilShort')}</span>}
+                        {e.venda && <span className="rounded-full border border-border-strong px-2 py-0.5 text-sz-11 font-bold">{t(`sales.${e.venda}`)}</span>}
+                        {e.ingressos && e.venda !== 'esgotada' && <LinkDaAgenda href={e.ingressos} externo acao="ingressos" onde={onde} tipo={e.tipo} className="text-sz-12 font-bold underline">{t('tickets')}</LinkDaAgenda>}
+                        {e.brasil && <span className="rounded-full bg-foreground px-2 py-0.5 text-sz-11 font-bold text-background">{t('inBrazilShort')}</span>}
                         <span className="text-sm text-muted-foreground">{[e.local, e.fonte && t('source', { nome: e.fonte })].filter(Boolean).join(' · ')}</span>
-                        {e.materia && e.materia !== semMateria && <LinkDaAgenda href={`/blog/${e.materia}`} acao="materia" onde={onde} tipo={e.tipo} className="text-[12px] font-bold underline">{t('readArticle')}</LinkDaAgenda>}
+                        {e.materia && e.materia !== semMateria && <LinkDaAgenda href={`/blog/${e.materia}`} acao="materia" onde={onde} tipo={e.tipo} className="text-sz-12 font-bold underline">{t('readArticle')}</LinkDaAgenda>}
                     </li>
                 ))}
             </ul>

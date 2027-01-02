@@ -105,7 +105,7 @@ export function PlayerDock({ titulo, pausado, capa, rotulo, numero, total, posic
                     {capa && <img src={capa} alt="" className="!m-0 block h-full w-full max-w-none object-cover" />}
                 </button>
                 <div className="min-w-0 flex-1">
-                    <p className="!m-0 truncate text-[15px] font-semibold leading-snug text-[var(--color-foreground)]" aria-live="polite">{titulo}</p>
+                    <p className="!m-0 truncate text-sz-15 font-semibold leading-snug text-[var(--color-foreground)]" aria-live="polite">{titulo}</p>
                     <p className="!m-0 mt-0.5 flex items-center gap-2 truncate text-xs text-[var(--color-muted)]">
                         <span className={`oc-eq ${pausado ? 'oc-eq--pausado' : ''}`} aria-hidden="true"><i /><i /><i /></span>
                         <span className="min-w-0 truncate">{rotulo ?? t('album')}</span>

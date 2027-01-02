@@ -64,12 +64,12 @@ export function ArtistCard({ artist, priority, sizes = '(max-width: 640px) 33vw,
                     )}
                     <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 via-60% to-transparent px-3 pb-2.5 pt-10">
                         {posicao != null && grupoNome && <span className="mb-1 block w-fit max-w-full truncate bg-accent px-1.5 py-0.5 font-mono text-[9px] font-black uppercase tracking-[0.08em] text-[#0d0b0f] shadow-md">♪ {grupoNome}</span>}
-                        <span className="line-clamp-2 block font-[family-name:var(--font-playfair)] text-[17px] font-bold leading-[1.1] text-white [text-shadow:0_1px_3px_rgba(0,0,0,.9)] sm:text-[18px]">{name}</span>
+                        <span className="line-clamp-2 block font-[family-name:var(--font-playfair)] text-sz-17 font-bold leading-[1.1] text-white [text-shadow:0_1px_3px_rgba(0,0,0,.9)] sm:text-sz-18">{name}</span>
                     </div>
                 </div>
                 {destaque
-                    ? <span className="mt-2 block truncate text-[12.5px] leading-tight text-muted transition-colors group-hover:text-accent"><span aria-hidden className="mr-1.5 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-accent" />{destaque.titulo}</span>
-                    : roles[0] && <span className="mt-2 block truncate font-mono text-[10px] uppercase tracking-[0.06em] text-muted">{roles[0]}</span>}
+                    ? <span className="mt-2 block truncate text-sz-13 leading-tight text-muted transition-colors group-hover:text-accent"><span aria-hidden className="mr-1.5 inline-block h-1.5 w-1.5 -translate-y-px rounded-full bg-accent" />{destaque.titulo}</span>
+                    : roles[0] && <span className="mt-2 block truncate font-mono text-sz-10 uppercase tracking-[0.06em] text-muted">{roles[0]}</span>}
             </Link>
         )
     }
@@ -90,18 +90,18 @@ export function ArtistCard({ artist, priority, sizes = '(max-width: 640px) 33vw,
                         </div>
                     )}
                     {isTrending && (
-                        <span className="absolute left-2 top-2 bg-accent-a11y px-1.5 py-0.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                        <span className="absolute left-2 top-2 bg-accent-a11y px-1.5 py-0.5 font-mono text-sz-10 font-bold uppercase tracking-wider text-white">
                             ● top
                         </span>
                     )}
                 </div>
                 <div className="min-w-0 border-b border-border/50 pb-3 pt-2.5">
                     <div className="flex items-baseline justify-between gap-1">
-                        <span className="truncate text-[13px] font-semibold leading-tight text-foreground transition-colors group-hover:text-accent">{name}</span>
-                        {artist.acf?.name_hangul && <span className="shrink-0 font-mono text-[10px] text-muted">{artist.acf.name_hangul}</span>}
+                        <span className="truncate text-sz-13 font-semibold leading-tight text-foreground transition-colors group-hover:text-accent">{name}</span>
+                        {artist.acf?.name_hangul && <span className="shrink-0 font-mono text-sz-10 text-muted">{artist.acf.name_hangul}</span>}
                     </div>
                     {showRole && roles.length > 0 && (
-                        <div className="mt-0.5 truncate font-mono text-[10px] uppercase tracking-[0.04em] text-muted">{roles[0]}</div>
+                        <div className="mt-0.5 truncate font-mono text-sz-10 uppercase tracking-[0.04em] text-muted">{roles[0]}</div>
                     )}
                 </div>
             </Link>
@@ -121,14 +121,14 @@ export function ArtistCard({ artist, priority, sizes = '(max-width: 640px) 33vw,
                     </div>
                 )}
             </div>
-            <p className="text-[12px] font-semibold leading-tight text-foreground group-hover:text-accent transition-colors line-clamp-2">
+            <p className="text-sz-12 font-semibold leading-tight text-foreground group-hover:text-accent transition-colors line-clamp-2">
                 {name}
             </p>
             {artist.acf?.name_hangul && (
-                <p className="font-mono text-[10px] text-muted mt-0.5">{artist.acf.name_hangul}</p>
+                <p className="font-mono text-sz-10 text-muted mt-0.5">{artist.acf.name_hangul}</p>
             )}
             {showRole && roles.length > 0 && (
-                <p className="mt-1 truncate font-mono text-[10px] uppercase tracking-wide text-muted/60">{roles[0]}</p>
+                <p className="mt-1 truncate font-mono text-sz-10 uppercase tracking-wide text-muted/60">{roles[0]}</p>
             )}
         </Link>
     )
