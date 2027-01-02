@@ -19,6 +19,7 @@ import { carregarGuiasPorTema, carregarPassos } from '@/lib/home/guias'
 import { getSiteSettings } from '@/lib/wordpress/site-settings'
 import { compartilhamento } from '@/lib/constants/site'
 import { BreadcrumbJsonLd as BreadcrumbSchemaLd } from '@/components/seo/BreadcrumbJsonLd'
+import { Expansivel } from '@/components/ui/Expansivel'
 
 export async function buildGuiasMetadata(): Promise<Metadata> {
     const mapa = await getMapaDeGuias()
@@ -71,13 +72,9 @@ function GrupoDeGuias({ titulo, hubs, cor, locale, rotulos, mapa }: { titulo: st
             </h3>
             <ul>{visiveis.map(h => <ItemDoGuia key={h.slug} hub={h} locale={locale} mapa={mapa} />)}</ul>
             {demais.length > 0 && (
-                <details className="group/mais">
-                    <summary className={`cursor-pointer border-t border-border py-2.5 text-sz-10 text-muted hover:text-foreground ${MONO}`}>
-                        <span className="group-open/mais:hidden">{rotulos.mais(demais.length)}</span>
-                        <span className="hidden group-open/mais:inline">{rotulos.menos}</span>
-                    </summary>
+                <Expansivel resumoClassName={`border-t border-border py-2.5 text-sz-10 text-muted hover:text-foreground ${MONO}`} resumo={rotulos.mais(demais.length)} resumoAberto={rotulos.menos}>
                     <ul>{demais.map(h => <ItemDoGuia key={h.slug} hub={h} locale={locale} mapa={mapa} />)}</ul>
-                </details>
+                </Expansivel>
             )}
         </div>
     )

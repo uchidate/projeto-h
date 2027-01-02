@@ -6,6 +6,7 @@ import type { WPProduction } from '@/lib/wordpress/types'
 import { tituloDe, imagemDe } from '@/lib/utils'
 import { SectionTitleBar } from '@/components/ui/SectionTitleBar'
 import { FactGrid, type FactItem } from '@/components/blocks/FactGrid'
+import { Expansivel } from '@/components/ui/Expansivel'
 
 interface Props {
     productions: WPProduction[]
@@ -49,12 +50,7 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
     // TV de <ator>".
     const primeiras = sorted.slice(0, INITIAL_COUNT)
     const restantes = sorted.slice(INITIAL_COUNT)
-    const verMais = restantes.length > 0 && (
-        <summary className="touch-target cursor-pointer list-none border-t border-border/50 px-4 py-3 font-mono text-sz-11 text-muted transition-colors hover:text-foreground">
-            <span className="group-open/mais:hidden">{tc('filmography.showAll', { count: productions.length })}</span>
-            <span className="hidden group-open/mais:inline">{tc('filmography.showLess')}</span>
-        </summary>
-    )
+    const verMais = { resumoClassName: 'touch-target list-none border-t border-border/50 px-4 py-3 font-mono text-sz-11 text-muted transition-colors hover:text-foreground', resumo: tc('filmography.showAll', { count: productions.length }), resumoAberto: tc('filmography.showLess') }
     const latestYear = getYear(sorted[0])
     const typeCounts = sorted.reduce<Record<string, number>>((acc, prod) => {
         const typeLabel = TYPE_LABEL[prod.acf?.type ?? ''] ?? TYPE_LABEL.drama
@@ -163,10 +159,9 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
                     </div>
                     {primeiras.map(linhaTabela)}
                     {restantes.length > 0 && (
-                        <details className="group/mais">
-                            {verMais}
+                        <Expansivel {...verMais}>
                             {restantes.map(linhaTabela)}
-                        </details>
+                        </Expansivel>
                     )}
                 </div>
             </div>
@@ -175,10 +170,9 @@ export function ArtistFilmography({ productions, label, accent, artistName, alte
             <div className="profile-panel flex flex-col sm:hidden">
                 {primeiras.map(linhaMobile)}
                 {restantes.length > 0 && (
-                    <details className="group/mais">
-                        {verMais}
+                    <Expansivel {...verMais}>
                         {restantes.map(linhaMobile)}
-                    </details>
+                    </Expansivel>
                 )}
             </div>
         </>

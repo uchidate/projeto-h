@@ -4,6 +4,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { NaTela } from '@/components/artists/NaTela'
 import { anoDe, KICKER, SERIF, COL, BOTAO, Sec } from './comum'
 import { comDestaque } from '@/lib/ui/corDeDestaque'
+import { Expansivel } from '@/components/ui/Expansivel'
 
 export function SecaoObras({ f }: { f: Ficha }) {
     const { accent, destaques, grafias, naTela, name, nodes, obrasDaTela, productions, t, tc, tituloDe } = f
@@ -40,10 +41,9 @@ export function SecaoObras({ f }: { f: Ficha }) {
                             </a>
                         </li>
                     </ul>
-                    <details id="obras-completas" className="mt-6 scroll-mt-28">
-                        <summary className={`${BOTAO} list-none cursor-pointer border-(--ac) text-(--ac)`}>{t('seeAllWorks')}</summary>
+                    <Expansivel id="obras-completas" className="mt-6 scroll-mt-28" resumoClassName={`${BOTAO} list-none border-(--ac) text-(--ac)`} resumo={t('seeAllWorks')}>
                         <div className="mt-4">{nodes.filmografia}</div>
-                    </details>
+                    </Expansivel>
                 </Sec>
             )}
         </>

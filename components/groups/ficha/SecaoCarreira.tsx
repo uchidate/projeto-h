@@ -1,6 +1,7 @@
 import type { Ficha } from './modelo'
 import { KICKER, SERIF, H2, COL } from './comum'
 import { comDestaque } from '@/lib/ui/corDeDestaque'
+import { Expansivel } from '@/components/ui/Expansivel'
 
 /** Seção da ficha do grupo: Carreira. */
 export function SecaoCarreira({ f }: { f: Ficha }) {
@@ -40,10 +41,9 @@ export function SecaoCarreira({ f }: { f: Ficha }) {
                                 <figcaption className={`${KICKER} mt-3 text-sz-10 text-(--ac)`}>{citacao.quote_author}{citacao.quote_context ? ` · ${citacao.quote_context}` : ''}</figcaption>
                             </figure>
                         )}
-                        <details className="mt-6">
-                            <summary className="touch-target flex h-12 cursor-pointer list-none items-center justify-center border px-6 text-sz-15 font-bold sm:inline-flex border-(--ac) text-(--ac)">{t('fullCareer')} ▾</summary>
+                        <Expansivel className="mt-6" resumoClassName="touch-target flex h-12 list-none items-center justify-center border px-6 text-sz-15 font-bold sm:inline-flex border-(--ac) text-(--ac)" resumo={<>{t('fullCareer')} ▾</>}>
                             <div className="mt-6 space-y-10">{nodes.analise}{nodes.trajetoria}{nodes.recordes}</div>
-                        </details>
+                        </Expansivel>
                     </div>
                 </section>
             )}
