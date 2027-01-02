@@ -1,7 +1,7 @@
 import Link from '@/components/i18n/LocalizedLink'
 import { ShoppingBag } from 'lucide-react'
 import type { StoreProduct } from '@/lib/wordpress/store'
-import { PrateleiraRotativa } from '@/components/ui/PrateleiraRotativa'
+import { PrateleiraRotativa } from '@/components/loja/PrateleiraRotativa'
 
 interface Shelf {
     title: string

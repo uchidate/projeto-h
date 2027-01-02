@@ -16,7 +16,7 @@ import { getWPImage, stripHtml, parseAcfDate, hojeEmSaoPaulo } from '@/lib/utils
 import { JsonLd } from '@/components/seo/JsonLd'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { getVitrineGeral } from '@/lib/wordpress/vitrine'
-import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
+import { LojaEmLinha } from '@/components/loja/LojaEmLinha'
 import { QuizWidget } from '@/components/quiz/QuizWidget'
 
 

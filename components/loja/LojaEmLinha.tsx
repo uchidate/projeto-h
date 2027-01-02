@@ -4,12 +4,12 @@ import { ExternalLink, ShoppingBag } from 'lucide-react'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { calcularDesconto } from '@/lib/wordpress/store'
 import { stripHtml } from '@/lib/utils'
-import { LojaClique } from '@/components/ui/LojaClique'
+import { LojaClique } from '@/components/loja/LojaClique'
 import { VitrineVista } from '@/components/ui/VitrineVista'
 import { garantirLoja } from '@/lib/wordpress/garantir-loja'
 import { ROTULO_MOTIVO, type MotivoPrateleira } from '@/lib/wordpress/prateleira-obra'
 import { chamadaDaLoja, nomeDaLoja } from '@/lib/wordpress/chamada-da-loja'
-import { SeloDesconto } from '@/components/ui/store-card/SeloDesconto'
+import { SeloDesconto } from '@/components/loja/store-card/SeloDesconto'
 
 interface Props {
     products: StoreProduct[]

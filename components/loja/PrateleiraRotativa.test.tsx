@@ -8,10 +8,10 @@ const m = vi.hoisted(() => ({ vista: vi.fn(), sortear: vi.fn() }))
 vi.mock('@/lib/analytics', () => ({ trackVitrineVista: m.vista }))
 vi.mock('@/lib/wordpress/store-rotacao', () => ({ sortearComDescoberta: m.sortear }))
 vi.mock('@/lib/wordpress/garantir-loja', () => ({ garantirLoja: (lista: unknown[]) => lista }))
-vi.mock('@/components/ui/StoreCard', () => ({ StoreCard: ({ product }: { product: { id: number } }) => <div data-testid="produto">{product.id}</div> }))
+vi.mock('@/components/loja/StoreCard', () => ({ StoreCard: ({ product }: { product: { id: number } }) => <div data-testid="produto">{product.id}</div> }))
 
 import { PrateleiraRotativa } from './PrateleiraRotativa'
-import { VitrineVista } from './VitrineVista'
+import { VitrineVista } from '@/components/ui/VitrineVista'
 
 const produto = (id: number, descoberta = false) => ({ id, descoberta }) as unknown as StoreProduct
 const CHAVE = 'hh:loja:vistos'

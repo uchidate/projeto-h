@@ -64,7 +64,7 @@ vi.mock('@/components/ui/WpEditContext', () => ({ WpEditSetter: (p: { postId: nu
 vi.mock('@/lib/seo/metaDescription', () => ({
     metaDescriptionComida: (resumo: string, ing?: string[]) => `desc[${resumo}|${(ing ?? []).join(',')}]`,
 }))
-vi.mock('@/components/ui/LojaEmLinha', () => ({
+vi.mock('@/components/loja/LojaEmLinha', () => ({
     LojaEmLinha: (p: { products: { id: number }[]; href: string; bloco: string }) => <div data-loja={p.bloco} data-href={p.href} data-n={p.products.length} />,
 }))
 vi.mock('@/components/ui/CitadoNoBlog', () => ({ CitadoNoBlog: (p: { posts: unknown[] }) => <div data-citado={p.posts.length} /> }))

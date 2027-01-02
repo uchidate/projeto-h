@@ -34,7 +34,7 @@ vi.mock('@/components/productions/ProductionCard', () => ({
 }))
 vi.mock('@/components/ui/EmptyState', () => ({ EmptyState: (p: { description: string }) => <div data-vazio data-descricao={p.description} /> }))
 vi.mock('@/components/analytics/RastreioDeFiltros', () => ({ RastreioDeFiltros: () => null }))
-vi.mock('@/components/ui/ShopRelatedSection', () => ({ ShopRelatedSection: () => <div data-loja /> }))
+vi.mock('@/components/loja/ShopRelatedSection', () => ({ ShopRelatedSection: () => <div data-loja /> }))
 vi.mock('@/components/quiz/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
 
 import { ProductionsPage } from './ProductionsPage'

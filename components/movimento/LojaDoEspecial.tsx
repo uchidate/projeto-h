@@ -1,4 +1,4 @@
-import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
+import { LojaEmLinha } from '@/components/loja/LojaEmLinha'
 import { getPrateleiraDaObra } from '@/lib/wordpress/vitrine'
 
 /** A vitrine dos especiais: a mesma prateleira da ficha da série, medida à parte. Loja fora do ar não derruba a página. */

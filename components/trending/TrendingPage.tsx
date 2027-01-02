@@ -12,7 +12,7 @@ import { metadataDaRota } from '@/lib/i18n/metadata-pagina'
 import { ArtistCard } from '@/components/artists/ArtistCard'
 import { GroupTile } from '@/components/groups/lista/GroupTile'
 import { getVitrineGeral } from '@/lib/wordpress/vitrine'
-import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
+import { LojaEmLinha } from '@/components/loja/LojaEmLinha'
 import { QuizWidget } from '@/components/quiz/QuizWidget'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 

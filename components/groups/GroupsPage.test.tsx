@@ -40,7 +40,7 @@ vi.mock('@/components/ui/BarraAncorada', () => ({
     BarraAncorada: ({ children }: { children: ReactNode }) => <div data-barra>{children}</div>,
 }))
 vi.mock('@/components/artists/lista/ContinueDeOndeParou', () => ({ ContinueDeOndeParou: () => <div data-continue /> }))
-vi.mock('@/components/ui/ShopRelatedSection', () => ({ ShopRelatedSection: () => <div data-shop /> }))
+vi.mock('@/components/loja/ShopRelatedSection', () => ({ ShopRelatedSection: () => <div data-shop /> }))
 vi.mock('@/components/quiz/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
 vi.mock('@/components/ui/SearchInput', () => ({
     SearchInput: ({ current }: { current?: string }) => <input data-search defaultValue={current ?? ''} />,

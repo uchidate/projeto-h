@@ -9,7 +9,7 @@ const m = vi.hoisted(() => ({ empresa: vi.fn(), comida: vi.fn(), vitrine: vi.fn(
 vi.mock('@/lib/wordpress/companies', () => ({ getCompanyBySlug: m.empresa }))
 vi.mock('@/lib/wordpress/foods', () => ({ getFoodBySlug: m.comida }))
 vi.mock('@/lib/wordpress/vitrine', () => ({ getVitrineVinculada: m.vitrine }))
-vi.mock('@/components/ui/StoreCard', () => ({ StoreCard: ({ product, contexto }: { product: { id: number }; contexto: string }) => <div data-testid="produto">{`${product.id}@${contexto}`}</div> }))
+vi.mock('@/components/loja/StoreCard', () => ({ StoreCard: ({ product, contexto }: { product: { id: number }; contexto: string }) => <div data-testid="produto">{`${product.id}@${contexto}`}</div> }))
 vi.mock('next/navigation', () => ({ notFound: () => { throw new Error('404') } }))
 vi.mock('@/components/i18n/LocalizedLink', () => ({
     default: ({ href, children, ...rest }: { href: string; children: ReactNode }) => <a href={href} {...rest}>{children}</a>,

@@ -70,7 +70,7 @@ vi.mock('@/components/companies/ProdutoConhecidoTile', () => ({
         <div data-produto={p.name} data-imagem={p.image ?? ''} data-ofertas={p.ofertas.map(o => o.id).join(',')} />
     ),
 }))
-vi.mock('@/components/ui/LojaEmLinha', () => ({ LojaEmLinha: () => <div data-loja /> }))
+vi.mock('@/components/loja/LojaEmLinha', () => ({ LojaEmLinha: () => <div data-loja /> }))
 vi.mock('@/components/ui/CitadoNoBlog', () => ({ CitadoNoBlog: () => <div data-citado /> }))
 vi.mock('@/components/companies/MencionadoAcervo', () => ({ MencionadoAcervo: () => <div data-mencionado /> }))
 

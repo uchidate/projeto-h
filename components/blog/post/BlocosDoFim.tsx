@@ -1,5 +1,5 @@
 import Link from '@/components/i18n/LocalizedLink'
-import { StoreCard } from '@/components/ui/StoreCard'
+import { StoreCard } from '@/components/loja/StoreCard'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import { catStyleTema as catStyle } from '@/lib/blog/catStyle'
 import type { getWPTerms } from '@/lib/utils'
