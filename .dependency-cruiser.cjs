@@ -49,6 +49,13 @@ module.exports = {
             from: { path: '^components/ui/', ...DE_PRODUCAO },
             to: { path: '^components/(?!ui/|providers/|navegacao/|i18n/|seo/|blocks/)' },
         },
+        {
+            name: 'blocks-nao-importa-dominio',
+            comment: 'components/blocks/ guarda os blocos compartilhados entre páginas de entidades diferentes; por isso não pode importar artista, grupo, produção etc. O adaptador de cada entidade converte o dado em props.',
+            severity: 'error',
+            from: { path: '^components/blocks/', ...DE_PRODUCAO },
+            to: { path: '^components/(?!ui/|blocks/|providers/|navegacao/|i18n/|seo/)' },
+        },
     ],
     options: {
         doNotFollow: { path: 'node_modules' },

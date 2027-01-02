@@ -41,9 +41,13 @@ ou `lib/<dominio>/` quando uma segunda rota precisar.
    Só podem depender de `providers`, `navegacao`, `i18n`, `seo` e `blocks`; o `depcruise` falha o CI se
    alguém quebrar isso (regra `ui-nao-importa-dominio`).
 2. **Cartões por entidade**: uma família por endereço (tabela abaixo).
-3. **Blocos de conteúdo**: recebem dado pronto e servem a mais de um tipo de página. Se duas ou mais entidades
+3. **Blocos de conteúdo (`components/blocks/`, endereço próprio e separado das entidades)**: recebem dado pronto e servem a mais de um tipo de página. Se duas ou mais entidades
    mostram o mesmo tipo de bloco (discografia, métricas, capítulos, prêmios, relacionados), ele é compartilhado,
    com um adaptador pequeno por entidade; o que é só de uma página fica na pasta dela.
+   Contrato de todo bloco compartilhado: props tipadas (nada de `any`), sem busca de dados, sem texto fixo de uma
+   entidade (rótulos chegam por props ou i18n), opções para as particularidades de cada página, teste próprio e
+   uma linha na tabela "Uma família, um endereço". `components/blocks/` não importa pastas de entidade (regra
+   `blocks-nao-importa-dominio`); quem converte o dado da entidade em props é um adaptador em `lib/<entidade>/`.
 4. **Páginas** (`app/` e `<Entidade>Detail`): só compõem blocos, sem lógica de dados.
 
 Medição de 02/01/2027 (60 páginas, 527 componentes alcançados): 84 componentes aparecem em 3 ou mais tipos de
