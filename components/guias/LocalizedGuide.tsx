@@ -1,3 +1,4 @@
+import { LinkDeSecao } from '@/components/ui/LinkDeSecao'
 import Link from '@/components/i18n/LocalizedLink'
 import { urlPublica } from '@/lib/i18n/url-publica'
 import { notFound } from 'next/navigation'
@@ -72,7 +73,7 @@ export async function LocalizedGuide({ slugPublico, locale }: { slugPublico: str
                 ? <p className="text-[15px] text-muted">{t(`empty${sufixo}` as 'empty')}</p>
                 : <EntityGrid items={produtos} kind={kind} locale={locale} />}
             {total > produtos.length && (
-                <p className="mt-6"><Link href={href(ROTA_DA_LISTAGEM[kind], undefined, locale)} className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-accent hover:underline">{t(`seeAll${sufixo}` as 'seeAll')} →</Link></p>
+                <p className="mt-6"><LinkDeSecao href={href(ROTA_DA_LISTAGEM[kind], undefined, locale)}>{t(`seeAll${sufixo}` as 'seeAll')} →</LinkDeSecao></p>
             )}
 
             {hub.faq.length > 0 && (

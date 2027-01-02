@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { marcaSecao } from '@/lib/ui/listagem'
+import { LinkDeSecao } from '@/components/ui/LinkDeSecao'
 import Link from '@/components/i18n/LocalizedLink'
 import { useTranslations } from 'next-intl'
 import type { AniversarianteSemana } from '@/lib/artists/aniversarios'
@@ -15,7 +16,7 @@ export function AniversariosSemana({ itens }: { itens: AniversarianteSemana[] })
                 <h2 id="aniversarios-titulo" className={`${SERIF} ${marcaSecao} text-[22px] font-semibold leading-tight sm:text-[32px]`}>
                     <span className="sm:hidden">{t('birthdaysShort')}</span><span className="hidden sm:inline">{t('birthdaysWeek')}</span>
                 </h2>
-                <Link href="/artists/birthdays" className="text-[13px] font-semibold text-accent sm:text-[14px]">{t('seeAll')}</Link>
+                <LinkDeSecao href="/artists/birthdays" tom="texto">{t('seeAll')}</LinkDeSecao>
             </div>
             {/* No celular: só avatar, nome e data, sem caixa. O cartão com borda tomava o dobro da altura para a mesma informação. */}
             <ul className="-mx-4 mt-3.5 flex gap-3 overflow-x-auto px-4 pb-1 sm:mx-0 sm:mt-5 sm:grid sm:grid-cols-5 sm:gap-4 sm:overflow-visible sm:px-0">
