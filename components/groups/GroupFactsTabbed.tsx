@@ -1,5 +1,3 @@
-'use client'
-
 import type { ReactNode } from 'react'
 import { AbasDeConteudo } from '@/components/ui/AbasDeConteudo'
 import { MuralDeTrofeus } from '@/components/blocks/MuralDeTrofeus'
