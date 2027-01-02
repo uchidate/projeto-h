@@ -2,7 +2,7 @@ import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { ExternalLink, Globe, Users, Calendar, Star, Music2 } from 'lucide-react'
-import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
+import type { AgencyView } from '@/lib/agencies/carregarAgencia'
 import { EtiquetaSobreFoto } from '@/components/ui/EtiquetaSobreFoto'
 
 export function AgencyHero({ view }: { view: AgencyView }) {

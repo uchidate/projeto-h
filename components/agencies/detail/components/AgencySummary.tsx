@@ -4,7 +4,7 @@ import { SITE_NAME } from '@/lib/constants/site'
 import { dataComFuso } from '@/lib/blog/tempoRelativo'
 import { ExternalLink } from 'lucide-react'
 import { FactGrid } from '@/components/blocks/FactGrid'
-import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
+import type { AgencyView } from '@/lib/agencies/carregarAgencia'
 
 export function AgencySummary({ view }: { view: AgencyView }) {
     const t = useTranslations('entity.agency.ui')

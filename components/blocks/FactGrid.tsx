@@ -1,6 +1,6 @@
-import type { ReactNode } from 'react'
+import type { FactItem } from '@/lib/ui/tipos'
 
-export type FactItem = { label: ReactNode; value: ReactNode; description?: ReactNode }
+export type { FactItem }
 
 export function FactGrid({
     items,

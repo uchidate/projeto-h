@@ -6,7 +6,7 @@ import { ChevronRight } from 'lucide-react'
 import { tituloDe, imagemDe } from '@/lib/utils'
 import { ExpandableArtistGrid } from '@/components/agencies/detail/components/ExpandableArtistGrid'
 import { SectionHeader } from '@/components/agencies/detail/components/SectionHeader'
-import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
+import type { AgencyView } from '@/lib/agencies/carregarAgencia'
 
 export function AgencyArtists({ view }: { view: AgencyView }) {
     const t = useTranslations('entity.agency.ui')

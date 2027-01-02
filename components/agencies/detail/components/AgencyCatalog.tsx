@@ -5,7 +5,7 @@ import Link from '@/components/i18n/LocalizedLink'
 import { getYear, tituloDe, imagemDe } from '@/lib/utils'
 import { optionalAccent, toRgba, type CSSVariableProperties } from '@/lib/agencies/presentation'
 import { GroupCard } from '@/components/agencies/detail/components/GroupCard'
-import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
+import type { AgencyView } from '@/lib/agencies/carregarAgencia'
 import { EtiquetaSobreFoto } from '@/components/ui/EtiquetaSobreFoto'
 
 export function AgencyCatalog({ view }: { view: AgencyView }) {

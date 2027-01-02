@@ -1,7 +1,7 @@
 import { useTranslations } from 'next-intl'
 import { Trophy, ChevronRight } from 'lucide-react'
 import { SectionHeader } from '@/components/agencies/detail/components/SectionHeader'
-import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
+import type { AgencyView } from '@/lib/agencies/carregarAgencia'
 
 export function AgencyAchievements({ view }: { view: AgencyView }) {
     const t = useTranslations('entity.agency.ui')

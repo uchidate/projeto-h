@@ -6,7 +6,7 @@ import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
 import { stripHtml, tituloDe } from '@/lib/utils'
 import { SectionHeader } from '@/components/agencies/detail/components/SectionHeader'
-import type { AgencyView } from '@/components/agencies/detail/lib/carregarAgencia'
+import type { AgencyView } from '@/lib/agencies/carregarAgencia'
 
 export function AgencyDevelopments({ view }: { view: AgencyView }) {
     const t = useTranslations('entity.agency.ui')
