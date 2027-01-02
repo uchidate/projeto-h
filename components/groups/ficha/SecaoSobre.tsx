@@ -11,7 +11,7 @@ export function SecaoSobre({ f }: { f: Ficha }) {
     return (
         <>
             {(model.hasBio || ficha.length > 0) && (
-                <section id="sobre" className="scroll-mt-28 border-t border-border py-10 sm:py-12">
+                <section id="sobre" className="secao-ficha-compacta">
                     <div className={`${COL} grid gap-8 lg:grid-cols-[minmax(0,1fr)_340px] lg:gap-16`}>
                         <div className="max-w-[720px]">
                             <h2 className={`${SERIF} text-sz-26 font-semibold leading-tight sm:text-[34px]`}>{t('about', { name })}</h2>

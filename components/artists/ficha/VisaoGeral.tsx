@@ -11,7 +11,7 @@ import { comDestaque } from '@/lib/ui/corDeDestaque'
 export function VisaoGeral({ f }: { f: Ficha }) {
     const { accent, contentAfter, contentBefore, fatos, lojaLateral, name, secaoCalculada, t, tp } = f
     return (
-            <section id="visao" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]" style={comDestaque(accent)}>
+            <section id="visao" className="secao-ficha" style={comDestaque(accent)}>
                 <div className={COL}>
                     <p className={`${KICKER} text-muted`}>{t('overviewKicker')}</p>
                     <h2 className={`mt-2 ${H2}`}>{tp('ui.whoIs', { name })}</h2>

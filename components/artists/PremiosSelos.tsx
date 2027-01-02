@@ -33,7 +33,7 @@ export function PremiosSelos({ awards, kicker, title, labels, preencher }: Props
     if (awards.length === 0) return null
     const ordenados = [...awards].sort((a, b) => Number(b.year) - Number(a.year) || 0)
     return (
-        <section id="premios" data-bloco="ficha-premios" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]">
+        <section id="premios" data-bloco="ficha-premios" className="secao-ficha">
             <div className="page-wrap">
                 <p className="rotulo-md text-muted">{kicker}</p>
                 <h2 className="mt-2 font-black text-sz-26 leading-tight sm:text-[32px]">{title}</h2>

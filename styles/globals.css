@@ -2915,3 +2915,13 @@ body:has([data-bloco="home-hero"]) footer[data-bloco="rodape"] { margin-top: 0; 
 @keyframes barra-navegacao { from { transform: scaleX(0.05); } to { transform: scaleX(0.85); } }
 .barra-navegacao { transform-origin: left; animation: barra-navegacao 6s cubic-bezier(0.1, 0.6, 0.2, 1) forwards; }
 @media (prefers-reduced-motion: reduce) { .barra-navegacao { animation: none; transform: scaleX(0.6); opacity: 0.8; } }
+
+@utility secao-ficha {
+  /* Seção de ficha de artista: âncora com respiro, filete no topo e espaço vertical largo. */
+  @apply scroll-mt-28 border-t border-border py-12 sm:py-[72px];
+}
+
+@utility secao-ficha-compacta {
+  /* Mesma seção nas fichas de grupo, com espaço vertical menor. */
+  @apply scroll-mt-28 border-t border-border py-10 sm:py-12;
+}

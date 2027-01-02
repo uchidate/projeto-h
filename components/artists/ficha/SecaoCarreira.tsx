@@ -9,7 +9,7 @@ export function SecaoCarreira({ f }: { f: Ficha }) {
         <>
             {/* Carreira em fases (a linha do tempo completa fica recolhida logo abaixo) */}
             {fases.length > 0 && (
-                <section id="carreira" className="scroll-mt-28 border-t border-border py-12 sm:py-[72px]" style={comDestaque(accent)}>
+                <section id="carreira" className="secao-ficha" style={comDestaque(accent)}>
                     <div className={COL}>
                         <p className={`${KICKER} text-muted`}>{t('phasesKicker')}</p>
                         <h2 className={`mt-2 ${H2}`}>{t('phasesTitle', { count: fases.length })}</h2>

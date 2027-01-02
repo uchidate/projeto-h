@@ -17,7 +17,7 @@ export const BOTAO = 'touch-target mt-6 inline-flex h-11 items-center border px-
 
 export function Sec({ id, kicker, title, children, className = '' }: { id?: string; kicker: string; title: string; children: ReactNode; className?: string }) {
     return (
-        <section id={id} className={`scroll-mt-28 border-t border-border py-12 sm:py-[72px] ${className}`}>
+        <section id={id} className={`secao-ficha ${className}`}>
             <div className={COL}>
                 <p className={`${KICKER} text-muted`}>{kicker}</p>
                 <h2 className={`mt-2 ${H2}`}>{title}</h2>

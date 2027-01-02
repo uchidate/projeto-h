@@ -7,7 +7,7 @@ export function SecaoLeitura({ f }: { f: Ficha }) {
     return (
         <>
             {relatedPosts.length > 0 && (
-                <section id="ler" className="scroll-mt-28 border-t border-border py-10 sm:py-12">
+                <section id="ler" className="secao-ficha-compacta">
                     <div className={COL}>{nodes.artigos}</div>
                 </section>
             )}
