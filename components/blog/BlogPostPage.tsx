@@ -17,22 +17,18 @@ import { BlogReadingProgress } from '@/components/blog/BlogReadingProgress'
 import { BlogToc } from '@/components/blog/BlogToc'
 import { AgendaViva } from '@/components/blog/AgendaViva'
 import { BlogEntityCard, type EntidadeDoCard } from '@/components/blog/BlogEntityCard'
-import { BlogPerfilPrincipal } from '@/components/blog/BlogPerfilPrincipal'
 import { RegistrarVisita } from '@/components/artists/lista/RegistrarVisita'
 import { BlogBackToTop } from '@/components/blog/BlogBackToTop'
 import { BlogSuggestedNext } from '@/components/blog/BlogSuggestedNext'
-import { ShopRelatedSection } from '@/components/loja/ShopRelatedSection'
 import { LojaEmLinha } from '@/components/loja/LojaEmLinha'
 import type { StoreProduct } from '@/lib/wordpress/store'
-import { BlogContinuar } from '@/components/blog/BlogContinuar'
 import { BlogTextShare } from '@/components/blog/BlogTextShare'
 import { BlogMobileReadMore } from '@/components/blog/BlogMobileReadMore'
 import { BlogDaysUntil } from '@/components/blog/BlogDaysUntil'
 import { ExploreTambem } from './ExploreTambem'
 import { TemasDoArtigo } from './TemasDoArtigo'
 import { CompartilharArtigo } from './CompartilharArtigo'
-import { CaixaDoAutor } from './CaixaDoAutor'
-import { LeiaTambem } from './LeiaTambem'
+import { corDoProtagonista, entidadesCitadas, perfilPrincipalDe, produtosParaAVitrine } from '@/lib/blog/montarPost'
 import { buildArticleModel, POSICAO_LOJA_MEIO } from '@/lib/blog/articleModel'
 import { GutenbergArticleRenderer } from '@/components/blog/GutenbergArticleRenderer'
 import { buildRelatedPreviewMap, enhanceArticleHtml } from '@/lib/blog/htmlDoArtigo'
@@ -43,6 +39,7 @@ import { DadosEstruturadosDoPost } from './post/DadosEstruturadosDoPost'
 import { ImagemDesktopDoPost } from './post/ImagemDesktopDoPost'
 import { BarraLateralDoArtigo } from './post/BarraLateralDoArtigo'
 import { BlocosDoFim } from './post/BlocosDoFim'
+import { FimDoArtigo } from './post/FimDoArtigo'
 
 interface Props {
     post: WPPost
@@ -83,27 +80,19 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
     // grupo, artista solo) com cor oficial cadastrada, ela substitui a cor
     // genérica da categoria — "veste" o artigo na identidade do protagonista
     // sem tocar no resto do tema. Grupo tem prioridade sobre artista solo.
-    const primaryGroupColor = post.related_entities?.groups?.length === 1
-        ? post.related_entities.groups[0].color ?? null
-        : (post.related_entities?.groups?.length ?? 0) === 0 && post.related_entities?.artists?.length === 1
-            ? post.related_entities.artists[0].color ?? null
-            : null
+    const primaryGroupColor = corDoProtagonista(post.related_entities)
     const accentColor = primaryGroupColor ?? cs.color
 
     // Variante B (venceu o teste A/B em 2026-09-27): sem a trava "Saiba mais" no celular, card do grupo no texto e lateral fixa só com índice + anúncio.
     // Quem o texto cita, com foto: grupos primeiro, depois artistas (até 7). Menos de 2 com foto não vale um card.
-    const citados: EntidadeDoCard[] = [
-        ...(post.related_entities?.groups ?? []).filter(g => g.image).map(g => ({ name: g.name, href: `/groups/${g.slug}`, image: g.image, tipo: 'grupo' as const })),
-        ...(post.related_entities?.artists ?? []).filter(x => x.image).map(x => ({ name: x.name, href: `/artists/${x.slug}`, image: x.image, tipo: 'artista' as const })),
-        ...(post.related_entities?.productions ?? []).filter(x => x.image).map(x => ({ name: x.title, href: `/productions/${x.slug}`, image: x.image, tipo: 'producao' as const })),
-    ].slice(0, 7)
+    const citados: EntidadeDoCard[] = entidadesCitadas(post.related_entities)
     const cardGrupo = citados.length >= 1
         ? <BlogEntityCard titulo={citados.every(c => c.tipo === 'producao') ? 'Produções citadas no texto' : 'Perfis citados no texto'} itens={citados} color={primaryGroupColor} />
         : null
 
     // Protagonista do artigo: o primeiro grupo com foto, senão o primeiro artista, senão a produção. Só vale quando o texto
     // trata de UMA pessoa ou grupo (até 2 entidades citadas); com muita gente no texto, ninguém é o protagonista.
-    const perfilPrincipal = citados.length > 0 && citados.length <= 2 ? citados[0] : null
+    const perfilPrincipal = perfilPrincipalDe(citados)
     const relatedPreviews = buildRelatedPreviewMap(post)
     const structuredModel = post.article_blocks?.length ? buildArticleModel(post.article_blocks) : null
     const enhancedContent = structuredModel
@@ -129,8 +118,7 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
     // Guia de produto: o próprio texto é a vitrine. A faixa "Achados" no meio sai, e a vitrine do fim não repete
     // o que o guia já mostrou (pedido do dono, 2026-11-01: módulos parecidos demais depois do texto).
     const guiaDeProduto = post.article_blocks?.some(b => b.name.endsWith('/product')) === true
-    const idsNoTexto = new Set(produtosNoTexto.map(p => p.id))
-    const shopProducts = guiaDeProduto ? shopProductsDaPagina.filter(p => !idsNoTexto.has(p.id)) : shopProductsDaPagina
+    const shopProducts = produtosParaAVitrine(guiaDeProduto, shopProductsDaPagina, produtosNoTexto)
     const lojaMeio = shopProducts.length > 0 && !guiaDeProduto
         ? <LojaEmLinha bloco="artigo-loja-meio" products={shopProducts} title={origemLoja ? `Achados de ${origemLoja}` : 'Sobre o que você leu'} contexto={`blog:${post.slug}:meio`} />
         : null
@@ -269,40 +257,9 @@ export function BlogPostPage({ post, relatedPosts = [], shopProducts: shopProduc
                             </BlogMobileReadMore>
                         </article>
 
-                        {/* Perfil de quem a matéria cita */}
-                        {perfilPrincipal && (
-                            <div className="mx-4 mt-6 mb-4 sm:mx-6 sm:mt-8 lg:mx-8">
-                                <BlogPerfilPrincipal entidade={perfilPrincipal} color={primaryGroupColor} />
-                            </div>
-                        )}
-                        {/* Fechamento logo depois do texto (2026-11-18): no fim da página, abaixo da loja, do anúncio,
-                            do autor e do quiz, só ~19% dos leitores chegavam até ele (rolagem ≥75%), embora seja o bloco
-                            de recirculação com melhor taxa de clique (~6%). Mantém o experimento por artigo (id par/ímpar). */}
-                        {moreRelatedPosts.length > 0 && fechamentoNovo && (
-                            <BlogContinuar atual={post} candidatos={moreRelatedPosts} verMaisHref={cat ? `/blog?category=${cat.slug}` : '/blog'} />
-                        )}
-                        {moreRelatedPosts.length > 0 && !fechamentoNovo && (
-                            <LeiaTambem posts={moreRelatedPosts} categoriaSlug={cat?.slug} />
-                        )}
-
-                        {/* Loja do fim abaixo do fechamento: quase nenhum clique em 28 dias (os cliques de produto
-                            em artigo vêm do cartão deslizante e da prateleira dentro do texto). */}
-                        {/* Começa depois dos três da faixa do meio, que o leitor já viu; os três voltam no fim da fila. */}
-                        <ShopRelatedSection bloco="artigo-loja" title={origemLoja ? `Mais de ${origemLoja} na loja` : 'Mais do mesmo assunto'}
-                            products={guiaDeProduto ? shopProducts : [...shopProducts.slice(3), ...shopProducts.slice(0, 3)]} />
-
-                        {ADSENSE.slots.post_suggestion && !structuredModel?.guiaDeProduto && (
-                            <div className="mx-4 my-6 sm:mx-6 lg:mx-8">
-                                <AdSlotInline
-                                    slot={ADSENSE.slots.post_suggestion}
-                                    layout="feed"
-                                    analyticsPlacement="article_post_suggestion"
-                                />
-                            </div>
-                        )}
-
-                        {/* Author box */}
-                        <CaixaDoAutor assinatura={assinatura} coluna={coluna} date={post.date} modified={post.modified} wasUpdated={wasUpdated} />
+                        <FimDoArtigo post={post} perfilPrincipal={perfilPrincipal} primaryGroupColor={primaryGroupColor} moreRelatedPosts={moreRelatedPosts} fechamentoNovo={fechamentoNovo}
+                            catSlug={cat?.slug} origemLoja={origemLoja} guiaDeProduto={guiaDeProduto} shopProducts={shopProducts} semAnuncioDeSugestao={!!structuredModel?.guiaDeProduto}
+                            assinatura={assinatura} coluna={coluna} wasUpdated={wasUpdated} />
 
                     </div>
 
