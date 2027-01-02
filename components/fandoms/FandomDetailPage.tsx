@@ -19,7 +19,7 @@ import { FandomSidebarFicha } from '@/components/fandoms/FandomSidebarFicha'
 import { NomeDaTorcida } from '@/components/fandoms/EnriquecerTorcida'
 import { OutrasTorcidas, type TorcidaVizinha } from '@/components/fandoms/OutrasTorcidas'
 import { EntityFAQ, type EntityFAQItem } from '@/components/seo/EntityFAQ'
-import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
+import { LojaEmLinha } from '@/components/loja/LojaEmLinha'
 import type { StoreProduct } from '@/lib/wordpress/store'
 
 const SITE_ACCENT = '#e91e8c'

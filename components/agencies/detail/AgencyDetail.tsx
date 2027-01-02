@@ -29,7 +29,7 @@ import { AgencyCatalog } from './components/AgencyCatalog'
 import { AgencyArtists } from './components/AgencyArtists'
 import { AgencyMilestones } from './components/AgencyMilestones'
 import { AgencySources } from './components/AgencySources'
-import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
+import { LojaEmLinha } from '@/components/loja/LojaEmLinha'
 import { QuizFacts } from '@/components/quiz/QuizFacts'
 
 

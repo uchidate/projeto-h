@@ -21,7 +21,7 @@ vi.mock('@/components/fandoms/OutrasTorcidas', () => ({ OutrasTorcidas: () => nu
 vi.mock('@/components/seo/EntityFAQ', () => ({
     EntityFAQ: ({ items }: { items: { question: string; answer: string }[] }) => { m.faq(items); return null },
 }))
-vi.mock('@/components/ui/LojaEmLinha', () => ({ LojaEmLinha: () => null }))
+vi.mock('@/components/loja/LojaEmLinha', () => ({ LojaEmLinha: () => null }))
 vi.mock('@/components/i18n/LocalizedLink', () => ({
     default: ({ href, children, ...rest }: { href: string; children: ReactNode }) => <a href={href} {...rest}>{children}</a>,
 }))

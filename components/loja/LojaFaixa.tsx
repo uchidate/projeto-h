@@ -1,7 +1,7 @@
 import Link from '@/components/i18n/LocalizedLink'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { ProductLink } from '@/lib/wordpress/productLinks'
-import { StoreCard } from '@/components/ui/StoreCard'
+import { StoreCard } from '@/components/loja/StoreCard'
 import { VitrineVista } from '@/components/ui/VitrineVista'
 import { FaixaComSetas } from '@/components/ui/FaixaComSetas'
 

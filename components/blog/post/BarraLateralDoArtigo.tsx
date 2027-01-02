@@ -1,7 +1,7 @@
 import type { ReactNode } from 'react'
 import { BlogToc } from '@/components/blog/BlogToc'
 import { ArticleSidebarAd } from '@/components/blog/ArticleSidebarAd'
-import { LojaDeslizante } from '@/components/ui/LojaDeslizante'
+import { LojaDeslizante } from '@/components/loja/LojaDeslizante'
 import { ADSENSE } from '@/lib/config/ads'
 import type { StoreProduct } from '@/lib/wordpress/store'
 

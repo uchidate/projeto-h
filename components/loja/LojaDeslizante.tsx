@@ -8,7 +8,7 @@ import { stripHtml } from '@/lib/utils'
 import { trackLojaDeslizanteFechada, trackProductClick } from '@/lib/analytics'
 import { chamadaDaLoja } from '@/lib/wordpress/chamada-da-loja'
 import { Preco } from '@/components/ui/Preco'
-import { SeloDesconto } from '@/components/ui/store-card/SeloDesconto'
+import { SeloDesconto } from '@/components/loja/store-card/SeloDesconto'
 
 const LOJAS: Record<string, string> = { shopee: 'Shopee', amazon: 'Amazon', mercadolivre: 'Mercado Livre', magalu: 'Magalu', shein: 'Shein' }
 const CHAVE = 'hh_loja_deslizante_fechada'

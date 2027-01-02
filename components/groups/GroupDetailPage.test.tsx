@@ -57,8 +57,8 @@ vi.mock('@/components/groups/GroupFichaC', () => ({
     },
 }))
 vi.mock('@/components/artists/lista/RegistrarVisita', () => ({ RegistrarVisita: (p: { item: unknown }) => <div data-visita={JSON.stringify(p.item)} /> }))
-vi.mock('@/components/ui/LojaDestaque', () => ({ LojaDestaque: (p: Record<string, unknown>) => { m.lojas.push(p); return <div data-loja-destaque /> } }))
-vi.mock('@/components/ui/ShopRelatedSection', () => ({ ShopRelatedSection: (p: Record<string, unknown>) => { m.secao = p; return <div data-loja-secao /> } }))
+vi.mock('@/components/loja/LojaDestaque', () => ({ LojaDestaque: (p: Record<string, unknown>) => { m.lojas.push(p); return <div data-loja-destaque /> } }))
+vi.mock('@/components/loja/ShopRelatedSection', () => ({ ShopRelatedSection: (p: Record<string, unknown>) => { m.secao = p; return <div data-loja-secao /> } }))
 vi.mock('@/components/companies/MencionadoAcervo', () => ({ MencionadoAcervo: (p: { mentions: unknown[] }) => <div data-marcas data-n={p.mentions.length} /> }))
 
 import { GroupDetailPage } from './GroupDetailPage'

@@ -53,11 +53,11 @@ vi.mock('@/components/artists/lista/ListaNavegacao', () => ({ ListaProxima: () =
 vi.mock('@/components/artists/lista/RegistrarVisita', () => ({ RegistrarVisita: (p: { item: unknown }) => <div data-visita={JSON.stringify(p.item)} /> }))
 vi.mock('@/components/artists/ArtistColophon', () => ({ ArtistColophon: () => <div data-colophon /> }))
 vi.mock('@/components/artists/ArtistNextRead', () => ({ ArtistNextRead: (p: { artists: unknown[] }) => <div data-next-read data-n={p.artists.length} /> }))
-vi.mock('@/components/ui/LojaDestaque', () => ({ LojaDestaque: (p: Record<string, unknown>) => { m.lojas.destaque = p; return <div data-loja-destaque /> } }))
-vi.mock('@/components/ui/LojaLateral', () => ({ LojaLateral: (p: Record<string, unknown>) => { m.lojas.lateral = p; return <div data-loja-lateral /> } }))
-vi.mock('@/components/ui/LojaDeslizante', () => ({ LojaDeslizante: (p: Record<string, unknown>) => { m.lojas.deslizante = p; return <div data-loja-deslizante /> } }))
-vi.mock('@/components/ui/LojaEmLinha', () => ({ LojaEmLinha: (p: Record<string, unknown>) => { m.lojas.meio = p; return <div data-loja-meio /> } }))
-vi.mock('@/components/ui/ShopRelatedSection', () => ({ ShopRelatedSection: (p: Record<string, unknown>) => { m.lojas.secao = p; return <div data-loja-secao /> } }))
+vi.mock('@/components/loja/LojaDestaque', () => ({ LojaDestaque: (p: Record<string, unknown>) => { m.lojas.destaque = p; return <div data-loja-destaque /> } }))
+vi.mock('@/components/loja/LojaLateral', () => ({ LojaLateral: (p: Record<string, unknown>) => { m.lojas.lateral = p; return <div data-loja-lateral /> } }))
+vi.mock('@/components/loja/LojaDeslizante', () => ({ LojaDeslizante: (p: Record<string, unknown>) => { m.lojas.deslizante = p; return <div data-loja-deslizante /> } }))
+vi.mock('@/components/loja/LojaEmLinha', () => ({ LojaEmLinha: (p: Record<string, unknown>) => { m.lojas.meio = p; return <div data-loja-meio /> } }))
+vi.mock('@/components/loja/ShopRelatedSection', () => ({ ShopRelatedSection: (p: Record<string, unknown>) => { m.lojas.secao = p; return <div data-loja-secao /> } }))
 vi.mock('@/components/companies/MencionadoAcervo', () => ({ MencionadoAcervo: (p: { mentions: unknown[] }) => <div data-marcas data-n={p.mentions.length} /> }))
 
 import { ArtistDetailPage } from './ArtistDetailPage'

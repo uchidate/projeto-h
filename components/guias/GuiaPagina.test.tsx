@@ -75,7 +75,7 @@ vi.mock('@/components/guias/GrupoDestaque', () => ({
 vi.mock('@/components/guias/DestaquesDaCategoria', () => ({
     DestaquesDaCategoria: (p: { artists: unknown[]; rotulo: string }) => <div data-abertura="categoria" data-n={p.artists.length} data-rotulo={p.rotulo} />,
 }))
-vi.mock('@/components/ui/LojaEmLinha', () => ({
+vi.mock('@/components/loja/LojaEmLinha', () => ({
     LojaEmLinha: (p: { title: string; products: { id: number }[]; contexto: string }) => (
         <div data-loja data-titulo={p.title} data-ids={p.products.map(x => x.id).join(',')} data-contexto={p.contexto} />
     ),

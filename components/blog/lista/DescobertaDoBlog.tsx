@@ -4,7 +4,7 @@ import type { ArchiveHub } from '@/lib/guias'
 import type { StoreProduct } from '@/lib/wordpress/store'
 import type { Locale } from '@/lib/i18n/config'
 import { BlogGuiaCard } from '@/components/blog/BlogGuiaCard'
-import { ShopRelatedSection } from '@/components/ui/ShopRelatedSection'
+import { ShopRelatedSection } from '@/components/loja/ShopRelatedSection'
 import type { MapaDeCategorias, T } from './comum'
 
 interface Props {

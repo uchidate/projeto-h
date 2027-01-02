@@ -28,7 +28,7 @@ vi.mock('next/image', () => ({
 }))
 vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => null }))
 vi.mock('@/components/seo/JsonLd', () => ({ JsonLd: () => null }))
-vi.mock('@/components/ui/LojaEmLinha', () => ({ LojaEmLinha: () => null }))
+vi.mock('@/components/loja/LojaEmLinha', () => ({ LojaEmLinha: () => null }))
 
 import ChaebolGroupPage, { generateMetadata, slugsPreGerados } from './ChaebolGroup'
 

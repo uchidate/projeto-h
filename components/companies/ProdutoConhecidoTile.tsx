@@ -4,8 +4,8 @@ import { useEffect, useRef, useState } from 'react'
 import { createPortal } from 'react-dom'
 import Image from 'next/image'
 import { ChevronDown } from 'lucide-react'
-import { LojaClique } from '@/components/ui/LojaClique'
-import { STORE_CONFIG } from '@/components/ui/StoreCard'
+import { LojaClique } from '@/components/loja/LojaClique'
+import { STORE_CONFIG } from '@/components/loja/StoreCard'
 
 export interface OfertaResumo {
     id: number
