@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import { href } from '@/lib/i18n/routes'
 import Image from 'next/image'
@@ -60,9 +61,9 @@ export function AgencyHistory({ view }: { view: AgencyView }) {
                                 <h3 className="mt-4 max-w-2xl text-2xl font-black leading-tight tracking-[-0.035em] sm:text-3xl">{chapter.title}</h3>
                                 <p className="mt-4 max-w-2xl text-[14px] leading-7 text-background/68">{chapter.description}</p>
                                 <div className="mt-6 flex flex-wrap gap-4 font-mono text-[10px] font-black uppercase tracking-[0.11em]">
-                                    <a href={chapter.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1.5 text-background/45 hover:text-background">
+                                    <LinkExterno href={chapter.source_url} className="inline-flex items-center gap-1 py-1.5 text-background/45 hover:text-background">
                                         {t('history.chapterSource')} <ExternalLink size={9} />
-                                    </a>
+                                    </LinkExterno>
                                     {chapter.relatedGroup && (
                                         <Link href={href('group', { slug: chapter.relatedGroup.slug }, view.locale)} prefetch={false} className="inline-flex items-center gap-1 text-background/45 hover:text-background">
                                             {t('history.relatedProfile')} <ChevronRight size={9} />

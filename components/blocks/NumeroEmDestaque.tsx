@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import { intlLocale } from '@/lib/i18n/format'
 
@@ -62,9 +63,9 @@ export function NumeroEmDestaque({ value, label, context, asOf, sourceUrl, accen
                 <span className="mt-4 flex flex-wrap items-center gap-x-3 gap-y-1 font-mono text-[10px] font-black uppercase tracking-[0.11em]">
                     {asOf && <span className="text-muted">ref. {asOf}</span>}
                     {sourceUrl && (
-                        <a href={sourceUrl} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1.5 text-muted underline decoration-border underline-offset-4 hover:text-foreground">
+                        <LinkExterno href={sourceUrl} className="inline-flex items-center gap-1 py-1.5 text-muted underline decoration-border underline-offset-4 hover:text-foreground">
                             {t('source')} <ExternalLink size={9} />
-                        </a>
+                        </LinkExterno>
                     )}
                 </span>
             </dd>

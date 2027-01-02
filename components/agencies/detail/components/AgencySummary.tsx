@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import { SITE_NAME } from '@/lib/constants/site'
 import { dataComFuso } from '@/lib/blog/tempoRelativo'
@@ -29,9 +30,9 @@ export function AgencySummary({ view }: { view: AgencyView }) {
                     {acf.website && (
                         <>
                             <span aria-hidden="true" className="text-border">·</span>
-                            <a href={acf.website} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 underline decoration-border underline-offset-4 hover:text-foreground">
+                            <LinkExterno href={acf.website} className="inline-flex items-center gap-1 underline decoration-border underline-offset-4 hover:text-foreground">
                                 {t('summary.institutionalSource')} <ExternalLink size={9} />
-                            </a>
+                            </LinkExterno>
                         </>
                     )}
                 </div>

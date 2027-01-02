@@ -1,4 +1,5 @@
 'use client'
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { pilulaFiltro } from '@/lib/ui/listagem'
 
 import { useState, useSyncExternalStore, type ReactNode } from 'react'
@@ -91,7 +92,7 @@ export function EmMusica({ titulo, lancamentos, momentos, premios, accent, clipe
                     {player ? (
                         <button type="button" onClick={() => setTocando(aberto ? '' : l.id)} aria-expanded={aberto} aria-label={t('ouvir', { titulo: l.title })} className="relative h-14 w-14 shrink-0 overflow-hidden bg-border">{capa}</button>
                     ) : (
-                        <a href={l.spotifyUrl} target="_blank" rel="noopener noreferrer" aria-label={t('ouvir', { titulo: l.title })} className="relative h-14 w-14 shrink-0 overflow-hidden bg-border">{capa}</a>
+                        <LinkExterno href={l.spotifyUrl} aria-label={t('ouvir', { titulo: l.title })} className="relative h-14 w-14 shrink-0 overflow-hidden bg-border">{capa}</LinkExterno>
                     )}
                     <div className="min-w-0 flex-1">
                         <p className="line-clamp-2 text-[13.5px] font-bold leading-snug">{l.title}</p>

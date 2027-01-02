@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 interface Props {
     statement: string
@@ -65,10 +66,10 @@ export function ArtistCinematicMoment({ statement, sub, accent, quote, quoteAuth
                                 <span className="font-mono text-[10px] uppercase tracking-widest text-muted">{quoteContext}</span>
                             )}
                             {quoteSourceUrl && (
-                                <a href={quoteSourceUrl} target="_blank" rel="noopener noreferrer"
+                                <LinkExterno href={quoteSourceUrl}
                                     className="font-mono text-[10px] font-black uppercase tracking-widest text-muted underline decoration-border underline-offset-4 hover:text-foreground">
                                     {t('readSource')}
-                                </a>
+                                </LinkExterno>
                             )}
                         </footer>
                     </blockquote>

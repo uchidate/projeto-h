@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import { ExternalLink } from 'lucide-react'
 import type { WPGroup } from '@/lib/wordpress/types'
@@ -41,7 +42,7 @@ export function ArtistCarreira({ id, eyebrow, titulo, tituloPremios, capitulos, 
                                 <p className="order-3 mt-2 text-[12px] leading-4 text-muted">
                                     {m.context}{m.context && m.as_of ? ' · ' : ''}{m.as_of}
                                     {m.source_url && (
-                                        <a href={m.source_url} target="_blank" rel="noopener noreferrer" className="ml-1 underline decoration-border underline-offset-4 hover:text-foreground">{t('chapterSource')}</a>
+                                        <LinkExterno href={m.source_url} className="ml-1 underline decoration-border underline-offset-4 hover:text-foreground">{t('chapterSource')}</LinkExterno>
                                     )}
                                 </p>
                             )}
@@ -66,13 +67,13 @@ export function ArtistCarreira({ id, eyebrow, titulo, tituloPremios, capitulos, 
                                 </blockquote>
                             )}
                             <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[10px] font-black uppercase tracking-[0.1em] text-muted">
-                                <a href={c.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1.5 hover:text-foreground">
+                                <LinkExterno href={c.source_url} className="inline-flex items-center gap-1 py-1.5 hover:text-foreground">
                                     {t('chapterSource')} <ExternalLink size={10} />
-                                </a>
+                                </LinkExterno>
                                 {c.quote_source_url && (
-                                    <a href={c.quote_source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1.5 hover:text-foreground">
+                                    <LinkExterno href={c.quote_source_url} className="inline-flex items-center gap-1 py-1.5 hover:text-foreground">
                                         {t('quoteSource')} <ExternalLink size={10} />
-                                    </a>
+                                    </LinkExterno>
                                 )}
                             </div>
                             {c.visual_credit && <p className="mt-2 text-[11px] text-muted">{c.visual_credit}</p>}

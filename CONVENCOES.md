@@ -107,6 +107,7 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 | Artigos relacionados (artista e grupo / produção) | `components/blocks/PostsRelacionados.tsx` / `components/blocks/ArtigosEmCartoes.tsx` (adaptador: `ProductionBlogGrid`) | destaque grande + grade de 2, ou 3 cartões: jeitos de ler de cada página |
 | Capítulos da história e citação destacada | `components/blocks/CapitulosDaHistoria.tsx`, `components/blocks/CitacaoDestacada.tsx` (servem artista, grupo e empresa) | `components/blocks/SobreposicaoDeGrao.tsx` |
 | Breadcrumb (JSON-LD) | `components/seo/BreadcrumbJsonLd.tsx` | `lib/seo/jsonld` |
+| Link que abre em outra aba | `components/ui/LinkExterno.tsx` (tipos: normal, nofollow, patrocinado, patrocinado-nofollow, perfil) | um teste barra `target="_blank"` escrito à mão |
 | Discografia | `components/blocks/Discografia.tsx` (tipo `AlbumDaDiscografia`; serve artista e grupo) | — |
 | Degradê sem foto | `lib/ui/gradienteDoNome.ts` | — |
 

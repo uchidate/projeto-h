@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import type { ReactNode } from 'react'
 import Link from '@/components/i18n/LocalizedLink'
 import { trackAgendaAcao, type AcaoDaAgenda, type OndeNaAgenda } from '@/lib/analytics'
@@ -19,7 +20,7 @@ interface Props {
 export function LinkDaAgenda({ href, acao, onde, tipo, externo = false, className, children }: Props) {
     const medir = () => trackAgendaAcao({ acao, onde, tipo })
     if (externo) {
-        return <a href={href} onClick={medir} target="_blank" rel="noopener noreferrer nofollow" className={className}>{children}</a>
+        return <LinkExterno tipo="nofollow" href={href} onClick={medir} className={className}>{children}</LinkExterno>
     }
     return <Link href={href} onClick={medir} className={className}>{children}</Link>
 }

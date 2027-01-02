@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import type { AcfComida, Ui } from './comum'
 
 interface Props {
@@ -26,14 +27,14 @@ export function BarraLateralComida({ acf, name, ui }: Props) {
             <div className="rounded-xl border border-border bg-surface/40 p-5">
                 <h3 className="font-mono text-[11px] font-bold uppercase tracking-[0.08em] text-muted mb-3">{ui('whereToEat')}</h3>
                 <p className="text-[13px] text-foreground/80 leading-relaxed">{acf.where_to_find}</p>
-                <a
+                <LinkExterno
                     href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${name} ${acf.region ?? ui('defaultPlace')}`)}`}
-                    target="_blank"
-                    rel="noopener noreferrer"
+                   
+                   
                     className="inline-flex items-center gap-1.5 mt-3 text-[12px] font-semibold text-accent hover:underline"
                 >
                     📍 {ui('viewOnMap')}
-                </a>
+                </LinkExterno>
             </div>
         )}
 

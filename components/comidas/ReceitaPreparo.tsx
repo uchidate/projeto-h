@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import type { Receita } from '@/lib/receitas/tipos'
 
 const TEXTOS = {
@@ -63,9 +64,9 @@ export function ReceitaPreparo({ nome, receita, locale = 'pt' }: { nome: string;
             )}
 
             <p className="mt-6 font-mono text-[11px] text-muted leading-relaxed">
-                {x.adaptada} <a href={base.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">{base.nome}</a>
+                {x.adaptada} <LinkExterno href={base.url} className="underline hover:text-foreground">{base.nome}</LinkExterno>
                 {conferem.length > 0 && <>{x.conferidos}{conferem.map((f, i) => (
-                    <span key={f.url}>{i > 0 && (i === conferem.length - 1 ? x.e : ', ')}<a href={f.url} target="_blank" rel="noopener noreferrer" className="underline hover:text-foreground">{f.nome}</a></span>
+                    <span key={f.url}>{i > 0 && (i === conferem.length - 1 ? x.e : ', ')}<LinkExterno href={f.url} className="underline hover:text-foreground">{f.nome}</LinkExterno></span>
                 ))}</>}{x.fim}
             </p>
         </section>

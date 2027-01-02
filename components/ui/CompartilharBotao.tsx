@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useEffect, useRef, useState } from 'react'
 import { useTranslations } from 'next-intl'
 import { Check, Link2, Share2 } from 'lucide-react'
@@ -94,16 +95,16 @@ export function CompartilharBotao({ url, title, tone = 'default', menuAlign = 's
             </button>
             {aberto && (
                 <div role="menu" className={`absolute z-30 w-52 border border-border bg-surface shadow-xl ${menuSide === 'right' ? 'bottom-0 left-full ml-2' : `${menuSide === 'up' ? 'bottom-full mb-2' : 'top-full mt-2'} ${menuAlign === 'end' ? 'right-0' : 'left-0'}`}`}>
-                    <a role="menuitem" className={item} target="_blank" rel="noopener noreferrer"
+                    <LinkExterno role="menuitem" className={item}
                         href={`https://wa.me/?text=${encodeURIComponent(`${title}\n${linkPara('whatsapp')}`)}`}
                         onClick={() => { registrar('whatsapp'); setAberto(false) }}>
                         <IconWhatsApp size={16} /> WhatsApp
-                    </a>
-                    <a role="menuitem" className={item} target="_blank" rel="noopener noreferrer"
+                    </LinkExterno>
+                    <LinkExterno role="menuitem" className={item}
                         href={`https://facebook.com/sharer/sharer.php?u=${encodeURIComponent(linkPara('facebook'))}`}
                         onClick={() => { registrar('facebook'); setAberto(false) }}>
                         <IconFacebook size={16} /> Facebook
-                    </a>
+                    </LinkExterno>
                     <button role="menuitem" type="button" className={item} onClick={copiar}>
                         {copiado ? <Check size={16} className="text-green-500" /> : <Link2 size={16} />}
                         {copiado ? tc('share.copied') : tc('share.copy')}

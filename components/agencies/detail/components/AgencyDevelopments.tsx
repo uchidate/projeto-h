@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import { SITE_NAME } from '@/lib/constants/site'
 import { intlLocale } from '@/lib/i18n/format'
@@ -53,9 +54,9 @@ export function AgencyDevelopments({ view }: { view: AgencyView }) {
                                 <h3 className="mt-5 max-w-xl text-xl font-black leading-tight tracking-tight">{item.title}</h3>
                                 <p className="mt-3 text-[13px] leading-6 text-foreground/70">{item.description}</p>
                                 {item.source_url && (
-                                    <a href={item.source_url} target="_blank" rel="noopener noreferrer" className="mt-auto inline-flex items-center gap-1.5 pt-4 font-mono text-[10px] uppercase tracking-widest text-muted transition-colors hover:text-foreground">
+                                    <LinkExterno href={item.source_url} className="mt-auto inline-flex items-center gap-1.5 pt-4 font-mono text-[10px] uppercase tracking-widest text-muted transition-colors hover:text-foreground">
                                         {t('dev.checkSource')} <ExternalLink size={10} />
-                                    </a>
+                                    </LinkExterno>
                                 )}
                             </div>
                         </article>

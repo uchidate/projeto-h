@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { Fragment, type ReactNode } from 'react'
 import { useLocale, useTranslations } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
@@ -27,7 +28,7 @@ function Obra({ o, como }: { o: ObraDaSecao; como: string }) {
 }
 
 const Externo = ({ url, children }: { url: string; children: ReactNode }) => (
-    <a href={url} target="_blank" rel="noopener noreferrer">{children}</a>
+    <LinkExterno href={url}>{children}</LinkExterno>
 )
 
 export function SecaoNoHallyuhub({ secao, nome }: { secao: SecaoNoHallyuhub; nome: string }) {

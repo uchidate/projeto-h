@@ -1,4 +1,5 @@
 'use client'
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useEffect, useRef, useState } from 'react'
 import Image from 'next/image'
 import { ExternalLink, X } from 'lucide-react'
@@ -80,7 +81,7 @@ export function LojaDeslizante({ product, bloco, contexto }: { product?: StorePr
             <button type="button" onClick={fechar} aria-label="Fechar" className="absolute right-1.5 top-1 z-10 flex h-7 w-7 items-center justify-center rounded-full text-white transition-colors after:absolute after:-inset-2 after:content-[''] hover:bg-white/20">
                 <X size={14} aria-hidden />
             </button>
-            <a href={url} target="_blank" rel="noopener noreferrer sponsored" className="group block"
+            <LinkExterno tipo="patrocinado" href={url} className="group block"
                 onClick={() => trackProductClick({ productId: product.id, store: acf.store ?? 'outro', contexto })}>
                 <span className="block bg-linear-to-r from-[#e91562] to-[#ff246e] py-2.5 pl-3 pr-10 font-mono text-[11px] font-black uppercase tracking-[0.14em] text-white">
                     Da nossa Loja · {loja}
@@ -102,7 +103,7 @@ export function LojaDeslizante({ product, bloco, contexto }: { product?: StorePr
                     {chamadaDaLoja(acf.store)} <ExternalLink size={14} aria-hidden />
                 </span>
                 <span className="block px-3 py-2 text-center text-[10px] text-foreground-subtle">Link de afiliado: o HallyuHub pode receber comissão.</span>
-            </a>
+            </LinkExterno>
         </aside>
     )
 }

@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import Image from 'next/image'
 import { ExternalLink, Star } from 'lucide-react'
 import { zoomDaFoto } from '@/lib/wordpress/fotoDeRevendedora'
@@ -20,7 +21,7 @@ interface Props {
 export function CartaoEmLinha({ product, dados, url, registrarClique }: Props) {
     const { acf, name, cfg, desconto, vendidos } = dados
         return (
-            <a href={url} target="_blank" rel="noopener noreferrer sponsored"
+            <LinkExterno tipo="patrocinado" href={url}
                 title={`Ver no ${cfg.label} (link externo)`}
                 onClick={registrarClique}
                 className="group relative flex gap-3 rounded-xl border border-border bg-background p-2.5 shadow-[0_2px_10px_-4px_rgba(0,0,0,0.18)] transition-all hover:-translate-y-0.5 hover:border-accent/50 hover:shadow-[0_12px_28px_-14px_rgba(0,0,0,0.45)] sm:gap-4 sm:p-3">
@@ -59,6 +60,6 @@ export function CartaoEmLinha({ product, dados, url, registrarClique }: Props) {
                         {chamadaDaLoja(acf.store)} <ExternalLink className="h-3 w-3" />
                     </span>
                 </div>
-            </a>
+            </LinkExterno>
         )
 }

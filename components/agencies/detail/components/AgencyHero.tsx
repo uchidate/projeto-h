@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { ExternalLink, Globe, Users, Calendar, Star, Music2 } from 'lucide-react'
@@ -101,10 +102,10 @@ export function AgencyHero({ view }: { view: AgencyView }) {
                                     </span>
                                 )}
                                 {acf.website && (
-                                    <a href={acf.website} target="_blank" rel="noopener noreferrer"
+                                    <LinkExterno href={acf.website}
                                         className="flex items-center gap-1 text-white/50 hover:text-white transition-colors">
                                         <Globe size={11} /> {t('hero.officialSite')} <ExternalLink size={9} />
-                                    </a>
+                                    </LinkExterno>
                                 )}
                             </div>
                         </div>

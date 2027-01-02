@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import Image from 'next/image'
 import { trackProductClick } from '@/lib/analytics'
 import { formatCategory, type StoreProduct } from '@/lib/wordpress/store'
@@ -23,7 +24,7 @@ export function HomeLojaCard({ product, vendidos, comprar, selo, posicao }: Prop
     const store = acf.store ?? 'outro'
     if (!acf.affiliate_url || !acf.image_url) return null
     return (
-        <a href={acf.affiliate_url} target="_blank" rel="noopener noreferrer sponsored"
+        <LinkExterno tipo="patrocinado" href={acf.affiliate_url}
             onClick={() => trackProductClick({ productId: product.id, store, contexto: 'home_mais_vendidos', posicao })}
             className="group flex h-full min-w-0 flex-col bg-white text-[#14141c] shadow-[0_2px_0_rgba(0,0,0,0.12)]">
             <span className="relative block aspect-square overflow-hidden bg-white">
@@ -38,6 +39,6 @@ export function HomeLojaCard({ product, vendidos, comprar, selo, posicao }: Prop
                     <span className="block bg-[#ff246e] px-3 py-2.5 text-center font-mono text-[10px] font-black uppercase tracking-[0.1em] text-white">{comprar}</span>
                 </span>
             </span>
-        </a>
+        </LinkExterno>
     )
 }

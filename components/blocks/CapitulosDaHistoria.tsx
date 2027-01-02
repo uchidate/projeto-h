@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
@@ -134,18 +135,18 @@ export function CapitulosDaHistoria({ chapters, accent, groupName, portrait, deb
                                 </blockquote>
                             )}
                             <div className="mt-5 flex flex-wrap gap-x-4 gap-y-2 font-mono text-[10px] font-black uppercase tracking-[0.11em]">
-                                <a href={chapter.source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1.5 text-featured-muted hover:text-featured-fg">
+                                <LinkExterno href={chapter.source_url} className="inline-flex items-center gap-1 py-1.5 text-featured-muted hover:text-featured-fg">
                                     {t('chapterSource')} <ExternalLink size={9} />
-                                </a>
+                                </LinkExterno>
                                 {chapter.quote_source_url && (
-                                    <a href={chapter.quote_source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1.5 text-featured-muted hover:text-featured-fg">
+                                    <LinkExterno href={chapter.quote_source_url} className="inline-flex items-center gap-1 py-1.5 text-featured-muted hover:text-featured-fg">
                                         {t('quoteSource')} <ExternalLink size={9} />
-                                    </a>
+                                    </LinkExterno>
                                 )}
                                 {chapter.visual_source_url && (
-                                    <a href={chapter.visual_source_url} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 py-1.5 text-featured-muted hover:text-featured-fg">
+                                    <LinkExterno href={chapter.visual_source_url} className="inline-flex items-center gap-1 py-1.5 text-featured-muted hover:text-featured-fg">
                                         {t('imageSource')} <ExternalLink size={9} />
-                                    </a>
+                                    </LinkExterno>
                                 )}
                             </div>
                         </div>

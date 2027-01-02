@@ -1,5 +1,6 @@
 'use client'
 
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import Image from 'next/image'
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from 'react'
 import Link from '@/components/i18n/LocalizedLink'
@@ -241,7 +242,7 @@ export function Trilha({ rodapes }: { rodapes: ReactNode[] }) {
 
                 <div className={estilo.fontes}>
                     Fontes
-                    {FONTES.map(f => <a key={f.url} href={f.url} target="_blank" rel="noopener noreferrer nofollow">{f.texto}</a>)}
+                    {FONTES.map(f => <LinkExterno tipo="nofollow" key={f.url} href={f.url}>{f.texto}</LinkExterno>)}
                 </div>
             </div>
 

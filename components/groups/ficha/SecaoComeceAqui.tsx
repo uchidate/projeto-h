@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import type { Ficha } from './modelo'
 import { KICKER, SERIF, H2, COL } from './comum'
 import Image from 'next/image'
@@ -22,11 +23,11 @@ export function SecaoComeceAqui({ f }: { f: Ficha }) {
                                     <ul className="mt-4 flex flex-col gap-2.5">
                                         {hits.map(v => (
                                             <li key={v.id}>
-                                                <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className="touch-target flex items-center gap-3.5 bg-background/40 p-2">
+                                                <LinkExterno href={`https://www.youtube.com/watch?v=${v.id}`} className="touch-target flex items-center gap-3.5 bg-background/40 p-2">
                                                     <span className="relative h-14 w-[100px] shrink-0 overflow-hidden bg-surface"><Image src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt="" fill sizes="100px" className="object-cover" /></span>
                                                     <span className="min-w-0"><span className="block truncate text-[15px] font-bold">{v.title}</span>{v.context && <span className="mt-0.5 block truncate text-[12px] text-muted">{v.context}</span>}</span>
                                                     <span aria-hidden className="ml-auto pr-1" style={{ color: accent }}>›</span>
-                                                </a>
+                                                </LinkExterno>
                                             </li>
                                         ))}
                                     </ul>
@@ -61,11 +62,11 @@ export function SecaoComeceAqui({ f }: { f: Ficha }) {
                                 <ul className="mt-4 flex flex-col gap-2.5">
                                     {clipesSemHit.map(v => (
                                         <li key={v.id}>
-                                            <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener noreferrer" className="touch-target flex items-center gap-3.5 bg-background/40 p-2">
+                                            <LinkExterno href={`https://www.youtube.com/watch?v=${v.id}`} className="touch-target flex items-center gap-3.5 bg-background/40 p-2">
                                                 <span className="relative h-14 w-[100px] shrink-0 overflow-hidden bg-surface"><Image src={`https://img.youtube.com/vi/${v.id}/hqdefault.jpg`} alt="" fill sizes="100px" className="object-cover" /></span>
                                                 <span className="min-w-0"><span className="block truncate text-[15px] font-bold">{v.title}</span><span className="mt-0.5 block truncate text-[12px] text-muted">{t('clip')}</span></span>
                                                 <span aria-hidden className="ml-auto pr-1" style={{ color: accent }}>›</span>
-                                            </a>
+                                            </LinkExterno>
                                         </li>
                                     ))}
                                 </ul>

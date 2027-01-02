@@ -1,3 +1,4 @@
+import { LinkExterno } from '@/components/ui/LinkExterno'
 import { useTranslations } from 'next-intl'
 import { Globe, ExternalLink } from 'lucide-react'
 import { IconInstagram, IconX, IconYoutube, IconTikTok, IconSpotify } from '@/components/ui/SocialIcons'
@@ -58,7 +59,7 @@ export function PresencaNasRedes({ entries, accent: _accent, groupName }: Props)
                     const { Icon } = meta
                     const handle = extractHandle(entry.href)
                     return (
-                        <a key={entry.key} href={entry.href} target="_blank" rel="noopener noreferrer"
+                        <LinkExterno key={entry.key} href={entry.href}
                             className="group flex items-center gap-3 border p-4 transition-all duration-150 hover:border-foreground/30"
                             style={{ borderColor: meta.border }}>
                             {/* Icon */}
@@ -76,7 +77,7 @@ export function PresencaNasRedes({ entries, accent: _accent, groupName }: Props)
                                 </p>
                             </div>
                             <ExternalLink className="h-3.5 w-3.5 shrink-0 text-muted opacity-50 group-hover:opacity-100 transition-opacity" />
-                        </a>
+                        </LinkExterno>
                     )
                 })}
             </div>
