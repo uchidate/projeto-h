@@ -2,6 +2,7 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react'
 import { assinarPendencia, haPendencia, semPendenciaNoServidor } from '@/lib/navegacao/pendencia'
+import { useTranslations } from 'next-intl'
 
 /** Abaixo disso a página costuma já estar pronta (prefetch): a barra só atrapalharia. */
 const ATRASO_MS = 120
@@ -16,6 +17,7 @@ const ATRASO_MS = 120
  * ou cancela, sem heurística de clique.
  */
 export function BarraDeNavegacao() {
+    const ta = useTranslations('client.acessibilidade')
     const pendente = useSyncExternalStore(assinarPendencia, haPendencia, semPendenciaNoServidor)
     const [visivel, setVisivel] = useState(false)
 
@@ -27,7 +29,7 @@ export function BarraDeNavegacao() {
 
     if (!pendente || !visivel) return null
     return (
-        <div role="progressbar" aria-label="Carregando" aria-busy="true" className="pointer-events-none fixed inset-x-0 top-0 z-[2000] h-[3px] overflow-hidden">
+        <div role="progressbar" aria-label={ta('carregando')} aria-busy="true" className="pointer-events-none fixed inset-x-0 top-0 z-[2000] h-[3px] overflow-hidden">
             <div className="barra-navegacao h-full w-full bg-accent" />
         </div>
     )

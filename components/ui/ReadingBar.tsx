@@ -183,7 +183,7 @@ export function ReadingBar({ sugestoes, backHref, backLabel, tagLabel, tagColor,
     }
 
     const trilha = caminho && (
-        <nav aria-label="Breadcrumb" className="min-w-0 flex-1">
+        <nav aria-label={tc('acessibilidade.breadcrumb')} className="min-w-0 flex-1">
             <ol className="flex min-w-0 items-center gap-1 text-[12.5px] text-muted">
                 {caminho.map((p, i) => (
                     <li key={p.href} className={`flex shrink-0 items-center gap-1 ${i === 0 ? 'max-sm:hidden' : 'max-w-[34%]'}`}>

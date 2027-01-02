@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import { Check } from 'lucide-react'
 import { tempoRestante, useGuiaDeLeitura, type Titulo } from '@/components/blog/guiaDeLeitura'
+import { useTranslations } from 'next-intl'
 
 const WINDOW = 5 // passos visíveis de uma vez, quando a lista é longa
 const LISTA_INTEIRA_ATE = 8 // até aqui mostra tudo: uma lista parada não se mexe sob o cursor
@@ -12,6 +13,7 @@ const LISTA_INTEIRA_ATE = 8 // até aqui mostra tudo: uma lista parada não se m
  * avanço dentro da seção atual e do texto todo; "Referências" vira atalho no rodapé, fora dos passos.
  */
 export function BlogToc({ headings, minutos, aoEscolher }: { headings: Titulo[]; minutos?: number; aoEscolher?: () => void }) {
+    const ta = useTranslations('client.acessibilidade')
     const { passos, referencias, atual, secao, total } = useGuiaDeLeitura(headings)
     // Com o mouse sobre o índice a janela não desliza: a seção ativa muda durante a rolagem e a lista se moveria sob o cursor.
     const [congelado, setCongelado] = useState<number | null>(null)
@@ -30,12 +32,12 @@ export function BlogToc({ headings, minutos, aoEscolher }: { headings: Titulo[];
     const contador = 'block py-1 pl-9 text-[11px] font-semibold text-muted hover:text-foreground'
 
     return (
-        <nav aria-label="Neste artigo" onMouseEnter={() => setCongelado(inicioNatural)} onMouseLeave={() => setCongelado(null)} onFocus={() => setCongelado(inicioNatural)} onBlur={() => setCongelado(null)}>
+        <nav aria-label={ta('nesteArtigo')} onMouseEnter={() => setCongelado(inicioNatural)} onMouseLeave={() => setCongelado(null)} onFocus={() => setCongelado(inicioNatural)} onBlur={() => setCongelado(null)}>
             <div className="flex items-baseline justify-between gap-3">
                 <p className="font-[family-name:var(--font-playfair)] text-[18px] font-bold leading-tight text-foreground">Neste artigo</p>
                 {tempo && <span className="shrink-0 text-[12px] font-semibold text-muted">{tempo}</span>}
             </div>
-            <div className="mb-2.5 mt-2 h-1 rounded-full bg-border/50" role="progressbar" aria-label="Progresso da leitura" aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(total * 100)}>
+            <div className="mb-2.5 mt-2 h-1 rounded-full bg-border/50" role="progressbar" aria-label={ta('progressoLeitura')} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(total * 100)}>
                 <div className="h-full rounded-full bg-accent transition-[width] duration-150" style={{ width: `${Math.round(total * 100)}%` }} />
             </div>
 
