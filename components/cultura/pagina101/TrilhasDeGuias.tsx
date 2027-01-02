@@ -1,6 +1,7 @@
 import type { getTranslations } from 'next-intl/server'
 import Link from '@/components/i18n/LocalizedLink'
 import { MONO, type Guia } from './comum'
+import { Expansivel } from '@/components/ui/Expansivel'
 
 type T = Awaited<ReturnType<typeof getTranslations<'entity.cultura101'>>>
 
@@ -32,13 +33,9 @@ export function TrilhasDeGuias({ t, trilhas }: Props) {
                         </h3>
                         <ul>{visiveis.map(item)}</ul>
                         {demais.length > 0 && (
-                            <details className="group/mais">
-                                <summary className={`cursor-pointer border-t border-border py-2.5 text-sz-10 text-muted hover:text-foreground ${MONO}`}>
-                                    <span className="group-open/mais:hidden">{t('more', { count: demais.length })}</span>
-                                    <span className="hidden group-open/mais:inline">{t('less')}</span>
-                                </summary>
+                            <Expansivel resumoClassName={`border-t border-border py-2.5 text-sz-10 text-muted hover:text-foreground ${MONO}`} resumo={t('more', { count: demais.length })} resumoAberto={t('less')}>
                                 <ul>{demais.map(item)}</ul>
-                            </details>
+                            </Expansivel>
                         )}
                     </div>
                 )

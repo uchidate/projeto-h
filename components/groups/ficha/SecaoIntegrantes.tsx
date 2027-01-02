@@ -5,6 +5,7 @@ import { CartaoDeIntegrante } from '@/components/groups/integrante/CartaoDeInteg
 import { GroupMembersTable } from '@/components/groups/GroupMembersTable'
 import { VerRapido } from '@/components/groups/VerRapido'
 import { comDestaque } from '@/lib/ui/corDeDestaque'
+import { Expansivel } from '@/components/ui/Expansivel'
 
 /** Seção da ficha do grupo: Integrantes. */
 export function SecaoIntegrantes({ f }: { f: Ficha }) {
@@ -40,10 +41,9 @@ export function SecaoIntegrantes({ f }: { f: Ficha }) {
                             </div>
                         </div>
                         {linhas.length > 0 && (
-                            <details className="mt-5 sm:mt-6">
-                                <summary className="touch-target flex h-12 cursor-pointer list-none items-center justify-center border border-border-strong text-sz-14 font-semibold sm:inline-flex sm:h-auto sm:border-0 sm:text-sz-14 text-(--ac)" style={comDestaque(accent)}>{t('agePosition')} ▾</summary>
+                            <Expansivel className="mt-5 sm:mt-6" resumoClassName="touch-target flex h-12 list-none items-center justify-center border border-border-strong text-sz-14 font-semibold sm:inline-flex sm:h-auto sm:border-0 sm:text-sz-14 text-(--ac)" style={comDestaque(accent)} resumo={<>{t('agePosition')} ▾</>}>
                                 <div className="mt-3"><GroupMembersTable groupName={name} linhas={linhas} /></div>
-                            </details>
+                            </Expansivel>
                         )}
                     </div>
                 </section>

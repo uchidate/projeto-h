@@ -15,6 +15,7 @@ import { SecaoSobre } from './ficha/SecaoSobre'
 import { SecaoFandom } from './ficha/SecaoFandom'
 import { SecaoLeitura } from './ficha/SecaoLeitura'
 import { comDestaque } from '@/lib/ui/corDeDestaque'
+import { Expansivel } from '@/components/ui/Expansivel'
 
 /**
  * Corpo da página de grupo na proposta "Página de grupo": integrantes primeiro, depois música, carreira,
@@ -65,10 +66,9 @@ export function GroupFichaC(props: FichaProps) {
             {resto.length > 0 && (
                 <section className="border-t border-border py-8">
                     <div className={COL}>
-                        <details>
-                            <summary className="touch-target inline-flex h-11 cursor-pointer list-none items-center border px-5 text-sz-14 font-bold border-(--ac) text-(--ac)" style={comDestaque(accent)}>{t('fullSheet')}</summary>
+                        <Expansivel resumoClassName="touch-target inline-flex h-11 list-none items-center border px-5 text-sz-14 font-bold border-(--ac) text-(--ac)" style={comDestaque(accent)} resumo={t('fullSheet')}>
                             <div className="mt-6 space-y-10">{resto}</div>
-                        </details>
+                        </Expansivel>
                     </div>
                 </section>
             )}

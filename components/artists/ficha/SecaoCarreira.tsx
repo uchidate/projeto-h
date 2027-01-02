@@ -2,6 +2,7 @@ import type { Ficha } from './modelo'
 import { ArtistCarreira } from '@/components/artists/ArtistCarreira'
 import { KICKER, SERIF, H2, COL, BOTAO, Sec } from './comum'
 import { comDestaque } from '@/lib/ui/corDeDestaque'
+import { Expansivel } from '@/components/ui/Expansivel'
 
 export function SecaoCarreira({ f }: { f: Ficha }) {
     const { accent, awards, fases, keyMetrics, storyChapters, t, titulos } = f
@@ -23,12 +24,11 @@ export function SecaoCarreira({ f }: { f: Ficha }) {
                                 </li>
                             ))}
                         </ol>
-                        <details id="carreira-completa" className="mt-6 scroll-mt-28">
-                            <summary className={`${BOTAO} list-none cursor-pointer border-(--ac) text-(--ac)`}>{t('timelineFull')}</summary>
+                        <Expansivel id="carreira-completa" className="mt-6 scroll-mt-28" resumoClassName={`${BOTAO} list-none border-(--ac) text-(--ac)`} resumo={t('timelineFull')}>
                             <div className="mt-2">
                                 <ArtistCarreira id="capitulos" eyebrow={titulos.dossier} titulo={titulos.story} tituloPremios={titulos.awards} capitulos={storyChapters} metricas={keyMetrics} premios={[]} accent={accent} />
                             </div>
-                        </details>
+                        </Expansivel>
                     </div>
                 </section>
             )}

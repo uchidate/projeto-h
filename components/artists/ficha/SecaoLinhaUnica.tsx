@@ -7,6 +7,7 @@ import { LinhaUnica } from '@/components/artists/LinhaUnica'
 import { itensDaLinha } from '@/lib/artists/linhaUnica'
 import { COL, BOTAO, Anuncio } from './comum'
 import { comDestaque } from '@/lib/ui/corDeDestaque'
+import { Expansivel } from '@/components/ui/Expansivel'
 
 export function SecaoLinhaUnica({ f }: { f: Ficha }) {
     const { accent, acf, anoDe4, discografiaDoGrupo, grafias, grupo, keyMetrics, lancamentos, linhaUnica, momentos, name, nomeGrupo, obrasDaTela, premiosPorAno, semAnuncio, spotify, storyChapters, t, tc, titulos, videos } = f
@@ -32,12 +33,11 @@ export function SecaoLinhaUnica({ f }: { f: Ficha }) {
                         rodape={spotify && <PlayerSpotify spotifyUrl={spotify} name={name} accent={accent} />}
                     />
                     {storyChapters.length > 0 && (
-                        <details id="carreira-completa" className="mt-6 scroll-mt-28">
-                            <summary className={`${BOTAO} list-none cursor-pointer border-(--ac) text-(--ac)`} style={comDestaque(accent)}>{t('timelineFull')}</summary>
+                        <Expansivel id="carreira-completa" className="mt-6 scroll-mt-28" resumoClassName={`${BOTAO} list-none border-(--ac) text-(--ac)`} style={comDestaque(accent)} resumo={t('timelineFull')}>
                             <div className="mt-2">
                                 <ArtistCarreira id="capitulos" eyebrow={titulos.dossier} titulo={titulos.story} tituloPremios={titulos.awards} capitulos={storyChapters} metricas={keyMetrics} premios={[]} accent={accent} />
                             </div>
-                        </details>
+                        </Expansivel>
                     )}
                 </div>
             </section>
