@@ -76,7 +76,8 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 | Divisor numerado | `components/ui/DivisorNumerado.tsx` | — |
 | Paginação | `components/ui/Pagination.tsx` | `janelaDePaginas` |
 | Chip e pílula de filtro | `lib/ui/listagem.ts` (`chipListagem`, `chipCompacto`, `pilulaFiltro`) | — |
-| Métricas de grupo | `components/groups/GroupKeyMetrics.tsx` | — |
+| Métricas-chave (com número em destaque) | `components/blocks/MetricasChave.tsx` (serve artista e grupo) | `components/blocks/NumeroEmDestaque.tsx` |
+| Capítulos da história e citação destacada | `components/blocks/CapitulosDaHistoria.tsx`, `components/blocks/CitacaoDestacada.tsx` (servem artista, grupo e empresa) | `components/blocks/SobreposicaoDeGrao.tsx` |
 | Breadcrumb (JSON-LD) | `components/seo/BreadcrumbJsonLd.tsx` | `lib/seo/jsonld` |
 | Discografia | `components/blocks/Discografia.tsx` (tipo `AlbumDaDiscografia`; serve artista e grupo) | — |
 | Degradê sem foto | `lib/ui/gradienteDoNome.ts` | — |

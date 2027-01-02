@@ -24,9 +24,9 @@ import { GroupSocialPresence } from '@/components/groups/GroupSocialPresence'
 import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
 import { GroupTrophyWall } from '@/components/groups/GroupTrophyWall'
 import { GroupEraRail } from '@/components/groups/GroupEraRail'
-import { GroupStoryChapters } from '@/components/groups/GroupStoryChapters'
-import { GroupKeyMetrics } from '@/components/groups/GroupKeyMetrics'
-import { GroupPullQuote } from '@/components/groups/GroupPullQuote'
+import { CapitulosDaHistoria } from '@/components/blocks/CapitulosDaHistoria'
+import { MetricasChave } from '@/components/blocks/MetricasChave'
+import { CitacaoDestacada } from '@/components/blocks/CitacaoDestacada'
 import { GroupSectionHeading } from '@/components/groups/GroupSectionHeading'
 import { GroupEditorialAnalysis } from '@/components/groups/GroupEditorialAnalysis'
 import { FactGrid } from '@/components/blocks/FactGrid'
@@ -80,7 +80,7 @@ export function buildArtistProfileEntries({
             /></div>,
         }] : []),
         ...(spotlightChapter && !careerStatement ? [{
-            key: 'pull-quote', interstitial: <div className="page-wrap"><GroupPullQuote
+            key: 'pull-quote', interstitial: <div className="page-wrap"><CitacaoDestacada
                 quote={spotlightChapter.quote_text!}
                 author={spotlightChapter.quote_author!}
                 context={spotlightChapter.quote_context}
@@ -124,14 +124,14 @@ export function buildArtistProfileEntries({
                 <GroupEraRail chapters={storyChapters} accent={accent} groupName={name} />
                 {/* O momento cinematográfico deixou de usar retrato (era recorte
                     decorativo), então a foto volta aqui, onde ganha legenda e contexto. */}
-                <GroupStoryChapters chapters={storyChapters} accent={accent} groupName={name} portrait={portrait ?? null} debutYear={debutYear} endYear={deathYear} />
+                <CapitulosDaHistoria chapters={storyChapters} accent={accent} groupName={name} portrait={portrait ?? null} debutYear={debutYear} endYear={deathYear} />
             </section>,
         },
         {
             id: 'recordes', nav: t('blocks.nav.records'), present: hasKeyMetrics, layout: 'self', numbered: false,
             render: () => <section id="recordes" className={`${anchorClass} page-wrap lg:pl-[calc(2.5rem+9.5rem+2.5rem)]`} aria-labelledby="recordes-titulo">
                 <GroupSectionHeading id="recordes-titulo" eyebrow={t('blocks.verified')} title={t('blocks.artistRecordsTitle')} accent={accent} />
-                <GroupKeyMetrics metrics={keyMetrics} accent={accent} />
+                <MetricasChave metrics={keyMetrics} accent={accent} />
             </section>,
         },
         {
