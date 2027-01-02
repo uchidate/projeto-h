@@ -80,7 +80,7 @@ vi.mock('@/components/ui/LojaEmLinha', () => ({
         <div data-loja data-titulo={p.title} data-ids={p.products.map(x => x.id).join(',')} data-contexto={p.contexto} />
     ),
 }))
-vi.mock('@/components/ui/QuizWidget', () => ({ QuizWidget: (p: { category: string }) => <div data-quiz={p.category} /> }))
+vi.mock('@/components/quiz/QuizWidget', () => ({ QuizWidget: (p: { category: string }) => <div data-quiz={p.category} /> }))
 
 type Obj = Record<string, unknown>
 

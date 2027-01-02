@@ -1,4 +1,4 @@
-import { AdSlot } from '@/components/ui/AdSlot'
+import { AdSlot } from '@/components/anuncios/AdSlot'
 
 const ALTURA_ALTA = 1150
 const DESKTOP = '(min-width: 1280px)'

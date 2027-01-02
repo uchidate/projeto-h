@@ -32,7 +32,7 @@ vi.mock('next/image', () => ({
 vi.mock('@/components/i18n/LocalizedLink', () => ({
     default: ({ href, children }: { href: string; children?: ReactNode }) => <a href={href}>{children}</a>,
 }))
-vi.mock('@/components/ui/AdSlotInline', () => ({
+vi.mock('@/components/anuncios/AdSlotInline', () => ({
     AdSlotInline: ({ analyticsPlacement }: { analyticsPlacement: string }) => <div data-ad={analyticsPlacement} />,
 }))
 vi.mock('@/components/cultura/HubBusca', () => ({

@@ -16,7 +16,7 @@ vi.mock('@/components/i18n/LocalizedLink', () => ({
 }))
 vi.mock('@/lib/i18n/labels', () => ({ labelsFor: () => ({ groupType: (t: string) => `tipo:${t}` }) }))
 vi.mock('@/lib/config/ads', () => ({ ADSENSE: { slots: { leaderboard: 'LB', inline: 'IN' } } }))
-vi.mock('@/components/ui/AdSlotInline', () => ({
+vi.mock('@/components/anuncios/AdSlotInline', () => ({
     AdSlotInline: (p: { analyticsPlacement: string }) => <div data-ad={p.analyticsPlacement} />,
 }))
 vi.mock('@/components/profiles/ProfileSidebarAd', () => ({
@@ -30,7 +30,7 @@ vi.mock('@/components/artists/MapaConexoes', () => ({
     MapaConexoes: (p: { nos: { tipo: string; label: string }[] }) => <div data-mapa={p.nos.map(n => `${n.tipo}:${n.label}`).join(',')} />,
 }))
 vi.mock('@/lib/constants/rotulo-posicao', () => ({ rotuloDaPosicao: (_t: unknown, p: string) => `pos:${p}` }))
-vi.mock('@/components/groups/GroupMVPlayer', () => ({ GroupMVPlayer: () => <div data-mv /> }))
+vi.mock('@/components/blocks/PlayerDeVideo', () => ({ PlayerDeVideo: () => <div data-mv /> }))
 vi.mock('@/components/blocks/Discografia', () => ({ Discografia: () => <div data-disco /> }))
 vi.mock('@/components/blocks/PlayerSpotify', () => ({ PlayerSpotify: () => <div data-spotify /> }))
 vi.mock('@/components/groups/GroupMembersTable', () => ({ GroupMembersTable: () => <div data-tabela /> }))

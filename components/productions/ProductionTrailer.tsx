@@ -13,7 +13,7 @@ interface Props {
 
 /**
  * Trailer em largura total (16:9), com a miniatura do YouTube e o vídeo só depois do
- * clique. O player anterior (`GroupMVPlayer`, feito para lista de MVs) mostrava o
+ * clique. O player anterior (`PlayerDeVideo`, feito para lista de MVs) mostrava o
  * trailer único em meia largura e acrescentava o próprio cabeçalho ("MVs Principais")
  * embaixo do título da seção. Carregar o iframe só no clique também poupa o LCP e a
  * banda de quem só quer ler.

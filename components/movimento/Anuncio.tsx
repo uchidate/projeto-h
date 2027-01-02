@@ -1,4 +1,4 @@
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 
 /** Anúncio entre os blocos, nunca por cima do vídeo. */

@@ -6,7 +6,7 @@ import { grafiasAlternativas } from '@/lib/seo/grafias'
 import { adensarAnuncios, type ProfileEntry } from './ProfileSection'
 import type { useTranslations } from 'next-intl'
 import { ADSENSE } from '@/lib/config/ads'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ArtistAwards } from '@/components/artists/ArtistAwards'
 import { ArtistBiography } from '@/components/artists/ArtistBiography'
 import { ArtistCinematicMoment } from '@/components/artists/ArtistCinematicMoment'
@@ -19,7 +19,7 @@ import { ArtistRelatedArtists } from '@/components/artists/ArtistRelatedArtists'
 import { ArtistTimeline } from '@/components/artists/ArtistTimeline'
 import { EntityFAQ } from '@/components/seo/EntityFAQ'
 import { Discografia } from '@/components/blocks/Discografia'
-import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
+import { PlayerDeVideo } from '@/components/blocks/PlayerDeVideo'
 import { GroupSocialPresence } from '@/components/groups/GroupSocialPresence'
 import { PlayerSpotify } from '@/components/blocks/PlayerSpotify'
 import { GroupTrophyWall } from '@/components/groups/GroupTrophyWall'
@@ -180,7 +180,7 @@ export function buildArtistProfileEntries({
             present: videoList.length > 0 || discography.length > 0 || !!acf.spotify,
             render: () => (
                 <div className="space-y-10">
-                    {videoList.length > 0 && <GroupMVPlayer videos={videoList} accent={accent} />}
+                    {videoList.length > 0 && <PlayerDeVideo videos={videoList} accent={accent} />}
                     {discography.length > 0 && <Discografia albums={discography} accent={accent} />}
                     {acf.spotify && <PlayerSpotify spotifyUrl={acf.spotify} name={name} accent={accent} />}
                 </div>

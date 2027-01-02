@@ -6,7 +6,7 @@ import type { ReactElement, ReactNode } from 'react'
 const m = vi.hoisted(() => ({ empresas: vi.fn(), vitrine: vi.fn(), idiomas: vi.fn() }))
 
 vi.mock('@/components/catalogo/LocalizedCatalog', () => ({ defaultCatalogLanguages: m.idiomas }))
-vi.mock('@/components/ui/AdSlotInline', () => ({ AdSlotInline: () => <div data-testid="anuncio" /> }))
+vi.mock('@/components/anuncios/AdSlotInline', () => ({ AdSlotInline: () => <div data-testid="anuncio" /> }))
 vi.mock('@/lib/config/ads', () => ({ ADSENSE: { slots: { inline: '123' } } }))
 vi.mock('@/lib/wordpress/companies', async (original) => ({
     ...await original<typeof import('@/lib/wordpress/companies')>(),

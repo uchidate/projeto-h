@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { ADSENSE } from '@/lib/config/ads'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import type { WPProduction } from '@/lib/wordpress/types'
 
 export const anoDe = (p: WPProduction) => p.acf?.year ?? (parseInt((p.acf?.release_date ?? p.date ?? '').slice(0, 4)) || 0)

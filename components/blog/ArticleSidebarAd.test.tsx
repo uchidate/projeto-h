@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { ArticleSidebarAd, TALL_SIDEBAR_MIN_READING_MINUTES } from './ArticleSidebarAd'
 
-vi.mock('@/components/ui/AdSlot', () => ({
+vi.mock('@/components/anuncios/AdSlot', () => ({
     AdSlot: (props: Record<string, unknown>) => (
         <div
             data-testid="ad-slot"

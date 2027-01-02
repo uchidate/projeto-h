@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useEffect, useRef } from 'react'
 import { Search, X, Calendar } from 'lucide-react'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import type { CalendarEvent } from '@/lib/calendario/tipos'
 import { useCal } from './calendar/comum'

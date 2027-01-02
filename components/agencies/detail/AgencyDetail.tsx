@@ -3,10 +3,10 @@ import { notFound } from 'next/navigation'
 import { WpEditSetter } from '@/components/ui/WpEditContext'
 import { ReadingBar } from '@/components/ui/ReadingBar'
 import { JsonLd } from '@/components/seo/JsonLd'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { AgencyOrganizationMap } from '@/components/agencies/detail/components/AgencyOrganizationMap'
 import { GroupPosts } from '@/components/groups/GroupPosts'
-import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
+import { PlayerDeVideo } from '@/components/blocks/PlayerDeVideo'
 import { EntityFAQ } from '@/components/seo/EntityFAQ'
 import { ADSENSE } from '@/lib/config/ads'
 import { getTranslations } from 'next-intl/server'
@@ -30,7 +30,7 @@ import { AgencyArtists } from './components/AgencyArtists'
 import { AgencyMilestones } from './components/AgencyMilestones'
 import { AgencySources } from './components/AgencySources'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
-import { QuizFacts } from '@/components/ui/QuizFacts'
+import { QuizFacts } from '@/components/quiz/QuizFacts'
 
 
 type Params = Promise<{ slug: string; locale?: Locale }>
@@ -112,7 +112,7 @@ export default async function AgencyDetailPage({ params }: { params: Params }) {
                 {currentDevelopments.length > 0 && <AgencyDevelopments view={view} />}
 
                 {agencyVideos.length > 0 && (
-                    <GroupMVPlayer
+                    <PlayerDeVideo
                         videos={agencyVideos}
                         accent={interfaceAccent}
                         eyebrow={ui('mvEyebrow')}

@@ -5,7 +5,7 @@ import { DEFAULT_LOCALE, LOCALE_META, type Locale } from '@/lib/i18n/config'
 import { href } from '@/lib/i18n/routes'
 import { temRecurso } from '@/lib/i18n/recursos'
 import { metadataDaRota } from '@/lib/i18n/metadata-pagina'
-import { AdSlotInline } from '@/components/ui/AdSlotInline'
+import { AdSlotInline } from '@/components/anuncios/AdSlotInline'
 import { ADSENSE } from '@/lib/config/ads'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
@@ -17,7 +17,7 @@ import { JsonLd } from '@/components/seo/JsonLd'
 import { BreadcrumbJsonLd } from '@/components/seo/BreadcrumbJsonLd'
 import { getVitrineGeral } from '@/lib/wordpress/vitrine'
 import { LojaEmLinha } from '@/components/ui/LojaEmLinha'
-import { QuizWidget } from '@/components/ui/QuizWidget'
+import { QuizWidget } from '@/components/quiz/QuizWidget'
 
 
 /** Nomes dos meses no idioma da página (o português mantém a grafia capitalizada de sempre). */

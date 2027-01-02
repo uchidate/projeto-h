@@ -3,7 +3,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, expect, it, vi } from 'vitest'
 import { ProfileSidebarAd } from './ProfileSidebarAd'
 
-vi.mock('@/components/ui/AdSlotInline', () => ({
+vi.mock('@/components/anuncios/AdSlotInline', () => ({
     AdSlotInline: (props: Record<string, unknown>) => (
         <aside aria-label="Publicidade" data-props={JSON.stringify(props)} />
     ),

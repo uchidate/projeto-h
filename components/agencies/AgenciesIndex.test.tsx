@@ -24,10 +24,10 @@ vi.mock('@/components/seo/BreadcrumbJsonLd', () => ({ BreadcrumbJsonLd: () => <n
 vi.mock('@/components/ui/ResponsiveFilterBar', () => ({
     ResponsiveFilterBar: (p: { label: string; value?: string; children?: ReactNode }) => <div data-filterbar={p.label} data-value={p.value ?? ''}>{p.children}</div>,
 }))
-vi.mock('@/components/ui/AdSlotInline', () => ({
+vi.mock('@/components/anuncios/AdSlotInline', () => ({
     AdSlotInline: (p: { analyticsPlacement: string }) => <div data-ad={p.analyticsPlacement} />,
 }))
-vi.mock('@/components/ui/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
+vi.mock('@/components/quiz/QuizWidget', () => ({ QuizWidget: () => <div data-quiz /> }))
 vi.mock('@/lib/config/ads', () => ({ ADSENSE: { slots: { inline: 'IN' } } }))
 
 import AgenciesPage, { generateMetadata } from './AgenciesIndex'
