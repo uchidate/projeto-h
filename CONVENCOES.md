@@ -91,7 +91,7 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 | Cartão de integrante | `components/groups/integrante/CartaoDeIntegrante.tsx` (`completo`, `ficha`, `formacao`) | — |
 | Selo "em alta" | `components/ui/SeloEmAlta.tsx` | `lib/constants/em-alta` |
 | Estado vazio | `components/ui/EmptyState.tsx` | — |
-| Player do Spotify | `components/groups/GroupSpotifyEmbed.tsx` | `toSpotifyEmbedUrl` |
+| Player do Spotify | `components/blocks/PlayerSpotify.tsx` | `toSpotifyEmbedUrl` |
 | Cartão da loja | `components/ui/StoreCard.tsx` + `ui/store-card/` | preço e queda |
 | Cabeçalho de seção | `components/ui/BlockHeader.tsx` | — |
 | Divisor numerado | `components/ui/DivisorNumerado.tsx` | — |

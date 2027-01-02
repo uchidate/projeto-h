@@ -21,7 +21,7 @@ import { EntityFAQ } from '@/components/seo/EntityFAQ'
 import { Discografia } from '@/components/blocks/Discografia'
 import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
 import { GroupSocialPresence } from '@/components/groups/GroupSocialPresence'
-import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
+import { PlayerSpotify } from '@/components/blocks/PlayerSpotify'
 import { GroupTrophyWall } from '@/components/groups/GroupTrophyWall'
 import { GroupEraRail } from '@/components/groups/GroupEraRail'
 import { CapitulosDaHistoria } from '@/components/blocks/CapitulosDaHistoria'
@@ -182,7 +182,7 @@ export function buildArtistProfileEntries({
                 <div className="space-y-10">
                     {videoList.length > 0 && <GroupMVPlayer videos={videoList} accent={accent} />}
                     {discography.length > 0 && <Discografia albums={discography} accent={accent} />}
-                    {acf.spotify && <GroupSpotifyEmbed spotifyUrl={acf.spotify} name={name} accent={accent} />}
+                    {acf.spotify && <PlayerSpotify spotifyUrl={acf.spotify} name={name} accent={accent} />}
                 </div>
             ),
         },

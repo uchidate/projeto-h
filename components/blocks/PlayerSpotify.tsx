@@ -13,7 +13,7 @@ interface Props {
     accent: string
 }
 
-export function GroupSpotifyEmbed({ spotifyUrl, name, accent: _accent }: Props) {
+export function PlayerSpotify({ spotifyUrl, name, accent: _accent }: Props) {
     const tc = useTranslations('client')
     const [loaded, setLoaded] = useState(false)
     const embedUrl = toSpotifyEmbedUrl(spotifyUrl)
