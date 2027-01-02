@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import { ShoppingBag } from 'lucide-react'
 import { StoreCard } from '@/components/loja/StoreCard'
 import type { StoreProduct } from '@/lib/wordpress/store'
@@ -27,7 +28,7 @@ function Legenda({ html }: { html?: string }) {
     if (!html) return null
     // `<p>` e não `<figcaption>`: o estilo global de legenda de imagem (borda lateral, mono, itálico) não cabe num cartão de loja.
     // `!` porque o estilo global de parágrafo do artigo (tamanho de leitura, justificado) vence a classe sem ele.
-    return <p className="mt-2 !text-left !text-xs !leading-snug !hyphens-none text-foreground-subtle" dangerouslySetInnerHTML={{ __html: html }} />
+    return <HtmlDoWordPress tag="p" className="mt-2 !text-left !text-xs !leading-snug !hyphens-none text-foreground-subtle" html={html} />
 }
 
 /** Moldura dos produtos dentro do texto: separa o bloco de loja do artigo e deixa claro que é indicação com link de afiliado. */

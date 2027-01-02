@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import type { Ficha } from './modelo'
 import { KICKER, SERIF, COL } from './comum'
 import { ProfileSidebarAd } from '@/components/profiles/ProfileSidebarAd'
@@ -15,8 +16,8 @@ export function SecaoSobre({ f }: { f: Ficha }) {
                         <div className="max-w-[720px]">
                             <h2 className={`${SERIF} text-[26px] font-semibold leading-tight sm:text-[34px]`}>{t('about', { name })}</h2>
                             <div className="group-bio mt-5">
-                                <div className="profile-prose prose prose-lg max-w-none prose-a:text-accent prose-a:no-underline dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentBefore, name) }} />
-                                {contentAfter && <TextoRecolhivel label="Continuar lendo"><div className="profile-prose prose prose-lg max-w-none prose-a:text-accent dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentAfter, name) }} /></TextoRecolhivel>}
+                                <HtmlDoWordPress className="profile-prose prose prose-lg max-w-none prose-a:text-accent prose-a:no-underline dark:prose-invert" html={highlightProse(contentBefore, name)} />
+                                {contentAfter && <TextoRecolhivel label="Continuar lendo"><HtmlDoWordPress className="profile-prose prose prose-lg max-w-none prose-a:text-accent dark:prose-invert" html={highlightProse(contentAfter, name)} /></TextoRecolhivel>}
                             </div>
                         </div>
                         <aside>

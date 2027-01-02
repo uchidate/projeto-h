@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import Image from 'next/image'
 import { toRgba } from '@/lib/agencies/presentation'
 import type { getWPImage } from '@/lib/utils'
@@ -24,7 +25,7 @@ export function ImagemDesktopDoPost({ image, title, primaryGroupColor, creditoCa
                                 </figure>
                             )}
                             {image && creditoCapaHtml && (
-                                <p className="hidden lg:block -mt-8 mb-8 text-[11px] leading-snug text-muted [&_a]:underline" dangerouslySetInnerHTML={{ __html: creditoCapaHtml }} />
+                                <HtmlDoWordPress tag="p" className="hidden lg:block -mt-8 mb-8 text-[11px] leading-snug text-muted [&_a]:underline" html={creditoCapaHtml} />
                             )}
         </>
     )

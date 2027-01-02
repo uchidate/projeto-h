@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import Image from 'next/image'
 import { Clock, Calendar } from 'lucide-react'
 import { BrandDot } from '@/components/ui/BrandDot'
@@ -75,7 +76,7 @@ export function CabecalhoMobileDoPost({ post, cat, cs, title, summary, coluna, a
                 </div>
             )}
             {image && creditoCapaHtml && (
-                <p className="lg:hidden px-4 pt-1.5 text-[11px] leading-snug text-muted [&_a]:underline" dangerouslySetInnerHTML={{ __html: creditoCapaHtml }} />
+                <HtmlDoWordPress tag="p" className="lg:hidden px-4 pt-1.5 text-[11px] leading-snug text-muted [&_a]:underline" html={creditoCapaHtml} />
             )}
         </>
     )

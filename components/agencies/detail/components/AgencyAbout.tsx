@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import { useTranslations } from 'next-intl'
 import { TextoRecolhivel } from '@/components/blocks/TextoRecolhivel'
 import { SectionHeader } from '@/components/agencies/detail/components/SectionHeader'
@@ -12,15 +13,15 @@ export function AgencyAbout({ view }: { view: AgencyView }) {
             <div className="mt-6 border-l-2 border-(--ac) pl-4 sm:pl-6">
                 {contentHtml ? (
                     <div className="max-w-4xl">
-                        <div
+                        <HtmlDoWordPress
                             className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline dark:prose-invert prose-a:hover:underline"
-                            dangerouslySetInnerHTML={{ __html: contentLead }}
+                            html={contentLead}
                         />
                         {contentRest && (
                             <TextoRecolhivel label={t('continueReading')}>
-                                <div
+                                <HtmlDoWordPress
                                     className="profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent dark:prose-invert"
-                                    dangerouslySetInnerHTML={{ __html: contentRest }}
+                                    html={contentRest}
                                 />
                             </TextoRecolhivel>
                         )}

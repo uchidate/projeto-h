@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import { LinkExterno } from '@/components/ui/LinkExterno'
 import Link from '@/components/i18n/LocalizedLink'
 import Image from 'next/image'
@@ -163,11 +164,11 @@ export function ProductionPageB({ production, model, productionUrl, cast, relate
                             Sem elenco com ficha, o texto é a única lista e continua visível. */}
                         <section id="dossie" className={cast.length > 0 ? `${ANCORA} [&_.hh-secao]:hidden` : ANCORA}>
                             <BlockHeader title={t('ui.synopsis')} eyebrow={t('ui.dossier')} tone="muted" size="lg" />
-                            <div className="link-prosa prose prose-lg dark:prose-invert max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline prose-a:hover:underline"
-                                dangerouslySetInnerHTML={{ __html: contentBefore }} />
+                            <HtmlDoWordPress className="link-prosa prose prose-lg dark:prose-invert max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline prose-a:hover:underline"
+                                html={contentBefore} />
                             {contentAfter && (
-                                <div className="link-prosa prose prose-lg dark:prose-invert max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline prose-a:hover:underline"
-                                    dangerouslySetInnerHTML={{ __html: contentAfter }} />
+                                <HtmlDoWordPress className="link-prosa prose prose-lg dark:prose-invert max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline prose-a:hover:underline"
+                                    html={contentAfter} />
                             )}
                         </section>
 

@@ -1,3 +1,4 @@
+import { HtmlDoWordPress } from '@/components/ui/HtmlDoWordPress'
 import { SITE_NAME } from '@/lib/constants/site'
 import { comTituloNoIdioma } from '@/lib/i18n/titulo-no-idioma'
 import { getTranslations } from 'next-intl/server'
@@ -156,9 +157,9 @@ export default async function FoodPage({ params }: { params: Params }) {
                 {/* Conteúdo principal */}
                 <div>
                     {food.content.rendered && (
-                        <div
+                        <HtmlDoWordPress
                             className="wp-article-content"
-                            dangerouslySetInnerHTML={{ __html: food.content.rendered }}
+                            html={food.content.rendered}
                         />
                     )}
 
