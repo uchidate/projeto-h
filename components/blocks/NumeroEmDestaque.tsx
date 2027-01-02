@@ -4,6 +4,7 @@ import { intlLocale } from '@/lib/i18n/format'
 
 
 import { ExternalLink } from 'lucide-react'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface Props {
     value: string
@@ -53,10 +54,10 @@ export function NumeroEmDestaque({ value, label, context, asOf, sourceUrl, accen
         // Sem numeral fantasma de fundo: era 130–170px dentro de um container com
         // overflow-hidden, então saía sempre cortado — no topo com -top-6, na borda
         // quando centrado. Ornamento que não sobrevive à própria caixa é defeito.
-        <div className="py-7 pr-8 sm:py-9">
+        <div className="py-7 pr-8 sm:py-9" style={comDestaque(accent)}>
             <dt className="font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.14em] text-muted">{label}</dt>
             <dd className="mt-2">
-                <strong className="block text-[56px] font-black leading-[0.92] tracking-[-0.04em] sm:text-[76px]" style={{ color: accent }}>
+                <strong className="block text-[56px] font-black leading-[0.92] tracking-[-0.04em] text-(--ac) sm:text-[76px]">
                     {prefix}{display}{suffix}
                 </strong>
                 {context && <span className="mt-3 block max-w-[52ch] text-sz-13 leading-6 text-foreground/65">{context}</span>}

@@ -8,6 +8,7 @@ import type { WPArtist } from '@/lib/wordpress/types'
 import { href } from '@/lib/i18n/routes'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { tituloDe, imagemDe } from '@/lib/utils'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface Props {
     artists: WPArtist[]
@@ -61,7 +62,7 @@ export function ExpandableArtistGrid({ artists, accent, initialCount = 16, local
                     type="button"
                     onClick={() => setExpanded(true)}
                     className="mt-6 w-full flex items-center justify-center gap-2 border border-border py-3 font-mono text-sz-11 font-bold uppercase tracking-wider text-muted hover:border-(--ac) hover:text-(--ac) transition-colors"
-                    style={{ '--ac': accent } as React.CSSProperties}
+                    style={comDestaque(accent)}
                 >
                     <ChevronDown size={13} />
                     {moreLabel ?? `Ver mais ${artists.length - initialCount} artistas`}
