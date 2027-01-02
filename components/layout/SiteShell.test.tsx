@@ -17,10 +17,10 @@ vi.mock('@/styles/globals.css', () => ({}))
 vi.mock('@/lib/wordpress/monetization', () => ({ getMonetizationSettings: m.getMonetizationSettings }))
 vi.mock('@/lib/wordpress/site-settings', () => ({ getSiteSettings: m.getSiteSettings }))
 vi.mock('@/lib/guias/i18n', () => ({ getMapaDeGuias: m.getMapaDeGuias }))
-vi.mock('@/components/NavBar', () => ({ default: () => null }))
+vi.mock('@/components/layout/NavBar', () => ({ default: () => null }))
 vi.mock('@/components/ui/Footer', () => ({ default: () => null }))
 
-import NavBar from '@/components/NavBar'
+import NavBar from '@/components/layout/NavBar'
 import Footer from '@/components/ui/Footer'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { SiteShell } from './SiteShell'

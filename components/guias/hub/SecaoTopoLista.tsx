@@ -20,9 +20,9 @@ export function SecaoTopoLista({ f }: { f: Hub }) {
                 </div>
                 {itensBusca.length > 0 && <HubBusca itens={itensBusca} placeholder="Buscar outro guia" />}
                 <nav aria-label="Outros guias" className="-mx-4 flex gap-2 overflow-x-auto px-4 lg:mx-0 lg:ml-auto lg:overflow-visible lg:px-0">
-                    <Link href="/guias" className="touch-target flex h-10 shrink-0 items-center border border-border-strong px-4 text-sz-14 font-semibold text-foreground transition-colors hover:border-accent/60">← Guias</Link>
+                    <Link href="/guias" className="botao-contorno shrink-0">← Guias</Link>
                     {relatedHubs.slice(0, 3).map(r => (
-                        <Link key={r.slug} href={`/guias/${r.slug}`} className="touch-target flex h-10 shrink-0 items-center border border-border-strong px-4 text-sz-14 font-semibold text-foreground transition-colors hover:border-accent/60">{r.shortTitle}</Link>
+                        <Link key={r.slug} href={`/guias/${r.slug}`} className="botao-contorno shrink-0">{r.shortTitle}</Link>
                     ))}
                 </nav>
             </div>

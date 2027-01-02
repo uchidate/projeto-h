@@ -27,7 +27,7 @@ export async function PaginaMovimento({ slug }: { slug: string }) {
             <FilmeNaRolagem pagina={pagina} />
             <div className="page-wrap flex flex-col items-center gap-5 py-16 text-center">
                 <Link href={`/artists/${slug}`} data-bloco="movimento-volta-ficha"
-                    className="touch-target inline-flex h-12 items-center rounded-full bg-accent px-7 text-sz-15 font-extrabold text-[#0d0b0f] hover:opacity-90">
+                    className="botao-cheio">
                     Ver a ficha de {pagina.nome}
                 </Link>
                 <Creditos creditos={pagina.creditos} />

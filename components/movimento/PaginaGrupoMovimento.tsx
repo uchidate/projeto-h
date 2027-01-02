@@ -236,7 +236,7 @@ export async function PaginaGrupoMovimento({ slug }: { slug: string }) {
             )}
             <footer className={`${COLUNA} flex flex-col items-center gap-5 py-14 text-center`}>
                 <Link href={`/groups/${slug}`} data-bloco="movimento-volta-ficha"
-                    className="touch-target inline-flex h-12 items-center rounded-full bg-accent px-7 text-sz-15 font-extrabold text-[#0d0b0f] hover:opacity-90">
+                    className="botao-cheio">
                     Ver a ficha completa do {pagina.nome}
                 </Link>
                 <Creditos creditos={pagina.creditos} frases={pagina.frases} />

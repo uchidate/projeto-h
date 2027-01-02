@@ -2926,6 +2926,20 @@ body:has([data-bloco="home-hero"]) footer[data-bloco="rodape"] { margin-top: 0; 
   @apply scroll-mt-28 border-t border-border py-10 sm:py-12;
 }
 
+@utility botao-contorno {
+  /* Botão ou link-botão com contorno neutro (ação secundária). Mesmo 44 px de altura para todos. */
+  @apply touch-target inline-flex h-11 items-center border border-border-strong px-5 text-sz-14 font-semibold text-foreground transition-colors hover:border-accent/60;
+}
+
+@utility botao-destaque {
+  /* Botão com contorno na cor de destaque (ação principal discreta). */
+  @apply touch-target inline-flex h-12 items-center border border-accent px-7 text-sz-15 font-bold text-accent hover:bg-accent/10;
+}
+
+@utility botao-cheio {
+  /* Botão preenchido na cor de destaque (ação principal). */
+  @apply touch-target inline-flex h-12 items-center rounded-full bg-accent px-7 text-sz-15 font-extrabold text-[#0d0b0f] hover:opacity-90;
+
 @utility pilula {
   /* Pílula de informação do cabeçalho de ficha (categoria, região, site). Cor do texto e hover ficam por conta de quem usa. */
   @apply inline-flex items-center gap-1.5 rounded-full border border-border bg-surface px-3 py-1 font-mono text-sz-11;

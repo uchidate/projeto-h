@@ -273,7 +273,7 @@ export async function GroupsPage({ locale = DEFAULT_LOCALE, groups, total, total
 
                     {proximaPagina && (
                         <div className="mt-8 flex justify-center">
-                            <Link href={proximaPagina} className="touch-target inline-flex h-12 items-center border border-accent px-7 text-sz-15 font-bold text-accent hover:bg-accent/10">
+                            <Link href={proximaPagina} className="botao-destaque">
                                 {t('seeMore', { count: restantes })}
                             </Link>
                         </div>
