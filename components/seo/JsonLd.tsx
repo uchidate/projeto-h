@@ -1,5 +1,3 @@
-'use client'
-
 import { omitNulls, serializeJsonLd } from '@/lib/seo/serialize'
 
 export { omitNulls }
