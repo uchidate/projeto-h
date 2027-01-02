@@ -4,6 +4,7 @@
  * Blocos para quem assiste dorama: o cartão do dorama, o "o que ver hoje" pelo clima e a maratona.
  * O "já vi" fica no aparelho (localStorage) e vale para os três ao mesmo tempo.
  */
+import { PilulaLink } from '@/components/movimento/PilulaLink'
 import { useState, useSyncExternalStore } from 'react'
 import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
@@ -157,7 +158,7 @@ export function CartaoDorama({ dorama, olho, titulo, texto, vinculos }: { dorama
                         ))}
                     </Trilho>
                 )}
-                {vinculos && <p className="mt-4"><Link href={`/artists/${vinculos.artista}`} className="inline-block rounded-full border border-border px-5 py-2.5 text-[14px] font-bold hover:border-accent hover:text-accent">Tudo sobre {vinculos.nome} →</Link></p>}
+                {vinculos && <p className="mt-4"><PilulaLink href={`/artists/${vinculos.artista}`} tamanho="amplo">Tudo sobre {vinculos.nome} →</PilulaLink></p>}
             </div>
         </section>
     )

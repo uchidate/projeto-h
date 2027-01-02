@@ -1,9 +1,9 @@
 /* eslint-disable @next/next/no-img-element -- imagem de qualquer origem com licença, já dimensionada por quem publica */
+import { PilulaLink } from '@/components/movimento/PilulaLink'
 import { comPt } from '@/lib/i18n/alternates'
 import { Fragment } from 'react'
 import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
-import Link from '@/components/i18n/LocalizedLink'
 import { doramasDaPagina, type Bloco, type Capitulo, type PaginaEmMovimento } from '@/lib/movimento/paginas'
 import { buscarDoramas, buscarVinculos, type Dorama, type Vinculos } from '@/lib/movimento/doramas'
 import { buscarPagina, especialDe } from '@/lib/movimento/receitas'
@@ -82,7 +82,7 @@ function Desenhar({ bloco, pagina, posicao, doramas, vinculos, capitulo }: { blo
                         ))}
                         {bloco.links && (
                             <ul className="mt-6 flex flex-wrap gap-2">
-                                {bloco.links.map(l => <li key={l.href}><Link href={l.href} className="inline-block rounded-full border border-border px-4 py-2 text-[14px] font-bold hover:border-accent hover:text-accent">{l.texto} →</Link></li>)}
+                                {bloco.links.map(l => <li key={l.href}><PilulaLink href={l.href} tamanho="compacto">{l.texto} →</PilulaLink></li>)}
                             </ul>
                         )}
                     </div>

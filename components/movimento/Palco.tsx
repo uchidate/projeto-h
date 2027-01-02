@@ -1,9 +1,9 @@
 'use client'
 
+import { PilulaLink } from '@/components/movimento/PilulaLink'
 import Image from 'next/image'
 import { useState } from 'react'
 import { Play } from 'lucide-react'
-import Link from '@/components/i18n/LocalizedLink'
 import { Revelar } from './Animacoes'
 
 export interface Musica { titulo: string; ano: string; de?: string; youtube: string }
@@ -61,7 +61,7 @@ export function Palco({ grupo, texto, foto, href, musicas }: { grupo: string; te
                             </li>
                         ))}
                     </ol>
-                    {href && <p className="mt-6 text-center"><Link href={href} className="inline-block rounded-full border border-white/30 px-5 py-2 text-[14px] font-bold hover:border-accent hover:text-accent">Ver a página →</Link></p>}
+                    {href && <p className="mt-6 text-center"><PilulaLink href={href} escuro>Ver a página →</PilulaLink></p>}
                 </div>
             </div>
         </section>
