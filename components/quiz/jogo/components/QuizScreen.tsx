@@ -4,7 +4,7 @@
 import { useState, useEffect, useRef, useSyncExternalStore } from 'react'
 import { getBannerState, getServerBannerState, subscribeBanner } from '@/lib/consent'
 import Link from '@/components/i18n/LocalizedLink'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import { Trophy, ChevronRight, CheckCircle2, XCircle, BookOpen } from 'lucide-react'
 import type { QuizQuestion, QuizDifficulty } from '@/lib/wordpress/quiz'
 import { DIFFICULTY_CONFIG, TEMA_VISUAL, ehTema } from '../lib/config'
@@ -18,6 +18,7 @@ export function QuizScreen({ questions, difficulty, onFinish }: {
     onFinish: (answers: (number | null)[], points: number, timeHistory: number[], bestStreak: number) => void
 }) {
     const t = useTranslations('client.quiz')
+    const locale = useLocale()
     const cfg = DIFFICULTY_CONFIG[difficulty]
     const [current, setCurrent] = useState(0)
     const [answers, setAnswers] = useState<(number | null)[]>(Array(questions.length).fill(null))
@@ -177,7 +178,7 @@ export function QuizScreen({ questions, difficulty, onFinish }: {
                 </div>
                 <div className="flex items-center gap-2">
                     {streak >= 2 && <span className="animate-pulse bg-[#ffe14d] px-2 py-1 text-[13px] font-black text-[#15102b]">🔥 {streak}x</span>}
-                    <span className="bg-[#15102b] px-2 py-1 text-[13px] font-black tabular-nums text-[#ffe14d] dark:bg-[#ffe14d] dark:text-[#15102b]">{points.toLocaleString()} pts</span>
+                    <span className="bg-[#15102b] px-2 py-1 text-[13px] font-black tabular-nums text-[#ffe14d] dark:bg-[#ffe14d] dark:text-[#15102b]">{points.toLocaleString(locale)} pts</span>
                     <span className={`px-2 py-1 text-[15px] font-black tabular-nums text-[#15102b] ${timeLeft <= 3 ? 'bg-[#ff5fa2]' : timeLeft <= 6 ? 'bg-[#ffe14d]' : 'bg-[#38e1c0]'}`}>{timeLeft}s</span>
                 </div>
             </div>

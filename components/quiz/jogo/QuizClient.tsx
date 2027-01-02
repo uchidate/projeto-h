@@ -3,7 +3,7 @@
 
 import { useState, useCallback, useEffect, type ReactNode } from 'react'
 import { BarChart3 } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import type { QuizQuestion, QuizDifficulty } from '@/lib/wordpress/quiz'
 import { trackQuizStart, trackQuizComplete } from '@/lib/analytics'
 import { type QuizStats, EMPTY_STATS, loadStats, saveStats, updateStats } from './lib/stats'
@@ -15,6 +15,7 @@ import { ResultScreen } from './components/ResultScreen'
 
 export function PersonalStats({ stats }: { stats: QuizStats }) {
     const t = useTranslations('client.quiz')
+    const locale = useLocale()
     if (stats.totalGames === 0) return null
     const avgPct = stats.totalQuestions > 0 ? Math.round((stats.totalCorrect / stats.totalQuestions) * 100) : 0
     const best = stats.scores[0]
@@ -38,7 +39,7 @@ export function PersonalStats({ stats }: { stats: QuizStats }) {
                     <p className="text-[10px] text-muted">{t('estat.taxa')}</p>
                 </div>
                 <div className="text-center">
-                    <p className="text-[24px] font-black tabular-nums text-amber-400">{best?.points.toLocaleString() ?? '—'}</p>
+                    <p className="text-[24px] font-black tabular-nums text-amber-400">{best?.points.toLocaleString(locale) ?? '—'}</p>
                     <p className="text-[10px] text-muted">{t('estat.melhorPts')}</p>
                 </div>
                 <div className="text-center">

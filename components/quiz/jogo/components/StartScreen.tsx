@@ -4,7 +4,7 @@ import { useState, useMemo, type ReactNode } from 'react'
 import {
     Music, Tv, Globe, Clock, Play, ArrowRight, Keyboard,
 } from 'lucide-react'
-import { useTranslations } from 'next-intl'
+import { useLocale, useTranslations } from 'next-intl'
 import type { QuizQuestion, QuizDifficulty } from '@/lib/wordpress/quiz'
 import type { QuizStats } from '../lib/stats'
 import { type CategoryFilter, DIFFICULTY_CONFIG, QUIZ_SIZE, TEMA_VISUAL as TOM } from '../lib/config'
@@ -25,6 +25,7 @@ export function StartScreen({ onStart, stats, allQuestions, initialCategory = 'a
     initialSubcategory?: string
 }) {
     const t = useTranslations('client.quiz')
+    const locale = useLocale()
     const [category, setCategory] = useState<CategoryFilter>(initialCategory)
     const [difficulty, setDifficulty] = useState<QuizDifficulty>('medium')
 
@@ -77,7 +78,7 @@ export function StartScreen({ onStart, stats, allQuestions, initialCategory = 'a
                         <div className="flex flex-wrap gap-3">
                             {bestStreak >= 2 && <div className="bg-[#ffe14d] px-4 py-2.5 font-black text-[#15102b] shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]"><div className="text-[24px] leading-tight">🔥 {bestStreak}</div><div className="text-[11px] font-bold">{t('capa.melhorSequencia')}</div></div>}
                             <div className="bg-[#38e1c0] px-4 py-2.5 font-black text-[#15102b] shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]"><div className="text-[24px] leading-tight">{avgPct}%</div><div className="text-[11px] font-bold">{t('capa.deAcerto')}</div></div>
-                            {bestScore !== null && <div className="bg-[#ff5fa2] px-4 py-2.5 font-black text-[#15102b] shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]"><div className="text-[24px] leading-tight">{bestScore.toLocaleString()}</div><div className="text-[11px] font-bold">{t('capa.melhorPlacar')}</div></div>}
+                            {bestScore !== null && <div className="bg-[#ff5fa2] px-4 py-2.5 font-black text-[#15102b] shadow-[5px_5px_0_#15102b] dark:shadow-[5px_5px_0_#000]"><div className="text-[24px] leading-tight">{bestScore.toLocaleString(locale)}</div><div className="text-[11px] font-bold">{t('capa.melhorPlacar')}</div></div>}
                         </div>
                     )}
                 </div>
