@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPGroup } from '@/lib/wordpress/types'
 import { GroupTile } from '@/components/groups/lista/GroupTile'
-import { GroupSectionHeading } from '@/components/groups/GroupSectionHeading'
+import { TituloDeSecao } from '@/components/blocks/TituloDeSecao'
 
 interface Props {
     groups: WPGroup[]
@@ -21,7 +21,7 @@ export function GroupRelatedGroups({ groups, accent, agencyName }: Props) {
 
     return (
         <div className="space-y-4">
-            <GroupSectionHeading id="relacionados-titulo" eyebrow={t('discover')} title={title} accent={accent} />
+            <TituloDeSecao id="relacionados-titulo" eyebrow={t('discover')} title={title} accent={accent} />
 
             {/* Mobile: scroll horizontal; desktop: grid — mesma linguagem de capa quadrada da era rail */}
             <div className="no-scrollbar flex snap-x snap-mandatory gap-3 overflow-x-auto pb-1 -mx-4 px-4 sm:mx-0 sm:grid sm:snap-none sm:grid-cols-3 sm:overflow-visible sm:px-0 sm:pb-0">

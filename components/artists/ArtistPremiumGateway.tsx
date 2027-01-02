@@ -4,7 +4,7 @@ import type { WPGroup, WPPost, WPProduction } from '@/lib/wordpress/types'
 import type { ArtistProfileModel } from '@/lib/profiles/artistProfile'
 import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
 import { stripHtml } from '@/lib/utils'
-import { GroupSectionHeading } from '@/components/groups/GroupSectionHeading'
+import { TituloDeSecao } from '@/components/blocks/TituloDeSecao'
 
 interface Props {
     name: string
@@ -59,7 +59,7 @@ export function ArtistPremiumGateway({ name, essencia, groups, productions, disc
 
     return (
         <section id="guia" className="scroll-mt-(--scroll-anchor-offset,106px)">
-            <div className="mb-6"><GroupSectionHeading id="guia-titulo" eyebrow={t('gateway.eyebrow')} title={t('gateway.title', { name })} accent={accent} /></div>
+            <div className="mb-6"><TituloDeSecao id="guia-titulo" eyebrow={t('gateway.eyebrow')} title={t('gateway.title', { name })} accent={accent} /></div>
 
             <div className="profile-panel grid divide-y divide-border/70 profile-measure lg:grid-cols-4 lg:divide-x lg:divide-y-0">
                 {entries.map((entry, index) => {

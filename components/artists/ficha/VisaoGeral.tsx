@@ -1,5 +1,5 @@
 import type { Ficha } from './modelo'
-import { CollapsibleProse } from '@/components/profiles/CollapsibleProse'
+import { TextoRecolhivel } from '@/components/blocks/TextoRecolhivel'
 import { highlightProse } from '@/lib/profiles/highlightProse'
 import { SecaoNoHallyuhub } from '@/components/artists/SecaoNoHallyuhub'
 import { secaoTemConteudo } from '@/lib/profiles/secaoNoHallyuhub'
@@ -17,9 +17,9 @@ export function VisaoGeral({ f }: { f: Ficha }) {
                         <div className="artist-bio min-w-0">
                             <div className="profile-prose prose prose-lg max-w-none prose-a:text-accent prose-a:no-underline dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentBefore, name) }} />
                             {contentAfter && (
-                                <CollapsibleProse label={tp('ui.bio.continueReading')}>
+                                <TextoRecolhivel label={tp('ui.bio.continueReading')}>
                                     <div className="profile-prose prose prose-lg max-w-none prose-a:text-accent dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentAfter, name) }} />
-                                </CollapsibleProse>
+                                </TextoRecolhivel>
                             )}
                             {secaoCalculada && secaoTemConteudo(secaoCalculada) && <SecaoNoHallyuhub secao={secaoCalculada} nome={name} />}
                         </div>

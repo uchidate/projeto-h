@@ -1,6 +1,6 @@
 import { useTranslations } from 'next-intl'
 import Image from 'next/image'
-import { GroupSectionHeading } from '@/components/groups/GroupSectionHeading'
+import { TituloDeSecao } from '@/components/blocks/TituloDeSecao'
 
 interface Props {
     eyebrow: string
@@ -25,7 +25,7 @@ export function ArtistEssencia({ eyebrow, virada, porQueImporta, gravadora, obra
 
     return (
         <div>
-            <div className="mb-6"><GroupSectionHeading id="essencia-titulo" eyebrow={eyebrow} title={t('essencia.title')} accent={accent} /></div>
+            <div className="mb-6"><TituloDeSecao id="essencia-titulo" eyebrow={eyebrow} title={t('essencia.title')} accent={accent} /></div>
 
             {hasDuoCards && (
                 <div className={`mb-4 grid gap-4 profile-measure ${image ? 'lg:grid-cols-[200px_minmax(0,1fr)_minmax(260px,0.38fr)]' : 'lg:grid-cols-[minmax(0,1fr)_minmax(300px,0.42fr)]'}`}>

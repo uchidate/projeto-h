@@ -49,7 +49,7 @@ export function buildGroupProfileModel(group: WPGroup, currentYear = new Date().
     const labels = labelsFor(locale)
     const name = stripHtml(group.title.rendered) || group.slug
     const acf = group.acf ?? {}
-    // Sem corte adaptativo: a cauda do grupo vai para o CollapsibleProse, e recuar
+    // Sem corte adaptativo: a cauda do grupo vai para o TextoRecolhivel, e recuar
     // o corte esconderia atrás de "continuar lendo" texto que hoje aparece inteiro.
     const [contentBefore, contentAfter] = splitContentForAd(group.content.rendered, 2, 400, false)
     // `members` guarda a formação histórica: quem saiu continua lá, marcado em

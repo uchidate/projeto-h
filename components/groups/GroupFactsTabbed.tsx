@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react'
 import { AbasDeConteudo } from '@/components/ui/AbasDeConteudo'
-import { GroupTrophyWall } from './GroupTrophyWall'
+import { MuralDeTrofeus } from '@/components/blocks/MuralDeTrofeus'
 import { GroupErasTimeline } from './GroupErasTimeline'
 
 interface Props {
@@ -19,7 +19,7 @@ export function GroupFactsTabbed({ curiosidades, accent, groupName }: Props) {
 
     const abas = [
         hasHistory && { id: 'timeline', rotulo: `Timeline · ${history.length}`, node: <GroupErasTimeline historico={curiosidades} accent={accent} groupName={groupName} /> },
-        hasFacts && { id: 'conquistas', rotulo: `Conquistas · ${facts.length}`, node: <GroupTrophyWall curiosidades={curiosidades} accent={accent} groupName={groupName} /> },
+        hasFacts && { id: 'conquistas', rotulo: `Conquistas · ${facts.length}`, node: <MuralDeTrofeus curiosidades={curiosidades} accent={accent} groupName={groupName} /> },
     ].filter(Boolean) as Array<{ id: string; rotulo: string; node: ReactNode }>
 
     if (abas.length === 0) return null

@@ -1,7 +1,7 @@
 import type { Ficha } from './modelo'
 import { KICKER, SERIF, COL } from './comum'
 import { ProfileSidebarAd } from '@/components/profiles/ProfileSidebarAd'
-import { CollapsibleProse } from '@/components/profiles/CollapsibleProse'
+import { TextoRecolhivel } from '@/components/blocks/TextoRecolhivel'
 import { highlightProse } from '@/lib/profiles/highlightProse'
 
 /** Seção da ficha do grupo: Sobre. */
@@ -16,7 +16,7 @@ export function SecaoSobre({ f }: { f: Ficha }) {
                             <h2 className={`${SERIF} text-[26px] font-semibold leading-tight sm:text-[34px]`}>{t('about', { name })}</h2>
                             <div className="group-bio mt-5">
                                 <div className="profile-prose prose prose-lg max-w-none prose-a:text-accent prose-a:no-underline dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentBefore, name) }} />
-                                {contentAfter && <CollapsibleProse label="Continuar lendo"><div className="profile-prose prose prose-lg max-w-none prose-a:text-accent dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentAfter, name) }} /></CollapsibleProse>}
+                                {contentAfter && <TextoRecolhivel label="Continuar lendo"><div className="profile-prose prose prose-lg max-w-none prose-a:text-accent dark:prose-invert" dangerouslySetInnerHTML={{ __html: highlightProse(contentAfter, name) }} /></TextoRecolhivel>}
                             </div>
                         </div>
                         <aside>

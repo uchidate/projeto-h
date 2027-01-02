@@ -22,8 +22,8 @@ vi.mock('@/components/anuncios/AdSlotInline', () => ({
 vi.mock('@/components/profiles/ProfileSidebarAd', () => ({
     ProfileSidebarAd: (p: { analyticsPlacement: string }) => <div data-ad={p.analyticsPlacement} />,
 }))
-vi.mock('@/components/profiles/CollapsibleProse', () => ({
-    CollapsibleProse: (p: { children?: ReactNode }) => <div data-collapsible>{p.children}</div>,
+vi.mock('@/components/blocks/TextoRecolhivel', () => ({
+    TextoRecolhivel: (p: { children?: ReactNode }) => <div data-collapsible>{p.children}</div>,
 }))
 vi.mock('@/lib/profiles/highlightProse', () => ({ highlightProse: (html: string) => html }))
 vi.mock('@/components/artists/MapaConexoes', () => ({

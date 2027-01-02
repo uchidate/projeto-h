@@ -1,6 +1,6 @@
 import { SITE_NAME } from '@/lib/constants/site'
 import { useTranslations } from 'next-intl'
-import { CollapsibleProse } from '@/components/profiles/CollapsibleProse'
+import { TextoRecolhivel } from '@/components/blocks/TextoRecolhivel'
 import { BlockHeader } from '@/components/blocks/BlockHeader'
 import { highlightProse } from '@/lib/profiles/highlightProse'
 import { toRgba } from '@/lib/theme/color'
@@ -48,7 +48,7 @@ function parseEditorial(raw: string): { quote: string | null; body: string } {
     return { quote, body }
 }
 
-export function GroupEditorialAnalysis({ content, accent, groupName }: Props) {
+export function AnaliseEditorial({ content, accent, groupName }: Props) {
     const t = useTranslations('profile.ui')
     if (!content) return null
 
@@ -101,12 +101,12 @@ export function GroupEditorialAnalysis({ content, accent, groupName }: Props) {
                 .editorial-body h3.editorial-section-heading:first-child { margin-top: 0; }
                 .editorial-body p { margin: 0 0 0.85rem; line-height: 1.7; font-size: 1rem; color: var(--color-foreground); opacity: 0.87; }
             ` }} />
-            <CollapsibleProse label={t('analysis.read')}>
+            <TextoRecolhivel label={t('analysis.read')}>
                 <div
                     className="editorial-body profile-prose prose prose-base max-w-none prose-headings:font-black prose-a:text-accent prose-a:no-underline dark:prose-invert prose-a:hover:underline"
                     dangerouslySetInnerHTML={{ __html: highlightedBody }}
                 />
-            </CollapsibleProse>
+            </TextoRecolhivel>
 
             <p className="profile-content-measure mt-4 text-right font-mono text-[10px] uppercase leading-4 tracking-widest text-muted">
                 {t('analysis.credit')}
