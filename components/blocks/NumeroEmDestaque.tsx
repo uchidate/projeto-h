@@ -43,7 +43,7 @@ function formatNumber(value: number, decimals: number, raw: string) {
  *  falsos ("0,85 milhão" onde a fonte diz 1,17) durante quase um segundo, e
  *  qualquer captura ou olhada de relance pegava o número errado. A revelação
  *  agora é só de opacidade: nada se move no dado, apenas no seu surgimento. */
-export function GroupHeadlineStat({ value, label, context, asOf, sourceUrl, accent }: Props) {
+export function NumeroEmDestaque({ value, label, context, asOf, sourceUrl, accent }: Props) {
     const t = useTranslations('profile.ui')
     const { prefix, number, suffix, decimals, format } = parseValue(value)
     const display = number === null ? value : formatNumber(number, decimals, format)

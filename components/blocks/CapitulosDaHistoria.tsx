@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import Image from 'next/image'
 import { ExternalLink } from 'lucide-react'
 import type { WPGroup } from '@/lib/wordpress/types'
-import { GroupGrainOverlay } from '@/components/groups/GroupGrainOverlay'
+import { SobreposicaoDeGrao } from '@/components/blocks/SobreposicaoDeGrao'
 
 type Chapter = NonNullable<NonNullable<WPGroup['acf']>['story_chapters']>[number]
 
@@ -17,12 +17,12 @@ interface Props {
     endYear?: number | null
 }
 
-export function GroupStoryChapters({ chapters, accent, groupName, portrait, debutYear, endYear }: Props) {
+export function CapitulosDaHistoria({ chapters, accent, groupName, portrait, debutYear, endYear }: Props) {
     const t = useTranslations('profile.ui')
     const yearsDocumented = debutYear ? (endYear ?? new Date().getFullYear()) - debutYear : null
     return (
         <div className="relative overflow-hidden border border-border bg-featured text-featured-fg">
-            <GroupGrainOverlay opacity={0.045} />
+            <SobreposicaoDeGrao opacity={0.045} />
             <header className="relative grid gap-0 border-b border-featured-border lg:grid-cols-[minmax(0,1.35fr)_minmax(200px,0.65fr)]">
                 <div className="flex flex-col justify-between p-6 sm:p-8">
                     <div>

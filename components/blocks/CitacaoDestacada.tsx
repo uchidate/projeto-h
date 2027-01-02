@@ -1,5 +1,5 @@
 import { useTranslations } from 'next-intl'
-import { GroupGrainOverlay } from '@/components/groups/GroupGrainOverlay'
+import { SobreposicaoDeGrao } from '@/components/blocks/SobreposicaoDeGrao'
 
 interface Props {
     quote: string
@@ -10,11 +10,11 @@ interface Props {
 }
 
 /** Citação de capa, estilo revista — abre a leitura com a voz de uma integrante. */
-export function GroupPullQuote({ quote, author, context, sourceUrl, accent }: Props) {
+export function CitacaoDestacada({ quote, author, context, sourceUrl, accent }: Props) {
     const t = useTranslations('profile.ui')
     return (
         <section aria-label={t('quoteOf', { author })} className="relative overflow-hidden border border-border bg-featured px-6 py-7 text-featured-fg sm:px-10 sm:py-9">
-            <GroupGrainOverlay opacity={0.05} />
+            <SobreposicaoDeGrao opacity={0.05} />
             <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -left-2 -top-5 select-none font-serif text-[110px] font-black leading-none sm:text-[150px]"
