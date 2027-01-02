@@ -1353,5 +1353,21 @@
       "filme": "Película"
     },
     "withCast": "con {nomes}"
+  },
+  "acessibilidade": {
+    "voltarAoTopo": "Volver arriba",
+    "limparBusca": "Borrar búsqueda",
+    "breadcrumb": "Ruta de navegación",
+    "menuUsuario": "Menú de usuario",
+    "notificacoes": "Notificaciones",
+    "filtrarCategoria": "Filtrar por categoría",
+    "fecharSugestao": "Cerrar sugerencia",
+    "sugestaoLeitura": "Sugerencia de lectura",
+    "nesteArtigo": "En este artículo",
+    "progressoLeitura": "Progreso de lectura",
+    "fecharIndice": "Cerrar el índice",
+    "buscaRapida": "Búsqueda rápida",
+    "carregando": "Cargando",
+    "fechar": "Cerrar"
   }
 }

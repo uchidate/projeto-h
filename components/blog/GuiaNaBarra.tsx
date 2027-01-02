@@ -4,12 +4,14 @@ import { useEffect, useState } from 'react'
 import { ChevronDown } from 'lucide-react'
 import { BlogToc } from '@/components/blog/BlogToc'
 import { useGuiaDeLeitura, type Titulo } from '@/components/blog/guiaDeLeitura'
+import { useTranslations } from 'next-intl'
 
 /**
  * No celular, o miolo da barra de leitura mostra a seção em que se está ("2 · Europa passa… 2/3") e abre o guia.
  * Antes da primeira seção mostra o título do artigo, como era.
  */
 export function GuiaNaBarra({ headings, minutos, titulo }: { headings: Titulo[]; minutos?: number; titulo: string }) {
+    const ta = useTranslations('client.acessibilidade')
     const { passos, atual } = useGuiaDeLeitura(headings)
     const [aberto, setAberto] = useState(false)
 
@@ -31,7 +33,7 @@ export function GuiaNaBarra({ headings, minutos, titulo }: { headings: Titulo[];
             </button>
             {aberto && (
                 <>
-                    <button type="button" aria-label="Fechar o índice" onClick={() => setAberto(false)} className="absolute inset-x-0 top-full h-[100dvh] cursor-default bg-black/45" />
+                    <button type="button" aria-label={ta('fecharIndice')} onClick={() => setAberto(false)} className="absolute inset-x-0 top-full h-[100dvh] cursor-default bg-black/45" />
                     <div className="absolute inset-x-0 top-full max-h-[65dvh] overflow-y-auto overscroll-contain rounded-b-2xl border-t border-border bg-background p-4 shadow-xl">
                         <BlogToc headings={headings} minutos={minutos} aoEscolher={() => setAberto(false)} />
                     </div>

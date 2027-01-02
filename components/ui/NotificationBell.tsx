@@ -5,8 +5,10 @@ import Link from '@/components/i18n/LocalizedLink'
 import { Bell, Check, X } from 'lucide-react'
 import { useSession } from 'next-auth/react'
 import { getUserNotifications, markAllUserNotificationsRead, updateUserNotification, type UserNotification } from '@/lib/wordpress/userApi'
+import { useTranslations } from 'next-intl'
 
 export function NotificationBell() {
+    const ta = useTranslations('client.acessibilidade')
     const { data: session, status } = useSession()
     const [open, setOpen] = useState(false)
     const [items, setItems] = useState<UserNotification[]>([])
@@ -71,7 +73,7 @@ export function NotificationBell() {
                 type="button"
                 onClick={() => setOpen(value => !value)}
                 className="relative flex h-9 w-9 items-center justify-center border border-transparent text-muted transition-colors hover:border-border hover:bg-surface hover:text-foreground"
-                aria-label="Notificações"
+                aria-label={ta('notificacoes')}
             >
                 <Bell size={17} />
                 {unreadCount > 0 && (

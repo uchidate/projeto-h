@@ -11,6 +11,7 @@ import type { Locale } from '@/lib/i18n/config'
 import { LayoutDashboard, BookmarkCheck, BookOpen, Heart, PlayCircle, Trophy, User, LogOut, LogIn } from 'lucide-react'
 
 export function UserMenu() {
+    const ta = useTranslations('client.acessibilidade')
     const { data: session, status } = useSession()
     const pathname = usePathname()
     const t = useTranslations('client.auth.menu')
@@ -63,7 +64,7 @@ export function UserMenu() {
                 type="button"
                 onClick={openMenu}
                 className="flex h-8 w-8 items-center justify-center overflow-hidden border border-border bg-surface hover:border-accent transition-colors"
-                aria-label="Menu do usuário"
+                aria-label={ta('menuUsuario')}
             >
                 {session.user.image ? (
                     <Image src={session.user.image} alt={session.user.name ?? ''} width={32} height={32} className="object-cover" />

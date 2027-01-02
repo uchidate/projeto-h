@@ -14,8 +14,10 @@ import { CampoDeBusca } from './busca-rapida/CampoDeBusca'
 import { ListaDeResultados } from './busca-rapida/ListaDeResultados'
 import { RodapeDoTeclado } from './busca-rapida/RodapeDoTeclado'
 import { SemResultado } from './busca-rapida/SemResultado'
+import { useTranslations } from 'next-intl'
 
 export function QuickSearch() {
+    const ta = useTranslations('client.acessibilidade')
     const isOpen = useQuickSearch(s => s.isOpen)
     const closeModal = useQuickSearch(s => s.close)
     const router = useRouter()
@@ -108,7 +110,7 @@ export function QuickSearch() {
                 className="animate-fadeInUp relative w-full max-w-2xl overflow-hidden border border-border bg-background shadow-2xl"
                 role="dialog"
                 aria-modal="true"
-                aria-label="Busca rápida"
+                aria-label={ta('buscaRapida')}
             >
                 <CampoDeBusca inputRef={inputRef} isLoading={isLoading} query={query} setQuery={setQuery} setActiveIndex={setActiveIndex}
                     temResultados={results.length > 0} activeIndex={activeIndex} close={close} handleSubmit={handleSubmit} handleInputKeyDown={handleInputKeyDown} />

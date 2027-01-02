@@ -5,6 +5,7 @@ import type { WPTerm } from '@/lib/wordpress/types'
 import { FilterSelect } from '@/components/ui/FilterSelect'
 import { queryAtual } from '@/lib/listagem/query-atual'
 import { navegarListagem } from '@/lib/listagem/navegar'
+import { useTranslations } from 'next-intl'
 
 interface Props {
     categories: WPTerm[]
@@ -12,6 +13,7 @@ interface Props {
 }
 
 export function BlogCategorySelect({ categories, current }: Props) {
+    const ta = useTranslations('client.acessibilidade')
     const pathname = usePathname()
 
     const handleChange = (e: React.ChangeEvent<HTMLSelectElement>) => {
@@ -30,7 +32,7 @@ export function BlogCategorySelect({ categories, current }: Props) {
                 label="Categoria"
                 value={current ?? ''}
                 onChange={handleChange}
-                aria-label="Filtrar por categoria"
+                aria-label={ta('filtrarCategoria')}
             >
                 <option value="">Todas</option>
                 {categories.filter(c => c.slug !== 'uncategorized').map(c => (
