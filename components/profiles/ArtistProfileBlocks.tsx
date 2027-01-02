@@ -1,6 +1,6 @@
 import type { WPAgency, WPArtist, WPGroup, WPPost, WPProduction } from '@/lib/wordpress/types'
 import type { ArtistProfileModel } from '@/lib/profiles/artistProfile'
-import type { DiscographyAlbum } from '@/components/groups/GroupDiscography'
+import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
 import type { EntityFAQItem } from '@/components/seo/EntityFAQ'
 import { grafiasAlternativas } from '@/lib/seo/grafias'
 import { adensarAnuncios, type ProfileEntry } from './ProfileSection'
@@ -18,7 +18,7 @@ import { ArtistPosts } from '@/components/artists/ArtistPosts'
 import { ArtistRelatedArtists } from '@/components/artists/ArtistRelatedArtists'
 import { ArtistTimeline } from '@/components/artists/ArtistTimeline'
 import { EntityFAQ } from '@/components/seo/EntityFAQ'
-import { GroupDiscography } from '@/components/groups/GroupDiscography'
+import { Discografia } from '@/components/blocks/Discografia'
 import { GroupMVPlayer } from '@/components/groups/GroupMVPlayer'
 import { GroupSocialPresence } from '@/components/groups/GroupSocialPresence'
 import { GroupSpotifyEmbed } from '@/components/groups/GroupSpotifyEmbed'
@@ -35,7 +35,7 @@ type ArtistProfileBlocksContext = {
     model: ArtistProfileModel
     productions: WPProduction[]
     groups: WPGroup[]
-    discography: DiscographyAlbum[]
+    discography: AlbumDaDiscografia[]
     relatedArtists: WPArtist[]
     relatedPosts: WPPost[]
     agency?: WPAgency
@@ -181,7 +181,7 @@ export function buildArtistProfileEntries({
             render: () => (
                 <div className="space-y-10">
                     {videoList.length > 0 && <GroupMVPlayer videos={videoList} accent={accent} />}
-                    {discography.length > 0 && <GroupDiscography albums={discography} accent={accent} />}
+                    {discography.length > 0 && <Discografia albums={discography} accent={accent} />}
                     {acf.spotify && <GroupSpotifyEmbed spotifyUrl={acf.spotify} name={name} accent={accent} />}
                 </div>
             ),

@@ -9,7 +9,7 @@ import { getWPImage, stripHtml } from '@/lib/utils'
 import { labelsFor } from '@/lib/i18n/labels'
 import { SITE_URL } from '@/lib/constants/site'
 import { JsonLd } from '@/components/seo/JsonLd'
-import type { DiscographyAlbum } from '@/components/groups/GroupDiscography'
+import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
 import { GroupHero } from '@/components/groups/GroupHero'
 import { rotuloDaPosicao } from '@/lib/constants/rotulo-posicao'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
@@ -49,8 +49,8 @@ interface Props {
     agency?: WPAgency
     organizationContext?: EntityOrganizationContext
     relatedGroups?: WPGroup[]
-    discography?: DiscographyAlbum[]
-    soloReleases?: Record<string, DiscographyAlbum[]>
+    discography?: AlbumDaDiscografia[]
+    soloReleases?: Record<string, AlbumDaDiscografia[]>
     relatedHubs?: ArchiveHub[]
     shopProducts?: StoreProduct[]
     /** true quando shopProducts é a vitrine geral (o grupo ainda não tem produto próprio). */

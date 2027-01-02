@@ -2,7 +2,7 @@ import { useTranslations } from 'next-intl'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPGroup, WPPost, WPProduction } from '@/lib/wordpress/types'
 import type { ArtistProfileModel } from '@/lib/profiles/artistProfile'
-import type { DiscographyAlbum } from '@/components/groups/GroupDiscography'
+import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
 import { stripHtml } from '@/lib/utils'
 import { GroupSectionHeading } from '@/components/groups/GroupSectionHeading'
 
@@ -11,7 +11,7 @@ interface Props {
     essencia: ArtistProfileModel['essencia']
     groups: WPGroup[]
     productions: WPProduction[]
-    discography: DiscographyAlbum[]
+    discography: AlbumDaDiscografia[]
     relatedPosts: WPPost[]
     accent: string
 }

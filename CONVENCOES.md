@@ -78,6 +78,7 @@ informação de uma página para padronizar. Sem a opção, o componente fica en
 | Chip e pílula de filtro | `lib/ui/listagem.ts` (`chipListagem`, `chipCompacto`, `pilulaFiltro`) | — |
 | Métricas de grupo | `components/groups/GroupKeyMetrics.tsx` | — |
 | Breadcrumb (JSON-LD) | `components/seo/BreadcrumbJsonLd.tsx` | `lib/seo/jsonld` |
+| Discografia | `components/blocks/Discografia.tsx` (tipo `AlbumDaDiscografia`; serve artista e grupo) | — |
 | Degradê sem foto | `lib/ui/gradienteDoNome.ts` | — |
 
 Antes de criar um componente novo, procure a família aqui. Ao unificar, liste o que o antigo mostra e confira

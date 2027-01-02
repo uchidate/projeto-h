@@ -11,7 +11,7 @@ import type { ArchiveHub } from '@/lib/guias/types'
 import { getWPImage, stripHtml } from '@/lib/utils'
 import { SITE_URL } from '@/lib/constants/site'
 import { ScrollToTop } from '@/components/ui/ScrollToTop'
-import type { DiscographyAlbum } from '@/components/groups/GroupDiscography'
+import type { AlbumDaDiscografia } from '@/components/blocks/Discografia'
 import { firstSentence } from '@/lib/seo/firstSentence'
 import { QuizWidget } from '@/components/ui/QuizWidget'
 import { QuizFacts } from '@/components/ui/QuizFacts'
@@ -51,8 +51,8 @@ interface Props {
     agency?: WPAgency
     relatedArtists?: WPArtist[]
     connectionGroup?: WPGroup
-    discography?: DiscographyAlbum[]
-    discografiaDoGrupo?: DiscographyAlbum[]
+    discography?: AlbumDaDiscografia[]
+    discografiaDoGrupo?: AlbumDaDiscografia[]
     relatedHubs?: ArchiveHub[]
     categoryMap?: Record<number, { name: string; slug: string }>
     shopProducts?: StoreProduct[]
