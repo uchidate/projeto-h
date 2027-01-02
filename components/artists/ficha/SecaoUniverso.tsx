@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { stripHtml, imagemDe } from '@/lib/utils'
 import { BOTAO, Sec, Anuncio } from './comum'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 export function SecaoUniverso({ f }: { f: Ficha }) {
     const { accent, grupo, membros, nomeGrupo, semAnuncio, t, temUniverso } = f
@@ -28,14 +29,14 @@ export function SecaoUniverso({ f }: { f: Ficha }) {
                         })}
                         {grupo && (
                             <li>
-                                <Link href={`/groups/${grupo.slug}`} className="flex items-center gap-4 border p-4 hover:opacity-90 sm:p-[18px]" style={{ borderColor: accent }}>
-                                    <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-sz-26 font-bold text-[#0d0b0f]" style={{ background: accent }}>{(nomeGrupo ?? '').charAt(0)}</span>
-                                    <span><span className="block text-sz-16 font-bold">{nomeGrupo}</span><span className="mt-1 block text-sz-13" style={{ color: accent }}>{t('groupPage')}</span></span>
+                                <Link href={`/groups/${grupo.slug}`} className="flex items-center gap-4 border p-4 hover:opacity-90 sm:p-[18px] border-(--ac)" style={comDestaque(accent)}>
+                                    <span aria-hidden className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full text-sz-26 font-bold text-[#0d0b0f] bg-(--ac)" style={comDestaque(accent)}>{(nomeGrupo ?? '').charAt(0)}</span>
+                                    <span><span className="block text-sz-16 font-bold">{nomeGrupo}</span><span className="mt-1 block text-sz-13 text-(--ac)" style={comDestaque(accent)}>{t('groupPage')}</span></span>
                                 </Link>
                             </li>
                         )}
                     </ul>
-                    {grupo && <Link href={`/groups/${grupo.slug}`} className={`${BOTAO} list-none`} style={{ borderColor: accent, color: accent }}>{t('exploreUniverse', { group: nomeGrupo ?? '' })}</Link>}
+                    {grupo && <Link href={`/groups/${grupo.slug}`} className={`${BOTAO} list-none border-(--ac) text-(--ac)`} style={comDestaque(accent)}>{t('exploreUniverse', { group: nomeGrupo ?? '' })}</Link>}
                 </Sec>
             )}
             {!semAnuncio && temUniverso && <Anuncio placement="artist_apos_universo" />}

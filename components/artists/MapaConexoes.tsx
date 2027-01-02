@@ -9,6 +9,7 @@ import { trackRecirculacao } from '@/lib/analytics'
 import { DEFAULT_LOCALE, type Locale } from '@/lib/i18n/config'
 import { localizarCaminho } from '@/lib/i18n/localizar-caminho'
 import type { NoMapa } from '@/lib/mapa/tipos'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 export type { NoMapa }
 
@@ -144,7 +145,7 @@ export function MapaConexoes({ centro: centroInicial, nos: nosIniciais, accent, 
                     {centro.href && (
                         <Link href={centro.href}
                             onClick={() => trackRecirculacao({ bloco: 'mapa-conexoes-abrir', posicao: historico.length, destino: centro.href ?? '', origem: pathname })}
-                            className="touch-target border px-4 py-2 font-semibold text-foreground hover:text-accent" style={{ borderColor: accent }}>
+                            className="touch-target border px-4 py-2 font-semibold text-foreground hover:text-accent border-(--ac)" style={comDestaque(accent)}>
                             {textos.abrir.replace('{name}', centro.label)}
                         </Link>
                     )}

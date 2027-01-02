@@ -4,6 +4,7 @@ import { stripHtml } from '@/lib/utils'
 import { CartaoDeIntegrante } from '@/components/groups/integrante/CartaoDeIntegrante'
 import { GroupMembersTable } from '@/components/groups/GroupMembersTable'
 import { VerRapido } from '@/components/groups/VerRapido'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 /** Seção da ficha do grupo: Integrantes. */
 export function SecaoIntegrantes({ f }: { f: Ficha }) {
@@ -40,7 +41,7 @@ export function SecaoIntegrantes({ f }: { f: Ficha }) {
                         </div>
                         {linhas.length > 0 && (
                             <details className="mt-5 sm:mt-6">
-                                <summary className="touch-target flex h-12 cursor-pointer list-none items-center justify-center border border-border-strong text-sz-14 font-semibold sm:inline-flex sm:h-auto sm:border-0 sm:text-sz-14" style={{ color: accent }}>{t('agePosition')} ▾</summary>
+                                <summary className="touch-target flex h-12 cursor-pointer list-none items-center justify-center border border-border-strong text-sz-14 font-semibold sm:inline-flex sm:h-auto sm:border-0 sm:text-sz-14 text-(--ac)" style={comDestaque(accent)}>{t('agePosition')} ▾</summary>
                                 <div className="mt-3"><GroupMembersTable groupName={name} linhas={linhas} /></div>
                             </details>
                         )}

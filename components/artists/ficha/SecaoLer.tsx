@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import { stripHtml, imagemDe } from '@/lib/utils'
 import { BOTAO, Sec } from './comum'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 export function SecaoLer({ f }: { f: Ficha }) {
     const { accent, name, relatedPosts, t, temLer } = f
@@ -29,7 +30,7 @@ export function SecaoLer({ f }: { f: Ficha }) {
                             )
                         })}
                     </ul>
-                    <Link href={`/blog?search=${encodeURIComponent(name)}`} className={`${BOTAO} list-none`} style={{ borderColor: accent, color: accent }}>{t('seeAllArticles')}</Link>
+                    <Link href={`/blog?search=${encodeURIComponent(name)}`} className={`${BOTAO} list-none border-(--ac) text-(--ac)`} style={comDestaque(accent)}>{t('seeAllArticles')}</Link>
                 </Sec>
             )}
         </>

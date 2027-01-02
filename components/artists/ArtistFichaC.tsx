@@ -18,6 +18,7 @@ import { SecaoObras } from './ficha/SecaoObras'
 import { SecaoMapa } from './ficha/SecaoMapa'
 import { SecaoUniverso } from './ficha/SecaoUniverso'
 import { SecaoLer } from './ficha/SecaoLer'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 /**
  * Ficha C, seguindo a proposta "Página de artista v2" (Jisoo): topo com ações, abas, atalhos por intenção,
@@ -74,7 +75,7 @@ export function ArtistFichaC(props: FichaProps) {
                 <section className="border-t border-border py-8">
                     <div className={COL}>
                         <details>
-                            <summary className="touch-target inline-flex h-11 cursor-pointer list-none items-center border px-5 text-sz-14 font-bold" style={{ borderColor: accent, color: accent }}>{t('completeSheet')}</summary>
+                            <summary className="touch-target inline-flex h-11 cursor-pointer list-none items-center border px-5 text-sz-14 font-bold border-(--ac) text-(--ac)" style={comDestaque(accent)}>{t('completeSheet')}</summary>
                             <div className="mt-6">{resto}</div>
                         </details>
                     </div>

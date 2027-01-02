@@ -1,6 +1,7 @@
 import type { Ficha } from './modelo'
 import { MarcosFaixa } from '@/components/artists/MarcosFaixa'
 import { KICKER, H2, COL } from './comum'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 /** Linha do tempo de marcos (estreia, fases, obras e prêmios) para quem não tem outra linha do tempo. */
 export function SecaoMarcos({ f }: { f: Ficha }) {
@@ -16,7 +17,7 @@ export function SecaoMarcos({ f }: { f: Ficha }) {
                                 nObras > 0 && t('marcosStatObras', { count: nObras }),
                                 nPremios > 0 && t('marcosStatPremios', { count: nPremios }),
                             ].filter(Boolean).map(txt => (
-                                <li key={String(txt)} className="border border-border px-3 py-1.5 font-mono text-sz-12 font-bold" style={{ color: accent }}>{txt}</li>
+                                <li key={String(txt)} className="border border-border px-3 py-1.5 font-mono text-sz-12 font-bold text-(--ac)" style={comDestaque(accent)}>{txt}</li>
                             ))}
                         </ul>
                         <div className="mt-8">

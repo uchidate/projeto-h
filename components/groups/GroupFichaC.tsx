@@ -14,6 +14,7 @@ import { SecaoFormacao } from './ficha/SecaoFormacao'
 import { SecaoSobre } from './ficha/SecaoSobre'
 import { SecaoFandom } from './ficha/SecaoFandom'
 import { SecaoLeitura } from './ficha/SecaoLeitura'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 /**
  * Corpo da página de grupo na proposta "Página de grupo": integrantes primeiro, depois música, carreira,
@@ -65,7 +66,7 @@ export function GroupFichaC(props: FichaProps) {
                 <section className="border-t border-border py-8">
                     <div className={COL}>
                         <details>
-                            <summary className="touch-target inline-flex h-11 cursor-pointer list-none items-center border px-5 text-sz-14 font-bold" style={{ borderColor: accent, color: accent }}>{t('fullSheet')}</summary>
+                            <summary className="touch-target inline-flex h-11 cursor-pointer list-none items-center border px-5 text-sz-14 font-bold border-(--ac) text-(--ac)" style={comDestaque(accent)}>{t('fullSheet')}</summary>
                             <div className="mt-6 space-y-10">{resto}</div>
                         </details>
                     </div>

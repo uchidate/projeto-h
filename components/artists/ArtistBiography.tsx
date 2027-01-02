@@ -99,7 +99,7 @@ export function ArtistBiography({ name, label, contentBefore, contentAfter, fact
 
                         {bioQuote && (
                             <blockquote className="relative mt-8 overflow-hidden border-l-4 py-2 pl-6 sm:pl-8 border-(--ac)">
-                                <span aria-hidden="true" className="pointer-events-none absolute -left-3 -top-6 select-none font-serif text-[130px] font-black leading-none sm:text-[170px]" style={{ color: accent, opacity: 0.12 }}>
+                                <span aria-hidden="true" className="pointer-events-none absolute -left-3 -top-6 select-none font-serif text-[130px] font-black leading-none text-(--ac) opacity-[0.12] sm:text-[170px]">
                                     &ldquo;
                                 </span>
                                 <p className="relative font-serif text-sz-22 font-bold leading-[1.28] tracking-[-0.02em] text-foreground sm:text-[30px]">

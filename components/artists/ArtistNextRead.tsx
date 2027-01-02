@@ -3,6 +3,7 @@ import Image from 'next/image'
 import Link from '@/components/i18n/LocalizedLink'
 import type { WPArtist, WPGroup, WPAgency } from '@/lib/wordpress/types'
 import { tituloDe, imagemDe } from '@/lib/utils'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface Props {
     artists: WPArtist[]
@@ -36,7 +37,7 @@ export function ArtistNextRead({ artists, connectionGroup, agency, accent }: Pro
     return (
         <section className="page-wrap py-10">
             <div className="profile-measure border-t border-border/70 pt-6">
-                <p className="rotulo" style={{ color: accent }}>
+                <p className="rotulo text-(--ac)" style={comDestaque(accent)}>
                     {t('next.continueHere')}
                 </p>
 
