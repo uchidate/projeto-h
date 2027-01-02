@@ -3,6 +3,7 @@ import { Trophy } from 'lucide-react'
 import { TituloDeSecao } from '@/components/blocks/TituloDeSecao'
 import type { ArtistAward } from '@/lib/profiles/structuredFields'
 import { toRgba } from '@/lib/theme/color'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 export function ArtistAwards({ awards, eyebrow, accent }: { awards: ArtistAward[]; eyebrow: string; accent: string }) {
     const t = useTranslations('profile.ui')
@@ -17,7 +18,7 @@ export function ArtistAwards({ awards, eyebrow, accent }: { awards: ArtistAward[
     const streakCategories = Object.entries(categoryCounts).filter(([, count]) => count >= 3).map(([category]) => category)
 
     return (
-        <div>
+        <div style={comDestaque(accent)}>
             <div className="mb-6"><TituloDeSecao id="premios-titulo" eyebrow={eyebrow} title={t('awardsTitle')} accent={accent} /></div>
 
             {streakCategories.length > 0 && (
@@ -43,11 +44,11 @@ export function ArtistAwards({ awards, eyebrow, accent }: { awards: ArtistAward[
                         key={i}
                         className="flex gap-4 border-t border-border/70 py-5"
                     >
-                        <div className="shrink-0 pt-0.5" style={{ color: accent }}>
+                        <div className="shrink-0 pt-0.5 text-(--ac)">
                             <Trophy size={15} />
                         </div>
                         <div className="min-w-0">
-                            <p className="font-mono text-sz-11 font-black tracking-[0.04em]" style={{ color: accent }}>{a.year}</p>
+                            <p className="font-mono text-sz-11 font-black tracking-[0.04em] text-(--ac)">{a.year}</p>
                             <p className="mt-0.5 text-sz-15 font-black leading-snug text-foreground">{a.category}</p>
                             {a.title && (
                                 <p className="mt-0.5 text-sz-13 italic leading-snug text-foreground-subtle">{a.title}</p>

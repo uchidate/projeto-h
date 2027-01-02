@@ -8,6 +8,7 @@ import { useState, useEffect } from 'react'
 import type { MemberSummary } from '@/lib/artists/memberSummary'
 import { getWPImage, tituloDe } from '@/lib/utils'
 import { toRgba } from '@/lib/theme/color'
+import { comDestaque } from '@/lib/ui/corDeDestaque'
 
 interface Props {
     members: MemberSummary[]
@@ -59,7 +60,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
     const topMember = ranked[0]
 
     return (
-        <section id="votacao" className="scroll-mt-(--scroll-anchor-offset,106px)">
+        <section id="votacao" className="scroll-mt-(--scroll-anchor-offset,106px)" style={comDestaque(accent)}>
             <div className="mb-5 border-b border-foreground pb-3">
                 <p className="font-mono text-sz-10 font-black uppercase leading-4 tracking-[0.12em] text-muted">Fandom</p>
                 <h2 className="text-xl font-black tracking-[-0.03em]">
@@ -88,7 +89,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
                                     ) : (
                                         <div className="w-full h-full flex items-center justify-center"
                                             style={{ background: toRgba(accent, 0.12) }}>
-                                            <span className="text-4xl font-black" style={{ color: accent }}>{mName[0]}</span>
+                                            <span className="text-4xl font-black text-(--ac)">{mName[0]}</span>
                                         </div>
                                     )}
                                     <div className="absolute inset-0 bg-linear-to-t from-black/70 via-black/10 to-transparent" />
@@ -132,12 +133,12 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
                                             ) : (
                                                 <div className="w-full h-full flex items-center justify-center"
                                                     style={{ background: toRgba(accent, 0.2) }}>
-                                                    <span className="font-black" style={{ color: accent }}>{n[0]}</span>
+                                                    <span className="font-black text-(--ac)">{n[0]}</span>
                                                 </div>
                                             )}
                                         </div>
                                         <div>
-                                            <p className="font-mono text-sz-10 uppercase leading-4 tracking-widest" style={{ color: accent }}>
+                                            <p className="font-mono text-sz-10 uppercase leading-4 tracking-widest text-(--ac)">
                                                 {tc('vote.thanks')}
                                             </p>
                                             <p className="font-bold text-sm text-foreground">{tc('vote.favorite', { name: votedName ?? '' })}</p>
@@ -180,7 +181,7 @@ export function GroupMemberVote({ members, accent, groupName, groupSlug }: Props
                                         ) : (
                                             <div className="w-full h-full flex items-center justify-center"
                                                 style={{ background: toRgba(accent, 0.15) }}>
-                                                <span className="text-sm font-black" style={{ color: accent }}>{mName[0]}</span>
+                                                <span className="text-sm font-black text-(--ac)">{mName[0]}</span>
                                             </div>
                                         )}
                                     </div>
